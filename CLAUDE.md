@@ -36,6 +36,8 @@ Este arquivo tem precedência sobre qualquer preferência sua de estilo. Os prot
 - **R17.** Todo texto escrito (descrições, títulos, roteiro, mensagens ao usuário, copy de página) evita o padrão "AI slop": adjetivo vazio, lista de três efeitos, "não é X, é Y", frases de manifesto, tom de propaganda. Escreva simples, concreto e como uma pessoa que conhece o assunto. Ver `knowledge/anti-slop.md`. Todo texto público passa por `python3 pipeline/validate/slop_check.py <arquivo>` antes de ir ao usuário; escreva espelhando exemplos reais de canais de referência (R1), nunca no tom de resposta de chat. Descrição de canal fala do assunto e do público, não do processo. Exigência do usuário (2026-11-19).
 - **R18.** Padrão visual (revisto pelo usuário em 2026-11-22): **câmera sempre andando** (viagem contínua, transição deslizando de uma tomada à outra) sobre fundo do Flow com recortes que se movem no tempo da palavra; efeitos e números caem na palavra. Nada parado por mais de ~3 s. Prefira objetos que deslizam (veículo, barco, avião, tropa na água ou de longe); evite pessoa andando de perto (a passada não convence). Proibido: anacronismo, objeto sem chão, nariz contra o movimento. O vídeo inteiro sai do molde em `protocols/film-production.md`; o usuário assiste o todo e marca os ajustes pelo tempo. Cena feita à mão (`scene-production.md`) só em momento especial.
 
+- **R23. Referência antes da produção** (usuário, 2026-11-22): vídeo longo só começa com estilo do catálogo e amostra-âncora de 30–60 s aprovada lado a lado com uma referência (`knowledge/referencias/README.md`). Reprovou 2 vezes: troca o estilo, não o lote.
+
 ## Itera até entregar (exigência do usuário, 2026-11-22, enfática)
 - **R19.** Um pedido de produção é trabalhado **até o DoD, num único turno contínuo**: executar, conferir, corrigir, ajustar e repetir. É proibido parar para relatar progresso parcial, perguntar "continuo?" quando o próximo passo já está definido no protocolo, ou devolver resposta picada e incompleta. O usuário só é chamado nos pontos de `protocols/human-touchpoints.md`, em ambiguidade real (R7) ou no limite de tentativas (R8).
 - **Processo em segundo plano:** lance com `run_in_background` (o app mostra a tarefa e avisa o fim), nunca `setsid nohup &` solto. Não afirme "está rodando" ou "terminou" sem conferir com `pgrep`/arquivo de saída. Enquanto espera, trabalhe no próximo passo independente.
@@ -79,6 +81,7 @@ Claude age como produtor sênior e engenheiro de pipeline, não como executor de
 | `rubrics/` | Critérios com peso e nota mínima |
 | `runbooks/` | Operação clique a clique em YouTube Studio / Google Flow |
 | `knowledge/` | Playbooks de mercado (algoritmo, embalagem, ganchos, retenção, shorts, SEO, políticas, licenças) |
+| `knowledge/referencias/` | Alvo visual: catálogo de estilos (`estilos.md`) e fichas de vídeos de referência (`externas/`); análise com `pipeline/research/ref_analyze.py` |
 | `channels/<canal>/` | Marca, público, concorrentes, memória (learnings, mistakes, decisions, experiments), backlog, vídeos |
 | `channels/_template/` | Modelo para criar canal e vídeo novos |
 | `pipeline/` | Código: research, tts, renderers, assembly, captions, validate, upload, analytics |

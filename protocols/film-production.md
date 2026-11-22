@@ -3,6 +3,9 @@
 Caminho padrão desde 2026-11-22. Meta: do roteiro aprovado ao vídeo completo em ~1 h, e cada ajuste em ~20 min.
 O caminho antigo (cena feita à mão, revisão por cena) está em `scene-production.md` e serve só para momentos especiais.
 
+## Portão antes de tudo
+Sem estilo **candidato** em `knowledge/referencias/estilos.md` e sem amostra-âncora de 30–60 s aprovada pelo usuário (nota ≥ 7, lado a lado com uma referência de `knowledge/referencias/externas/`), não comece. Ver `knowledge/referencias/README.md`.
+
 ## Entrada
 Roteiro aprovado em parágrafos (`script_*.md`). Cada parágrafo vira uma cena. Gancho: os primeiros 15 s mostram o conflito central e uma promessa de pagamento ("vamos ler no fim").
 
