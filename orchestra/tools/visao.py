@@ -13,7 +13,19 @@ _dead = set()  # provedor que deu cota nesta execução não é chamado de novo
 
 
 def _local(prompt, imgs):
-    body = {"model": os.environ.get("OLLAMA_MODEL", "qwen3-vl:4b"), "stream": False, "options": {"temperature": 0},
+    # Consenso de dois modelos locais (teste de 2026-11-22: 4b e 8b fizeram 7/8 cada, errando casos diferentes;
+    # juntos, "falha se qualquer um reprovar" fez 8/8). Desligue com OLLAMA_MODEL2="".
+    m1, m2 = os.environ.get("OLLAMA_MODEL", "qwen3-vl:4b"), os.environ.get("OLLAMA_MODEL2", "qwen3-vl:8b")
+    a = _ollama(m1, prompt, imgs)
+    if not m2:
+        return a
+    b = _ollama(m2, prompt, imgs)
+    ja, jb = json_of(a) or {}, json_of(b) or {}
+    return b if jb.get("ok") is False and ja.get("ok") is not False else a
+
+
+def _ollama(model, prompt, imgs):
+    body = {"model": model, "stream": False, "options": {"temperature": 0},
             "messages": [{"role": "user", "content": prompt,
                           "images": [base64.b64encode(pathlib.Path(i).read_bytes()).decode() for i in imgs]}]}
     req = urllib.request.Request(f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
