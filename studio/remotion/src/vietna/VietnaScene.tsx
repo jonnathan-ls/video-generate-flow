@@ -1,7 +1,7 @@
 // Renderizador de cenas do vídeo "Vietnã" (estilo D: código puro). Dirigido por DADOS (scenes.json):
 // cada cena tem um `spec` com `kind`. Esta primeira versão implementa `map`; os outros tipos entram por cena.
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, E, F, clamp} from '../lacre/tokens';
 import {Particles, LightRays} from '../lacre/layers';
 import {Desk} from '../lacre/components';
@@ -35,6 +35,7 @@ export type Shot = {
 	swap?: {from: string; to: string; at_s: number; swap_s: number; pos?: 'left'};
 	cut?: boolean;
 	hold?: boolean;
+	whip?: 1 | -1; // transição de câmera: entra/sai deslizando (1 = para a esquerda, a câmera vai à direita)
 	names?: {text: string; sub: string; at_s: number; out_s: number; pos?: 'left' | 'right'}[];
 	start_s: number;
 	end_s: number;
@@ -168,7 +169,14 @@ const ShotView: React.FC<{sh: Shot}> = ({sh}) => {
 	const {durationInFrames: dur} = useVideoConfig();
 	const fadeIn = sh.cut ? 1 : interpolate(f, [0, FADE], [0, 1], clamp);
 	const fadeOut = sh.hold ? 1 : interpolate(f, [dur - FADE, dur], [1, 0], clamp);
-	const fade = Math.min(fadeIn, fadeOut);
+	const fade = sh.whip ? 1 : Math.min(fadeIn, fadeOut);
+	// Câmera contínua (2026-11-22): a tomada entra e sai deslizando na direção do movimento, com borrão,
+	// para o corte parecer a câmera viajando de um lugar ao outro, sem tela parada.
+	const W8 = 9;
+	const wIn = sh.whip ? interpolate(f, [0, W8], [1, 0], {...clamp, easing: Easing.out(Easing.cubic)}) : 0;
+	const wOut = sh.whip ? interpolate(f, [dur - W8, dur], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 0;
+	const wx = sh.whip ? (wIn * 22 - wOut * 22) * sh.whip : 0;
+	const wb = sh.whip ? (wIn + wOut) * 18 : 0;
 	const t0 = sh.start_s;
 	const pl = sh.scene ? <SceneView s={sh.scene} t0={t0} /> : sh.plate ? (
 		<AbsoluteFill style={{scale: String(sh.plate.scale ?? 1), transformOrigin: `${sh.plate.ox ?? '50%'} ${sh.plate.oy ?? '60%'}`}}>
@@ -176,7 +184,7 @@ const ShotView: React.FC<{sh: Shot}> = ({sh}) => {
 		</AbsoluteFill>
 	) : null;
 	return (
-		<AbsoluteFill style={{opacity: fade}}>
+		<AbsoluteFill style={{opacity: fade, translate: `${wx}% 0`, filter: wb > 0.3 ? `blur(${wb}px)` : undefined}}>
 			{sh.kind === 'date' && sh.date && <DateShot {...sh.date} plate={pl} />}
 			{sh.kind === 'doc' && sh.doc && <DocShot d={sh.doc} t0={t0} />}
 			{sh.kind === 'stat' && sh.stat && <StatShot d={sh.stat} t0={t0} plate={pl} />}

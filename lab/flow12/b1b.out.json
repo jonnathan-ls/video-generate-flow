@@ -1,0 +1,26 @@
+{
+  "finished": true,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "01605b5f",
+      "status": "done",
+      "project": "/home/jonnathan/flow-mcp-out/lacre-vietna",
+      "scene": "scene-68",
+      "prompt": "Agent batch: 8 images",
+      "attempts": 1,
+      "credits": 0,
+      "files": [
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-68.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-69.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-70.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-71.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-72.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-73.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-74.jpeg",
+        "/home/jonnathan/flow-mcp-out/lacre-vietna/scene-75.jpeg"
+      ],
+      "note": "8 of 8 scenes came from the agent"
+    }
+  ]
+}

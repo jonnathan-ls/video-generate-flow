@@ -1,0 +1,17 @@
+{
+  "finished": true,
+  "pacing": null,
+  "jobs": [
+    {
+      "id": "866e0657",
+      "status": "failed",
+      "project": "/home/jonnathan/flow-mcp-out/lacre-vietna",
+      "scene": "scene-45",
+      "prompt": "Agent batch: 16 images",
+      "attempts": 1,
+      "progress": "matching image 17 of 18 to its scene",
+      "files": [],
+      "error": "Agent mode failed, nothing generated: locator.click: Timeout 30000ms exceeded."
+    }
+  ]
+}

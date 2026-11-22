@@ -1,0 +1,163 @@
+// Direção de arte da versão curta (Opus, 2026-11-22). Uma linha por tomada: cue | fundo | câmera | atores | efeitos | texto
+# P01
+x | office_65 | I | | | date:DEZEMBRO|1965
+Os Estados Unidos | m_danang | R | c_huey:-15,35>115,30@16~flip~rotor | |
+guerra do outro | m_bombhills | L | c_f105:115,30>-20,38@12~flip | expl:40,70@mundo |
+E o embaixador | rio_65 | R | l2_limo_61:-25,88>55,88@15 | | name:EMBAIXADOR DOS EUA|Rio de Janeiro
+tropas brasileiras | quartel_65 | I | soldados_br65:30,92>40,92@38 | |
+# P02
+x | desk_top | I | pasta:-30,84>48,80@50 | | stat:US$ 150 MILHÕES|empréstimo ao Brasil@milhões
+Um documento | typewriter_65 | R | | |
+Vamos | m_archive | I | | |
+# P03
+x | l2_dbp_valley | R | l2_vm_column:-30,88>40,88@26 | smoke:70,60 |
+E como um ataque | m_tonkin | L | c_destroyer:90,72>55,72@20~wake~flip | flash:60,62@ataque; dark@nunca |
+levou mais de | m_danang | I | c_marines:-10,92>30,92@26 | | stat:MEIO MILHÃO|de soldados americanos@milhão
+# P04
+x | hanoi_45b | I | | | date:2 DE SETEMBRO|1945
+Ho Chi Minh | palanque_45 | L | | | name:HO CHI MINH|Hanói, 1945
+para uma multidão | crowd_a | R | | | stat:500 MIL|pessoas, segundo as fontes@pessoas
+# P05
+x | decl_fr | I | | |
+Em março | haiphong_46 | R | cargueiro:-30,70>35,70@24~wake | | stat:15 MIL|soldados franceses no norte@franceses
+o Viet Minh ataca | bg_plant | L | | expl:55,55@usina; fire:55,70 | date:19 DE DEZEMBRO|1946
+É o começo | hanoi_a | R | | smoke:30,55; tracers:60,50 |
+# P06
+x | port_50 | R | cargueiro:110,72>50,72@22~wake~flip | |
+Segundo os Documentos | port_50b | I | caixotes:-20,90>30,90@20 | | stat:78%|do custo da guerra francesa, pago pelos EUA em 1954@custo
+O presidente Eisenhower | l2_whitehouse_63 | I | | | name:EISENHOWER|presidente dos EUA
+se um país cai | desk_45 | O | | dom:50,62@cai |
+# P07
+x | l2_dbp_valley | R | l2_vm_column:-30,88>45,88@26 | tracers:60,45 | date:13 DE MARÇO A 7 DE MAIO|1954
+a França combate | l2_dbp_trench | I | | expl:55,50@perde; smoke:40,60 | name:DIEN BIEN PHU|norte do Vietnã@Dien
+# P08
+x | l2_geneva_palais | R | l2_sedan_54:-15,82>62,82@21 | | date:20 DE JULHO|1954
+traça uma linha | l2_benhai_bridge | L | | | name:PARALELO 17|linha militar provisória@provisória
+até as eleições | l2_polling_hall | I | | |
+# P09
+x | l2_polling_hall | O | | dark@acontecem |
+primeiro-ministro do Sul | l2_palace_55 | I | | | name:NGO DINH DIEM|primeiro-ministro do Sul
+A linha provisória | l2_checkpoint | R | l2_police_line:-20,90>20,90@26~flip | |
+E é esse Sul | l2_saigon_55 | L | l2_us_truck:115,88>40,88@16~flip | |
+# P10
+x | l2_airfield_61 | R | l2_h21:-20,35>110,28@16~rotor | |
+há | l2_training_61 | I | l2_advisor:20,92>32,92@40 | | stat:685|assessores americanos em maio de 1961@assessores
+No fim | l2_macv_hq | L | l2_jeep_us:115,88>45,88@15~flip | | stat:16 MIL|assessores no fim de 1963@mil
+# P11
+x | l2_saigon_63 | R | l2_cyclo:-20,88>50,88@18~flip | |
+a polícia atira | l2_hue_63 | L | l2_police_line:110,90>65,90@28 | flash:45,55@atira | name:HUE|maio de 1963
+o monge | l2_pagoda_pole | I | l2_monks:-25,90>25,90@26 | smoke:70,55 | date:11 DE JUNHO|1963
+em protesto | l2_palace_55 | O | | smoke:40,50 |
+# P12
+x | l2_whitehouse_63 | I | | | name:TELEGRAMA DE WASHINGTON|agosto de 1963
+se Diem | typewriter_65 | R | | |
+é derrubado por um | l2_palace_55 | L | | tracers:50,50; expl:60,55@golpe | date:1º DE NOVEMBRO|1963
+No dia seguinte | l2_saigon_63 | O | | dark@morto |
+# P13
+x | m_tonkin | R | | | date:AGOSTO|1964
+Golfo de Tonkin | m_tonkin | I | c_destroyer:-30,74>40,74@20~wake | | name:GOLFO DE TONKIN|litoral do Vietnã do Norte
+forças norte-vietnamitas | m_tonkin | L | c_destroyer:110,74>60,74@22~wake~flip | tracers:40,60; flash:55,65@Maddox | name:USS MADDOX|2 de agosto de 1964@Maddox
+os Estados Unidos dizem | m_tonkin | I | | dark@segundo | stat:4 DE AGOSTO|um segundo ataque?@segundo
+# P14
+x | m_capitol | I | | | name:CONGRESSO DOS EUA|7 de agosto de 1964
+O texto autoriza | m_house | R | | |
+Na Câmara | m_house | L | | | stat:416 A 0|votação na Câmara@zero
+No Senado | m_capitol | R | | | stat:88 A 2|votação no Senado@Senado
+Não é uma | l2_whitehouse_63 | I | | |
+# P15
+x | m_tonkin | O | | dark@ataque |
+a Agência | m_archive | I | | | name:NSA|estudo interno liberado em 2005
+não houve ataque | m_tonkin | R | | | stat:NÃO HOUVE|ataque em 4 de agosto de 1964@houve
+O estudo descreve | desk_top | L | l2_cedula:120,70>70,66@28~flip | |
+# P16
+x | rio_65 | R | | |
+o presidente João | quartel_65 | L | jipe:115,88>45,88@16~flip | | date:1º DE ABRIL|1964
+Castelo Branco assume | office_65 | I | | | name:CASTELO BRANCO|presidente do Brasil
+uma semana depois | desk_45 | R | pasta:-30,84>48,80@46 | | date:11 DE AGOSTO|1964
+o ataque do Norte | typewriter_65 | I | | |
+# P17
+x | desk_top | I | l2_cedula:-20,70>40,66@28 | |
+Soldados | quartel_65 | R | soldados_br65:25,92>38,92@38 | |
+E a guerra | m_bombhills | L | c_f105:115,30>-20,40@12~flip | expl:45,70@muitos |
+# P18
+x | m_bombhills | R | c_f105:-20,30>115,38@12 | expl:60,72@bombardeios | name:ROLLING THUNDER|março de 1965
+No dia | m_danang | L | c_marines:110,92>65,92@26~flip | | stat:3.500|fuzileiros em Da Nang@fuzileiros
+A guerra ganha | m_danang | I | c_huey:-15,30>110,26@16~flip~rotor | |
+# P19
+x | l2_whitehouse_63 | I | | | name:JOHNSON|julho de 1965
+O recrutamento | l2_airfield_61 | R | c_huey:-15,32>110,28@16~flip~rotor | | stat:125 MIL|soldados anunciados em julho de 1965
+o pico chega | m_danang | O | | | stat:543 MIL|militares dos EUA em abril de 1969@militares
+# P20
+x | l2_paddy | R | l2_farmer_buffalo:-20,90>30,90@24 | |
+aviões americanos | m_spray | L | c_c123:115,32>-20,30@12 | | stat:19 MILHÕES|de galões de herbicidas@galões
+Pelo menos | m_deadforest | I | | | stat:11 MILHÕES|de galões de Agente Laranja@Laranja
+# P21
+x | m_tvroom | I | | |
+Na pesquisa | m_tvroom | R | | | stat:24%|achavam a guerra um erro (Gallup, 1965)@erro
+Guarde | m_capitol | O | | |
+# P22
+x | hanoi_a | R | | |
+o líder do Partido | m_hanoi65 | I | | | name:LE DUAN|líder do Partido
+É dezembro | office_65 | L | | | date:DEZEMBRO|1965
+Os dois lados | l2_dbp_slope | O | l2_vm_column:-30,88>40,88@26 | |
+# P23
+x | m_tet | I | | tracers:50,40 | date:31 DE JANEIRO|1968
+cerca de | m_tet | R | | expl:35,60@comunistas; tracers:60,45 | stat:70 MIL|soldados comunistas@comunistas
+atacam mais | l2_hue_night | L | | expl:60,55@cidades; fire:30,75 |
+Combates chegam | m_tet | R | c_huey:-15,28>110,24@16~flip~rotor | tracers:40,50 |
+Para os americanos | m_tvroom | I | | |
+# P24
+x | m_newsroom | I | | | name:WALTER CRONKITE|jornalista, fevereiro de 1968
+Em agosto | m_tvroom | R | | | stat:53%|achavam a guerra um erro (agosto de 1968)@erro
+eram | m_tvroom | O | | | stat:24%|em 1965
+# P25
+x | m_village | I | | smoke:60,50 | date:16 DE MARÇO|1968
+As contagens | m_village | O | | dark@mortos | stat:347 A 504|mortos, conforme a fonte@mortos
+o presidente Johnson | l2_whitehouse_63 | I | | | name:JOHNSON|não tenta a reeleição@reeleição
+# P26
+x | m_strike | R | | | name:CONTAGEM E OSASCO|greves de 1968@Contagem
+Em dezembro | quartel_65 | L | jipe:115,88>45,88@16~flip | | stat:AI-5|dezembro de 1968
+# P27
+x | l2_whitehouse_63 | I | | | name:RICHARD NIXON|presidente dos EUA, 1969
+ele anuncia | l2_airfield_61 | R | c_huey:30,60>115,20@16~flip~rotor | |
+Mas em | m_bombhills | L | c_f105:115,30>-20,40@12~flip | expl:45,70@Camboja | name:CAMBOJA|abril de 1970@Camboja
+e quatro estudantes | m_campus | R | c_protest:-30,92>25,92@30 | | name:KENT STATE|4 de maio de 1970@Kent
+# P28
+x | m_archive | I | | | name:DOCUMENTOS DO PENTÁGONO|vazados em 1971@Documentos
+um estudo secreto | desk_top | R | pasta:-30,84>48,80@50 | | stat:7 MIL|páginas@páginas
+# P29
+x | m_b52night | R | c_b52:-30,35>110,30@16 | flash:50,85@Norte | date:DEZEMBRO|1972
+Quinze | m_b52night | L | c_b52:115,28>-30,34@14~flip | expl:50,80@perdidos | stat:15|B-52 perdidos@perdidos
+Um mês | m_paris | R | | | name:ACORDO DE PARIS|27 de janeiro de 1973@Paris
+Nixon diz que | l2_airfield_61 | O | c_huey:40,55>115,15@16~flip~rotor | |
+# P30
+x | saigon_75 | R | | smoke:60,40 |
+helicópteros americanos | m_roof75 | L | ch53:110,25>-30,15@18~flip~rotor | | date:29 DE ABRIL|1975
+tanques do Vietnã | m_saigon75 | I | c_t54:-25,92>40,92@36 | | name:PALÁCIO PRESIDENCIAL|30 de abril de 1975
+O Sul se rende | m_saigon75 | O | | smoke:30,40 |
+# P31
+x | m_memorial | R | | | stat:58.220|militares americanos mortos@mortos
+Do lado vietnamita | l2_paddy | O | | |
+Uma estimativa | m_village | I | | | stat:3,8 MILHÕES|de mortes violentas no Vietnã (estimativa de 2008)@violentas
+# P32
+x | m_archive | I | | |
+Voltemos | office_65 | R | | | date:DEZEMBRO|1965
+É um memorando | typewriter_65 | I | | | name:MCGEORGE BUNDY|assessor de segurança nacional@Bundy
+Ele conta | rio_65 | L | l2_limo_61:115,88>45,88@15~flip | | name:LINCOLN GORDON|embaixador dos EUA@Gordon
+na reunião | desk_top | R | pasta:-30,84>48,80@50 | | stat:US$ 150 MILHÕES|empréstimo ao Brasil
+# P33
+x | office_65b | I | | | name:CASTELO BRANCO|presidente do Brasil
+Lembrou que | desk_45 | R | l2_cedula:-20,70>40,66@28 | |
+e que o Congresso | office_65 | O | | | stat:MARÇO|quando o Congresso voltaria@março
+# P34
+x | m_domrep | R | | |
+Sete meses | m_domrep | L | soldados_br65:50,92>62,92@36 | | stat:1.250|militares brasileiros na República Dominicana@militares
+E aquela vez | office_65b | I | | |
+# P35
+x | m_archive | I | | |
+O Brasil forneceu | m_dock | R | cargueiro:-30,72>35,72@22~wake | | name:CAFÉ E REMÉDIOS|o que o Brasil mandou@médicos
+Mas nunca | quartel_65 | O | | | stat:NENHUM SOLDADO|enviado ao Vietnã@tropas
+# P36
+x | rio_65 | R | l2_limo_61:40,88>120,88@15 | |
+A guerra durou | l2_dbp_valley | O | | |
+Se você | office_65 | I | | |
