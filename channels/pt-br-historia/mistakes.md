@@ -115,3 +115,8 @@
 - **Sintoma:** estimei a física das 5 cenas em ~5 min e levou 29 min; a revisão do S07 estimei em 5–8 min (total) e levou ~11 min por cena.
 - **Causa provável:** o Antigravity é um agente (cada chamada carrega ~15 mil tokens de contexto e abre os arquivos). Rodando em paralelo com outras chamadas e com outra sessão, ele não escala de forma linear.
 - **Correção de processo:** tempos reais gravados em `orchestra/tempos.md`; usar esses números, nunca proporções.
+
+## 2026-11-22 — Sessão lançada com escopo maior que o pedido
+- **Sintoma:** o usuário pediu reflexão sobre gargalos e sobre qual modelo local usar. O brief que escrevi mandou testar modelos, mexer no fluxo e retomar o L2. A sessão baixou 5 modelos (~23 GB) sem pesquisa prévia.
+- **Causa:** tratei reflexão como ordem de executar e não confirmei o escopo. A mensagem do usuário era transcrita de voz e misturava assuntos.
+- **Correção de processo:** R22 no `CLAUDE.md` (plano curto com "entendi / vou fazer / não vou fazer / custo" e "ok" antes de executar; pesquisar antes de download acima de 1 GB).

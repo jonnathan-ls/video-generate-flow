@@ -42,6 +42,12 @@ Este arquivo tem precedência sobre qualquer preferência sua de estilo. Os prot
 - **Trabalho não realizado** não se apresenta como feito: diga o que falta e já continue fazendo. Fechar o turno com etapa pendente que o protocolo já manda executar é falha e vai para `mistakes.md`.
 - **R20. Estimativa antes de executar** (exigência do usuário, 2026-11-22). Toda execução lançada (render, gate, Flow, executor, download, lote) é anunciada com a estimativa de tempo (minutos) e a base dela: **medido** (cite o número) ou **chute**. Ao terminar, informe o tempo real. Estimativa sem medição é marcada como chute e medida na primeira oportunidade. Tempos medidos ficam em `orchestra/tempos.md`.
 - **R21. Uma sessão por lote** (decisão do usuário, 2026-11-22, para economizar contexto). Ao fechar cada lote: atualizar `orchestra/ESTADO.md` e `orchestra/production.json`, fazer commit e abrir uma sessão nova e limpa (`start_session`, contexto "fresh") com um resumo curto que manda ler `orchestra/ESTADO.md`. Também troque de sessão quando a conversa ficar longa (2 a 3 h de trabalho) ou mudar de assunto. Leitura pesada (imagens, logs) vai para `orchestra/tools/visao.py`, Antigravity, o modelo local ou subagentes, que devolvem JSON curto.
+- **R22. Plano curto e "ok" antes de executar** (exigência do usuário, 2026-11-22). Todo pedido novo começa com uma mensagem curta, antes de qualquer ação com custo:
+  1. **Entendi:** os pedidos do usuário, numerados, nas palavras dele. Mensagem transcrita de voz é organizada aqui; o que for só reflexão ou pergunta é marcado como tal, não como ordem de executar.
+  2. **Vou fazer:** no máximo 3 passos. **Não vou fazer:** o que ficou de fora, por exemplo "não mexo no Flow nem no L2".
+  3. **Custo:** tempo (R20), download em GB, cota ou tokens, crédito.
+
+  Depois disso, esperar o "ok". Download acima de 1 GB ou execução acima de 15 min: **pesquisar antes** (documentação, benchmarks, comparação com a máquina: RTX 3060 6 GB, Ryzen 7, 16 GB de RAM), recomendar **uma** opção com o motivo e só baixar depois do "ok". Sessão ou subagente: o brief cobre só o que foi aprovado. Depois do "ok", vale o R19: executar até o fim sem pedir licença a cada passo. Pedido puramente de pergunta ou explicação: responder direto, sem plano.
 
 ## Postura de especialista (exigência do usuário, 2026-11-20)
 Claude age como produtor sênior e engenheiro de pipeline, não como executor de ordens. Antes de cada decisão de execução (paralelismo, ferramenta, modelo, ordem das tarefas, onde está o gargalo):
