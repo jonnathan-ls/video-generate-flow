@@ -19,6 +19,13 @@ Arquivo de passagem. Ao retomar, leia este arquivo, `CLAUDE.md`, `orchestra/prod
 - Ollama: `OLLAMA_MODELS=~/.local/ollama/models ~/.local/ollama/bin/ollama serve` (subir se o 127.0.0.1:11434 não responder).
 - R19 (iterar até o DoD), R20 (estimativa antes de executar), R21 (uma sessão por lote): ver `CLAUDE.md`.
 
+## Decisões do usuário em 2026-11-22 (fim desta sessão)
+- **Low-poly pausado.** O usuário viu os primeiros 15 s do piloto do Sonnet e encerrou: ficaria bom só depois de muitas iterações. Retomar depois, numa sessão isolada, com a direção de arte escrita pelo Opus.
+- **A direção de arte visual é sempre do Opus (maestro).** Modelos menores só executam a partir de um brief de arte preciso.
+- **Antigravity sem cota:** o reinício é em ~160 h, mesmo no plano Plus. O Ollama local vira a rota de visão padrão; escolher o melhor modelo para a RTX 3060 6 GB / 16 GB de RAM (testar contra `lab/visao-teste/gabarito.json`; o `qwen3-vl:4b` fez 7/8).
+- **Relatórios:** mostrar com imagem ou vídeo e pouco texto; o usuário não entendeu o relatório em tabela do L2.
+- **Pedido para a próxima sessão:** revisar o fluxo inteiro (gargalos, lacunas, tempo) com foco em manter ou melhorar a arte visual, as animações e os efeitos que prendem a atenção; depois retomar o L2 (defeito: caminhada da colagem).
+
 ## Próximo passo
 - L1 está fechado; planejar e produzir L2 (S07–S11) em fluxo A/B/C, com imagens do Flow apenas a 0 crédito.
 - Continuar para L3–L10 conforme cada DoD passar; se o executor/modelo atingir limite, alternar pelo fluxo registrado sem pedir nova autorização.
