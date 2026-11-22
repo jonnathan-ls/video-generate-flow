@@ -16,6 +16,10 @@ Para registrar um erro novo: escreva o **princípio** (o que fazer na próxima v
 7c. A tomada mostra o que a frase diz naquele instante. Cada tomada passa por checagem "imagem × frase" antes do render do todo, nunca só depois.
 7d. Documentário respira: pausa maior entre blocos, títulos de capítulo, e texto grande na tela só para o número que importa.
 
+7e. Recorte deslizando sobre foto parada tem teto de qualidade baixo: o usuário vê "apresentação de PowerPoint", mesmo com névoa, pássaros e brilho (sutis demais para contar como movimento). Duas versões seguidas (v1 nota 5, v2 "não mudou nada") provaram o teto. Não iterar mais nessa abordagem (R8); movimento tem que vir da cena inteira (3D, vídeo) ou de animação própria do objeto (máquina que treme e escreve).
+7f. Gate que conta elementos não prova que o olho vê movimento. Só afirme "X coisas se mexendo" depois de ver em vídeo ou em quadros sequenciais.
+7g. Um molde não pode tirar o que já funcionava: animações próprias de objeto (máquina de escrever digitando, calendário, dominó) valem mais que dez recortes passando.
+
 ## Som
 7. Som só com motivo na tela (R16): começa quando o movimento começa e reforça a chegada. Fundo baixo e voz sempre clara.
 8. Uma palavra repetida no trecho exige cue com a ocorrência certa (`palavra#N`), senão o efeito cai no lugar errado.
