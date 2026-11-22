@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--voice", default="pm_alex")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--pause", type=float, default=PAUSE_S, help="pausa entre parágrafos (s)")
     a = ap.parse_args()
     if not 0.7 <= a.speed <= 1.3:
         ap.error("velocidade fora de 0,7–1,3")
@@ -64,8 +65,8 @@ def main() -> int:
         chunks.append(audio)
         t += dur
         if i < len(paragraphs) - 1:
-            chunks.append(np.zeros(int(PAUSE_S * sr), dtype=audio.dtype))
-            t += PAUSE_S
+            chunks.append(np.zeros(int(a.pause * sr), dtype=audio.dtype))
+            t += a.pause
 
     full = np.concatenate(chunks)
     sf.write(a.out / "narration.wav", full, sr)

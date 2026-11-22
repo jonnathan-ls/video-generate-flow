@@ -35,6 +35,7 @@ export type Shot = {
 	swap?: {from: string; to: string; at_s: number; swap_s: number; pos?: 'left'};
 	cut?: boolean;
 	hold?: boolean;
+	xf?: boolean; // dissolução curta sobre a tomada anterior
 	whip?: 1 | -1; // transição de câmera: entra/sai deslizando (1 = para a esquerda, a câmera vai à direita)
 	names?: {text: string; sub: string; at_s: number; out_s: number; pos?: 'left' | 'right'}[];
 	start_s: number;
@@ -226,11 +227,15 @@ export const VietnaScene: React.FC<VietnaProps> = ({spec, words, events}) => {
 		return (
 			<Shell events={events} words={words}>
 				<AbsoluteFill style={{background: '#0b1218'}}>
-					{spec.shots.map((sh, i) => (
-						<Sequence key={i} from={Math.round(sh.start_s * FPS)} durationInFrames={Math.round((sh.end_s - sh.start_s) * FPS)}>
-							<ShotView sh={sh} />
-						</Sequence>
-					))}
+					{spec.shots.map((sh, i) => {
+						// xf: dissolução curta (8 quadros) sobre a tomada anterior, sem passar pelo preto
+						const ov = sh.xf ? 8 : 0;
+						return (
+							<Sequence key={i} from={Math.round(sh.start_s * FPS) - ov} durationInFrames={Math.round((sh.end_s - sh.start_s) * FPS) + ov}>
+								<ShotView sh={ov ? {...sh, start_s: sh.start_s - ov / FPS} : sh} />
+							</Sequence>
+						);
+					})}
 					<Vignette strength={Math.min(spec.vignette ?? 0.15, 0.2)} soft />  {/* usuário 2026-11-20: borda escura forte estranha → teto 0,2 */}
 					<Grain opacity={0.08} />
 				</AbsoluteFill>

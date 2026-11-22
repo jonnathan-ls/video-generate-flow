@@ -1,5 +1,6 @@
 // Cena com objetos animados: fundo (imagem do Flow) + atores recortados (PNG com alfa) que se movem no tempo da fala + efeitos (explosão, fogo, apagão).
 import React from 'react';
+import {Ambient, Amb} from './ambient';
 import {AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, E, F, clamp} from '../lacre/tokens';
 import {LightRays, Particles} from '../lacre/layers';
@@ -67,7 +68,7 @@ export type Fx =
 	| {kind: 'typing'; x: number; y: number; w?: number; lines: string[]; from_s: number; to_s: number; size?: number; paper?: boolean}
 	| {kind: 'calendar'; x: number; y: number; w?: number; from: number; to: number; from_s: number; to_s: number}
 	| {kind: 'dominoes'; x: number; y: number; n?: number; w?: number; fall_s: number; wobble_s?: number; step_s?: number};
-export type SceneSpec2 = {front?: string; bg: string; bg2?: string; bg2_at_s?: number; pan?: [number, number]; z0?: number; z1?: number; ox?: string; oy?: string; dx?: number; actors?: Actor[]; fx?: Fx[]; rays?: number; night?: boolean};
+export type SceneSpec2 = {amb?: Amb[]; front?: string; bg: string; bg2?: string; bg2_at_s?: number; pan?: [number, number]; z0?: number; z1?: number; ox?: string; oy?: string; dx?: number; actors?: Actor[]; fx?: Fx[]; rays?: number; night?: boolean};
 
 const ease = (k: Actor['ease']) => (k === 'linear' ? undefined : k === 'out' ? E.out : E.inOut);
 
@@ -354,6 +355,7 @@ export const SceneView: React.FC<{s: SceneSpec2; t0: number}> = ({s, t0}) => {
 					const sl = x as Extract<Fx, {kind: 'searchlight'}>;
 					return <Searchlight key={`sl${i}`} x={sl.x} y={sl.y} phase={sl.phase ?? i * 1.7} />;
 				})}
+				<Ambient list={s.amb} />
 				{(s.actors ?? []).filter((a) => a.layer !== 'front').map((a, i) => <ActorView key={i} a={a} t0={t0} />)}
 					{s.front && <Img src={staticFile(s.bg)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', clipPath: s.front}} />}
 					{(s.actors ?? []).filter((a) => a.layer === 'front').map((a, i) => <ActorView key={`f${i}`} a={a} t0={t0} />)}

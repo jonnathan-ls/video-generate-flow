@@ -11,6 +11,11 @@ Para registrar um erro novo: escreva o **princípio** (o que fazer na próxima v
 5. Moldes que valem para o vídeo inteiro vêm antes de cena feita à mão. Cena à mão, com revisão por cena, não cabe no prazo de um vídeo por dia.
 6. Prompt de imagem de época sempre pede "sem texto, sem monumento moderno" e cita ano, uniforme e veículo.
 
+7a. Toda tomada tem movimento próprio além da câmera: pelo menos 2 elementos vivos (recorte em movimento ou efeito de ambiente: água, fumaça, fogo, luz, bandeira, chuva). Fundo só com pan parece slide de apresentação. O compilador reprova tomada abaixo do mínimo (2026-11-22, prévia nota 5).
+7b. Transição não pode chamar mais atenção que a cena: nada de deslizamento com borrão a cada corte (deu sensação de vertigem). Corte seco ou dissolução curta, com a câmera seguindo o mesmo sentido.
+7c. A tomada mostra o que a frase diz naquele instante. Cada tomada passa por checagem "imagem × frase" antes do render do todo, nunca só depois.
+7d. Documentário respira: pausa maior entre blocos, títulos de capítulo, e texto grande na tela só para o número que importa.
+
 ## Som
 7. Som só com motivo na tela (R16): começa quando o movimento começa e reforça a chegada. Fundo baixo e voz sempre clara.
 8. Uma palavra repetida no trecho exige cue com a ocorrência certa (`palavra#N`), senão o efeito cai no lugar errado.
@@ -23,6 +28,7 @@ Para registrar um erro novo: escreva o **princípio** (o que fazer na próxima v
 13. Depois de recompilar uma ferramenta, encerre os processos antigos antes de testar.
 14. Estimativa usa tempo medido (`orchestra/tempos.md`), nunca proporção chutada.
 15. Reflexão do usuário não é ordem de executar: plano curto e "ok" antes (R22). Pedido aprovado vai até o fim sem paradas (R19).
+16a. Render em lote confere se todas as cenas saíram e avisa o que falta antes de juntar o filme; falha de memória do Chrome se resolve baixando a concorrência, não repetindo igual.
 16. Ferramenta externa que falha 2 vezes do mesmo jeito: mude a abordagem (lote menor, outro caminho), não repita igual (R8).
 
 ## Texto

@@ -13,6 +13,10 @@ Formato de beats.txt (um bloco por parágrafo do roteiro, na mesma ordem):
   - câmera: R L (viaja à direita/esquerda), I (aproxima), O (afasta), U D (sobe/desce); pode juntar: RI
   - atores: nome:x0,y0>x1,y1@altura[~flip][~wake][~rotor] separados por ';'  (x,y em % da tela, y = base)
   - efeitos: expl:x,y@palavra ; flash:x,y@palavra ; fire:x,y ; smoke:x,y ; tracers:x,y ; dark@palavra
+  - ambiente por fundo (vale em toda tomada com aquele fundo): "@ fundo | water:y; rain; rain+; birds:y; glow:x,y[,r]; fog:y; embers:x,y"
+    (os mesmos itens também podem ir na coluna de efeitos de uma tomada)
+  - capítulo: "# P04 = 1|A guerra francesa" põe um cartão de 2,6 s antes da fala do bloco
+  - cada tomada precisa de --min-live (padrão 3) elementos que se movem: atores + ambiente + efeitos
   - texto: date:TOPO|GRANDE  ou  stat:GRANDE|rótulo  ou  name:NOME|sub   (aparece na cue, ou @palavra no fim)
 Uso: python3 pipeline/assembly/film_compile.py beats.txt voz_dir out_dir --pub vietna
 """
@@ -93,9 +97,28 @@ def actor(spec: str, pub: str, t0: float, t1: float) -> dict:
     if "~flip" in opts: a["flip"] = True
     if "~wake" in opts: a["wake"] = True
     if "~rotor" in opts: a["rotor"] = [50, 8, 95]
-    if kind in ("crowd", "steps"): a["bob"] = 2
+    # recortes sempre vivos (balanço contínuo, mesmo parados)
+    sway = {"plane": (4, 1.0, 50), "rotor": (5, 2.0, 36), "engine": (3, 1.5, 70), "jeep": (1.5, 0.4, 7),
+            "crowd": (2, 0.5, 18), "steps": (2, 0.5, 18), "paper": (1, 0.6, 60)}.get(kind, (1.5, 0.6, 55))
+    a["bob"], a["rock"], a["period"] = sway
     if kind == "plane": a["depth"] = 1.8
     return a
+
+
+AMB_ONE = ("water", "rain", "birds", "glow", "fog", "embers")
+
+
+def amb(spec: str) -> dict | None:
+    m = re.match(r"(water|rain\+?|birds|glow|fog|embers)(?::([-\d.,]+))?$", spec.strip())
+    if not m:
+        return None
+    k, nums = m.groups(); v = [float(x) for x in nums.split(",")] if nums else []
+    if k == "water": return {"kind": "water", "y": v[0] if v else 65}
+    if k.startswith("rain"): return {"kind": "rain", "heavy": k.endswith("+")}
+    if k == "birds": return {"kind": "birds", "y": v[0] if v else 22}
+    if k == "glow": return {"kind": "glow", "x": v[0], "y": v[1], **({"r": v[2]} if len(v) > 2 else {})}
+    if k == "fog": return {"kind": "fog", "y": v[0] if v else 55}
+    if k == "embers": return {"kind": "embers", "x": v[0], "y": v[1]}
 
 
 def main() -> int:
@@ -103,26 +126,34 @@ def main() -> int:
     ap.add_argument("beats"); ap.add_argument("voz"); ap.add_argument("out")
     ap.add_argument("--pub", default="vietna")
     ap.add_argument("--lenient", action="store_true", help="troca mídia ausente por provisória e lista no fim")
+    ap.add_argument("--tail", type=float, default=1.2, help="respiro depois de cada bloco (s)")
+    ap.add_argument("--min-live", type=int, default=3, help="mínimo de elementos que se movem por tomada")
     a = ap.parse_args()
     global LENIENT; LENIENT = a.lenient
     voz, out, pub = Path(a.voz), Path(a.out), a.pub
     manifest = json.loads((voz / "manifest.json").read_text(encoding="utf-8"))
     words = json.loads((voz / "words.json").read_text(encoding="utf-8"))["words"]
-    blocks = re.split(r"^# (P\d+)\s*$", Path(a.beats).read_text(encoding="utf-8"), flags=re.M)[1:]
-    blocks = list(zip(blocks[::2], blocks[1::2]))
+    src = Path(a.beats).read_text(encoding="utf-8")
+    # ambiente por fundo: "@ fundo | water:62; glow:40,50"
+    AMBT = {m.group(1): [y for y in (amb(x) for x in m.group(2).split(";")) if y] for m in re.finditer(r"^@\s*(\S+)\s*\|(.*)$", src, flags=re.M)}
+    src = re.sub(r"^@.*$", "", src, flags=re.M)
+    blocks = re.split(r"^# (P\d+)(?:\s*=\s*(.+))?\s*$", src, flags=re.M)[1:]
+    blocks = [(blocks[i], blocks[i + 1], blocks[i + 2]) for i in range(0, len(blocks), 3)]
+    weak = []
     paras = manifest["paragraphs"]
     assert len(blocks) == len(paras), f"{len(blocks)} blocos para {len(paras)} parágrafos"
     (out / "props").mkdir(parents=True, exist_ok=True); (out / "voz").mkdir(parents=True, exist_ok=True)
     ids = []
-    for (pid, body), para in zip(blocks, paras):
+    for (pid, chap, body), para in zip(blocks, paras):
         start, end = para["start"], para["end"]
-        dur = end - start + 0.4
-        ws = [dict(w, start=w["start"] - start, end=w["end"] - start) for w in words if start - 0.05 <= w["start"] < end + 0.05]
+        lead = 2.6 if chap else 0.0  # cartão de capítulo antes da fala
+        dur = lead + end - start + a.tail
+        ws = [dict(w, start=w["start"] - start + lead, end=w["end"] - start + lead) for w in words if start - 0.05 <= w["start"] < end + 0.05]
         lines = [l for l in body.strip().splitlines() if l.strip() and not l.startswith("//")]
         beats, after = [], 0.0
         for i, l in enumerate(lines):
             f = [x.strip() for x in l.split("|", 5)] + [""] * 6
-            t = 0.0 if i == 0 else find(ws, f[0], after)
+            t = (lead if lead and i == 0 else 0.0) if i == 0 else find(ws, f[0], after)
             beats.append((t, f)); after = t + 0.3
         shots = []
         for k, (t, f) in enumerate(beats):
@@ -149,8 +180,13 @@ def main() -> int:
                 elif kind == "dark": sc["fx"].append({"kind": "blackout", "at_s": at})
                 elif kind == "dom": sc["fx"].append({"kind": "dominoes", "x": x, "y": y, "n": 7, "w": 900, "fall_s": at})
                 if kind in ("dark", "tracers", "fire"): sc["night"] = True
-            sh = {"kind": "plate", "start_s": round(t, 3), "end_s": round(t1, 3), "whip": c["whip"], "scene": sc}
+            sc["amb"] = list(AMBT.get(f[1], [])) + [y for y in (amb(x) for x in f[4].split(";")) if y]
+            live = len(sc["actors"]) + len(sc["amb"]) + sum(1 for x in sc["fx"] if x["kind"] != "blackout")
+            if live < a.min_live:
+                weak.append(f"{pid} t={t:.1f}s {f[1]} ({live} vivos)")
+            sh = {"kind": "plate", "start_s": round(t, 3), "end_s": round(t1, 3), "hold": True, "scene": sc}
             if k == 0: sh["cut"] = True
+            else: sh["xf"] = True
             txt = f[5]
             if txt:
                 tm = re.match(r"(date|stat|name):([^|@]*)\|?([^@]*)(?:@(.+))?", txt)
@@ -160,13 +196,26 @@ def main() -> int:
                 elif kind == "stat": sh.update(kind="stat", stat={"big": p1, "label": p2, "big_at_s": at, "label_at_s": at + 0.5})
                 elif kind == "name": sh["names"] = [{"text": p1, "sub": p2, "at_s": at, "out_s": t1 - 0.3}]
             shots.append(sh)
+        if chap:
+            n, title = (chap.split("|", 1) + [""])[:2] if "|" in chap else ("", chap)
+            first = json.loads(json.dumps(shots[0]["scene"]))
+            first["actors"] = []; first["fx"] = []; first.update(z0=1.0, z1=1.12, pan=[0, 0])
+            shots.insert(0, {"kind": "date", "start_s": 0.0, "end_s": lead, "cut": True, "scene": first,
+                             "date": {"top": f"CAPÍTULO {n}".strip(), "big": title.strip()}})
+            shots[1].pop("cut", None); shots[1]["xf"] = True
         spec = {"kind": "shots", "shots": shots, "vignette": 0.15}
         rel = [{"i": i, "word": w["word"], "start": round(w["start"], 3), "end": round(w["end"], 3)} for i, w in enumerate(ws)]
         (out / "props" / f"{pid}.json").write_text(json.dumps({"scene": pid, "spec": spec, "words": rel, "events": [], "durationSec": round(dur, 2)}, ensure_ascii=False), encoding="utf-8")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-to", str(end + 0.4), "-i", str(voz / "narration.wav"), str(out / "voz" / f"{pid}.wav")], check=True)
+        af = ["-af", f"adelay={int(lead * 1000)}:all=1"] if lead else []
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-to", str(end + a.tail), "-i", str(voz / "narration.wav"), *af, str(out / "voz" / f"{pid}.wav")], check=True)
         ids.append(pid)
         print(pid, f"{dur:5.1f}s", len(shots), "tomadas")
     (out / "ids.txt").write_text(" ".join(ids))
+    if weak:
+        print(f"TOMADAS PARADAS ({len(weak)}): menos de {a.min_live} elementos vivos")
+        print("\n".join("  " + w for w in weak))
+        if not LENIENT:
+            raise SystemExit(1)
     if MISSING:
         print("FALTAM (provisório usado):", " ".join(sorted(MISSING)))
     return 0

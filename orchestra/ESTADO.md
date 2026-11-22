@@ -11,7 +11,7 @@ Leia este arquivo, `CLAUDE.md` e `protocols/film-production.md`. Nada mais por p
 ## Arquivos do vídeo curto
 - Roteiro `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/script_12min.md`; tomadas `beats_12min.txt`.
 - Voz `media/pt-br-historia/vietna/voz12/` (narration.wav, manifest.json, words.json).
-- Saída `media/pt-br-historia/vietna/film12/` (props, cenas P01–P36, `filme.mp4`).
+- Saída v2 (ambiente vivo, dissolução, capítulos, voz 0,84 com pausa 1,3 s): `media/pt-br-historia/vietna/film12b/` (`filme.mp4`, 10 min 30 s). Voz em `voz12b/`. Revisão por folhas: `pipeline/validate/beat_sheet.py`.
 - Imagens novas do Flow: pedidos em `lab/flow12/`; instaladas como `studio/remotion/public/vietna/m_*.jpg` (fundos) e `c_*.png` (recortes).
 
 ## Tempos medidos (2026-11-22)

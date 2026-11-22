@@ -21,7 +21,13 @@ def walk(n, h, x0, x1, t0, t1, y, note, flip=False, **k):
     # Só pares com mesma cor/roupa nas duas poses (2026-11-22): monges, civis, assessor, oficiais e lavrador mudavam de cor.
     POSE_OK = {"vm_column", "olive_column", "us_col63", "gun_crew"}
     fa, fb = PUB / f"l2_{base}_pa.png", PUB / f"l2_{base}_pb.png"
-    if base in POSE_OK and fa.exists() and fb.exists():
+    w4 = [PUB / f"l2_{base}_w{i}.png" for i in range(4)]
+    if all(x.exists() for x in w4):  # ciclo de 4 fases do MESMO soldado (orchestra/tools/marcha.py), cada um em fase diferente
+        from PIL import Image
+        w, hh = Image.open(w4[0]).size
+        d.update({"frames": [f"vietna/{x.name}" for x in w4], "frame_fps": 6, "ar": round(w / hh, 3)})
+        n = "../" + w4[0].stem
+    elif base in POSE_OK and fa.exists() and fb.exists():
         from PIL import Image
         w, hh = Image.open(fa).size
         d.update({"frames": [f"vietna/{fa.name}", f"vietna/{fb.name}"], "frame_fps": 4, "ar": round(w / hh, 3)})

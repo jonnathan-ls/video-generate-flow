@@ -25,7 +25,7 @@ def _local(prompt, imgs):
 
 
 def _ollama(model, prompt, imgs):
-    body = {"model": model, "stream": False, "options": {"temperature": 0},
+    body = {"model": model, "stream": False, "think": False, "options": {"temperature": 0},
             "messages": [{"role": "user", "content": prompt,
                           "images": [base64.b64encode(pathlib.Path(i).read_bytes()).decode() for i in imgs]}]}
     req = urllib.request.Request(f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
