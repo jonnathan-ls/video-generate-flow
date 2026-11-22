@@ -13,3 +13,7 @@
 | Flow Agent, 2 imagens | 66 s | 2026-11-20 |
 | Flow Agent, lote de 18 imagens (com referências) | 7 min 57 s | 2026-11-22, poses L2 |
 | Flow Agent, lote de 50 imagens | não medido (projeção ~15–20 min, chute) | medir no L3 |
+| Física por visão (agy), 5 cenas / 42 perguntas, junto com a revisão | 29 min | 2026-11-22 |
+| Revisão com nota (agy flash-high), 1 cena | ~6–11 min (5 cenas, 3 em paralelo: ~6 min no total) | 2026-11-22 |
+| Gate de época (agy), 18 imagens | 6 min 26 s | 2026-11-22 |
+| Flow Agent, 18 poses sem referência | 4 min 57 s | 2026-11-22 |

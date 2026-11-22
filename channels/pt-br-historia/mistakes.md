@@ -110,3 +110,8 @@
 - **Sintoma:** ao retomar, só lancei o gate de época, relatei "em andamento" sem conferir (já tinha terminado, rodado com `setsid nohup` sem aparecer como tarefa) e perguntei "continuo?" com o próximo passo definido.
 - **Causa:** tratar cada resposta como entrega em vez de iterar até o DoD.
 - **Correção de processo:** R19 em `CLAUDE.md` (itera até entregar; background só com `run_in_background`; conferir antes de afirmar).
+
+## 2026-11-22 — Estimativas de visão erradas (R20)
+- **Sintoma:** estimei a física das 5 cenas em ~5 min e levou 29 min; a revisão do S07 estimei em 5–8 min (total) e levou ~11 min por cena.
+- **Causa provável:** o Antigravity é um agente (cada chamada carrega ~15 mil tokens de contexto e abre os arquivos). Rodando em paralelo com outras chamadas e com outra sessão, ele não escala de forma linear.
+- **Correção de processo:** tempos reais gravados em `orchestra/tempos.md`; usar esses números, nunca proporções.

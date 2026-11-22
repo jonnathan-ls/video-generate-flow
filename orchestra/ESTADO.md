@@ -12,11 +12,12 @@ Arquivo de passagem. Ao retomar, leia este arquivo, `CLAUDE.md`, `orchestra/prod
 - **Flow:** lote de seis imagens no projeto `lacre-vietna` consumiu 0 créditos. `periodo.sh` não devolveu JSON; as seis imagens não foram cortadas nem referenciadas no spec. Não usar até `periodo.sh` PASS.
 - **L2–L10:** L1 cumpriu o DoD; iniciar L2 (S07–S11) e seguir em ordem. O usuário autorizou todos os lotes sem nova autorização ao atingir limites; manter gates e custo de Flow em zero. A colagem segue como estilo escolhido; o piloto low-poly é separado.
 
-## L2 em andamento (2026-11-22, fluxo rápido)
-- S07–S11 renderizadas com o compilador por faixas (`pipeline/assembly/vietna_spec_lote2.py`, `studio/remotion/public/vietna/faixas.json`); shot_check, scene_gates e render_check PASS.
-- Visão sem custo: `orchestra/tools/visao.py` (agy isolado em pasta temporária → Ollama local `qwen3-vl:4b` em `~/.local/ollama`, servidor `ollama serve` com OLLAMA_MODELS=~/.local/ollama/models). Teste com gabarito: agy 8/8 (~11 s/pergunta), local 7/8 (2–4 s). fisica.sh, periodo.sh e review.sh já usam essa cadeia.
-- Época (agy isolado): arvn_col com farda vermelha/azul nas duas variantes → S10 usa fr_column54 (oliva, M1). Vapor de Genebra adjudicado ok (Genebra 1954). H-21 (insígnia) e limusine (bandeirolas) registrados como defeitos menores.
-- Transcrição: S08 "1º"→"1" (ASR) e S11 "World Press Photo" lido "foto" pelo TTS: pendente de decisão.
+## L2 (2026-11-22): escalado depois do ciclo 2
+- S07–S11 renderizadas pelo fluxo rápido. Todos os gates determinísticos PASS. A física por visão e a revisão com nota estão em `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/qa-lote-02.md`: médias de 2,8 a 3,2, abaixo da meta.
+- O defeito central é a animação de caminhada da colagem. Aguarda decisão do usuário e a comparação com o low-poly (sessão `lowpoly-l1`, resultado em `orchestra/results/lowpoly-l1.json`).
+- Ferramentas novas: `orchestra/tools/visao.py` (agy isolado em pasta temporária, depois Ollama `qwen3-vl:4b`), `orchestra/tools/flow_call.py` (Flow sem LLM: `flow_agent_images` + espera no mesmo processo), `orchestra/tools/flow_open_project.cjs` (abre o projeto `lacre-vietna`), `orchestra/tools/faixas.py` e `studio/remotion/public/vietna/faixas.json` (física por faixa), `orchestra/tempos.md` (R20).
+- Ollama: `OLLAMA_MODELS=~/.local/ollama/models ~/.local/ollama/bin/ollama serve` (subir se o 127.0.0.1:11434 não responder).
+- R19 (iterar até o DoD), R20 (estimativa antes de executar), R21 (uma sessão por lote): ver `CLAUDE.md`.
 
 ## Próximo passo
 - L1 está fechado; planejar e produzir L2 (S07–S11) em fluxo A/B/C, com imagens do Flow apenas a 0 crédito.
