@@ -21,6 +21,7 @@ GRUPOS = {
 # (frente, chave do arquivo, nome, grupo, como foi feito)
 ESTILOS = [
     ("15s", "ps_lowpoly", "Low-Poly", "aprovado", "three.js, prompt style (lab rodada 3)"),
+    ("15s", "ps_lowpoly_protocolo", "Low-Poly (protocolo completo)", "aprovado", "three.js, protocolo completo: plano de tomadas, regras de mistakes/learnings, fx_check e render_check (teste-protocolo)"),
     ("15s", "ps_popup", "Paper Pop-Up", "aprovado", "three.js, prompt style (lab rodada 3)"),
     ("15s", "ps_inktoon", "Ink and Toon", "aprovado", "three.js, prompt style (lab rodada 3)"),
     ("15s", "ps_softclay", "Soft Clay", "aprovado", "three.js, prompt style (lab rodada 3)"),
