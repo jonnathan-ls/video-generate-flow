@@ -26,7 +26,7 @@ studio/remotion/out/
 *.webm
 *.mov
 .tmp*/
-orchestra/logs/
+_arquivo/orchestra/logs/
 orchestra/.fila.lock
 data/cache/
 research/kit-triage/

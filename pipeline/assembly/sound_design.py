@@ -395,7 +395,7 @@ def bed(buf: np.ndarray, snd_fn, a: float, b: float, gain: float, fade: float = 
 
 
 def main() -> int:
-    """Perfil contido (rubrics/sound-fx.md): poucos eventos, todos com motivo, voz sempre à frente."""
+    """Perfil contido (_arquivo/rubrics/sound-fx.md): poucos eventos, todos com motivo, voz sempre à frente."""
     scenes_p, words_p, narr_p, out = map(Path, sys.argv[1:5])
     sc = {s["id"]: s for s in json.loads(scenes_p.read_text())["scenes"]}
     words = json.loads(words_p.read_text())["words"]

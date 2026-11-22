@@ -1,5 +1,5 @@
 import json, sys, time
-sys.path.insert(0, "orchestra/tools")
+sys.path.insert(0, "pipeline/tools")
 from visao import ask, json_of
 prov = sys.argv[1]
 Q = {"pessoas": "As pessoas recortadas estão com os pés apoiados num chão firme (rua, estrada, pátio, trilha), e NÃO sobre água, telhado ou no ar?",

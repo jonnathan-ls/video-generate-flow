@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validador de som e efeitos (rubrics/sound-fx.md, regra R16).
+"""Validador de som e efeitos (_arquivo/rubrics/sound-fx.md, regra R16).
 
 Uso:
   fx_check.py fx.json scenes.json words.json [--voice narration.wav --mix mix.wav] [--asr roteiro.md]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate da máquina de estados do vídeo (protocols/status-machine.md).
+"""Gate da máquina de estados do vídeo (_arquivo/protocols/status-machine.md).
 
 Uso:
   status_gate.py <pasta-do-video> --to <status> [--check-only] [--note "motivo"]
@@ -61,7 +61,7 @@ def check(video: Path, target: str, r: Report) -> None:
     elif target == "researched":
         rs = video / "research.md"
         if not rs.exists():
-            r.err("research.md não existe (protocols/video-research.md)")
+            r.err("research.md não existe (_arquivo/protocols/video-research.md)")
         else:
             miss = missing_sections(rs, ["## Panorama", "## Referências estruturais", "## Modelo identificado", "## Lacunas e ângulo", "## Dossiê de fontes", "## Hipóteses de embalagem", "## Riscos"])
             if miss:
@@ -72,7 +72,7 @@ def check(video: Path, target: str, r: Report) -> None:
     elif target == "structured":
         st = video / "structure.md"
         if not st.exists():
-            r.err("structure.md não existe (protocols/video-structure.md)")
+            r.err("structure.md não existe (_arquivo/protocols/video-structure.md)")
         else:
             miss = missing_sections(st, ["## Promessa e contrato", "## Modelo identificado e desvios", "## Beat sheet", "## Abertura", "## Plano de retenção", "## Mapa de cenas e estilo", "## Hipóteses e métricas-alvo", "## Shorts derivados"])
             if miss:
@@ -168,7 +168,7 @@ def main() -> int:
             r.err(f"status atual '{current}' ainda não chegou em '{prev}' (exigido antes de '{a.to}')")
         return r.finish("status_gate --check-only")
     if ti not in allowed_next:
-        r.err(f"transição proibida: {current} → {a.to} (não pule etapas; ver protocols/status-machine.md)")
+        r.err(f"transição proibida: {current} → {a.to} (não pule etapas; ver _arquivo/protocols/status-machine.md)")
         return r.finish("status_gate")
 
     check(video, a.to, r)

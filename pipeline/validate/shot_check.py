@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida o plano de tomadas de cada cena (protocols/shot-planning.md, protocols/scene-production.md, R18).
+"""Valida o plano de tomadas de cada cena (_arquivo/protocols/shot-planning.md, _arquivo/protocols/scene-production.md, R18).
 Uso: shot_check.py scenes_spec.json props-dir [S02 S03 ...]
 Lê os tempos resolvidos de props-dir/<cena>.json ('spec') quando existem.
 Falha se: faltar tomada, tomada > 7 s, média > 6 s, buraco, tipo repetido, < 3 camadas, sem movimento/cue,
@@ -7,7 +7,7 @@ Falha se: faltar tomada, tomada > 7 s, média > 6 s, buraco, tipo repetido, < 3 
 ou se mapa/texto/doc sem cena passar de 20% do tempo das cenas checadas.
 Física (mistakes.md 2026-11-21): ator que se desloca > 3% exige 'faces' (left|right|none: lado do nariz no PNG original; none = objeto sem frente)
 e 'on' (water|road|floor|ground|air). FAIL se a direção efetiva (faces, invertido por flip) contradiz o sinal de Δx, ou se um ator fora do ar
-entra descendo (Δy > 4% com |Δy| > 0,5·|Δx|) sem grow/scale1. O gate de visão é orchestra/fisica.sh."""
+entra descendo (Δy > 4% com |Δy| > 0,5·|Δx|) sem grow/scale1. O gate de visão é _arquivo/orchestra/fisica.sh."""
 import json, sys, pathlib
 spec = json.load(open(sys.argv[1])); props = pathlib.Path(sys.argv[2])
 only = set(sys.argv[3:])
@@ -74,7 +74,7 @@ def physics(ac, aid):
                 out.append(f"{tag}: entra pelo alto (Δy {ddy:.0f}%)"); break
     return out
 
-# Física determinística (2026-11-22): faixas de chão/água/céu medidas uma vez por fundo (orchestra/tools/faixas.py).
+# Física determinística (2026-11-22): faixas de chão/água/céu medidas uma vez por fundo (_arquivo/orchestra/tools/faixas.py).
 # A base do ator tem de cair dentro da faixa do seu 'on'. Pega pé na água, barco no cais e gente sobre telhado sem chamar modelo.
 _FX = pathlib.Path(__file__).resolve().parents[2] / "studio/remotion/public/vietna/faixas.json"
 FAIXAS = json.loads(_FX.read_text()) if _FX.exists() else {}

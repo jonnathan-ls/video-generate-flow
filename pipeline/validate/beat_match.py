@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Checa se cada tomada renderizada mostra o que a frase narrada diz (modelo de visão local, sem custo).
-Pega o quadro do meio de cada tomada e pergunta ao Ollama (orchestra/tools/visao.py, consenso 4b+8b).
+Pega o quadro do meio de cada tomada e pergunta ao Ollama (pipeline/tools/visao.py, consenso 4b+8b).
 Uso: python3 pipeline/validate/beat_match.py <out_dir_do_compile> [P01 P02 ...]
 Saída: <out_dir>/beat_match.json e uma linha por tomada reprovada."""
 import json, pathlib, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "orchestra/tools"))
+sys.path.insert(0, str(ROOT / "pipeline/tools"))
 from visao import ask, json_of  # noqa: E402
 
 PROMPT = ("Você confere um documentário de história. A narração neste momento diz: «{fala}». "

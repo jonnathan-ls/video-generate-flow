@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validação determinística de script.md (protocols/script-long.md, script-short.md).
+"""Validação determinística de script.md (_arquivo/protocols/script-long.md, script-short.md).
 
 Uso: script_check.py <pasta-do-video> [--wpm 150]
 """

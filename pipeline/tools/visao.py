@@ -2,7 +2,7 @@
 """Pergunta de visão com cadeia de provedores SEM custo (decisão do usuário, 2026-11-22: nada de API paga).
 Ordem padrão: local (Ollama na GPU, sem cota) → agy (Antigravity CLI, plano Google do usuário) → gemini (chave grátis).
 Uso em código:  from visao import ask; ask(prompt, [imgs], prov="local,agy") -> (texto, provedor)
-Uso no shell:   python3 orchestra/tools/visao.py "<prompt>" img1.jpg [img2.jpg] [--prov local,agy]
+Uso no shell:   python3 pipeline/tools/visao.py "<prompt>" img1.jpg [img2.jpg] [--prov local,agy]
 Variáveis: VISAO_PROV (ordem), OLLAMA_MODEL (padrão qwen3-vl:4b), AGY_MODEL (padrão gemini-3.8-flash-low)."""
 import base64, json, os, pathlib, re, subprocess, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]

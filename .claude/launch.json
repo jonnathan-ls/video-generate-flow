@@ -5,7 +5,7 @@
       "name": "painel",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "orchestra/dashboard/server.py"
+        "_arquivo/orchestra/dashboard/server.py"
       ],
       "port": 8765
     },

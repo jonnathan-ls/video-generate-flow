@@ -22,7 +22,7 @@ def walk(n, h, x0, x1, t0, t1, y, note, flip=False, **k):
     POSE_OK = {"vm_column", "olive_column", "us_col63", "gun_crew"}
     fa, fb = PUB / f"l2_{base}_pa.png", PUB / f"l2_{base}_pb.png"
     w4 = [PUB / f"l2_{base}_w{i}.png" for i in range(4)]
-    if all(x.exists() for x in w4):  # ciclo de 4 fases do MESMO soldado (orchestra/tools/marcha.py), cada um em fase diferente
+    if all(x.exists() for x in w4):  # ciclo de 4 fases do MESMO soldado (_arquivo/orchestra/tools/marcha.py), cada um em fase diferente
         from PIL import Image
         w, hh = Image.open(w4[0]).size
         d.update({"frames": [f"vietna/{x.name}" for x in w4], "frame_fps": 6, "ar": round(w / hh, 3)})

@@ -2,11 +2,11 @@
 
 Sistema para operar canais no YouTube com IA: estratégia, pesquisa, roteiro, produção, operação de plataforma e análise. O usuário valida e direciona; a IA executa.
 
-- **Regras:** [CLAUDE.md](CLAUDE.md) (R1–R15)
-- **Fluxo do vídeo:** [protocols/status-machine.md](protocols/status-machine.md) e o mapa completo em [protocols/production-pipeline.md](protocols/production-pipeline.md)
+- **Regras, fluxo e mapa:** [CLAUDE.md](CLAUDE.md) (versão enxuta de 2026-11-22)
+- **Como fazer cada coisa:** skills em `.claude/skills/` (estilos, `audio`, `legenda`, `roteiro`, `publicar`, pesquisa)
+- **Onde paramos:** [ESTADO.md](ESTADO.md)
 - **Laboratório (testes, separado da produção):** [lab/README.md](lab/README.md)
-- **Quando o usuário é chamado:** [protocols/human-touchpoints.md](protocols/human-touchpoints.md)
-- **Skills:** `/niche-research`, `/radar`, `/select`, `/video-research`, `/package`, `/video-structure`, `/script`, `/review`, `/postmortem`, `/weekly-review`
+- **Histórico (protocolos antigos, orchestra):** [_arquivo/](_arquivo/README.md)
 
 ## Enforcement automático
 - `.claude/hooks/guard.py` (PreToolUse) bloqueia:
