@@ -5,7 +5,7 @@ Estado: **candidato** (passou de primeira, falta a amostra-âncora num vídeo re
 
 | Estilo | Técnica | Amostra | Veredito do usuário | Estado |
 |---|---|---|---|---|
-| Low-Poly | three.js, câmera viajando dentro de cena 3D, objetos sempre animados | `lab/bakeoff-saigon/out/ps_lowpoly_16x9.mp4`; piloto S05 em `media/pt-br-historia/vietna/render_lowpoly/` | Acertou de primeira no lab; foi o que mais prendeu (câmera contínua, tudo animando). No piloto do Vietnã, 15 s pareceram exigir muitas iterações | candidato |
+| Low-Poly | three.js, câmera viajando dentro de cena 3D, objetos sempre animados | `lab/bakeoff-saigon/out/ps_lowpoly_16x9.mp4`; piloto S05 em `media/pt-br-historia/vietna/render_lowpoly/` | Acertou de primeira no lab; foi o que mais prendeu (câmera contínua, tudo animando). No piloto do Vietnã, 15 s pareceram exigir muitas iterações. **Âncora de 60 s** (`media/pt-br-historia/vietna/lowpoly-ancora/ancora.mp4`, gancho do Vietnã): nota 7–8 do usuário (2026-11-22), "me atraiu"; 17 min e ~10 pontos do limite de 5 h. Falta: textura do mar e acabamento; o trecho de 60 s prendeu menos que o hook de 15 s do lab (narrativa, não estilo) | aprovado na âncora (R23) |
 | Ink and Toon | three.js com traço de tinta | `lab/bakeoff-saigon/out/ps_inktoon_16x9.mp4` | Acertou de primeira no lab | candidato |
 | Colagem (cena à mão) | Flow + recortes + efeitos por cena no Remotion | L1 do Vietnã (S01–S06) | Aprovada depois de 5 ciclos (nota 4,3); no lab ficou "razoável para menos" | teto: lenta demais por lote |
 | Colagem (molde do vídeo inteiro) | recortes deslizando sobre foto parada + ambiente sutil | `media/pt-br-historia/vietna/film12b/filme.mp4` | v1 nota 5; v2 "PowerPoint, não mudou nada" | reprovado |
