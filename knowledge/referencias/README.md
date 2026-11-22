@@ -9,7 +9,11 @@ Sem alvo visível, cada lote vira tentativa e erro (o Vietnã gastou 3 dias assi
 | `estilos.md` | Catálogo de estilos testados (lab e produção): amostra, veredito do usuário, custo, o que falhou |
 | `externas/<slug>.md` | Ficha de um vídeo de outro canal: números medidos + o que ele faz na tela + o que dá para copiar como técnica |
 
-A mídia pesada (vídeo baixado, folhas de quadros, `analysis.json`) fica em `media/reference/<slug>/`, fora do git.
+Onde fica cada coisa:
+- **Catálogo (vídeos nossos por estilo):** `media/catalogo/15s/` e `60s/`, página gerada por `pipeline/catalogo/galeria.py`.
+- **Referências externas (vídeos de outros canais):** mídia em `media/reference/<slug>/`, ficha em `externas/`.
+- **Lab (experimentos):** `lab/`. Só vira catálogo quando o usuário der o veredito.
+- **Produção:** `channels/<canal>/videos/` e `media/<canal>/`.
 
 ## Como analisar um vídeo novo
 1. `python3 pipeline/research/ref_analyze.py <url> <slug> --dense <ini-fim>` (o trecho denso é o que mais interessa; 4 quadros/s).

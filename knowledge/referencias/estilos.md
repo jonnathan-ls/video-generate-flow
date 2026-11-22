@@ -1,19 +1,29 @@
 # Catálogo de estilos
 
-O veredito é sempre do usuário. Amostras em `lab/bakeoff-saigon/out/` (galeria: `python3 lab/bakeoff-saigon/galeria.py`) e `media/`.
-Estado: **candidato** (passou de primeira, falta a amostra-âncora num vídeo real), **reprovado** (não usar sem motivo novo), **teto** (funcionou até um ponto e parou).
+O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página: `python3 pipeline/catalogo/galeria.py`, servida pela configuração `catalogo` do navegador do app, porta 8780).
 
-| Estilo | Técnica | Amostra | Veredito do usuário | Estado |
+**Frentes**
+- **15 s:** a mesma narração (queda de Saigon, `lab/bakeoff-saigon/BRIEF.md`) em todos os estilos. Serve para comparar estilos entre si.
+- **60 s:** amostra-âncora num trecho de vídeo real. Confirma que o estilo aguenta duração e narrativa antes da produção completa.
+
+**Estados:** **aprovado** (pode ir para a âncora ou produção), **retestar** (reprovado, mas vale uma nova rodada de melhoria), **reprovado** (não usar sem motivo novo).
+
+| Estilo | Técnica | 15 s | 60 s | Estado |
 |---|---|---|---|---|
-| Low-Poly | three.js, câmera viajando dentro de cena 3D, objetos sempre animados | `lab/bakeoff-saigon/out/ps_lowpoly_16x9.mp4`; piloto S05 em `media/pt-br-historia/vietna/render_lowpoly/` | Acertou de primeira no lab; foi o que mais prendeu (câmera contínua, tudo animando). No piloto do Vietnã, 15 s pareceram exigir muitas iterações. **Âncora de 60 s** (`media/pt-br-historia/vietna/lowpoly-ancora/ancora.mp4`, gancho do Vietnã): nota 7–8 do usuário (2026-11-22), "me atraiu"; 17 min e ~10 pontos do limite de 5 h. Falta: textura do mar e acabamento; o trecho de 60 s prendeu menos que o hook de 15 s do lab (narrativa, não estilo) | aprovado na âncora (R23) |
-| Ink and Toon | three.js com traço de tinta | `lab/bakeoff-saigon/out/ps_inktoon_16x9.mp4` | Acertou de primeira no lab | candidato |
-| Colagem (cena à mão) | Flow + recortes + efeitos por cena no Remotion | L1 do Vietnã (S01–S06) | Aprovada depois de 5 ciclos (nota 4,3); no lab ficou "razoável para menos" | teto: lenta demais por lote |
-| Colagem (molde do vídeo inteiro) | recortes deslizando sobre foto parada + ambiente sutil | `media/pt-br-historia/vietna/film12b/filme.mp4` | v1 nota 5; v2 "PowerPoint, não mudou nada" | reprovado |
-| Diorama | cena em camadas, câmera | `lab/bakeoff-saigon/out/diorama_16x9.mp4` | Com ressalvas | não decidido |
-| Código 3D | three.js genérico | `lab/bakeoff-saigon/out/codigo3d_16x9.mp4` | Com ressalvas | não decidido |
-| claude-video (risografia, porto, mesa, documento) | HTML + GSAP | `lab/bakeoff-saigon/out/cv_*_16x9.mp4` | Serve a motion graphics (abertura, vinheta), não a cena narrativa | uso pontual |
-| Paper Pop-Up, Soft Clay, outros prompt styles | three.js | `lab/bakeoff-saigon/out/ps_*` | Maioria reprovada na 1ª tentativa | reprovado |
+| Low-Poly | three.js, câmera viajando por cena 3D, tudo animado | `ps_lowpoly` | `lowpoly_vietna_gancho`: nota 7–8, 17 min, ~10 pontos do limite de 5 h. Falta textura do mar e acabamento | aprovado (15 s e 60 s) |
+| Paper Pop-Up | three.js, prompt style | `ps_popup` | — | aprovado (15 s) |
+| Ink and Toon | three.js com traço de tinta | `ps_inktoon` | — | aprovado (15 s) |
+| Soft Clay | three.js, prompt style | `ps_softclay` | — | aprovado (15 s) |
+| Diorama | cena em camadas + câmera | `diorama` | — | aprovado (15 s); dá para melhorar |
+| claude-video: Porto | HTML + GSAP | `cv_porto` | — | retestar |
+| Código 3D | three.js genérico | `codigo3d` | — | retestar |
+| claude-video: Documento | HTML + GSAP | `cv_documento` | — | retestar |
+| Colagem (Flow + recortes) | Remotion | `colagem`; vídeo inteiro `media/pt-br-historia/vietna/film12b/` | — | reprovado ("PowerPoint") |
+| Kit director-de-collage, pedido direto, Risografia, Sessão na mesa | vários | `dirco`, `direto`, `claudevideo`, `cv_mesa` | — | reprovado |
+
+## Como foram feitos (importa para decidir o fluxo)
+Nenhum aprovado passou pelo protocolo completo de produção. Os de 15 s saíram de um brief de 26 linhas (narração, 4 batidas no tempo da palavra, 7 regras) mais o prompt do estilo. A âncora de 60 s saiu de uma tabela de câmera de 15 linhas (`lab/lowpoly-ancora/direcao.md`) mais os gates `fx_check` e `render_check`.
 
 ## Como usar
-- Vídeo novo: escolha um estilo **candidato**, faça a amostra-âncora (ver `README.md`) e só então produza.
-- Estilo novo: testa no lab com o mesmo trecho de sempre (Saigon) para comparar com os outros, e entra aqui com o veredito.
+- Vídeo novo: escolha um estilo **aprovado**, faça a âncora de 60 s (ver `README.md`) e só então produza.
+- Estilo novo ou rodada de "retestar": use a mesma narração de 15 s para comparar, coloque o vídeo em `media/catalogo/15s/`, acrescente a linha em `pipeline/catalogo/galeria.py` e o veredito aqui.

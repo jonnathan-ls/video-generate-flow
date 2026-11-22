@@ -10,14 +10,14 @@
       "port": 8765
     },
     {
-      "name": "lab-galeria",
+      "name": "catalogo",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",
         "http.server",
         "8780",
         "-d",
-        "lab/bakeoff-saigon/out"
+        "media/catalogo"
       ],
       "port": 8780
     }

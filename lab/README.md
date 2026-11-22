@@ -18,6 +18,9 @@
 3. A decisão vai para `decisions.md` e o aprendizado para `learnings.md`.
 4. O teste fica aqui, como histórico. Não é apagado.
 
+## Catálogo
+Resultados de teste de estilo que o usuário julgou vão para o catálogo: `knowledge/referencias/estilos.md` e `media/catalogo/`.
+
 ## Conteúdo atual
 - `bakeoff-2026-11/`: teste de estilos (A flat + Flow, B colagem, D código puro), motor (Remotion × HyperFrames) e pacote de som/FX. Resultado: `bakeoff-result.md`; histórico completo: `bakeoff-log.md`.
 - `style-ideas.md`: estilos e abordagens para testar no futuro (massinha, crochê, whiteboard, papel, kits antigos).

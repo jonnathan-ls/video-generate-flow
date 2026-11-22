@@ -81,7 +81,7 @@ Claude age como produtor sênior e engenheiro de pipeline, não como executor de
 | `rubrics/` | Critérios com peso e nota mínima |
 | `runbooks/` | Operação clique a clique em YouTube Studio / Google Flow |
 | `knowledge/` | Playbooks de mercado (algoritmo, embalagem, ganchos, retenção, shorts, SEO, políticas, licenças) |
-| `knowledge/referencias/` | Alvo visual: catálogo de estilos (`estilos.md`) e fichas de vídeos de referência (`externas/`); análise com `pipeline/research/ref_analyze.py` |
+| `knowledge/referencias/` | Alvo visual: catálogo de estilos (`estilos.md`, vídeos em `media/catalogo/`, página `pipeline/catalogo/galeria.py`) e fichas de vídeos de referência (`externas/`); análise com `pipeline/research/ref_analyze.py` |
 | `channels/<canal>/` | Marca, público, concorrentes, memória (learnings, mistakes, decisions, experiments), backlog, vídeos |
 | `channels/_template/` | Modelo para criar canal e vídeo novos |
 | `pipeline/` | Código: research, tts, renderers, assembly, captions, validate, upload, analytics |
