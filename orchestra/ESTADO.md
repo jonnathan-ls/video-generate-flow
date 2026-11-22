@@ -22,3 +22,8 @@ Leia este arquivo, `CLAUDE.md` e `protocols/film-production.md`. Nada mais por p
 ## Pendências antes de publicar
 - R13: termos comerciais do Flow. Fontes do roteiro curto: todas as frases vêm do roteiro aprovado (`sources.md`), mas o fact-check do texto cortado ainda não foi refeito.
 - Thumbnail e título já aprovados (packaging.md).
+
+## 2026-11-22 (noite): colagem encerrada, referências e próximo teste
+- Molde da colagem v1 (nota 5) e v2 ("PowerPoint") reprovados → teto registrado em `mistakes.md` 7e–7g. Não iterar mais (R8).
+- Referências: `knowledge/referencias/` (catálogo de estilos, 3 fichas externas, R23 amostra-âncora). Ferramenta: `pipeline/research/ref_analyze.py`.
+- **Próximo:** amostra-âncora de 60 s em **low-poly com voo 3D** (estilo do Coliseu/Deconstructed) sobre o gancho do Vietnã: parágrafos 0–3 de `script_12min.md`, voz `media/pt-br-historia/vietna/voz12b/` (0–59,0 s). Medir tempo e tokens.
