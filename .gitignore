@@ -37,3 +37,4 @@ lab/**/vendor/
 studio/estilos/*/base/vendor/
 studio/estilos/node_modules/
 studio/estilos/*/base/stills/
+channels/**/cenas/_motor/vendor/

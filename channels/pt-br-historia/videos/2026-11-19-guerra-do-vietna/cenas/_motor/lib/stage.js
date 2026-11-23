@@ -74,6 +74,27 @@
     };
   };
 
+  // like K.path but monotone (Fritsch-Carlson): never overshoots past a key, so a fast drop from the clouds to a desk
+  // cannot swing the camera through the floor. The kit (lowpoly.js) uses this one.
+  K.mpath = (keys) => {
+    const n = keys.length, arr = Array.isArray(keys[0][1]), val = (i) => (arr ? keys[i][1] : [keys[i][1]]), dim = val(0).length;
+    const d = keys.slice(0, -1).map((_, i) => val(i).map((a, k) => (val(i + 1)[k] - a) / (keys[i + 1][0] - keys[i][0])));
+    const m = keys.map((_, i) => new Array(dim).fill(0).map((_, k) => {
+      if (i === 0 || i === n - 1) return 0;
+      const a = d[i - 1][k], b = d[i][k]; if (a * b <= 0) return 0;
+      const h0 = keys[i][0] - keys[i - 1][0], h1 = keys[i + 1][0] - keys[i][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+      return (w1 + w2) / (w1 / a + w2 / b);
+    }));
+    return (t) => {
+      if (t <= keys[0][0]) return keys[0][1];
+      if (t >= keys[n - 1][0]) return keys[n - 1][1];
+      let i = 1; while (keys[i][0] < t) i++;
+      const t0 = keys[i - 1][0], h = keys[i][0] - t0, u = (t - t0) / h, u2 = u * u, u3 = u2 * u;
+      const a = val(i - 1), b = val(i), out = a.map((_, k) => (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * h * m[i - 1][k] + (-2 * u3 + 3 * u2) * b[k] + (u3 - u2) * h * m[i][k]);
+      return arr ? out : out[0];
+    };
+  };
+
   // ---------------------------------------------------------------- seeded random and noise
   K.rng = (seed) => {
     let a = (typeof seed === 'string' ? [...seed].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) : seed * 2654435761) >>> 0;

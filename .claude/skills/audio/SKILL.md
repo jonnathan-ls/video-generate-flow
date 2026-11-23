@@ -50,6 +50,7 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 - `scenes.json` = `{"scenes": [{"id": "<ID>", "start": 0, "end": <dur>, "kind": "scene"}]}`; `words.json` = `{"words": [...]}`. Listas soltas não servem.
 - Precisa do `.venv` (soundfile). `--voice/--mix` medem a voz ≥ 10 dB acima do resto em 95% das janelas de fala (mediana ≥ 16 dB).
 - Respiros (sempre): **F9** nenhum trecho de fala > 45 s sem respiro ≥ 3,5 s · **F12** todo respiro começa com um evento de som (−1 s a +1,5 s) · com `--mix`, **F10** respiro ≥ fala − 18 dB (alvo −10) e nenhum silêncio no mix. Os respiros vêm do `words.json` (`respiros`) ou de vãos ≥ 3,5 s entre palavras.
+- **F13** (motor de blocos, `mix_auto.py`): toda ação visível com `ev` precisa soar até 12 dB abaixo da voz. Falhou: suba o ganho ou mova o evento para um vão da fala; som suave de fundo (tom, vento) não leva `ev`.
 - Opcional: `--asr <roteiro.md>` (após `source pipeline/env.sh`) compara a transcrição do mix com a da voz.
 
 ## Pergunta ao usuário (a que decide)

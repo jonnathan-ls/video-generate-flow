@@ -493,6 +493,13 @@ window.LP = function () {
     b.box(0.55, 0.85, 0.05, [1.9, 0.5, 0], col); b.box(0.45, 0.04, 1.5, [1.95, 0.15, 0], col);
     return b.geo();
   }
+  // casa direto num construtor B (com a cor certa): house(b, w, d, h, parede, telhado, [x, y, z])
+  function house(b, w, d, h, wall, roof, p) {
+    b.box(w, h, d, [p[0], p[1] + h / 2, p[2]], wall, { amt: 0.6 });
+    const rg = new THREE.ConeGeometry(1, 0.7, 4, 1); rg.rotateY(Math.PI / 4); b.raw(rg, [p[0], p[1] + h + 0.35, p[2]], roof, { scale: [w / 1.38, 1, d / 1.38] });
+    return b;
+  }
+  const SMOKE_MID = new THREE.MeshStandardMaterial({ color: '#b8b2aa', vertexColors: true, flatShading: true, roughness: 1 });
   function houseGeo(seed, w, d, h, wall, roof) {
     const b = B(seed); b.box(w, h, d, [0, h / 2, 0], wall, { amt: 0.6 });
     const rg = new THREE.ConeGeometry(1, 0.7, 4, 1); rg.rotateY(Math.PI / 4); b.raw(rg, [0, h + 0.35, 0], roof, { scale: [w / 1.38, 1, d / 1.38] });
@@ -518,10 +525,10 @@ window.LP = function () {
   }
   // explosões: bola de fogo + fumaça escura + luz, em tempos dados (lista {t, p:[x,y,z], s})
   function blasts(G, list, seed, o = {}) {
-    const ds = smoke(o.max || 300, SMOKE_DARK, list.map((b, i) => ({ p: () => b.p, t0: b.t, t1: b.t + (o.smokeFor || 0.6), every: 0.04, life: o.life || 3.2, size: 0.45 * (b.s || 1), grow: 2.0, rise: 1.3, drift: [0.5, 0.2], spread: 0.6 * (b.s || 1), seed: seed + i })));
+    const ds = smoke(o.max || 300, SMOKE_MID, list.map((b, i) => ({ p: () => b.p, t0: b.t, t1: b.t + (o.smokeFor || 0.6), every: 0.03, life: o.life || 3.2, size: 0.28 * (b.s || 1), grow: 2.4, rise: 1.3, drift: [0.6, 0.25], spread: 1.0 * (b.s || 1), seed: seed + i })));
     const fi = smoke(140, FIRE, list.map((b, i) => ({ p: () => b.p, t0: b.t, t1: b.t + 0.16, every: 0.03, life: 0.5, size: 0.6 * (b.s || 1), grow: 1.4, rise: 1.8, drift: [0, 0], spread: 0.9 * (b.s || 1), seed: seed + 50 + i })));
     const li = new THREE.PointLight('#ffa050', 0, 0, 1.6); G.add(ds.im, fi.im, li);
-    return (t) => { ds.update(t); fi.update(t); let best = -1, age = 9; list.forEach((b, i) => { const a = t - b.t; if (a >= 0 && a < age) { age = a; best = i; } }); if (best < 0 || age > 0.6) { li.intensity = 0; return; } const p = list[best].p; li.position.set(p[0], p[1] + 2, p[2] + 1); li.intensity = 1500 * (list[best].s || 1) * Math.exp(-age * 6); };
+    return (t) => { ds.update(t); fi.update(t); let best = -1, age = 9; list.forEach((b, i) => { const a = t - b.t; if (a >= 0 && a < age) { age = a; best = i; } }); if (best < 0 || age > 0.6) { li.intensity = 0; return; } const p = list[best].p; li.position.set(p[0], p[1] + 2, p[2] + 1); li.intensity = (o.light || 1500) * (list[best].s || 1) * Math.exp(-age * 6); };
   }
 
   // ---------------------------------------------------------------- som: atalhos com o relógio dos respiros
@@ -554,7 +561,7 @@ window.LP = function () {
         const upd = GR.map(() => []);
         cfg.build({ S, scene, camera, GR, upd, N, Wd, CLK });
         const KEYS = cfg.keys;
-        const cam = { pos: K.path(KEYS.map(([t, p]) => [t, p])), aim: K.path(KEYS.map(([t, , a]) => [t, a])), fov: K.track(cfg.fov), ap: K.track(cfg.ap) };
+        const cam = { pos: K.mpath(KEYS.map(([t, p]) => [t, p])), aim: K.mpath(KEYS.map(([t, , a]) => [t, a])), fov: K.track(cfg.fov), ap: K.track(cfg.ap) };
         const PL = cfg.lights.map((n) => (typeof n === 'string' ? LIGHT[n] : n));
         const night = (s) => (cfg.night || []).includes(s);
         const _dir = new THREE.Vector3(), _t = new THREE.Vector3();
@@ -599,7 +606,7 @@ window.LP = function () {
 
   return { THREE, K, FONT, PAL, tone, jitter, facet, merge, MAT, B, U, wave, waveify, swayMat, SWAY, CROWDM, glowMat,
     pineGeo, treeGeo, palmGeo, personGeo, crowdGeo, cloudGeo, shipGeo, destroyerGeo, planeGeo, hueyParts, carGeo, lstGeo, karstGeo,
-    tankGeo, truckGeo, b52Geo, houseGeo, hutGeo, paperSheet, born, walkers, blasts,
+    tankGeo, truckGeo, b52Geo, houseGeo, house, SMOKE_MID, hutGeo, paperSheet, born, walkers, blasts,
     flag, clothFlag, drawBrazil, drawVietMinh, drawFrance, drawUS48, drawUS50, drawSVN, drawNVN, drawRed, drawWhite,
     puffGeo, smoke, SMOKE_DARK, SMOKE_LIGHT, FIRE, birds, terrain, forest, hills, V, LIGHT, mixHex, clock, world, soundKit, style };
 };

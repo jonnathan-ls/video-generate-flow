@@ -2611,8 +2611,8 @@
      "oy": "70%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         22,
@@ -2631,10 +2631,12 @@
        "faces": "right",
        "on": "road",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       }
      ]
     },
@@ -2721,8 +2723,8 @@
      "oy": "70%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         22,
@@ -2741,10 +2743,12 @@
        "faces": "right",
        "on": "ground",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       }
      ]
     },
@@ -3113,8 +3117,8 @@
      "oy": "60%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         20,
@@ -3133,10 +3137,12 @@
        "faces": "right",
        "on": "road",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       },
       {
        "src": "vietna/l2_sampan.png",
@@ -3339,8 +3345,8 @@
      "oy": "60%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         20,
@@ -3359,10 +3365,12 @@
        "faces": "right",
        "on": "road",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       }
      ]
     },
@@ -3693,8 +3701,8 @@
      "oy": "60%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         14,
@@ -3713,10 +3721,12 @@
        "faces": "right",
        "on": "road",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       }
      ]
     },
@@ -3748,8 +3758,8 @@
      "oy": "60%",
      "actors": [
       {
-       "src": "vietna/l2_vm_column_pa.png",
-       "ar": 2.256,
+       "src": "vietna/l2_vm_column_w0.png",
+       "ar": 2.258,
        "sfx": "steps",
        "from": [
         8,
@@ -3768,10 +3778,12 @@
        "faces": "right",
        "on": "road",
        "frames": [
-        "vietna/l2_vm_column_pa.png",
-        "vietna/l2_vm_column_pb.png"
+        "vietna/l2_vm_column_w0.png",
+        "vietna/l2_vm_column_w1.png",
+        "vietna/l2_vm_column_w2.png",
+        "vietna/l2_vm_column_w3.png"
        ],
-       "frame_fps": 4
+       "frame_fps": 6
       },
       {
        "src": "vietna/l2_flag_vn.png",
