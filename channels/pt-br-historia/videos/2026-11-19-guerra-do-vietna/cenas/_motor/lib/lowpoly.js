@@ -1,6 +1,32 @@
 // Kit Low-Poly comum dos blocos do Vietnã (copiado do B01 aprovado; mesma arte, mesmas peças, mesma luz).
 // Uso num bloco:  const L = window.LP();  return L.style({ id, name, base, RESP, TS, lights, sea, night, build, keys, fov, ap, sound });
 // Ver cenas/B02/style.js como modelo. ANC e B01 não usam este arquivo (têm o kit dentro).
+  // regras de densidade do som (2026-11-23, nota do usuário): o som acompanha a narrativa, não a câmera que já saiu
+  // 1) placa: só a 1ª de cada lugar faz "plim" (e no mínimo 6 s entre plims); as outras, sopro quase inaudível e sem evento
+  // 2) som contínuo de gente/coisa (passos, gritos, corda, bandeira) para 0,3 s depois da troca de lugar
+  // 3) som curto repetido (papel, pop, tick, tock, click, corda) não vira rajada: intervalo mínimo por tipo
+  function soundRules(TS = []) {
+    const place = (t) => { let s = 0; while (s < TS.length && t >= TS[s]) s++; return s; };
+    const nextTS = (t) => TS.find((x) => x > t);
+    const CUT = new Set(['march', 'shouts', 'crowd', 'applause', 'typewriter', 'flap', 'flagRaise']);
+    const GAP = { paper: 0.7, pop: 0.45, tick: 0.5, tock: 0.3, click: 0.35, plim: 6, flagRaise: 3 };
+    const last = {}, signed = new Set(); let lastPlim = -99;
+    const STATS = { plim: 0, quiet: 0, cut: 0, skip: 0 }; window.__soundStats = STATS;
+    // devolve as opções ajustadas ou null (não tocar)
+    const pre = (n, t, o = {}) => {
+      o = Object.assign({}, o);
+      if (n === 'plim') { if (t - lastPlim < GAP.plim) { STATS.skip++; return null; } lastPlim = t; }
+      else if (GAP[n] != null) { if (last[n] != null && t - last[n] < GAP[n]) { STATS.skip++; return null; } last[n] = t; }
+      if (CUT.has(n)) { const e = nextTS(t), d = o.dur || (n === 'flagRaise' ? 1.5 : 3); if (e != null && t + d > e + 0.3) { o.dur = Math.max(0, e + 0.3 - t); STATS.cut++; if (o.dur < 0.3) return null; }
+        if (n === 'flagRaise') o.after = Math.min(o.after == null ? 0.8 : o.after, 0.8, e != null ? Math.max(0, e - t - (o.dur || 1.5)) : 0.8); }
+      return o;
+    };
+    // placa: true = esta merece o plim
+    const signOK = (t) => { const pl = place(t); if (signed.has(pl) || t - lastPlim < GAP.plim) { STATS.quiet++; return false; } signed.add(pl); STATS.plim++; return true; };
+    return { pre, signOK, STATS };
+  }
+window.SoundRules = soundRules;
+
 window.LP = function () {
   const THREE = window.THREE, K = window.K;
   const FONT = '400 150px "Anton"';
@@ -532,15 +558,17 @@ window.LP = function () {
   }
 
   // ---------------------------------------------------------------- som: atalhos com o relógio dos respiros
-  function soundKit(k, CLK, id) {
+
+  function soundKit(k, CLK, id, TS = []) {
+    const R = soundRules(TS);
     const EV = []; window.__events = EV;
     const W = CLK.W, tm = (t, o) => { const r = Object.assign({}, o); if (o.dur != null) r.dur = W(t + o.dur) - W(t); if (o.after != null) r.after = W(t + (o.dur || 0) + o.after) - W(t + (o.dur || 0)); if (o.hold != null && o.dur == null) r.hold = W(t + o.hold) - W(t); return r; };
     const ev = (t, kind, note, reason) => { const r = W(t); EV.push({ t: +r.toFixed(2), kind, reason: reason || `scene:${id}@${r.toFixed(2)}`, note }); };
-    const P = (n, t, o = {}) => k.play(n, W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 1 : o.gain }));
+    const P = (n, t, o = {}) => { o = R.pre(n, t, o); if (o) k.play(n, W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 1 : o.gain })); };
     const PR = (n, r, o = {}) => k.play(n, r, Object.assign({}, o, { gain: o.gain == null ? 1 : o.gain }));
     const N = (t, o) => k.noise(W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 0.3 : o.gain }));
     const T = (t, o) => k.tone(W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 0.3 : o.gain }));
-    const sign = (t, f, pan, note, reason) => { P('plim', t, { gain: 1.4, f, pan }); P('swish', t + 0.06, { gain: 0.5, pan }); ev(t, 'label', note, reason); };
+    const sign = (t, f, pan, note, reason) => { if (R.signOK(t)) { P('plim', t, { gain: 1.0, f, pan }); P('swish', t + 0.06, { gain: 0.4, pan }); ev(t, 'label', note, reason); } else k.play('swish', W(t + 0.06), { gain: 0.15, pan }); };
     const whoosh = (t) => { P('whoosh', t, { gain: 0.7, dur: 1.4, top: 1800 }); N(t - 0.05, { dur: 1.8, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.8, 1500], [1.8, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(t, 'whoosh', 'vento nas nuvens'); };
     const boom = (t, o = {}) => { P('bomb', t, { dist: o.dist == null ? 0.3 : o.dist, gain: o.gain || 0.9, pan: o.pan || 0 }); if (o.note) ev(t, 'boom', o.note, o.reason); };
     return { k, K, W, P, PR, N, T, ev, sign, whoosh, boom, EV };
@@ -600,7 +628,7 @@ window.LP = function () {
           },
         });
       },
-      sound(k) { cfg.sound(soundKit(k, CLK, cfg.id), CLK); },
+      sound(k) { cfg.sound(soundKit(k, CLK, cfg.id, cfg.TS || []), CLK); },
     };
   }
 

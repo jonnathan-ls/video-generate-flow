@@ -31,6 +31,7 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 - **Cartão de capítulo:** corte seco no som junto com a imagem, título sobre o mapa, 5–6 s sem voz com fundo suave.
 - **Pesados** (explosão, impacto) caem numa palavra ou numa imagem forte; tremor/flash visual só junto de um som pesado.
 - Régua de volume: a camada de efeitos não fica abaixo da régua de 15 s do estilo (`ps_lowpoly_sfx.wav`: média −35 dB). Os blocos do Vietnã reprovados tinham −41 dB.
+- **Densidade (regra no kit, `soundRules` em `cenas/_motor/lib/lowpoly.js`; vale para todo bloco):** só a 1ª placa de cada lugar toca plim (mín. 6 s entre plims); as outras levam um swish baixo sem `ev`. Som contínuo (marcha, multidão, máquina de escrever, bandeira) **corta 0,3 s depois da troca de lugar**: som de coisa que saiu do quadro incomoda. Intervalo mínimo por tipo (paper 0,7 · pop 0,45 · tick 0,5 · tock 0,3 · click 0,35 s). `PR` ignora as regras: use só em assinatura sonora (vinheta). O `--sfx` imprime a contagem (placas com plim, cortes, repetições puladas).
 - Os limites de quantidade do `fx_check` (pesados/min, whoosh) vieram da época da colagem: são aviso, não proibição, quando a imagem tem a ação.
 
 ## Música
@@ -40,6 +41,8 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 ## Mixagem
 - `bash pipeline/audio/mix.sh <voz.wav> <sfx.wav> <mix.wav> [ganho_sfx=0.15]`: voz + som com ducking forte e normalização **linear** em duas passadas (−15,6 LUFS, pico ≤ −1,2 dBTP). O loudnorm dinâmico distorce a voz: não use.
 - A voz precisa ter a duração do vídeo (`apad=whole_dur=<s>`) antes do mix.
+- **Motor de blocos (`mix_auto.py`):** fundo testado em 0,3 e 0,2 (empate → o mais baixo) e EQ nos efeitos (`highpass 60 Hz, −4 dB em 2,8 kHz, −3 dB acima de 7 kHz`; a voz fica intacta). Pedido do usuário: fundo mais baixo, efeitos menos ásperos.
+- Filme inteiro: o áudio passa uma vez só, com limiter sobreamostrado (`aresample=192000,alimiter=limit=0.76,…,aresample=48000`); sem isso o AAC sobe o pico para −0,8 dBTP.
 - Montagem: `ffmpeg -i <raw.mp4> -i <mix.wav> -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart <final.mp4>`.
 
 ## Gate: `fx_check`

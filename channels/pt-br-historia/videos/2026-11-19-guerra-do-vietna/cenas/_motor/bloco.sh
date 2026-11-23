@@ -11,7 +11,7 @@ PY=$REPO/.venv/bin/python
 SO_SOM=0; ARGS=(); for a in "$@"; do [ "$a" = "--so-som" ] && SO_SOM=1 || ARGS+=("$a"); done
 T0=$(date +%s)
 cd "$HERE"
-node render.mjs --cena "$ID" --sfx | tail -1
+node render.mjs --cena "$ID" --sfx | tail -2; [ "${PIPESTATUS[0]}" = 0 ] || { echo "ERRO: som do bloco falhou"; exit 1; }
 $PY "$REPO/pipeline/audio/mix_auto.py" "$O/voz.wav" "$O/sfx_bed.wav" "$O/sfx_act.wav" "$O/sfx.events.json" "$O/mix.wav" | tail -8
 [ $SO_SOM = 1 ] || node render.mjs --cena "$ID" --video "${ARGS[@]}" | tail -2
 ffmpeg -y -v error -i "$O/video.mp4" -i "$O/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$O/$ID.mp4"

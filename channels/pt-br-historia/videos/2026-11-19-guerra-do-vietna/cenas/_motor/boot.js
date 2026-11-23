@@ -13,6 +13,8 @@ try {
   await load('./lib/lowpoly.js');
   await load('./style.js');
   await document.fonts.load('400 150px "Anton"');
+  await document.fonts.load('600 150px "Playfair"'); await document.fonts.load('600 150px "Inter"');
+  if (window.PRELOAD) await Promise.all(window.PRELOAD);   // imagens que a cena usa (ex.: selo do canal na vinheta)
 
   const canvas = document.getElementById('c');
   canvas.width = W; canvas.height = H;

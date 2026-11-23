@@ -767,11 +767,12 @@ window.STYLE = window.registerStyle((() => {
       // tempos em tempo da cena; W() leva para o tempo real (com respiros). dur/after esticam junto na janela lenta
       const W = CLK.W, tm = (t, o) => { const r = Object.assign({}, o); if (o.dur != null) r.dur = W(t + o.dur) - W(t); if (o.after != null) r.after = W(t + (o.dur || 0) + o.after) - W(t + (o.dur || 0)); return r; };
       const ev = (t, kind, note, reason) => { const r = W(t); EV.push({ t: +r.toFixed(2), kind, reason: reason || `scene:B01@${r.toFixed(2)}`, note }); };
-      const P = (n, t, o = {}) => k.play(n, W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 1 : o.gain) * G }));
+      const R = window.SoundRules(TS); // regras de densidade comuns (kit)
+      const P = (n, t, o = {}) => { o = R.pre(n, t, o); if (o) k.play(n, W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 1 : o.gain) * G })); };
       const PR = (n, r, o = {}) => k.play(n, r, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G }));   // tempo real
       const N = (t, o) => k.noise(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
       const T = (t, o) => k.tone(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
-      const sign = (t, f, pan, note, reason) => { P('plim', t, { gain: 1.4, f, pan }); P('swish', t + 0.06, { gain: 0.5, pan }); ev(t, 'label', note, reason); };
+      const sign = (t, f, pan, note, reason) => { if (R.signOK(t)) { P('plim', t, { gain: 1.0, f, pan }); P('swish', t + 0.06, { gain: 0.4, pan }); ev(t, 'label', note, reason); } else k.play('swish', W(t + 0.06), { gain: 0.15 * G, pan }); };
       const whoosh = (t) => { P('whoosh', t, { gain: 0.7, dur: 1.4, top: 1800 }); N(t - 0.05, { dur: 1.8, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.8, 1500], [1.8, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(t, 'whoosh', 'vento nas nuvens'); };
       const HIT = [11.55, 11.85, 12.25], CRATE_T0 = 18.8, CRATE_DT = 1.55, NCR = 7, LINE_T = [54.7, 55.9], SPLIT_T = [57.1, 58.1];
       const DOM = Array.from({ length: 24 }, (_, i) => ({ t0: 34.3 + i * 2.1 / 23 }));

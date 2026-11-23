@@ -4,7 +4,7 @@
 - Fundo: cede muito à voz (sidechain forte), fica contínuo e audível nos respiros.
 - Ações: ganho calculado a cada 0,1 s. Nos 0,6 s de um evento de ação, o som fica ~6 dB abaixo da voz (F13: audível
   sob a fala; F7: a voz continua ≥ 4 dB acima). Fora disso, o rabo do som fica ≥ 11 dB abaixo da voz. Sem voz, ganho cheio.
-- Ganho fixo até −15,6 LUFS sem passar de −1,2 dBTP de pico. Testa 2 níveis de fundo e fica com o que passa F7/F10/F13.
+- Ganho fixo até −15,6 LUFS sem passar de −1,2 dBTP de pico. Testa 2 níveis de fundo (0,3 e 0,2) e fica com o que passa F7/F10/F13; no empate, o fundo mais baixo.
 Uso: mix_auto.py voz.wav sfx_bed.wav sfx_act.wav sfx.events.json saida.wav
 """
 from __future__ import annotations
@@ -20,6 +20,9 @@ import fx_check  # noqa: E402
 from common import Report  # noqa: E402
 
 HOP = 0.05
+# equalização dos efeitos (fundo e ações; a voz não passa por aqui): tira o grave sujo, abre espaço para a voz
+# na presença (2,8 kHz) e amacia o agudo áspero de plim/tick (nota do usuário, 2026-11-23)
+FX_EQ = "highpass=f=60,equalizer=f=2800:t=o:w=1.2:g=-4,highshelf=f=7000:g=-3"
 
 
 def band(x, sr, lo=200.0, hi=4000.0):
@@ -94,8 +97,10 @@ def mix(voz, bed, act_lv, out, gb, lufs=-15.6, tpk=-1.2):
     """Voz intacta. O fundo cede à voz (sidechain); fundo + ações passam por um teto de pico calculado junto com a voz,
     para o ganho final chegar a `lufs` sem passar de `tpk`. Nada comprime a voz."""
     tmp = Path(tempfile.mkdtemp())
-    fc = (f"[1:a]volume={gb}[b];[b][0:a]sidechaincompress=threshold=0.002:ratio=16:attack=5:release=150:makeup=1:mix=1[bd]")
+    fc = (f"[1:a]volume={gb},{FX_EQ}[b];[b][0:a]sidechaincompress=threshold=0.002:ratio=16:attack=5:release=150:makeup=1:mix=1[bd]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voz, "-i", bed, "-filter_complex", fc, "-map", "[bd]", "-ar", "48000", str(tmp / "bd.wav")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", act_lv, "-af", FX_EQ, "-ar", "48000", "-c:a", "pcm_f32le", str(tmp / "ac.wav")], check=True)
+    act_lv = tmp / "ac.wav"
     v, sr = sf.read(voz)
     bd, _ = sf.read(tmp / "bd.wav")
     ac, _ = sf.read(act_lv)
@@ -142,7 +147,7 @@ def main() -> int:
     for near in (-6.0, -8.0):
         lv = tmp / f"act_{near}.wav"
         level_act(voz, act, sr, fx, str(lv), near=near)
-        for gb in (0.5, 0.3):
+        for gb in (0.3, 0.2):
             f = tmp / f"m_{near}_{gb}.wav"
             mix(voz, bed, str(lv), str(f), gb)
             r, txt = score(voz, f, fx, words)
@@ -150,7 +155,7 @@ def main() -> int:
             print(f"  ação {near:+.0f} dB da voz · fundo {gb}: {len(r.errors)} erro(s) · {ok} ações audíveis")
             for e in r.errors:
                 print("     ", e[:150])
-            key = (-len(r.errors), ok, gb)
+            key = (-len(r.errors), ok, -gb)   # empate: fundo mais baixo
             if best is None or key > best[0]:
                 best = (key, f, (near, gb), txt)
     Path(best[1]).replace(out)

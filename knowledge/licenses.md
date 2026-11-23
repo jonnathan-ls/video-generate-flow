@@ -18,6 +18,7 @@ Antes de adotar qualquer modelo, ferramenta ou banco de assets, confira a licen�
 | Pexels / Pixabay | Fotos e vídeos stock | Licenças próprias, uso comercial livre | Sem revenda do asset puro; evitar pessoas identificáveis em contexto sensível |
 | Biblioteca de áudio do YouTube | Música e SFX | Uso no YouTube | Algumas faixas exigem atribuição na descrição |
 | Freesound (filtro CC0) | SFX | CC0 | Filtrar só CC0 para evitar atribuições/NC |
+| Playfair Display, Inter, Anton (fontes) | Vinheta e placas (`cenas/_motor/vendor/`) | SIL OFL 1.1 | Baixadas de github.com/google/fonts em 2026-11-23; uso comercial e embutido em vídeo OK |
 | Google Flow (plano do usuário) | Imagens e vídeos IA | Termos Google | Verificar os termos de uso comercial do plano e as marcas d'água (SynthID) |
 
 ### Adicionados pela pesquisa de motion (research/motion-market-2026-11-19.md)

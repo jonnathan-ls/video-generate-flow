@@ -925,10 +925,11 @@ window.STYLE = window.registerStyle((() => {
       // tempos em tempo da cena; W() leva para o tempo real (com respiro). dur/after/hold/stop esticam junto na janela lenta
       const W = CLK.W, tm = (t, o) => { const r = Object.assign({}, o); if (o.dur != null) r.dur = W(t + o.dur) - W(t); if (o.after != null) r.after = W(t + (o.dur || 0) + o.after) - W(t + (o.dur || 0)); if (o.stop != null) r.stop = W(t + o.stop) - W(t); if (o.hold != null) r.hold = W(t + (o.a || 0) + o.hold) - W(t + (o.a || 0)); return r; };
       const ev = (t, kind, note, reason) => { const r = W(t); EV.push({ t: +r.toFixed(2), kind, reason: reason || `scene:ANC@${r.toFixed(2)}`, note }); };
-      const P = (n, t, o = {}) => k.play(n, W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 1 : o.gain) * G }));
+      const R = window.SoundRules(TS); // regras de densidade comuns (kit)
+      const P = (n, t, o = {}) => { o = R.pre(n, t, o); if (o) k.play(n, W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 1 : o.gain) * G })); };
       const N = (t, o) => k.noise(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
       const T = (t, o) => k.tone(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
-      const sign = (t, f, pan, note, reason) => { P('plim', t, { gain: 1.4, f, pan }); P('swish', t + 0.06, { gain: 0.5, pan }); ev(t, 'label', note, reason); };
+      const sign = (t, f, pan, note, reason) => { if (R.signOK(t)) { P('plim', t, { gain: 1.0, f, pan }); P('swish', t + 0.06, { gain: 0.4, pan }); ev(t, 'label', note, reason); } else k.play('swish', W(t + 0.06), { gain: 0.15 * G, pan }); };
       // trajetória medida: distância à câmera e posição na tela (pan) a cada 0,05 s
       const O = window.__obj || {};
       const trk = (m, t0, t1, fb) => {
