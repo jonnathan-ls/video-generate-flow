@@ -43,10 +43,16 @@
     const at = (t) => (Math.round((base + (t - T0)) * SR) + 0.25) / SR;
 
     // ---- buses: sfx, amb, music -> compressor -> master; one shared reverb send
-    const master = ctx.createGain(); master.gain.value = o.master == null ? 0.9 : o.master;
+    const master = ctx.createGain(); master.gain.value = o.master == null ? (VO ? 2.2 : 0.9) : o.master;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -16; comp.knee.value = 8; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.18;
-    comp.connect(master); master.connect(o.dest || ctx.destination);
+    // modo narração: nivela os efeitos (o fraco sobe, o forte desce) para cada som ficar audível sob a voz sem estourar
+    if (VO) { comp.threshold.value = -30; comp.knee.value = 6; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.25; }
+    // modo narração: corte largo no meio (−13 dB em 1,1 kHz, ~2 oitavas) abre espaço para a voz; graves e agudos dos efeitos
+    // ficam inteiros, então o som pode ir mais alto sem tapar a fala (fx_check F7 mede só 200–4000 Hz). opts.carve = dB (0 desliga)
+    const carveDb = o.carve == null ? (VO ? -13 : 0) : o.carve;
+    if (carveDb) { const eq = ctx.createBiquadFilter(); eq.type = 'peaking'; eq.frequency.value = 1100; eq.Q.value = 0.6; eq.gain.value = carveDb; comp.connect(eq); eq.connect(master); } else comp.connect(master);
+    master.connect(o.dest || ctx.destination);
     const bus = {};
     for (const [name, g] of Object.entries({ sfx: VO ? 0.7 : 0.85, amb: 0.5, music: 0.45 })) { bus[name] = ctx.createGain(); bus[name].gain.value = g; bus[name].connect(comp); }
 
@@ -214,6 +220,138 @@
       text: (t, o) => { const n = o.n || 10, rate = o.rate || 0.05; for (let i = 0; i < n; i++) tone(t + i * rate, { f: i % 2 ? 'C6' : 'G5', type: 'square', dur: 0.025, gain: 0.04 * o.g, a: 0.001, hold: 0.015 }); },
     };
 
+    // ================================================================ biblioteca do mundo (Vietnã e blocos seguintes)
+    // Coisas que se movem: passe opts.track = k.track([[t, dist, x], ...]) (medido na cena: dist em unidades da cena,
+    // x = -1 esquerda .. 1 direita) ou deixe a função montar uma passagem: k.pass(tc, { near, speed, side }).
+    // O volume cai com a distância, o pan segue a tela e a altura (doppler) muda com a velocidade de aproximação.
+    const clampP = (x) => Math.max(-1, Math.min(1, x || 0));
+    function lin(param, pts) { // pts: [[tempo da peça, valor], ...] em rampas lineares
+      param.setValueAtTime(pts[0][1], at(pts[0][0]));
+      for (let i = 1; i < pts.length; i++) param.linearRampToValueAtTime(pts[i][1], at(pts[i][0]));
+    }
+    function track(pts) { // [[t, dist, x]] -> fn(t) -> { d, x }
+      return (t) => {
+        if (t <= pts[0][0]) return { d: pts[0][1], x: pts[0][2] };
+        for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const a = pts[i - 1], b = pts[i], u = (t - a[0]) / (b[0] - a[0]); return { d: a[1] + (b[1] - a[1]) * u, x: a[2] + (b[2] - a[2]) * u }; }
+        const l = pts[pts.length - 1]; return { d: l[1], x: l[2] };
+      };
+    }
+    function pass(tc, p) { // passagem reta: mais perto no instante tc
+      p = p || {}; const near = p.near || 4, v = p.speed || 12, side = p.side || 0;
+      return (t) => { const s = v * (t - tc), d = Math.hypot(near, s); return { d, x: clampP(side + (s / d) * (p.sweep == null ? 0.9 : p.sweep)) }; };
+    }
+    // movimento -> volume, pan, doppler. ref = distância de volume cheio; c = "velocidade do som" exagerada para ouvir o doppler
+    function motionOf(tr, ref, c) {
+      return (t) => { const a = tr(t), b = tr(t + 0.04), vr = (b.d - a.d) / 0.04; return { g: Math.min(1, Math.pow(ref / Math.max(a.d, 0.01), 1.15)), pan: clampP(a.x), dop: Math.max(0.6, Math.min(1.5, c / (c + vr))), d: a.d }; };
+    }
+    // cadeia ganho + pan automatizados pela trajetória; devolve o nó de entrada
+    function moverOut(t0, t1, mo, p, extra) {
+      const g = ctx.createGain(), pan = ctx.createStereoPanner(), fade = Math.min(0.35, (t1 - t0) / 4), G = p.g;
+      const gp = [], pp = [];
+      for (let t = t0; t <= t1 + 1e-6; t += 0.04) { const m = mo(t), e = Math.min(1, (t - t0) / fade, (t1 - t) / fade); gp.push([t, G * m.g * Math.max(0, e)]); pp.push([t, m.pan]); }
+      lin(g.gain, gp); lin(pan.pan, pp);
+      g.connect(pan); pan.connect(bus.sfx);
+      if (p.verb !== 0) { const s = ctx.createGain(); s.gain.value = p.verb || 0.12; pan.connect(s); s.connect(verbIn); }
+      if (extra) extra(g);
+      return g;
+    }
+    function dopOsc(t0, t1, mo, f, type) { const o = ctx.createOscillator(); o.type = type || 'sine'; const pts = []; for (let t = t0; t <= t1 + 1e-6; t += 0.04) pts.push([t, f * mo(t).dop]); lin(o.frequency, pts); o.start(at(t0)); o.stop(at(t1) + 0.05); return o; }
+    function noiseSrc(t0, t1, color, rate) { const s = ctx.createBufferSource(); s.buffer = noiseBuf[color || 'white']; s.loop = true; if (rate) s.playbackRate.value = rate; s.start(at(t0), rand('ns' + t0 + color)() * 2); s.stop(at(t1) + 0.05); return s; }
+    function biq(type, f, q) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q == null ? 0.8 : q; return b; }
+    const span = (t, o, d) => { const dur = o.dur || d; return [t, t + dur, o.track || pass(o.tc == null ? t + dur / 2 : o.tc, o)]; };
+
+    // vozes: oscilador "glote" + dois formantes (vogal) com sílabas; usado na multidão e nos gritos
+    const VOW = [[800, 1200], [500, 1900], [320, 2300], [520, 900], [380, 850], [650, 1650]];
+    function voice(t, dur, p) {
+      const r = rand('voice' + t + (p.seed || 0)), t1 = t + dur;
+      const o = ctx.createOscillator(); o.type = 'sawtooth';
+      const f1 = biq('bandpass', 700, 6), f2 = biq('bandpass', 1500, 9), g = ctx.createGain(), pan = ctx.createStereoPanner(), mix = ctx.createGain();
+      pan.pan.value = clampP(p.pan); mix.gain.value = 1;
+      o.connect(f1); o.connect(f2); f1.connect(mix); f2.connect(mix); mix.connect(g); g.connect(pan); pan.connect(bus[p.bus || 'sfx']);
+      if (p.verb) { const s = ctx.createGain(); s.gain.value = p.verb; pan.connect(s); s.connect(verbIn); }
+      const fp = [[t, p.f0]], a1 = [[t, 700]], a2 = [[t, 1500]], gp = [[t, 0]];
+      for (let x = t + 0.02; x < t1 - 0.05;) {
+        const sl = (p.syl || 0.2) * (0.6 + r() * 0.8), v = VOW[Math.floor(r() * VOW.length)], lv = p.gain * (0.55 + r() * 0.45) * (p.env ? p.env(x) : 1);
+        fp.push([x, p.f0 * (0.85 + r() * 0.35)]); a1.push([x + sl * 0.3, v[0]]); a2.push([x + sl * 0.3, v[1]]);
+        gp.push([x + sl * 0.25, lv]); gp.push([x + sl * 0.8, lv * 0.35]); if (r() < 0.25) gp.push([x + sl, 0.0]);
+        x += sl + (r() < 0.2 ? 0.15 + r() * 0.3 : 0);
+      }
+      gp.push([t1, 0]); fp.push([t1, p.f0]);
+      lin(o.frequency, fp); lin(f1.frequency, a1); lin(f2.frequency, a2); lin(g.gain, gp);
+      o.start(at(t)); o.stop(at(t1) + 0.05);
+    }
+
+    Object.assign(S, {
+      // marcador/placa/bandeirinha subindo: "plim" curto e brilhante
+      plim: (t, o) => { const f = hz(o.f || 'E6'); tone(t, { f: [[0, f * 0.97], [0.03, f]], dur: 0.45, gain: 0.2 * o.g, a: 0.002, verb: 0.25, pan: o.pan }); tone(t + 0.035, { f: f * 1.5, dur: 0.35, gain: 0.12 * o.g, a: 0.002, verb: 0.25, pan: o.pan }); tone(t, { f: f * 4.1, dur: 0.08, gain: 0.04 * o.g, a: 0.001, pan: o.pan }); noise(t, { dur: 0.015, filter: 'highpass', f: 5000, gain: 0.08 * o.g, pan: o.pan }); },
+      // brilho: algo acende ou brilha
+      shimmer: (t, o) => { const d = o.dur || 1.2, r = rand('shim' + t), notes = ['E6', 'B6', 'E7', 'G#6', 'C#7']; for (let i = 0; i < 7; i++) { const ti = t + r() * d * 0.4, f = hz(notes[i % notes.length]) * (1 + (r() - 0.5) * 0.01); tone(ti, { f, dur: d * (0.5 + r() * 0.5), gain: 0.03 * o.g, a: 0.05 + r() * 0.15, verb: 0.5, pan: clampP((o.pan || 0) + (r() - 0.5) * 0.8) }); } noise(t, { dur: d, filter: 'highpass', f: [[0, 5000], [d, 9000]], gain: 0.05 * o.g, a: d * 0.3, pan: o.pan }); },
+      // pano batendo ao vento
+      flap: (t, o) => { const d = o.dur || 2, r = rand('flap' + t); for (let x = 0; x < d; x += (o.every || 0.2) * (0.6 + r() * 0.8)) { const ga = o.g * (0.6 + r() * 0.5); noise(t + x, { dur: 0.07 + r() * 0.06, color: 'pink', filter: 'bandpass', f: 500 + r() * 600, q: 0.8, a: 0.003, gain: 0.22 * ga, pan: clampP((o.pan || 0) + (r() - 0.5) * 0.2) }); if (r() < 0.4) noise(t + x + 0.01, { dur: 0.025, filter: 'highpass', f: 2200, a: 0.001, gain: 0.12 * ga, pan: o.pan }); } },
+      // bandeira subindo: roldana rangendo + corda + pano batendo (continua o.after s depois de chegar ao topo)
+      flagRaise: (t, o) => { const d = o.dur || 1.5, r = rand('raise' + t); for (let x = 0; x < d; x += 0.2 + r() * 0.08) { tone(t + x, { f: [[0, 1500 + r() * 300], [0.07, 2100 + r() * 400]], type: 'triangle', dur: 0.09, gain: 0.06 * o.g, a: 0.005, pan: o.pan }); noise(t + x + 0.02, { dur: 0.12, filter: 'bandpass', f: 3200, q: 1.5, gain: 0.08 * o.g, a: 0.02, pan: o.pan }); } S.tock(t + d, { f: 900, g: o.g * 0.5, pan: o.pan }); S.flap(t + 0.3, { dur: d - 0.3 + (o.after == null ? 2 : o.after), g: o.g, pan: o.pan }); },
+      // multidão: murmúrio de muitas vozes; o.from/o.to = volume no começo/fim (cresce), o.n vozes
+      crowd: (t, o) => { const d = o.dur || 6, n = o.n || 18, r = rand('crowd' + t), g0 = o.from == null ? 1 : o.from, g1 = o.to == null ? 1 : o.to, env = (x) => g0 + (g1 - g0) * Math.min(1, Math.max(0, (x - t) / d)); for (let i = 0; i < n; i++) voice(t + r() * 0.6, d - 0.6, { f0: (r() < 0.5 ? 105 : 190) * (0.85 + r() * 0.35), pan: (r() * 2 - 1) * 0.85, gain: 0.05 * o.g, env, syl: 0.17, seed: i, verb: 0.2 }); noise(t, { dur: d, color: 'pink', filter: 'bandpass', f: 600, q: 0.7, a: Math.min(2, d / 3), hold: d * 0.5, gain: 0.1 * o.g * Math.max(g0, g1), verb: 0.2 }); },
+      // gritos curtos de multidão ("ê!", "hei!")
+      shouts: (t, o) => { const d = o.dur || 3, r = rand('shout' + t); for (let x = 0; x < d; x += (o.every || 0.35) * (0.5 + r())) voice(t + x, 0.35 + r() * 0.3, { f0: 230 + r() * 140, pan: (r() * 2 - 1) * 0.8, gain: 0.12 * o.g, syl: 0.28, seed: x, verb: 0.3 }); },
+      // aplauso: muitas palmas, densidade crescente
+      applause: (t, o) => { const d = o.dur || 3, r = rand('clap' + t), n = Math.round(d * (o.rate || 90)); for (let i = 0; i < n; i++) { const u = r(), x = t + u * d, ga = Math.min(1, u * d / 0.8); noise(x, { dur: 0.02 + r() * 0.015, filter: 'bandpass', f: 1000 + r() * 1800, q: 1.1, a: 0.001, gain: (0.09 + r() * 0.08) * o.g * ga, pan: (r() * 2 - 1) * 0.85 }); } noise(t, { dur: d, color: 'pink', filter: 'bandpass', f: 1800, q: 0.5, a: 0.8, hold: d - 1.4, gain: 0.08 * o.g }); },
+      // mar: ondas crescendo e quebrando, espuma chiando
+      waves: (t, o) => { const d = o.dur || 8, ev = o.every || 2.2, r = rand('waves' + t); for (let x = 0; x < d - 1.5; x += ev * (0.75 + r() * 0.5)) { const pn = clampP((o.pan || 0) + (r() - 0.5) * 1.2), ga = o.g * (0.7 + r() * 0.4); noise(t + x, { dur: 1.4, color: 'pink', filter: 'lowpass', f: [[0, 250], [1.2, 1100]], a: 1.2, gain: 0.2 * ga, pan: pn, bus: 'amb' }); noise(t + x + 1.15, { dur: 0.9, color: 'pink', filter: 'lowpass', f: [[0, 4500], [0.8, 900]], a: 0.03, gain: 0.32 * ga, pan: pn, verb: 0.15 }); noise(t + x + 1.3, { dur: 2.0, filter: 'highpass', f: [[0, 2500], [2, 5500]], a: 0.1, gain: 0.09 * ga, pan: pn, bus: 'amb' }); } },
+      // respingo / coluna d'água
+      splash: (t, o) => { const r = rand('splash' + t); noise(t, { dur: 0.5, color: 'pink', filter: 'bandpass', f: [[0, 2500], [0.5, 900]], q: 0.6, a: 0.005, gain: 0.35 * o.g, pan: o.pan, verb: 0.2 }); for (let i = 0; i < 14; i++) noise(t + 0.15 + r() * 0.9, { dur: 0.02, filter: 'bandpass', f: 1500 + r() * 2500, q: 3, a: 0.001, gain: 0.07 * o.g * r(), pan: clampP((o.pan || 0) + (r() - 0.5) * 0.4) }); },
+      // água batendo no casco
+      hull: (t, o) => { const d = o.dur || 4, r = rand('hull' + t); for (let x = 0; x < d; x += 0.7 + r() * 0.6) { noise(t + x, { dur: 0.35, color: 'brown', filter: 'lowpass', f: 380, a: 0.02, gain: 0.35 * o.g, pan: o.pan }); noise(t + x + 0.05, { dur: 0.3, color: 'pink', filter: 'bandpass', f: 900, q: 0.8, a: 0.03, gain: 0.08 * o.g, pan: o.pan }); } },
+      // explosão de bomba: estouro + grave + destroços. o.dist 0 (perto) .. 1 (longe)
+      bomb: (t, o) => { const ds = o.dist == null ? 0.3 : o.dist, top = 9000 - 7500 * ds, r = rand('bomb' + t); noise(t, { dur: 0.12, filter: 'lowpass', f: top, a: 0.001, gain: 0.45 * o.g * (1 - 0.6 * ds), pan: o.pan }); tone(t, { f: [[0, 75], [0.9, 26]], dur: 1.4, gain: 0.5 * o.g, a: 0.005, pan: o.pan }); noise(t, { dur: 2.6, color: 'brown', filter: 'lowpass', f: [[0, 900 - 500 * ds], [2.4, 110]], a: 0.01, gain: 0.7 * o.g, verb: 0.35, pan: o.pan }); if (ds < 0.85) for (let i = 0; i < 22; i++) { const x = 0.25 + Math.pow(r(), 1.6) * 1.6; noise(t + x, { dur: 0.03, filter: 'bandpass', f: 1200 + r() * 3000, q: 2, a: 0.001, gain: 0.1 * o.g * (1 - ds) * (1 - x / 2), pan: clampP((o.pan || 0) + (r() - 0.5) * 0.5) }); } },
+      // bombardeio distante em sequência
+      barrage: (t, o) => { const n = o.n || 5, r = rand('barr' + t); let x = 0; for (let i = 0; i < n; i++) { S.bomb(t + x, { g: o.g * (0.6 + r() * 0.4), dist: o.dist == null ? 0.85 : o.dist, pan: clampP((o.pan || 0) + (r() - 0.5) * 0.6) }); x += (o.every || 0.45) * (0.6 + r() * 0.8); } },
+      // tiro de canhão: estalo seco + corpo grave + eco
+      cannon: (t, o) => { const ds = o.dist || 0; noise(t, { dur: 0.25, filter: 'lowpass', f: [[0, 8000 - 4000 * ds], [0.2, 600]], a: 0.001, gain: 0.5 * o.g, pan: o.pan }); tone(t, { f: [[0, 110], [0.35, 36]], dur: 0.6, gain: 0.45 * o.g, a: 0.002, pan: o.pan }); noise(t, { dur: 1.4, color: 'brown', filter: 'lowpass', f: 300, a: 0.003, gain: 0.55 * o.g, verb: 0.5, pan: o.pan }); [0.42, 0.95].forEach((e, i) => noise(t + e, { dur: 0.8, color: 'brown', filter: 'lowpass', f: 420 - i * 150, a: 0.03, gain: (0.18 - i * 0.07) * o.g, verb: 0.6, pan: clampP(-(o.pan || 0) * 0.6) })); },
+      // helicóptero: rotor "tchop" pulsado + turbina, com doppler e volume pela distância
+      heli: (t, o) => { const [t0, t1, tr] = span(t, o, 6), mo = motionOf(tr, o.ref || 7, o.c || 70), rate = o.rate || 10.5;
+        for (let x = t0; x < t1;) { const m = mo(x), e = Math.min(1, (x - t0) / 0.6, (t1 - x) / 0.6), ga = o.g * m.g * e, bright = Math.min(1, m.g * 1.4);
+          if (ga > 0.003) { tone(x, { f: [[0, 85 * m.dop], [0.05, 42 * m.dop]], dur: 0.075, gain: 0.32 * ga, a: 0.003, pan: m.pan }); noise(x, { dur: 0.06, color: 'pink', filter: 'bandpass', f: 380 + 900 * bright, q: 0.9, a: 0.003, gain: 0.3 * ga, pan: m.pan }); }
+          x += 1 / (rate * m.dop); }
+        const w = moverOut(t0, t1, mo, { g: o.g * 0.05, verb: 0.05 }); const s1 = dopOsc(t0, t1, mo, 1650), s2 = dopOsc(t0, t1, mo, 3300, 'triangle'); s1.connect(w); const h = ctx.createGain(); h.gain.value = 0.4; s2.connect(h); h.connect(w);
+        const nz = noiseSrc(t0, t1, 'pink'), bp = biq('bandpass', 2200, 0.6), wn = moverOut(t0, t1, mo, { g: o.g * 0.12, verb: 0 }); nz.connect(bp); bp.connect(wn); },
+      // avião de hélice: motor ronco + zumbido da hélice + vento, doppler
+      prop: (t, o) => { const [t0, t1, tr] = span(t, o, 5), mo = motionOf(tr, o.ref || 8, o.c || 45), w = moverOut(t0, t1, mo, { g: o.g * 0.2, verb: 0.1 });
+        const lp = biq('lowpass', 1400, 0.7); [[96, 'sawtooth', 0.5], [48, 'sawtooth', 0.6], [192, 'square', 0.12]].forEach(([f, ty, gg]) => { const ga = ctx.createGain(); ga.gain.value = gg; dopOsc(t0, t1, mo, f, ty).connect(ga); ga.connect(lp); });
+        const am = ctx.createGain(); am.gain.value = 0.6; const lfo = dopOsc(t0, t1, mo, 28); const lg = ctx.createGain(); lg.gain.value = 0.4; lfo.connect(lg); lg.connect(am.gain); lp.connect(am); am.connect(w);
+        const nz = noiseSrc(t0, t1, 'pink'), bp = biq('bandpass', 800, 0.6), wn = moverOut(t0, t1, mo, { g: o.g * 0.35, verb: 0 }); nz.connect(bp); bp.connect(wn); },
+      // jato: rasgo de ar + assobio da turbina, doppler forte
+      jet: (t, o) => { const [t0, t1, tr] = span(t, o, 4), mo = motionOf(tr, o.ref || 6, o.c || 30), w = moverOut(t0, t1, mo, { g: o.g * 0.5, verb: 0.15 });
+        const nz = noiseSrc(t0, t1, 'pink'), bp = biq('bandpass', 1400, 0.4); nz.connect(bp); bp.connect(w); const pts = []; for (let x = t0; x <= t1; x += 0.04) pts.push([x, 900 + 2600 * mo(x).g * mo(x).dop]); lin(bp.frequency, pts);
+        const wh = moverOut(t0, t1, mo, { g: o.g * 0.04, verb: 0 }); dopOsc(t0, t1, mo, 3800).connect(wh); const br = moverOut(t0, t1, mo, { g: o.g * 0.4, verb: 0 }), b2 = noiseSrc(t0, t1, 'brown'), lp = biq('lowpass', 260); b2.connect(lp); lp.connect(br); },
+      // carro: motor (giro sobe e desce), pneus, freio ao parar em o.stop (s depois de t), motor desliga
+      car: (t, o) => { const d = o.dur || 3, st = o.stop == null ? d : o.stop, t1 = t + d, mo = o.track ? motionOf(o.track, o.ref || 5, 200) : () => ({ g: 1, pan: o.pan || 0, dop: 1 }), w = moverOut(t, t1, mo, { g: o.g * 0.3, verb: 0.05 });
+        const e = ctx.createOscillator(); e.type = 'sawtooth'; lin(e.frequency, [[t, 38], [t + st * 0.4, 62], [t + st * 0.75, 50], [t + st, 30], [t1, 28]]); const lp = biq('lowpass', 500, 1.2); e.connect(lp); lp.connect(w); e.start(at(t)); e.stop(at(t1) + 0.05);
+        const tz = noiseSrc(t, t1, 'brown'), tl = biq('lowpass', 600), tg = ctx.createGain(); lin(tg.gain, [[t, 0], [t + 0.4, 1.1], [t + st - 0.2, 0.9], [t + st, 0], [t1, 0]]); tz.connect(tl); tl.connect(tg); tg.connect(w);
+        if (st < d) { tone(t + st - 0.35, { f: [[0, 2300], [0.3, 1900]], type: 'triangle', dur: 0.35, gain: 0.04 * o.g, a: 0.05, pan: o.pan }); S.thud(t + st + 0.5, { f: 70, g: o.g * 0.25, pan: o.pan }); } },
+      door: (t, o) => { S.click(t - 0.12, { g: o.g * 0.6, pan: o.pan }); S.slap(t, o); S.thud(t, { f: 120, g: o.g * 0.6, pan: o.pan }); },
+      // passos de tropa em cadência: o.every (passo), o.n soldados (espalha o golpe), o.stomp = batida final
+      march: (t, o) => { const d = o.dur || 3, ev = o.every || 0.5, n = o.n || 12, r = rand('march' + t), spread = Math.min(4, 1 + Math.floor(n / 5));
+        for (let x = 0; x < d; x += ev) { for (let k = 0; k < spread; k++) { const j = x + (r() - 0.5) * 0.035, ga = o.g * (k ? 0.55 : 1); tone(t + j, { f: [[0, 120], [0.08, 55]], dur: 0.12, gain: 0.32 * ga, pan: o.pan }); noise(t + j, { dur: 0.08, filter: 'bandpass', f: 1500 + r() * 800, q: 0.9, a: 0.002, gain: 0.2 * ga, pan: clampP((o.pan || 0) + (r() - 0.5) * 0.3) }); } if (r() < 0.5) noise(t + x + 0.06, { dur: 0.05, filter: 'highpass', f: 5000, gain: 0.05 * o.g, pan: o.pan }); }
+        if (o.stomp) { S.thud(t + d, { f: 95, g: o.g * 1.2, pan: o.pan }); noise(t + d, { dur: 0.18, filter: 'bandpass', f: 1300, q: 0.7, gain: 0.35 * o.g, pan: o.pan }); } },
+      // máquina de escrever: o.lines linhas de o.line s; tecla + haste batendo, sino no fim da linha, retorno do carro
+      typewriter: (t, o) => { const L = o.lines || 3, ln = o.line || 0.4, r = rand('tw' + t); for (let l = 0; l < L; l++) { const t0 = t + l * ln, te = t0 + ln - 0.12; for (let x = t0; x < te; x += 0.05 + r() * 0.03) { S.typebar(x, { g: o.g * (0.75 + r() * 0.3), pan: o.pan }); tone(x + 0.012, { f: 95, dur: 0.05, gain: 0.12 * o.g, pan: o.pan }); } S.ding(te - 0.03, { f: 'A6', g: o.g * 0.5, pan: o.pan }); noise(te + 0.02, { dur: 0.09, filter: 'bandpass', f: [[0, 900], [0.09, 2600]], q: 1.4, gain: 0.25 * o.g, pan: o.pan }); S.tock(te + 0.1, { f: 380, g: o.g * 0.5, pan: o.pan }); } },
+      // cédulas: maço batendo e folheando
+      cash: (t, o) => { S.paper(t, { g: o.g * 0.9, dur: 0.16, pan: o.pan }); S.tick(t + 0.05, { f: 3800, g: o.g * 0.6, pan: o.pan }); S.slap(t + 0.12, { g: o.g * 0.25, pan: o.pan }); },
+      // pássaros: trinados e assobios, o.n cantos em o.dur s
+      birds: (t, o) => { const d = o.dur || 4, n = o.n || 5, r = rand('birds' + t); for (let i = 0; i < n; i++) { const x = t + r() * d, f = 2600 + r() * 2200, pn = (r() * 2 - 1) * 0.8, kind = r(); if (kind < 0.4) { for (let j = 0; j < 4 + Math.floor(r() * 5); j++) tone(x + j * 0.055, { f: [[0, f], [0.03, f * 1.25], [0.05, f * 0.95]], dur: 0.05, gain: 0.05 * o.g, a: 0.003, pan: pn, verb: 0.2 }); } else if (kind < 0.75) { tone(x, { f: [[0, f * 0.7], [0.18, f * 1.15]], dur: 0.2, gain: 0.05 * o.g, a: 0.02, pan: pn, verb: 0.25 }); tone(x + 0.26, { f: [[0, f * 1.1], [0.2, f * 0.75]], dur: 0.22, gain: 0.045 * o.g, a: 0.02, pan: pn, verb: 0.25 }); } else { for (let j = 0; j < 3; j++) tone(x + j * 0.11, { f: [[0, f * 1.2], [0.06, f * 0.8]], dur: 0.07, gain: 0.045 * o.g, a: 0.004, pan: pn, verb: 0.2 }); } } },
+      // vento nas árvores: rajadas + folhas
+      wind: (t, o) => { const d = o.dur || 6, r = rand('wind' + t); noise(t, { dur: d, color: 'pink', filter: 'bandpass', f: 700, q: 0.5, a: Math.min(1.5, d / 3), hold: d * 0.5, gain: 0.1 * o.g, bus: 'amb' }); for (let x = 0; x < d - 1; x += 1.6 + r() * 1.4) { const gd = 1.8 + r() * 1.2; noise(t + x, { dur: gd, color: 'pink', filter: 'bandpass', f: [[0, 600], [gd * 0.5, 1500 + r() * 800], [gd, 700]], q: 0.6, a: gd * 0.45, gain: 0.14 * o.g, pan: (r() - 0.5) * 1.2, bus: 'amb' }); for (let k = 0; k < 10; k++) noise(t + x + gd * (0.2 + r() * 0.6), { dur: 0.03, filter: 'highpass', f: 3500, a: 0.004, gain: 0.05 * o.g * r(), pan: (r() - 0.5) * 1.4, bus: 'amb' }); } },
+      // apito de navio
+      horn: (t, o) => { const d = o.dur || 1.8, f = o.f || 98; [1, 1.5, 2.02].forEach((m, i) => tone(t, { f: f * m, type: 'sawtooth', dur: d, a: 0.08, hold: d - 0.5, gain: [0.09, 0.06, 0.03][i] * o.g, filter: 'lowpass', f2: 1100, verb: 0.5, pan: o.pan })); },
+      // motor grande (navio, barcaça) contínuo
+      engine: (t, o) => { const d = o.dur || 6, f = o.f || 44; tone(t, { f, type: 'sawtooth', dur: d, a: Math.min(1, d / 4), hold: d * 0.6, gain: 0.09 * o.g, filter: 'lowpass', f2: 260, pan: o.pan }); noise(t, { dur: d, color: 'brown', filter: 'bandpass', f: f * 2.3, q: 1.2, a: Math.min(1, d / 4), hold: d * 0.6, gain: 0.3 * o.g, pan: o.pan }); for (let x = 0; x < d; x += 1 / (f / 4)) noise(t + x, { dur: 0.03, color: 'brown', filter: 'lowpass', f: 300, gain: 0.05 * o.g * Math.min(1, x / 0.8, (d - x) / 0.8), pan: o.pan }); },
+      // holofote: relé batendo + arco elétrico zumbindo
+      searchlight: (t, o) => { const d = o.dur || 5; S.stamp(t, { g: o.g * 0.6, pan: o.pan }); tone(t + 0.05, { f: 100, type: 'sawtooth', dur: d, a: 0.3, hold: d - 0.8, gain: 0.025 * o.g, filter: 'bandpass', f2: 1200, q: 1.5, pan: o.pan }); noise(t + 0.05, { dur: d, filter: 'highpass', f: 6000, a: 0.2, hold: d - 0.6, gain: 0.025 * o.g, pan: o.pan }); S.shimmer(t + 0.05, { g: o.g * 0.7, dur: 1.0, pan: o.pan }); },
+      sonar: (t, o) => { tone(t, { f: 1450, dur: 1.5, a: 0.005, gain: 0.1 * o.g, verb: 0.9, pan: o.pan }); tone(t, { f: 2900, dur: 0.4, a: 0.005, gain: 0.02 * o.g, verb: 0.9, pan: o.pan }); },
+      mic: (t, o) => { S.click(t, o); noise(t + 0.01, { dur: 0.25, color: 'brown', filter: 'lowpass', f: 200, gain: 0.25 * o.g }); tone(t + 0.05, { f: [[0, 2200], [0.6, 2350]], dur: 0.7, gain: 0.012 * o.g, a: 0.2 }); },
+    });
+
     function play(name, t, opts) {
       const fn = S[name];
       if (!fn) throw new Error('unknown sound: ' + name);
@@ -262,7 +400,7 @@
       }
     }
 
-    return { play, bed, music, tone, noise, withMinor, hz, vo: VO, sounds: Object.keys(S) };
+    return { play, bed, music, tone, noise, withMinor, hz, track, pass, vo: VO, sounds: Object.keys(S) };
   };
 
   // Live playback for a player: SOUND.live(scoreFn, fromT, { voiceover, master }) starts the score from explainer time

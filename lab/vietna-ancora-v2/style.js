@@ -374,11 +374,11 @@ window.STYLE = window.registerStyle((() => {
   // ---------------------------------------------------------------- luz de cada lugar
   const V = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
   const LIGHT = {
-    day: { top: '#66a9cf', pale: '#f7ead9', haze: '#f8dcc0', glow: '#ffcf99', dir: V(-0.62, 0.55, 0.45), sun: '#ffe0ba', sunP: 3.5, sky: '#a9c9ff', skyP: 0.9, env: 0.55, near: 45, far: 230 },
-    br: { top: '#5fa4d0', pale: '#f6ebdc', haze: '#f6e0c6', glow: '#ffd7a6', dir: V(-0.5, 0.72, 0.48), sun: '#ffe6c4', sunP: 3.6, sky: '#a9c9ff', skyP: 0.9, env: 0.55, near: 40, far: 210 },
+    day: { top: '#3d84c6', pale: '#b6d5ee', haze: '#d9e7f1', glow: '#fff1da', dir: V(-0.62, 0.55, 0.45), sun: '#ffe0ba', sunP: 3.5, sky: '#a9c9ff', skyP: 0.9, env: 0.55, near: 45, far: 230 },
+    br: { top: '#3a80c4', pale: '#b9d6ee', haze: '#dbe8f1', glow: '#fff0d8', dir: V(-0.5, 0.72, 0.48), sun: '#ffe6c4', sunP: 3.6, sky: '#a9c9ff', skyP: 0.9, env: 0.55, near: 40, far: 210 },
     night: { top: '#0a1430', pale: '#1c2c52', haze: '#24375e', glow: '#9fb6ff', dir: V(-0.45, 0.6, -0.65), sun: '#9fb6ff', sunP: 0.75, sky: '#5c74b8', skyP: 0.35, env: 0.14, near: 25, far: 170 },
-    dawn: { top: '#5e86bb', pale: '#f4c8a2', haze: '#f2b48e', glow: '#ffb070', dir: V(0.25, 0.16, -0.95), sun: '#ffb27a', sunP: 2.8, sky: '#9db4e6', skyP: 0.75, env: 0.42, near: 40, far: 210 },
-    hanoi: { top: '#78acd2', pale: '#fbe3c4', haze: '#f6cfa4', glow: '#ffc98a', dir: V(0.7, 0.42, 0.42), sun: '#ffd09a', sunP: 3.4, sky: '#a9c4ef', skyP: 0.85, env: 0.5, near: 40, far: 220 },
+    dawn: { top: '#4a7dbf', pale: '#c9d3de', haze: '#efc1a0', glow: '#ffb070', dir: V(0.25, 0.16, -0.95), sun: '#ffb27a', sunP: 2.8, sky: '#9db4e6', skyP: 0.75, env: 0.42, near: 40, far: 210 },
+    hanoi: { top: '#4588c8', pale: '#bfd8ee', haze: '#e0e6ea', glow: '#ffe2b8', dir: V(0.7, 0.42, 0.42), sun: '#ffd09a', sunP: 3.4, sky: '#a9c4ef', skyP: 0.85, env: 0.5, near: 40, far: 220 },
   };
   const _c1 = new THREE.Color(), _c2 = new THREE.Color();
   const mixHex = (a, b, u) => _c1.set(a).lerp(_c2.set(b), u).clone();
@@ -389,17 +389,18 @@ window.STYLE = window.registerStyle((() => {
     family: 'Filters over 3D',
     duration: DUR,
     fonts: [FONT],
-    render: { samples: 32, shutter: 0.4, tone: 'neutral', exposure: 1.0, bloom: 0.3, bloomThreshold: 1.25, vignette: 0.18, grain: 0.012, fov: 34, near: 0.12, far: 420, background: '#f8dcc0', shadows: true },
+    render: { samples: 32, shutter: 0.4, tone: 'neutral', exposure: 1.0, bloom: 0.3, bloomThreshold: 1.25, vignette: 0.18, grain: 0.012, fov: 34, near: 0.12, far: 420, background: '#d9e7f1', shadows: true },
 
     build(S) {
       const { THREE, K, scene, camera } = S;
+      (window.__obj = window.__obj || {}).camera = camera;
       const N = K.noise(7), smooth = K.smooth;
 
       // ------------------------------------------------------------ luz, céu, névoa (o update troca por lugar)
-      K.env(S, { top: '#7db7dd', horizon: '#ffe2c4', bottom: '#8fa98a', intensity: 0.55, panels: [{ pos: [-18, 17, 14], size: [10, 10], color: '#ffcf99', power: 14, round: true }] });
+      K.env(S, { top: '#6fa9da', horizon: '#e4ecf2', bottom: '#8fa98a', intensity: 0.55, panels: [{ pos: [-18, 17, 14], size: [10, 10], color: '#ffcf99', power: 14, round: true }] });
       const sun = K.sun(S, { pos: [0, 40, 0], target: [0, 0, 0], color: '#ffe0ba', power: 3.5, size: 24, soft: 2.0, mapSize: 4096, far: 160, normalBias: 0.03 });
       const skyL = K.skyLight(S, { color: '#a9c9ff', power: 0.9, size: 22, center: [0, 0, 0], mapSize: 2048, spread: 0.9 });
-      scene.fog = new THREE.Fog('#f8dcc0', 45, 230);
+      scene.fog = new THREE.Fog('#d9e7f1', 45, 230);
       const SKYU = { top: { value: new THREE.Color() }, pale: { value: new THREE.Color() }, haze: { value: new THREE.Color() }, sunC: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0, 1, 0) } };
       const sky = new THREE.Mesh(new THREE.SphereGeometry(330, 32, 16), new THREE.ShaderMaterial({
         side: THREE.BackSide, depthWrite: false, fog: false, uniforms: SKYU,
@@ -489,7 +490,8 @@ window.STYLE = window.registerStyle((() => {
         const propMat = new THREE.MeshBasicMaterial({ color: '#3a3c36', transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false });
         planes.forEach((p) => { for (const z of [-1.3, -0.68, 0.68, 1.3]) { const d = new THREE.Mesh(new THREE.CircleGeometry(0.24, 10), propMat); d.rotation.y = Math.PI / 2; d.position.set(-0.62, 0.16, z); p.m.add(d); } });
         upd[0].push((t) => planes.forEach((p) => { const u = t - 4.0 - p.dt; p.m.visible = u > -0.5 && u < 6; p.m.position.set(36 - 9.5 * u, p.y - 0.25 * Math.max(0, u - 3), p.z - 0.5 * u); p.m.rotation.set(0.04 * Math.sin(t * 0.9 + p.dt), 0.05, -0.03); }));
-        const hu = hueyParts(280), huey = new THREE.Group(), hrot = new THREE.Group(); huey.add(hu.body); hrot.position.y = 0.73; hrot.add(hu.rotor); huey.add(hrot); huey.scale.setScalar(1.3); G.add(huey);
+        const hu = hueyParts(280), huey = new THREE.Group(), hrot = new THREE.Group(); huey.add(hu.body); hrot.position.y = 0.73; hrot.add(hu.rotor); huey.add(hrot); huey.scale.setScalar(1.3); G.add(huey); (window.__obj = window.__obj || {}).huey = huey;
+        (window.__obj = window.__obj || {}).planesA = planes.map((p) => p.m);
         const hPath = K.path([[2.8, [15, 4.2, 4.5]], [5.5, [6, 4.6, 3]], [8.0, [-6, 5.5, -1]], [9.5, [-14, 6.5, -5]]]);
         upd[0].push((t) => { const p = hPath(t), q = hPath(t + 0.1); huey.position.set(p[0], p[1] + 0.06 * Math.sin(t * 2.2), p[2]); huey.rotation.set(0.05, Math.atan2(-(q[2] - p[2]), -(q[0] - p[0])) + Math.PI, 0.12); hrot.rotation.y = t * 40; huey.visible = t > 2.7; });
         // costa do Vietnã: praia, mata, morros; fumaça e clarões
@@ -567,7 +569,7 @@ window.STYLE = window.registerStyle((() => {
         });
         upd[1].push((t) => roofs.forEach((r) => { const u = K.seg(t, 17.2, 18.4, K.ease.inOut); r.piv.rotation.z = r.sx * -u * 2.5; }));
         // gente: embaixador (chega de carro), presidente (espera na porta)
-        const car = carGeo(); car.scale.setScalar(1.6); G.add(car);
+        const car = carGeo(); car.scale.setScalar(1.6); G.add(car); (window.__obj = window.__obj || {}).car = car;
         const carX = K.track([[9.0, -22], [11.75, -0.6, 'out']]);
         const amb = new THREE.Mesh(personGeo('#1f2933', '#1f2933', 401, false), MAT), pres = new THREE.Mesh(personGeo('#55606b', '#3d454e', 402, false), MAT);
         amb.castShadow = pres.castShadow = true; G.add(amb, pres);
@@ -756,6 +758,7 @@ window.STYLE = window.registerStyle((() => {
         const planes = [[41.2, 6], [41.9, -4]].map(([t0, x], i) => { const m = new THREE.Mesh(planeGeo(395 + i), MAT); m.castShadow = true; G.add(m); return { t0, x, m }; });
         upd[2].push((t) => planes.forEach((p) => { const u = t - p.t0; p.m.visible = u > 0 && u < 6; p.m.position.set(p.x - 0.5 * u, 9 - 0.8 * u, 8 - 8.5 * u); p.m.rotation.set(0, -Math.PI / 2, -0.06); }));
         const hus = [0, 1].map((i) => { const hp = hueyParts(397 + i * 2), g = new THREE.Group(), rr = new THREE.Group(); g.add(hp.body); rr.position.y = 0.73; rr.add(hp.rotor); g.add(rr); g.scale.setScalar(1.3); G.add(g); return { g, rr, i }; });
+        Object.assign(window.__obj = window.__obj || {}, { planesB: planes.map((p) => p.m), hus: hus.map((h) => h.g) });
         upd[2].push((t) => hus.forEach((h) => { const u = t - 40.8 - h.i * 0.7; h.g.visible = u > 0; h.g.position.set(-14 + 4.2 * u + h.i * 3, 3.4 + h.i * 1.2 + 0.08 * Math.sin(t * 2), zc(0) - 2 - h.i * 3); h.g.rotation.set(0, Math.PI, 0.12); h.rr.rotation.y = t * 40; }));
         const bT = birds(10, [0, 0, -24], 8, 5, 399); G.add(bT.im); upd[2].push((t) => { bT.im.visible = t > 41; bT.update(t); });
       }
@@ -860,7 +863,7 @@ window.STYLE = window.registerStyle((() => {
       };
       const _dir = new THREE.Vector3(), _t = new THREE.Vector3();
 
-      return {
+      const API = window.__obj.api = {
         update(t) {
           U.time.value = t;
           const s = stOf(t);
@@ -896,95 +899,94 @@ window.STYLE = window.registerStyle((() => {
           });
         },
       };
+      return API;
     },
 
     // ------------------------------------------------------------------ som: ambiente contínuo + cada coisa que se move
     sound(k) {
-      const K = globalThis.K, r = K.rng(31), G = 1.0;
+      // Cada coisa que aparece ou se move dispara o seu som no quadro em que aparece/passa. Aviões e helicópteros usam a
+      // trajetória MEDIDA na cena (distância e lado da tela por quadro), então o doppler cai no instante em que passam.
+      const K = globalThis.K, G = 1.0;
       const EV = []; window.__events = EV;
       const ev = (t, kind, note, reason) => EV.push({ t: +t.toFixed(2), kind, reason: reason || `scene:ANC@${t.toFixed(2)}`, note });
-      const gg = (o) => Object.assign({}, o, { gain: (o.gain == null ? 0.3 : o.gain) * G });
-      const N = (t, o) => k.noise(t, gg(o)), T = (t, o) => k.tone(t, gg(o)), P = (n, t, o = {}) => k.play(n, t, gg(Object.assign({ gain: 0.5 }, o)));
-      const bed = (t0, t1, o) => N(t0, Object.assign({ dur: t1 - t0, a: Math.min(1.0, (t1 - t0) / 3), hold: Math.max(0, t1 - t0 - 1.8), bus: 'amb' }, o));
-      const sign = (t, f, pan, note, reason) => { P('pop', t, { gain: 0.55, f, pan }); P('swish', t + 0.1, { gain: 0.3, pan }); ev(t, 'label', note, reason); };
-      const waves = (t0, t1, every, gain, f = 1200) => { for (let t = t0; t < t1 - 1; t += every * (0.8 + r() * 0.4)) N(t, { dur: 1.6, color: 'pink', filter: 'bandpass', f: [[0, 350], [0.7, f], [1.6, 500]], q: 0.7, a: 0.6, hold: 0.25, gain, pan: r() * 1.2 - 0.6, bus: 'amb' }); };
-      const rotor = (t0, t1, env, pan = 0) => { for (let t = t0; t < t1; t += 0.085) { const g = env(t); if (g > 0.002) { T(t, { f: [[0, 72], [0.05, 40]], dur: 0.08, gain: 0.09 * g, a: 0.004, pan }); N(t, { dur: 0.05, color: 'brown', filter: 'lowpass', f: 400, gain: 0.12 * g, pan }); } } };
-      const plane = (t0, d, pan, g = 1) => { T(t0, { f: [[0, 132], [d * 0.55, 126], [d * 0.75, 98], [d, 92]], type: 'sawtooth', dur: d, a: d * 0.5, hold: d * 0.1, gain: 0.05 * g, filter: 'lowpass', f2: 1200, pan }); T(t0, { f: [[0, 66], [d * 0.55, 63], [d * 0.75, 49], [d, 46]], type: 'sawtooth', dur: d, a: d * 0.5, hold: d * 0.1, gain: 0.05 * g, filter: 'lowpass', f2: 500, pan }); N(t0, { dur: d, color: 'pink', filter: 'bandpass', f: [[0, 500], [d * 0.55, 1100], [d, 380]], q: 0.7, a: d * 0.55, hold: d * 0.05, gain: 0.22 * g, pan }); };
-      const flaps = (t0, t1, gain, pan = 0) => { for (let t = t0; t < t1; t += 0.16 + r() * 0.18) N(t, { dur: 0.08 + r() * 0.07, color: 'white', filter: 'bandpass', f: 700 + r() * 700, q: 0.9, a: 0.004, gain: gain * (0.6 + r() * 0.5), pan: pan + (r() - 0.5) * 0.3 }); };
-      const rope = (t0, t1, pan = 0) => { for (let t = t0; t < t1; t += 0.26 + r() * 0.1) { T(t, { f: [[0, 1700 + r() * 400], [0.06, 2300 + r() * 300]], type: 'triangle', dur: 0.08, gain: 0.035, pan }); P('tick', t + 0.02, { gain: 0.14, f: 2600, pan }); } };
-      const chirps = (t0, t1, n) => { for (let i = 0; i < n; i++) { const t = t0 + r() * (t1 - t0), f = 2800 + r() * 1800, pan = r() * 1.6 - 0.8; for (let j = 0; j < 2 + Math.floor(r() * 3); j++) T(t + j * 0.09, { f: [[0, f], [0.05, f * 1.3]], dur: 0.07, gain: 0.02, a: 0.005, pan }); } };
-      const boom = (t, g, pan, note) => { T(t, { f: [[0, 70], [0.6, 28]], dur: 1.0, gain: 0.3 * g, pan }); N(t, { dur: 1.8, color: 'brown', filter: 'lowpass', f: [[0, 600], [1.6, 120]], a: 0.01, gain: 0.55 * g, verb: 0.35, pan }); N(t, { dur: 0.25, color: 'pink', filter: 'lowpass', f: 2200, gain: 0.15 * g, pan }); ev(t, 'boom', note); };
-      const shot = (t, note) => { N(t, { dur: 0.3, color: 'white', filter: 'lowpass', f: [[0, 7000], [0.2, 700]], a: 0.002, gain: 0.32, pan: -0.15 }); N(t, { dur: 1.3, color: 'brown', filter: 'lowpass', f: 260, a: 0.004, gain: 0.5, verb: 0.5, pan: -0.15 }); T(t, { f: [[0, 95], [0.3, 34]], dur: 0.55, gain: 0.25, pan: -0.15 }); N(t + 0.45, { dur: 0.9, color: 'brown', filter: 'lowpass', f: 200, a: 0.05, gain: 0.14, pan: 0.4 }); ev(t, 'shot', note); };
-      const steps = (t0, t1, every, g, pan) => { for (let t = t0; t < t1; t += every) { P('thud', t, { gain: 0.16 * g, f: 120, pan }); P('tock', t + 0.004, { gain: 0.09 * g, f: 230, pan }); N(t, { dur: 0.12, color: 'pink', filter: 'bandpass', f: 1600, q: 0.8, gain: 0.07 * g, pan }); } };
+      const P = (n, t, o = {}) => k.play(n, t, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G }));
+      const N = (t, o) => k.noise(t, Object.assign({}, o, { gain: (o.gain == null ? 0.3 : o.gain) * G }));
+      const T = (t, o) => k.tone(t, Object.assign({}, o, { gain: (o.gain == null ? 0.3 : o.gain) * G }));
+      const sign = (t, f, pan, note, reason) => { P('plim', t, { gain: 1.4, f, pan }); P('swish', t + 0.06, { gain: 0.5, pan }); ev(t, 'label', note, reason); };
+      // trajetória medida: distância à câmera e posição na tela (pan) a cada 0,05 s
+      const O = window.__obj || {};
+      const trk = (m, t0, t1, fb) => {
+        if (!O.api || !m) return fb;
+        const cam = O.camera, v = cam.position.clone(), w = cam.position.clone(), q = cam.quaternion.clone(), pts = [];
+        for (let t = t0; t <= t1 + 1e-6; t += 0.05) { O.api.update(t); m.getWorldPosition(v); cam.getWorldPosition(w); const d = v.distanceTo(w); v.sub(w).applyQuaternion(q.copy(cam.quaternion).invert()); const sx = v.z < -0.5 ? v.x / -v.z / 0.6 : Math.sign(v.x); pts.push([t, d, Math.max(-1, Math.min(1, sx * 0.85))]); }
+        return k.track(pts);
+      };
 
       // ---------------- A · Pacífico (0 – 9,45)
-      bed(0, 9.8, { color: 'pink', filter: 'lowpass', f: 750, gain: 0.16, rate: 0.9 }); bed(0, 9.8, { color: 'brown', filter: 'lowpass', f: 320, gain: 0.2, rate: 1.13 });
-      waves(0.2, 9.6, 1.5, 0.12); ev(0, 'ambient', 'mar aberto e ondas');
-      T(0, { f: 44, type: 'sawtooth', dur: 9.6, a: 0.4, hold: 8.6, gain: 0.05, filter: 'lowpass', f2: 240 }); N(0, { dur: 9.6, color: 'brown', filter: 'bandpass', f: 95, q: 1.2, a: 0.4, hold: 8.6, gain: 0.18 }); ev(0.02, 'ambient', 'motor do navio');
-      sign(0.05, 620, 0.25, 'placa DEZEMBRO DE 1965', 'word:Dezembro');
-      T(0.9, { f: 98, type: 'sawtooth', dur: 1.9, a: 0.08, hold: 1.3, gain: 0.06, filter: 'lowpass', f2: 900, verb: 0.4 }); T(0.9, { f: 147, type: 'sawtooth', dur: 1.9, a: 0.08, hold: 1.3, gain: 0.04, filter: 'lowpass', f2: 900, verb: 0.4 }); ev(0.9, 'horn', 'apito do navio', 'word:1965');
-      T(3.6, { f: 82, type: 'sawtooth', dur: 1.4, a: 0.1, hold: 0.9, gain: 0.03, filter: 'lowpass', f2: 600, verb: 0.6, pan: 0.5 }); ev(3.6, 'horn', 'apito de outro navio do comboio');
-      N(3.3, { dur: 6.3, color: 'brown', filter: 'lowpass', f: 170, a: 2, hold: 3.5, gain: 0.16, pan: 0.4 }); ev(3.3, 'ambient', 'motores do comboio');
-      plane(4.0, 4.6, 0.3); ev(4.0, 'plane', 'aviões passando (doppler)'); plane(4.55, 4.4, -0.1, 0.7);
-      rotor(3.0, 9.4, (t) => 0.25 + 0.75 * Math.exp(-((t - 5.6) ** 2) / 3), -0.2); ev(3.0, 'ambient', 'rotor do helicóptero');
-      boom(7.2, 0.7, -0.4, 'explosão na costa 1'); boom(7.75, 0.55, -0.55, 'explosão na costa 2'); boom(8.25, 0.6, -0.35, 'explosão na costa 3');
-      chirps(0.5, 4, 3);
+      P('waves', 0, { dur: 9.8, every: 1.7, gain: 0.6 }); P('hull', 0.3, { dur: 9.0, gain: 0.6, pan: 0.35 }); ev(0, 'ambient', 'mar: ondas quebrando, água no casco');
+      P('engine', 0, { dur: 9.6, f: 44, gain: 0.45 }); ev(0.02, 'ambient', 'motor do navio');
+      sign(0.05, 'E6', 0.25, 'placa DEZEMBRO DE 1965 sobe', 'word:Dezembro');
+      P('horn', 0.9, { dur: 1.9, gain: 0.9 }); ev(0.9, 'horn', 'apito do navio', 'word:1965');
+      P('horn', 3.6, { dur: 1.4, f: 82, gain: 0.45, pan: 0.5 }); ev(3.6, 'horn', 'apito de outro navio do comboio');
+      P('engine', 3.3, { dur: 6.2, f: 36, gain: 0.35, pan: 0.4 }); ev(3.3, 'ambient', 'motores do comboio');
+      P('prop', 3.5, { dur: 5.95, gain: 1.0, ref: 12, track: trk((O.planesA || [])[0], 3.5, 9.45) }); ev(8.3, 'plane', 'avião 1 passa mais perto (doppler)');
+      P('prop', 3.9, { dur: 5.55, gain: 0.9, ref: 12, track: trk((O.planesA || [])[1], 3.9, 9.45) }); ev(8.4, 'plane', 'avião 2 passa mais perto (doppler)');
+      P('heli', 2.7, { dur: 6.75, gain: 1.0, ref: 11, track: trk(O.huey, 2.7, 9.45) }); ev(3.5, 'heli', 'helicóptero passa ao lado (rotor + turbina)');
+      [7.2, 7.75, 8.25].forEach((t, i) => { P('bomb', t, { dist: 0.6, gain: [0.9, 0.75, 0.85][i], pan: [-0.4, -0.55, -0.35][i] }); ev(t, 'boom', `explosão na mata ${i + 1}`); });
+      P('barrage', 8.55, { n: 3, every: 0.3, gain: 0.4, pan: -0.5 });
+      P('birds', 0.5, { dur: 3, n: 2, gain: 0.6 });
       // ---------------- subida nas nuvens 1
-      P('whoosh', 8.75, { gain: 0.6, dur: 1.4, top: 1800 }); N(8.7, { dur: 1.8, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.8, 1500], [1.8, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(8.75, 'whoosh', 'vento nas nuvens');
+      P('whoosh', 8.75, { gain: 0.7, dur: 1.4, top: 1800 }); N(8.7, { dur: 1.8, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.8, 1500], [1.8, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(8.75, 'whoosh', 'vento nas nuvens');
       // ---------------- BR · palácio (9,45 – 32,6)
-      bed(9.4, 18.6, { color: 'pink', filter: 'bandpass', f: 1700, q: 0.4, gain: 0.08, rate: 0.9 }); ev(9.5, 'ambient', 'vento nas árvores');
-      for (let t = 9.6; t < 17.6; t += 2.2 + r() * 0.8) N(t, { dur: 2.6, color: 'pink', filter: 'bandpass', f: [[0, 700], [1.2, 2100], [2.6, 800]], q: 0.5, a: 1.1, hold: 0.3, gain: 0.08, pan: r() - 0.5, bus: 'amb' });
-      bed(9.4, 18.6, { color: 'brown', filter: 'lowpass', f: 240, gain: 0.12, rate: 1.1 }); ev(9.6, 'ambient', 'cidade ao longe');
-      chirps(9.8, 18, 9); ev(10.0, 'ambient', 'pássaros');
-      T(9.5, { f: [[0, 46], [1.4, 58], [2.3, 40]], type: 'sawtooth', dur: 2.5, a: 0.3, hold: 1.7, gain: 0.07, filter: 'lowpass', f2: 420, pan: -0.4 }); N(9.5, { dur: 2.5, color: 'brown', filter: 'bandpass', f: 200, q: 0.9, a: 0.3, hold: 1.7, gain: 0.16, pan: -0.3 }); ev(9.6, 'car', 'motor do carro');
-      N(11.35, { dur: 0.4, color: 'pink', filter: 'bandpass', f: 2400, q: 1.4, gain: 0.05 }); P('slap', 12.0, { gain: 0.45, pan: 0.05 }); P('thud', 12.0, { gain: 0.25, f: 140 }); ev(12.0, 'door', 'porta do carro');
-      for (let t = 12.15; t < 13.25; t += 0.27) P('tock', t, { gain: 0.12, f: 420 + r() * 60 }); ev(12.15, 'step', 'passos do embaixador');
-      sign(10.2, 640, -0.3, 'placa EMBAIXADOR DOS EUA'); sign(11.3, 700, 0.1, 'placa PRESIDENTE DO BRASIL', 'word:presidente');
-      rope(10.6, 13.0, 0.35); ev(10.6, 'ambient', 'corda da bandeira subindo');
-      flaps(10.7, 17.4, 0.11, 0.35); ev(10.8, 'ambient', 'pano da bandeira batendo');
-      steps(13.35, 15.9, 0.5, 1.4, 0.45); ev(13.45, 'step', 'tropa marchando', 'word:tropas');
-      P('thud', 16.0, { gain: 0.6, f: 100, pan: 0.4 }); P('tock', 16.0, { gain: 0.3, f: 220, pan: 0.4 }); N(16.0, { dur: 0.2, color: 'pink', filter: 'bandpass', f: 1500, gain: 0.16, pan: 0.4 }); ev(16.0, 'stomp', 'batida de pé da tropa');
-      T(17.2, { f: [[0, 160], [0.5, 210], [1.1, 150]], type: 'sawtooth', dur: 1.2, gain: 0.035, filter: 'bandpass', f2: 900, q: 3 }); P('paper', 17.25, { gain: 0.5, dur: 0.7 }); P('swish', 17.6, { gain: 0.4, dur: 0.4 }); P('thud', 18.35, { gain: 0.25, f: 150 }); ev(17.2, 'paper', 'telhado se abrindo');
-      bed(18.0, 31.4, { color: 'brown', filter: 'lowpass', f: 300, gain: 0.12, rate: 0.95 }); ev(18.0, 'ambient', 'sala');
-      for (let t = 18.5; t < 31; t += 1.0) P('tick', t, { gain: 0.07, f: 3400, pan: -0.5 }); ev(18.5, 'ambient', 'relógio da sala');
-      for (let i = 0; i < 8; i++) { const t = 19.4 + i * 0.2; P('paper', t, { gain: 0.32, dur: 0.18 }); P('count', t + 0.06, { gain: 0.3 }); } ev(19.4, 'paper', 'pilhas de cédulas', 'word:empréstimo');
-      sign(20.3, 760, -0.2, 'placa US$ 150 MILHÕES', 'word:150');
-      P('swish', 22.55, { gain: 0.35 }); P('paper', 22.95, { gain: 0.55, dur: 0.45 }); P('swish', 23.0, { gain: 0.3, dur: 0.3 }); ev(22.95, 'paper', 'folha desliza', 'word:documento');
-      { let t = 23.72; for (let l = 0; l < 8; l++) { const te = 23.7 + (l + 1) * 0.4 - 0.06; for (; t < te; t += 0.045 + r() * 0.02) P('key', t, { gain: 0.42, pan: 0.1 }); P('bell', te - 0.02, { gain: 0.12 }); P('roller', te + 0.01, { gain: 0.28, dur: 0.06 }); t = te + 0.08; } } ev(23.72, 'paper', 'máquina de escrever');
-      P('tape', 27.0, { gain: 0.7, dur: 0.4 }); ev(27.0, 'tape', 'tarja cobre a resposta', 'word:respondeu');
-      P('swish', 29.0, { gain: 0.35, dur: 0.4 }); P('slap', 29.55, { gain: 0.6 }); ev(29.55, 'paper', 'pasta fecha');
+      P('wind', 9.4, { dur: 9.2, gain: 0.6 }); ev(9.5, 'ambient', 'vento nas árvores (palmeiras balançam)');
+      P('birds', 9.8, { dur: 8, n: 7, gain: 0.8 }); ev(10.0, 'ambient', 'pássaros');
+      P('car', 9.4, { dur: 4.2, stop: 2.35, gain: 1.0, ref: 9, track: trk(O.car, 9.4, 13.6) }); ev(9.6, 'car', 'carro preto anda e para');
+      P('door', 12.0, { gain: 0.9, pan: 0.05 }); ev(12.0, 'door', 'porta do carro');
+      for (let t = 12.15; t < 13.25; t += 0.27) P('tock', t, { gain: 0.25, f: 430 }); ev(12.15, 'step', 'passos do embaixador');
+      sign(10.2, 'D6', -0.3, 'placa EMBAIXADOR DOS EUA sobe'); sign(11.3, 'F#6', 0.1, 'placa PRESIDENTE DO BRASIL sobe', 'word:presidente');
+      P('flagRaise', 10.6, { dur: 2.4, after: 4.4, gain: 1.0, pan: 0.35 }); ev(10.6, 'flag', 'bandeira do Brasil sobe (corda) e bate (pano)');
+      P('march', 13.3, { dur: 2.7, every: 0.5, n: 20, stomp: true, gain: 1.0, pan: 0.4 }); ev(13.3, 'step', 'tropa marchando em cadência'); ev(16.0, 'stomp', 'batida de pé da tropa');
+      T(17.2, { f: [[0, 160], [0.5, 210], [1.1, 150]], type: 'sawtooth', dur: 1.2, gain: 0.15, filter: 'bandpass', f2: 900, q: 3 }); P('paper', 17.25, { gain: 2.4, dur: 0.7 }); P('swish', 17.6, { gain: 1.6, dur: 0.4 }); P('thud', 18.35, { gain: 1.2, f: 150 }); ev(17.2, 'paper', 'telhado se abre');
+      N(18.0, { dur: 13.4, color: 'brown', filter: 'lowpass', f: 300, a: 1, hold: 11.4, gain: 0.1, bus: 'amb' }); for (let t = 18.5; t < 31; t += 1.0) P('tick', t, { gain: 0.25, f: 3400, pan: -0.5 }); ev(18.5, 'ambient', 'sala com relógio');
+      for (let i = 0; i < 8; i++) P('cash', 19.4 + i * 0.2, { gain: 2.6, pan: -0.15 + i * 0.04 }); ev(19.4, 'paper', 'pilhas de cédulas crescem', 'word:empréstimo');
+      sign(20.3, 'G6', -0.2, 'placa US$ 150 MILHÕES sobe', 'word:150');
+      P('swish', 22.5, { gain: 1.5 }); P('paper', 22.6, { gain: 2.8, dur: 0.4 }); ev(22.6, 'paper', 'folha desliza');
+      P('typewriter', 23.7, { lines: 8, line: 0.4, gain: 1.8, pan: 0.1 }); ev(23.72, 'typing', 'máquina de escrever: 8 linhas');
+      P('tape', 27.0, { gain: 2.6, dur: 0.4 }); ev(27.0, 'tape', 'tarja cobre a resposta', 'word:respondeu');
+      P('swish', 29.0, { gain: 1.4, dur: 0.4 }); P('slap', 29.55, { gain: 1.8 }); ev(29.55, 'paper', 'pasta fecha');
       // ---------------- subida nas nuvens 2 (luz cai para a noite)
-      P('whoosh', 31.6, { gain: 0.6, dur: 1.6, top: 1600 }); N(31.3, { dur: 2.4, color: 'pink', filter: 'bandpass', f: [[0, 400], [1.2, 1300], [2.4, 450]], q: 0.6, a: 1.0, hold: 0.4, gain: 0.22 }); T(31.6, { f: 55, dur: 2.4, a: 0.8, hold: 0.8, gain: 0.08 }); ev(31.6, 'whoosh', 'vento nas nuvens, grave');
+      P('whoosh', 31.6, { gain: 0.7, dur: 1.6, top: 1600 }); N(31.3, { dur: 2.4, color: 'pink', filter: 'bandpass', f: [[0, 400], [1.2, 1300], [2.4, 450]], q: 0.6, a: 1.0, hold: 0.4, gain: 0.22 }); T(31.6, { f: 55, dur: 2.4, a: 0.8, hold: 0.8, gain: 0.12 }); ev(31.6, 'whoosh', 'vento nas nuvens, grave');
       // ---------------- TK · noite (32,6 – 40,6) e amanhecer na praia (– 46)
-      bed(32.4, 46.4, { color: 'pink', filter: 'lowpass', f: 650, gain: 0.16, rate: 0.85 }); bed(32.4, 46.4, { color: 'brown', filter: 'lowpass', f: 260, gain: 0.2, rate: 1.1 }); waves(32.8, 46, 1.9, 0.12); ev(32.6, 'ambient', 'mar à noite');
-      T(32.6, { f: 38, type: 'sawtooth', dur: 13.6, a: 1, hold: 11.6, gain: 0.05, filter: 'lowpass', f2: 200 }); N(32.6, { dur: 13.6, color: 'brown', filter: 'bandpass', f: 110, q: 1, a: 1, hold: 11.6, gain: 0.16 }); ev(32.7, 'ambient', 'motor do contratorpedeiro');
-      sign(34.3, 600, 0.3, 'placa GOLFO DE TONKIN 1964');
-      T(34.75, { f: 1450, dur: 1.4, a: 0.005, gain: 0.05, verb: 0.9 }); T(36.15, { f: 1450, dur: 1.4, a: 0.005, gain: 0.045, verb: 0.9 }); ev(34.75, 'ping', 'sonar');
-      [36.8, 37.4].forEach((t, i) => { P('pop', t, { gain: 0.3, f: 300, pan: i ? -0.3 : 0.4 }); N(t, { dur: 3.2, color: 'white', filter: 'highpass', f: 3500, a: 0.2, hold: 2.4, gain: 0.025, pan: i ? -0.3 : 0.4 }); }); ev(36.8, 'ambient', 'sinalizadores acendem');
-      shot(37.0, 'canhão 1', 'word:ataque'); shot(37.6, 'canhão 2'); shot(38.3, 'canhão 3', 'word:inteligência'); shot(38.9, 'canhão 4');
-      [37.7, 38.3, 39.0, 39.6].forEach((t) => N(t, { dur: 0.7, color: 'pink', filter: 'bandpass', f: 1100, q: 0.7, a: 0.02, gain: 0.08, pan: 0.3 }));
-      N(36.7, { dur: 3.0, color: 'white', filter: 'bandpass', f: [[0, 1800], [2.9, 2700]], q: 0.6, a: 0.8, hold: 1.8, gain: 0.07, pan: 0.3 }); ev(36.7, 'sweep', 'rastros de torpedo correndo');
-      P('sparkle', 39.6, { gain: 0.35 }); P('erase', 39.62, { gain: 0.4, dur: 0.6 }); ev(39.6, 'sweep', 'rastros somem antes do casco', 'word:nunca');
-      chirps(41.0, 46, 6); ev(41.0, 'ambient', 'pássaros do amanhecer');
-      N(40.8, { dur: 5.6, color: 'brown', filter: 'lowpass', f: 150, a: 1.5, hold: 3.2, gain: 0.16 }); ev(40.8, 'ambient', 'motores das barcaças');
-      plane(41.2, 4.4, 0.2); ev(41.2, 'plane', 'aviões chegando à praia'); plane(41.9, 4.2, -0.2, 0.7);
-      rotor(40.9, 46.0, (t) => 0.3 + 0.5 * Math.exp(-((t - 43.4) ** 2) / 2), 0.3); ev(40.9, 'ambient', 'rotor dos helicópteros');
-      for (let t = 41.4; t < 45.8; t += 0.09) P('tock', t + r() * 0.05, { gain: 0.04 + r() * 0.04, f: 200 + r() * 80, pan: r() - 0.5 }); N(41.4, { dur: 4.4, color: 'pink', filter: 'bandpass', f: 1500, q: 0.7, a: 1, hold: 2.6, gain: 0.07 }); ev(41.4, 'ambient', 'passos das colunas de soldados');
-      sign(42.0, 680, 0.0, 'placa 543 MIL SOLDADOS', 'word:milhão');
+      P('waves', 32.6, { dur: 13.6, every: 2.1, gain: 0.55 }); P('hull', 33.0, { dur: 7.5, gain: 0.7, pan: -0.2 }); ev(32.6, 'ambient', 'mar à noite');
+      P('engine', 32.6, { dur: 8.2, f: 38, gain: 0.4 }); ev(32.7, 'ambient', 'motor do contratorpedeiro');
+      P('searchlight', 33.6, { dur: 6.8, gain: 1.6, pan: 0.2 }); ev(33.6, 'light', 'holofote acende e varre');
+      sign(34.3, 'D6', 0.3, 'placa GOLFO DE TONKIN 1964 sobe');
+      P('sonar', 34.75, { gain: 1.6 }); P('sonar', 36.15, { gain: 1.4 }); ev(34.75, 'ping', 'sonar');
+      [36.8, 37.4].forEach((t, i) => { P('pop', t, { gain: 0.4, f: 300, pan: i ? -0.3 : 0.4 }); P('shimmer', t + 0.02, { gain: 0.6, dur: 1.0, pan: i ? -0.3 : 0.4 }); N(t, { dur: 3.2, color: 'white', filter: 'highpass', f: 3500, a: 0.2, hold: 2.4, gain: 0.03, pan: i ? -0.3 : 0.4 }); }); ev(36.8, 'light', 'sinalizadores acendem (brilho)');
+      N(36.7, { dur: 2.9, color: 'pink', filter: 'bandpass', f: [[0, 900], [2.8, 1800]], q: 0.7, a: 0.6, hold: 1.8, gain: 0.12, pan: 0.3 }); ev(36.7, 'sweep', 'rastros de torpedo correndo na água');
+      [37.0, 37.6, 38.3, 38.9].forEach((t, i) => { P('cannon', t, { gain: 0.95, pan: -0.15 }); P('splash', t + 0.7, { gain: 0.8, pan: -0.3 + i * 0.25 }); ev(t, 'shot', `canhão ${i + 1}`); });
+      P('shimmer', 39.6, { gain: 1.5, dur: 0.9 }); P('erase', 39.62, { gain: 1.0, dur: 0.6 }); ev(39.6, 'sweep', 'rastros somem antes do casco', 'word:nunca');
+      P('birds', 41.0, { dur: 5, n: 6, gain: 0.8 }); ev(41.0, 'ambient', 'pássaros do amanhecer');
+      P('engine', 40.8, { dur: 5.4, f: 52, gain: 0.35, pan: -0.2 }); ev(40.8, 'ambient', 'motores das barcaças');
+      P('prop', 41.2, { dur: 4.8, gain: 1.0, ref: 8, track: trk((O.planesB || [])[0], 41.2, 46.0) }); ev(43.5, 'plane', 'avião passa rente à câmera (doppler)');
+      P('prop', 41.9, { dur: 4.1, gain: 0.85, ref: 8, track: trk((O.planesB || [])[1], 41.9, 46.0) }); ev(44.0, 'plane', 'segundo avião passa à esquerda');
+      P('heli', 40.8, { dur: 5.2, gain: 0.9, ref: 10, track: trk((O.hus || [])[0], 40.8, 46.0) }); P('heli', 41.5, { dur: 4.5, gain: 0.75, ref: 10, rate: 11.3, track: trk((O.hus || [])[1], 41.5, 46.0) }); ev(43.9, 'heli', 'dois helicópteros cruzam a tela');
+      P('march', 40.7, { dur: 5.2, every: 0.42, n: 40, gain: 0.7 }); ev(40.7, 'step', 'colunas de soldados desembarcando');
+      sign(42.0, 'E6', 0.0, 'placa 543 MIL SOLDADOS sobe', 'word:milhão');
       // ---------------- subida nas nuvens 3
-      P('whoosh', 45.3, { gain: 0.6, dur: 1.4, top: 1800 }); N(45.1, { dur: 1.9, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.9, 1500], [1.9, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(45.3, 'whoosh', 'vento nas nuvens');
+      P('whoosh', 45.3, { gain: 0.7, dur: 1.4, top: 1800 }); N(45.1, { dur: 1.9, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.9, 1500], [1.9, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(45.3, 'whoosh', 'vento nas nuvens');
       // ---------------- HN · Hanói (46 – 59,5)
-      bed(46.2, 59.5, { color: 'pink', filter: 'bandpass', f: 1600, q: 0.4, gain: 0.07, rate: 0.9 }); ev(46.3, 'ambient', 'vento nas árvores');
-      chirps(46.5, 52, 6);
-      bed(46.6, 59.5, { color: 'pink', filter: 'bandpass', f: 420, q: 1.1, gain: 0.2, a: 4, rate: 0.8 }); bed(48.5, 59.5, { color: 'pink', filter: 'bandpass', f: 850, q: 1.2, gain: 0.14, a: 3, rate: 1.15 }); ev(46.6, 'ambient', 'rumor da multidão');
-      for (let t = 47; t < 59.3; t += 0.05 + r() * 0.05) N(t, { dur: 0.15 + r() * 0.25, color: 'pink', filter: 'bandpass', f: 300 + r() * 700, q: 2.5, a: 0.04, gain: 0.03 + r() * 0.03 + 0.03 * K.smooth(54, 57, t), pan: r() * 1.6 - 0.8, bus: 'amb' });
-      sign(47.0, 640, 0.2, 'placa 2 DE SETEMBRO DE 1945 HANÓI');
-      rope(47.4, 49.2, -0.4); rope(47.6, 49.4, 0.4); flaps(47.6, 59.4, 0.08, 0); ev(47.4, 'ambient', 'bandeiras sobem e batem', 'word:setembro');
-      sign(51.6, 720, 0.0, 'placa HO CHI MINH', 'word:Ho');
-      P('click', 51.95, { gain: 0.5 }); T(51.97, { f: 60, dur: 3.0, a: 0.05, hold: 2.5, gain: 0.012 }); ev(51.95, 'ambient', 'microfone');
-      N(55.0, { dur: 4.5, color: 'pink', filter: 'bandpass', f: [[0, 700], [2, 1500], [4.5, 1200]], q: 0.6, a: 1.4, hold: 2.6, gain: 0.26 }); ev(55.0, 'ambient', 'multidão aplaude', 'word:multidão');
-      for (let i = 0; i < 380; i++) { const t = 55.2 + r() * 4.2; N(t, { dur: 0.03, color: 'white', filter: 'bandpass', f: 1100 + r() * 1700, q: 1.0, a: 0.001, gain: (0.05 + r() * 0.06) * K.smooth(55.2, 56.4, t), pan: r() * 1.6 - 0.8 }); }
-      sign(57.7, 780, -0.2, 'placa 500 MIL PESSOAS', 'word:500');
+      P('wind', 46.2, { dur: 13.3, gain: 0.5 }); ev(46.3, 'ambient', 'vento nas árvores');
+      P('birds', 46.5, { dur: 5, n: 4, gain: 0.6 });
+      P('crowd', 46.6, { dur: 8.6, n: 18, from: 0.35, to: 1.0, gain: 2.6 }); ev(46.6, 'crowd', 'multidão com vozes, crescendo');
+      sign(47.0, 'D6', 0.2, 'placa 2 DE SETEMBRO DE 1945 HANÓI sobe');
+      for (let i = 0; i < 10; i++) { const t0 = 47.4 + (i % 5) * 0.22 + (i > 4 ? 0.15 : 0), pan = [-0.3, 0.3, -0.7, 0.7, -0.8, 0.8, -0.4, 0.4, -0.9, 0.9][i]; P('plim', t0, { gain: 0.9, f: ['C6', 'D6', 'E6', 'G6', 'A6'][i % 5], pan }); P('flagRaise', t0, { dur: 1.5, after: 0.8, gain: 0.9, pan }); }
+      P('flap', 49.5, { dur: 9.9, every: 0.18, gain: 1.2 }); ev(47.4, 'flag', 'bandeiras sobem (plim + corda) e batem', 'word:setembro');
+      sign(51.6, 'A6', 0.0, 'placa HO CHI MINH sobe', 'word:Ho');
+      P('mic', 51.95, { gain: 2.2 }); ev(51.95, 'mic', 'microfone estala');
+      P('crowd', 54.6, { dur: 4.9, n: 22, from: 1.0, to: 1.35, gain: 2.2 }); P('shouts', 54.9, { dur: 4.4, every: 0.3, gain: 1.6 }); ev(54.9, 'crowd', 'gritos da multidão');
+      P('applause', 55.0, { dur: 4.5, rate: 140, gain: 2.0 }); ev(55.0, 'applause', 'multidão aplaude', 'word:multidão');
+      sign(57.7, 'B6', -0.2, 'placa 500 MIL PESSOAS sobe', 'word:500');
     },
   };
 })());

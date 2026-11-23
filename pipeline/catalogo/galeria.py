@@ -38,8 +38,8 @@ ESTILOS = [
     ("15s", "direto", "Pedido direto (sem kit)", "reprovado", "um prompt só"),
     ("15s", "claudevideo", "claude-video: Risografia", "reprovado", "HTML + GSAP"),
     ("15s", "cv_mesa", "claude-video: Sessão na mesa", "reprovado", "HTML + GSAP"),
-    ("60s", "lowpoly_vietna_gancho", "Low-Poly: gancho do Vietnã", "aprovado",
-     "Opus direto: tabela de câmera de 15 linhas + gates; 17 min; nota 7–8"),
+    ("60s", "lowpoly_vietna_gancho", "Low-Poly v2: âncora do Vietnã", "aprovado",
+     "prompt inteiro + base 15 s; nota 9 na imagem"),
 ]
 
 vids = []

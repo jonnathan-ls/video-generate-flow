@@ -10,7 +10,7 @@ O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página
 
 | Estilo | Técnica | 15 s | 60 s | Estado |
 |---|---|---|---|---|
-| Low-Poly | three.js, câmera viajando por cena 3D, tudo animado | `ps_lowpoly` | `lowpoly_vietna_gancho`: nota 7–8, 17 min, ~10 pontos do limite de 5 h. Falta textura do mar e acabamento | aprovado (15 s e 60 s) |
+| Low-Poly | three.js, câmera viajando por cena 3D, tudo animado | `ps_lowpoly` | `lowpoly_vietna_gancho` (v2, âncora 60 s): prompt inteiro + base 15 s; nota 9 na imagem; som sintetizado por objeto (`lab/vietna-ancora-v2/SOM.md`) | aprovado (15 s e 60 s) |
 | Paper Pop-Up | three.js, prompt style | `ps_popup` | — | aprovado (15 s) |
 | Ink and Toon | three.js com traço de tinta | `ps_inktoon` | — | aprovado (15 s) |
 | Soft Clay | three.js, prompt style | `ps_softclay` | — | aprovado (15 s) |

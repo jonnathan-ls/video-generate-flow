@@ -21,3 +21,17 @@ mar da noite estava claro (reflexo do ambiente e luzes fortes dos sinalizadores 
 placa de 1965 cobria o navio → movida para baixo, à esquerda; árvore na frente da tropa; placa de Hanói perto demais da câmera.
 
 `render.mjs`: `--to` agora vale 59,5 por padrão, exporta `window.__events` para `<sfx>.events.json`, puppeteer vem de `studio/estilos/`.
+
+## Rodada de som 2 (2026-11-22)
+**Sons novos** no kit (síntese, sem amostras): plim, bandeira subindo, multidão com vozes/gritos/aplausos, mar, bomba,
+barragem, canhão, helicóptero/avião/jato/carro com trajetória medida (doppler no cruzamento), marcha, máquina de escrever,
+papel, pássaros, vento, brilho. Lista e uso em `SOM.md`.
+**Tempos medidos:** `render.mjs --sfx` 114–120 s por rodada (5 rodadas); 16 stills + sfx 125 s; mux 2 s (vídeo copiado, sem re-encode).
+**Volume da camada de efeitos no mix** (mix − voz): média **−25,9 dB** (antes −40,3), sob a fala −35,0 (antes −46,0),
+nas pausas −19,1 (antes −34,2); voz −16,0. sfx bruto: média −17,9 dB, pico −2,6 dB.
+**Mix:** `mix.sh voz_lim anc_sfx anc_mix 0.5 0.002 16` (ducking total; o ducking parcial reprovou o F7). −15,6 LUFS.
+**Gates:** render_check PASS (−15,7 LUFS, −1,2 dBTP, 59,50 s). fx_check: F7 3,9% das janelas, mediana 22,8 dB (ok);
+F6 ok; F4 (espaçamento) e F5 ('ambient' 5×/10 s) = limites de quantidade, tratados como aviso.
+**Céu:** amarelado removido (gradiente azul limpo de dia; quente só no chão e no amanhecer). Conferido em 16 stills
+(`media/.../stills/ANC/`). Imagem final NÃO re-renderizada: o ANC.mp4 tem o som novo sobre a imagem antiga (céu antigo).
+GPU nas rodadas headless: Vulkan (Intel Iris), não SwiftShader.
