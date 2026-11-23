@@ -1,26 +1,24 @@
-# Estado para retomar (2026-11-22, noite)
+# Estado para retomar (2026-11-22, 23:45)
 
-Leia `CLAUDE.md` e a skill do estilo em uso. O histórico antigo (protocolos, rubricas de produção, orchestra) está em `_arquivo/`.
+Leia `CLAUDE.md`. Histórico antigo (protocolos, colagem, orchestra, motor `studio/lowpoly`) está em `_arquivo/`: não usar.
 
-## Reestruturação (2026-11-22)
-- O Low-Poly de 15 s feito com o protocolo completo saiu igual ou pior que o original com brief curto. Por isso o protocolo foi arquivado e o trabalho passou a seguir **CLAUDE.md enxuto + skills** (`.claude/skills/`).
-- Teste das skills: Saigon 15 s refeito só com CLAUDE.md + `estilo-lowpoly` + `audio` → `media/catalogo/15s/ps_lowpoly_skill.mp4` (gates PASS, 2 rodadas de quadros, render 34 s). Medição em `lab/teste-skills/medicao.md`. **Falta a nota do usuário** (comparar com `ps_lowpoly` e `ps_lowpoly_protocolo` no catálogo: `python3 pipeline/catalogo/galeria.py`).
-- `orchestra/review/` ficou no lugar (tem alterações de outras sessões no working tree).
+## Como produzimos agora
+- Estilos aprovados em `studio/estilos/<estilo>/`: `prompt.md` (prompt inteiro), `base/` (código do 15 s aprovado), `README.md`. Skills de estilo só apontam para lá.
+- Régua do Vietnã Low-Poly: gancho 15 s (`media/catalogo/15s/ps_lowpoly.mp4`) + âncora 60 s (`lab/vietna-ancora-v2/`, nota 9 na imagem, som v2 por objeto; vídeo em `media/pt-br-historia/vietna/render_v2/ANC.mp4`, também no catálogo 60 s).
+- Sons por objeto: `lab/vietna-ancora-v2/SOM.md`. Mix: `mix.sh voz_lim.wav sfx.wav mix.wav 0.5 0.002 16`.
+- Página de produção ao vivo: http://localhost:8780/producao.html (config `catalogo` do navegador do app; `media/catalogo/producao` → `render_v2/`).
 
-## Vídeo do Vietnã
-- Roteiro curto `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/script_12min.md`; voz em `media/pt-br-historia/vietna/voz12/`.
-- Estilo aprovado para seguir: Low-Poly (âncora de 60 s com nota 7–8: `media/catalogo/60s/lowpoly_vietna_gancho.mp4`; faltou textura no mar e acabamento).
-- **Próximo:** se a nota do 15 s da skill for ≥ 7, produzir o vídeo inteiro em Low-Poly por blocos (`scenes/ANC.js` como modelo), seguindo o fluxo do CLAUDE.md.
-
-## Vídeo do Vietnã em Low-Poly, por blocos (iniciado 2026-11-22)
-- Plano de blocos, decisões e medição: `lab/vietna-lowpoly/medicao.md`. Saída: `media/pt-br-historia/vietna/lowpoly/`.
-- Pronto: nada renderizado ainda (sessão 1 só leu e decidiu; voz do Saigon 15 s confirmada pm_santa).
-- Próximo: ponte (voz + cena PNT) → B01 → B02 → `previa_1.mp4` → nota do usuário.
-- **Fact-check do roteiro cortado antes de qualquer publicação** (pendente, não feito).
+## Vídeo do Vietnã: blocos
+- Plano de blocos (parágrafos e tempos de voz `voz12b/`): `lab/vietna-lowpoly/medicao.md` (B01–B08).
+- **B01 e B02:** em produção na sessão "blocos B01 e B02" (código + som + quadros, sem render final). Andamento e próximo passo em `lab/vietna-blocos/medicao.md`; pastas `lab/vietna-blocos/<ID>/`.
+- **B03–B08:** não começados. Mesmo brief do B01/B02: copiar `lab/vietna-ancora-v2/` para `lab/vietna-blocos/<ID>/`, `direcao.md` → cena → som → quadros em `render_v2/stills/<ID>/` → mix + fx_check, `RENDER.md` pronto. 2 blocos por sessão.
+- **Antes de B03:** fazer um script que automatize a parte mecânica por bloco (cortar voz/palavras, copiar base, quadros, sfx, mix, gates, copiar para a página), para gastar menos limite. Edições pequenas e exatas podem ir ao Gemini CLI (Flash) ou OpenCode com ordem exata do Opus.
+- **Render final:** só com o ok do usuário (~2,5 min de GPU por minuto de vídeo; o céu azul novo só aparece no render). A âncora também precisa ser re-renderizada (céu).
+- Depois: ponte gancho → âncora ("Foi assim que a guerra acabou. Mas esta história começa quase dez anos antes."), montar o filme, legenda `.srt` (queimada só se o usuário pedir).
 
 ## Pendências antes de publicar
-- Termos comerciais do Flow (se alguma imagem do Flow for usada). Fact-check do texto cortado contra `sources.md`.
-- Thumbnail e título já aprovados (packaging.md).
+- Fact-check do `script_12min.md` contra `sources.md` (não feito).
+- Thumbnail e título já aprovados (`packaging.md`). Upload privado + `approval.md`.
 
-## Tempos medidos
-Em `knowledge/tempos.md` e na seção "Tempos medidos" de cada skill.
+## Limite de uso
+Plano Pro: a janela de 5 h estava em 94% às 23:40; renova às 02:00. A âncora + som gastaram ~14% cada sessão.
