@@ -41,7 +41,8 @@ def main() -> int:
     ap.add_argument("--model", default="medium")
     a = ap.parse_args()
 
-    script_words = a.text.read_text(encoding="utf-8").split()
+    # marcas [respiro N | nota] não são faladas (pipeline/tts/kokoro_tts.py)
+    script_words = re.sub(r"\[respiro[^\]]*\]", " ", a.text.read_text(encoding="utf-8"), flags=re.I).split()
     try:
         model = WhisperModel(a.model, device="cuda", compute_type="int8_float16")
         segs, _ = model.transcribe(load_audio(a.audio), language="pt", word_timestamps=True, beam_size=5)

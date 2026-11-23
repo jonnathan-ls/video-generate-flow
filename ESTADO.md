@@ -13,6 +13,14 @@ A âncora e os blocos foram feitos em `lab/` por erro meu: `lab/` é só teste. 
 `lab/vietna-ancora-v2/` → `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/cenas/ANC/` e `lab/vietna-blocos/<ID>/` → `.../cenas/<ID>/`
 (`git mv`, corrigir caminhos em ESTADO, SOM.md, RENDER.md, galeria.py, memória). Pesado (out/, vendor/) continua fora do git. Blocos novos já nascem em `cenas/`.
 
+## Referência nova (2026-11-23): Ampulheta 1ª Guerra, som e ritmo
+Análise em `knowledge/referencias/externas/ampulheta-primeira-guerra.md` (linha do tempo em `media/reference/ref-9Fwdr/linha_do_tempo.png`).
+O que falta na nossa produção: **respiros de 4–6 s sem voz depois de cada acontecimento** (a âncora não tem nenhum), fundo contínuo por lugar (a velocidade da voz já é igual: 156 contra 162 palavras/min falando), vinheta do canal e cartão de capítulo. 
+**Aplicado no fluxo (2026-11-23):** marca `[respiro N | nota]` no roteiro (`kokoro_tts.py`, `align_words.py`), `pipeline/audio/respiro.py` para voz já gravada,
+gates F9/F10/F12 no `fx_check` (F2–F5 viraram aviso), skills `audio`, `roteiro`, `video-structure`, `estilo-lowpoly` (relógio `CLK`).
+**B01 com respiros:** `lab/vietna-blocos/B01/out/resp/` (72,5 s; R1 13,8–18,3 s usina desaba, R2 51,6–56,6 s bandeira do Viet Minh). Mix com som a 0,4; gates aprovados.
+Vídeo de teste `B01_respiros.mp4` para a nota do usuário. Falta: vinheta do canal e cartão de capítulo (itens novos do fluxo); fumaça cinza de Dien Bien Phu parece pedra.
+
 ## Vídeo do Vietnã: blocos
 - Plano de blocos (parágrafos e tempos de voz `voz12b/`): `lab/vietna-lowpoly/medicao.md` (B01–B08).
 - **B01 e B02:** em produção na sessão "blocos B01 e B02" (código + som + quadros, sem render final). Andamento e próximo passo em `lab/vietna-blocos/medicao.md`; pastas `lab/vietna-blocos/<ID>/`.

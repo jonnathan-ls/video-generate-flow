@@ -1,7 +1,20 @@
 // B01: Vietnã 1946–1954 (voz 59,5–122,5 s) no estilo Low-Poly, a partir da âncora v2.
 // Cinco lugares: Haiphong, Hanói à noite, porto + dominós, Dien Bien Phu, mapa do paralelo 17. Câmera = um K.path só.
 window.STYLE = window.registerStyle((() => {
-  const DUR = 63.0;
+  // Respiros (skill audio): a voz para 4–6 s depois do acontecimento. Os tempos abaixo são do roteiro sem respiro
+  // (0–63 s); numa janela em volta de cada respiro a cena anda mais devagar (nunca para) e depois segue igual.
+  // CLK.E(real) → tempo da cena · CLK.W(cena) → real. s0–s1 = janela em tempo da cena, d = respiro, at = corte da voz.
+  const RESP = [{ s0: 12.6, s1: 20.25, d: 4.5, at: 13.75 }, { s0: 45.95, s1: 49.85, d: 5.0, at: 47.06 }];
+  const DUR = 63.0 + RESP.reduce((s, r) => s + r.d, 0);
+  const CLK = (() => {
+    const dt = 0.005, n = Math.ceil(DUR / dt) + 2, E = new Float64Array(n); let sh = 0;
+    const win = RESP.map((r) => { const a = r.s0 + sh, T = r.s1 - r.s0 + r.d; sh += r.d; return { a, T, k: r.d / (0.75 * T) }; });
+    const ss = (e0, e1, x) => { const u = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return u * u * (3 - 2 * u); };
+    for (let i = 1; i < n; i++) { const t = (i - 0.5) * dt; let r = 1; for (const w of win) { const x = (t - w.a) / w.T; if (x > 0 && x < 1) r -= w.k * ss(0, 0.25, x) * ss(1, 0.75, x); } E[i] = E[i - 1] + r * dt; }
+    const at = (t) => { const f = Math.min(n - 1.001, Math.max(0, t / dt)), i = Math.floor(f); return E[i] + (E[i + 1] - E[i]) * (f - i); };
+    const inv = (u) => { let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (E[m] < u) lo = m; else hi = m; } return (lo + (u - E[lo]) / ((E[hi] - E[lo]) || 1)) * dt; };
+    return { E: at, W: inv };
+  })();
   const TS = [9.0, 17.7, 38.0, 49.4];               // trocas de lugar (câmera dentro das nuvens)
   const FONT = '400 150px "Anton"';
   const PAL = {
@@ -497,7 +510,7 @@ window.STYLE = window.registerStyle((() => {
       }
 
       // ============================================================ 1 · HANÓI, NOITE DE 19 DE DEZEMBRO DE 1946
-      const HIT = [11.55, 11.85, 12.25];
+      const HIT = [11.55, 11.85, 12.25, 13.9];   // 4ª = o teto da usina desaba no começo do respiro
       {
         const G = GR[1];
         const gh = (x, z) => { const d = Math.max(Math.abs(x) - 45, Math.abs(z) - 45, 0); return smooth(0, 20, d) * (1.5 + 6 * (0.5 + 0.5 * N.fbm(x * 0.05, z * 0.05, 3, 9))); };
@@ -537,7 +550,7 @@ window.STYLE = window.registerStyle((() => {
         const glowL = new THREE.PointLight('#ffc070', 0, 0, 1.6); glowL.position.set(P0[0], 3, P0[2] + 4); G.add(glowL);
         upd[1].push((t) => { const on = t < BLACK || (t < BLACK + 0.35 && Math.sin(t * 90) > 0); WON.visible = LON.visible = on; WOFF.visible = LOFF.visible = !on; glowL.intensity = on ? 60 : 0; });
         const cs = smoke(140, SMOKE_LIGHT, [-2.2, 0, 2.2].map((x, i) => ({ p: () => [P0[0] + x, 5.3, P0[2] - 2.2], t0: 5, t1: 11.6, every: 0.2, life: 3.5, size: 0.3, grow: 1.6, rise: 0.8, drift: [0.5, 0.2], spread: 0.2, seed: 1530 + i })));
-        const FP = [[-2.5, 2.9, -3.6], [0.8, 2.9, -3.2], [3.0, 2.9, -4.6]];
+        const FP = [[-2.5, 2.9, -3.6], [0.8, 2.9, -3.2], [3.0, 2.9, -4.6], [-0.6, 3.3, -4.2]];
         const ds = smoke(360, SMOKE_DARK, FP.map((f, i) => ({ p: () => f, t0: HIT[i], every: 0.05, life: 4.5, size: 0.5, grow: 2.0, rise: 1.6, drift: [0.6, 0.2], spread: 0.6, seed: 1540 + i })));
         const fire = smoke(200, FIRE, FP.map((f, i) => ({ p: () => f, t0: HIT[i], every: 0.04, life: 0.7, size: 0.42, grow: 1.2, rise: 1.4, drift: [0.2, 0.1], spread: 0.9, seed: 1550 + i })));
         G.add(cs.im, ds.im, fire.im); upd[1].push(cs.update, ds.update, fire.update);
@@ -627,7 +640,7 @@ window.STYLE = window.registerStyle((() => {
           DOMS.instanceMatrix.needsUpdate = true;
         });
         const sDom = flag('', 'PRINCÍPIO DO DOMINÓ', { height: 2.6, side: 1, BH: 0.6 }); sDom.group.position.set(-14.5, 0.3, -25.5); G.add(sDom.group);
-        upd[2].push((t) => sDom.pop(t, 32.4, 37.4));
+        upd[2].push((t) => sDom.pop(t, 32.85, 37.4));
         const bP = birds(16, [0, 0, 4], 10, 4.5, 1640); G.add(bP.im); upd[2].push(bP.update);
       }
 
@@ -699,7 +712,7 @@ window.STYLE = window.registerStyle((() => {
         [10.2, [10.0, 9.0, 16.0], [0.0, 1.5, -4.0]], [11.5, [7.5, 4.5, 9.5], [0.0, 2.0, -4.0]], [13.2, [5.0, 4.2, 8.0], [0.0, 2.6, -4.0]], [15.2, [-3.0, 7.0, 13.0], [0.0, 2.8, -4.0]], [16.9, [-6.0, 14.0, 12.0], [-3.0, 9.0, -2.0]], [17.7, [-6.0, 27.0, 6.0], [-12.0, 24.0, -4.0]],
         [18.9, [11.0, 6.5, 14.0], [1.0, 1.5, 1.0]], [21.0, [8.5, 3.8, 9.5], [0.0, 1.5, 0.0]], [23.5, [3.5, 3.2, 8.0], [-2.0, 1.4, -1.0]], [26.0, [0.0, 3.2, 6.8], [-2.5, 1.2, -2.0]], [28.3, [-5.0, 4.5, 6.5], [-2.5, 1.0, -3.0]],
         [29.8, [-8.0, 9.0, -5.0], [-6.0, 1.0, -22.0]], [31.6, [-18.0, 5.0, -17.0], [-9.0, 1.2, -28.0]], [33.6, [-16.0, 3.6, -21.0], [-9.0, 1.2, -28.0]], [35.1, [-9.0, 3.4, -21.0], [1.0, 1.0, -28.0]], [36.5, [1.0, 4.0, -20.0], [11.0, 1.0, -29.0]], [37.3, [6.0, 9.0, -16.0], [12.0, 6.0, -26.0]], [38.0, [8.0, 27.0, -14.0], [12.0, 24.0, -24.0]],
-        [39.4, [17.0, 12.0, 21.0], [0.0, 1.0, 0.0]], [41.5, [13.0, 6.0, 14.0], [-1.0, 0.8, 0.0]], [43.5, [3.0, 5.0, 13.0], [-1.0, 1.0, -0.5]], [45.3, [-2.0, 3.2, 6.5], [-1.2, 1.8, -0.5]], [47.4, [-5.5, 4.5, 8.0], [-1.2, 1.8, 0.0]], [48.6, [-6.0, 12.0, 10.0], [-4.0, 10.0, 0.0]], [49.4, [-6.0, 27.0, 6.0], [-10.0, 24.0, -4.0]],
+        [39.4, [17.0, 12.0, 21.0], [0.0, 1.0, 0.0]], [41.5, [13.0, 6.0, 14.0], [-1.0, 0.8, 0.0]], [43.5, [3.0, 5.0, 13.0], [-1.0, 1.0, -0.5]], [45.3, [-2.0, 3.2, 6.5], [-1.2, 1.8, -0.5]], [47.4, [-5.5, 4.5, 8.0], [-1.2, 1.8, 0.0]], [48.3, [-7.5, 4.0, 2.5], [-1.0, 2.2, 0.0]], [48.9, [-7.0, 12.0, 6.0], [-5.0, 10.0, -1.0]], [49.4, [-6.0, 27.0, 6.0], [-10.0, 24.0, -4.0]],
         [50.6, [10.0, 48.0, 58.0], [0.0, 0.0, -2.0]], [53.5, [8.0, 30.0, 34.0], [1.0, 0.0, -4.0]], [55.2, [6.0, 17.0, 14.0], [2.0, 0.0, -4.5]], [57.2, [4.0, 21.0, 19.0], [2.0, 0.0, -4.0]], [59.8, [1.0, 36.0, 36.0], [1.0, 0.0, -2.0]], [63.0, [0.0, 48.0, 46.0], [1.0, 0.0, -2.0]],
       ];
       const cam = {
@@ -711,8 +724,9 @@ window.STYLE = window.registerStyle((() => {
       const _dir = new THREE.Vector3(), _t = new THREE.Vector3();
 
       const API = O.api = {
-        update(t) {
-          U.time.value = t;
+        update(rt) {
+          const t = CLK.E(rt);
+          U.time.value = rt;
           const s = stOf(t);
           GR.forEach((g, i) => { g.visible = i === s; });
           SEA.visible = s === 0 || s === 2 || s === 4;
@@ -734,7 +748,8 @@ window.STYLE = window.registerStyle((() => {
           skyL.target.position.copy(_t);
           sky.position.copy(camera.position); stars.position.copy(camera.position);
         },
-        overlay(ctx, t, W, H) {
+        overlay(ctx, rt, W, H) {
+          const t = CLK.E(rt);
           TS.forEach((ts, i) => {
             const a = 1 - K.smooth(0.12, 0.5, Math.abs(t - ts));
             if (a <= 0) return;
@@ -749,10 +764,13 @@ window.STYLE = window.registerStyle((() => {
     sound(k) {
       const K = globalThis.K, G = 1.0;
       const EV = []; window.__events = EV;
-      const ev = (t, kind, note, reason) => EV.push({ t: +t.toFixed(2), kind, reason: reason || `scene:B01@${t.toFixed(2)}`, note });
-      const P = (n, t, o = {}) => k.play(n, t, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G }));
-      const N = (t, o) => k.noise(t, Object.assign({}, o, { gain: (o.gain == null ? 0.3 : o.gain) * G }));
-      const T = (t, o) => k.tone(t, Object.assign({}, o, { gain: (o.gain == null ? 0.3 : o.gain) * G }));
+      // tempos em tempo da cena; W() leva para o tempo real (com respiros). dur/after esticam junto na janela lenta
+      const W = CLK.W, tm = (t, o) => { const r = Object.assign({}, o); if (o.dur != null) r.dur = W(t + o.dur) - W(t); if (o.after != null) r.after = W(t + (o.dur || 0) + o.after) - W(t + (o.dur || 0)); return r; };
+      const ev = (t, kind, note, reason) => { const r = W(t); EV.push({ t: +r.toFixed(2), kind, reason: reason || `scene:B01@${r.toFixed(2)}`, note }); };
+      const P = (n, t, o = {}) => k.play(n, W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 1 : o.gain) * G }));
+      const PR = (n, r, o = {}) => k.play(n, r, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G }));   // tempo real
+      const N = (t, o) => k.noise(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
+      const T = (t, o) => k.tone(W(t), Object.assign(tm(t, o), { gain: (o.gain == null ? 0.3 : o.gain) * G }));
       const sign = (t, f, pan, note, reason) => { P('plim', t, { gain: 1.4, f, pan }); P('swish', t + 0.06, { gain: 0.5, pan }); ev(t, 'label', note, reason); };
       const whoosh = (t) => { P('whoosh', t, { gain: 0.7, dur: 1.4, top: 1800 }); N(t - 0.05, { dur: 1.8, color: 'pink', filter: 'bandpass', f: [[0, 400], [0.8, 1500], [1.8, 500]], q: 0.6, a: 0.8, hold: 0.2, gain: 0.22 }); ev(t, 'whoosh', 'vento nas nuvens'); };
       const HIT = [11.55, 11.85, 12.25], CRATE_T0 = 18.8, CRATE_DT = 1.55, NCR = 7, LINE_T = [54.7, 55.9], SPLIT_T = [57.1, 58.1];
@@ -776,7 +794,10 @@ window.STYLE = window.registerStyle((() => {
       sign(9.4, 'D6', 0.2, 'placa 19 DE DEZEMBRO DE 1946 · HANÓI', 'word:19');
       HIT.forEach((t, i) => { P('bomb', t, { dist: 0.25, gain: [1.0, 0.85, 0.9][i], pan: [-0.3, 0, 0.3][i] }); ev(t, 'boom', `explosão na usina ${i + 1}`, i ? undefined : 'word:ataca'); });
       T(11.95, { f: [[0, 100], [0.5, 30]], type: 'sawtooth', dur: 0.6, gain: 0.08, filter: 'lowpass', f2: 300 }); P('click', 12.0, { gain: 0.6 }); ev(12.0, 'click', 'luz da cidade apaga');
-      N(12.2, { dur: 5.3, color: 'brown', filter: 'bandpass', f: 900, q: 0.5, a: 0.3, hold: 4.4, gain: 0.12 }); for (let t = 12.3; t < 17.4; t += 0.23) P('click', t + 0.1 * Math.sin(t * 7), { gain: 0.12, pan: Math.sin(t * 5) * 0.4 }); ev(12.2, 'fire', 'fogo estalando na usina');
+      N(12.2, { dur: 5.3, color: 'brown', filter: 'bandpass', f: 900, q: 0.5, a: 0.3, hold: 4.4, gain: 0.12 }); for (let t = W(12.3); t < W(17.4); t += 0.23) PR('click', t + 0.1 * Math.sin(t * 7), { gain: 0.12, pan: Math.sin(t * 5) * 0.4 }); ev(12.2, 'fire', 'fogo estalando na usina');
+      // respiro 1: o teto da usina desaba (4ª bola de fogo), depois só fogo, vento e a cidade apagada
+      P('bomb', 13.9, { dist: 0.55, gain: 0.75, pan: -0.1 }); N(13.95, { dur: 2.2, color: 'brown', filter: 'lowpass', f: 700, a: 0.05, hold: 0.8, gain: 0.2 }); ev(13.9, 'collapse', 'teto da usina desaba, segunda bola de fogo');
+      for (let i = 0; i < 9; i++) P('tock', 14.3 + i * 0.17 + 0.05 * K.hash(i, 21), { gain: 0.22, f: 300 + 90 * K.hash(i, 22), pan: K.hash(i, 23) - 0.5 }); 
       whoosh(17.2);
       // ---------------- 2 · Porto (17,7 – 29,8) e dominós (29,8 – 38,0)
       P('waves', 17.7, { dur: 12.5, every: 2.0, gain: 0.45 }); P('hull', 18.0, { dur: 11, gain: 0.45, pan: 0.3 }); ev(17.7, 'ambient', 'mar no cais');
@@ -792,7 +813,7 @@ window.STYLE = window.registerStyle((() => {
       ev(CRATE_T0, 'crane', 'guindaste ergue e gira (motor + corrente)'); ev(CRATE_T0 + 0.95 * CRATE_DT, 'thud', 'caixote pousa na pilha');
       sign(23.3, 'C6', -0.3, 'placa 1954', 'word:1954'); sign(26.5, 'A6', -0.1, 'placa 78% DO CUSTO DA GUERRA', 'word:78%');
       P('wind', 29.8, { dur: 8, gain: 0.45 }); P('birds', 30.0, { dur: 6, n: 5, gain: 0.6 }); ev(29.9, 'ambient', 'campo: vento e pássaros');
-      sign(32.4, 'E6', -0.3, 'placa PRINCÍPIO DO DOMINÓ', 'word:dominó');
+      sign(32.85, 'E6', -0.3, 'placa PRINCÍPIO DO DOMINÓ', 'word:dominó');
       DOM.forEach((d, i) => { P('tock', d.t0 + 0.3, { gain: 0.7, f: 520 - i * 9, pan: -0.6 + i * 0.05 }); P('thud', d.t0 + 0.3, { gain: 0.25, f: 140 }); });
       ev(DOM[0].t0 + 0.3, 'domino', 'dominós caem em cadeia', 'word:cai'); P('thud', DOM[DOM.length - 1].t0 + 0.34, { gain: 1.1, f: 90, pan: 0.5 }); ev(DOM[DOM.length - 1].t0 + 0.34, 'thud', 'último dominó bate no chão');
       whoosh(37.5);
@@ -804,6 +825,8 @@ window.STYLE = window.registerStyle((() => {
       P('flagRaise', 45.3, { dur: 1.1, after: 0.0, gain: 0.8, pan: -0.1 }); ev(45.3, 'flag', 'tricolor francesa desce', 'word:perde');
       P('flagRaise', 46.1, { dur: 1.5, after: 2.8, gain: 1.0, pan: 0.05 }); ev(46.1, 'flag', 'bandeira do Viet Minh sobe e bate');
       sign(45.9, 'G6', -0.2, 'placa DIEN BIEN PHU', 'word:Dien');
+      // respiro 2: a artilharia já parou; a bandeira do Viet Minh chega ao topo e os morros gritam
+      P('shouts', 47.05, { gain: 0.7, pan: 0.3 }); P('crowd', 47.1, { dur: 2.6, n: 10, from: 0.3, to: 0.6, gain: 0.35 }); ev(47.05, 'crowd', 'gritos de vitória nos morros quando a bandeira chega ao topo');
       whoosh(48.9);
       // ---------------- 4 · Genebra: o mapa (49,4 – 63,0)
       P('wind', 49.4, { dur: 13.6, gain: 0.5 }); P('waves', 50.0, { dur: 13, every: 2.4, gain: 0.3 }); ev(49.5, 'ambient', 'vento alto e mar lá embaixo');

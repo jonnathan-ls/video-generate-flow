@@ -8,6 +8,13 @@ description: Voz (Kokoro pm_santa), tempo por palavra, efeitos sonoros, música,
 **A cena tem que soar viva.** Tudo o que se vê e se mexe tem som, no tempo da imagem: mar e ondas, vento nas árvores, rotor, motor, avião passando, passos, multidão, bandeira subindo (corda e pano), sino, tiro, impacto, explosão, porta, papel. É a camada de ambiente + ação que dá vida (exemplo: `media/catalogo/15s/ps_lowpoly.mp4`). O som vem do kit SOUND do prompt do estilo (`lib/sound.js` da base), não de uma lista genérica.
 Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala) e **nada fora de sincronia** (som sem imagem, ou imagem com som atrasado, o usuário reprova).
 
+## Ritmo: respiros (medido na Ampulheta, `knowledge/referencias/externas/ampulheta-primeira-guerra.md`)
+- **Respiro** = 4 a 6 s sem voz logo **depois** de um acontecimento forte (explosão, prisão, tiro, bandeira trocada). Imagem e som contam sozinhos. Um a cada ~30 s; nunca mais de 45 s de fala corrida.
+- O respiro **começa com um som de acontecimento** (o impacto, o grito, a porta) e segue com o fundo do lugar e algo se mexendo na tela. Nunca vira silêncio: o nível fica ~10 dB abaixo da fala.
+- A velocidade da voz está certa (pm_santa 0,88 ≈ 156 palavras/min falando; Ampulheta 162). O que faltava eram os respiros, não falar mais devagar.
+- Roteiro novo: marque no texto `[respiro 5 | o que se vê]`. O `kokoro_tts.py` insere o silêncio e grava em `manifest.json` → `respiros`.
+- Voz já gravada: `.venv/bin/python pipeline/audio/respiro.py voz.wav words.json saida/ --at "Hanói.:4.5:usina em chamas"` (insere o silêncio depois da palavra e desloca o `words.json`). Depois, os tempos da cena andam junto (o que vem depois do respiro desloca, a câmera continua andando).
+
 ## Voz
 - Kokoro (licença Apache-2.0), voz **`pm_santa`**, velocidade **0,88**:
   `.venv/bin/python pipeline/tts/kokoro_tts.py <roteiro.md> <pasta_voz>/ --voice pm_santa --speed 0.88`
@@ -19,7 +26,9 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 
 ## Efeitos
 - **Cada evento tem `reason`** (`word:<palavra>` a ±0,3 s da palavra, ou `scene:<ID>@<seg>`): é o que garante sincronia.
-- **Ambiente contínuo** em toda tomada (mar, vento, cidade, selva, chuva), mais baixo; **ações** por cima, com a duração do movimento.
+- **Ambiente contínuo** em toda tomada (mar, vento, cidade, selva, chuva), mais baixo; **ações** por cima, com a duração do movimento. Cada lugar tem o seu fundo e ele **troca no corte**. Nunca 1 s de silêncio.
+- **Efeito na palavra:** "e **explode**" → o som e a fumaça a ±0,25 s da palavra.
+- **Cartão de capítulo:** corte seco no som junto com a imagem, título sobre o mapa, 5–6 s sem voz com fundo suave.
 - **Pesados** (explosão, impacto) caem numa palavra ou numa imagem forte; tremor/flash visual só junto de um som pesado.
 - Régua de volume: a camada de efeitos não fica abaixo da régua de 15 s do estilo (`ps_lowpoly_sfx.wav`: média −35 dB). Os blocos do Vietnã reprovados tinham −41 dB.
 - Os limites de quantidade do `fx_check` (pesados/min, whoosh) vieram da época da colagem: são aviso, não proibição, quando a imagem tem a ação.
@@ -40,6 +49,7 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 - `events.json` = `{"events": [{"t", "kind", "reason", "note"}]}` (gere junto com o `--sfx` da base).
 - `scenes.json` = `{"scenes": [{"id": "<ID>", "start": 0, "end": <dur>, "kind": "scene"}]}`; `words.json` = `{"words": [...]}`. Listas soltas não servem.
 - Precisa do `.venv` (soundfile). `--voice/--mix` medem a voz ≥ 10 dB acima do resto em 95% das janelas de fala (mediana ≥ 16 dB).
+- Respiros (sempre): **F9** nenhum trecho de fala > 45 s sem respiro ≥ 3,5 s · **F12** todo respiro começa com um evento de som (−1 s a +1,5 s) · com `--mix`, **F10** respiro ≥ fala − 18 dB (alvo −10) e nenhum silêncio no mix. Os respiros vêm do `words.json` (`respiros`) ou de vãos ≥ 3,5 s entre palavras.
 - Opcional: `--asr <roteiro.md>` (após `source pipeline/env.sh`) compara a transcrição do mix com a da voz.
 
 ## Pergunta ao usuário (a que decide)

@@ -24,11 +24,11 @@ Objetivo: decidir **a forma da narrativa antes de escrever uma linha do roteiro*
 3. **Três escalas de estrutura** (padrão observado no Ampulheta e confirmado nas referências, a ser **modelado, não copiado**):
    - **Macro:** o arco do vídeo em 5 a 8 atos, com minutos-alvo por ato.
    - **Meso:** cada ato tem uma pergunta, um desenvolvimento e uma **virada** (revelação, inversão ou consequência).
-   - **Micro:** a cada 30 a 45 s, uma mudança de padrão (novo tipo de cena, número, pergunta, exemplo, silêncio).
+   - **Micro:** a cada 30 a 45 s, uma mudança de padrão (novo tipo de cena, número, pergunta, exemplo, respiro de 4–6 s sem voz depois de um acontecimento).
 4. **Beat sheet** (tabela): ato · minuto-alvo · objetivo · loop que abre · loop que fecha · virada · visual-chave · tipo de cena.
-5. **Abertura (0 a 45 s)** especificada em detalhe: o que aparece e é dito aos 0–5 s, 5–10 s, 10–30 s e 30–45 s; que loop é aberto; se há vinheta de identidade (curta) ou trailer.
+5. **Abertura (0 a 45 s)** especificada em detalhe: o que aparece e é dito aos 0–5 s, 5–10 s, 10–30 s e 30–45 s; que loop é aberto. Formato de referência (skill `roteiro`): fato → perguntas com legenda → vinheta do canal (5–8 s, assinatura sonora) → abertura em cena → cartão de capítulo.
 6. **Plano de retenção.** Pontos de risco previstos (aprox. 30 s, a passagem do ato 1 para o 2, o meio do vídeo, a véspera do clímax) com a mitigação de cada um (re-hook, loop novo, virada, mudança de ritmo). Onde ficam o **melhor momento (último quarto)** e o **segundo melhor (entre 10% e 25%)**.
-7. **Mapa de cenas e estilo.** Estilo visual do vídeo (um estilo aprovado do catálogo, com 15 s e 60 s aprovados), tipos de cena por ato, mapas e rótulos necessários (lugares e datas), "provas" documentais, **orçamento de som/FX** (skills `audio` e de estilo) e onde entram silêncio e impactos.
+7. **Mapa de cenas e estilo.** Estilo visual do vídeo (um estilo aprovado do catálogo, com 15 s e 60 s aprovados), tipos de cena por ato, mapas e rótulos necessários (lugares e datas), "provas" documentais, **orçamento de som/FX** (skills `audio` e de estilo) e onde entram impactos e **respiros** (lista com tempo, acontecimento que abre e o que se vê nele; ≥ 1 a cada 45 s).
 8. **Hipóteses e métricas-alvo** (relativas à mediana do canal; nos primeiros vídeos, `knowledge/benchmarks.md`): CTR, retenção aos 30 s, % média assistida. Declare **antes** de publicar o que se espera e por quê. O post-mortem compara previsão e resultado.
 9. **Shorts derivados:** 4 a 5 momentos candidatos, cada um com gancho próprio que funcione sem contexto.
 
