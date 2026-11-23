@@ -14,6 +14,7 @@ FRENTES = {
     "60s": "60 s: amostra-âncora num vídeo real",
 }
 GRUPOS = {
+    "teste": "Em teste (falta nota)",
     "aprovado": "Aprovados",
     "retestar": "Reprovados, mas vale nova rodada",
     "reprovado": "Reprovados",
@@ -23,6 +24,8 @@ ESTILOS = [
     ("15s", "ps_lowpoly", "Low-Poly", "aprovado", "three.js, prompt style (lab rodada 3)"),
     ("15s", "ps_lowpoly_protocolo", "Low-Poly (protocolo completo)", "aprovado", "three.js, protocolo completo: plano de tomadas, regras de mistakes/learnings, fx_check e render_check (teste-protocolo)"),
     ("15s", "ps_lowpoly_skill", "Low-Poly (skill)", "aprovado", "three.js, CLAUDE.md enxuto + skills estilo-lowpoly e audio (teste-skills, sem nota ainda)"),
+    ("15s", "ps_painted_prompt", "Painted (só prompt)", "teste", "Opus + painted.md inteiro + brief de 26 linhas (teste-painted A)"),
+    ("15s", "ps_painted_skill", "Painted (skills)", "teste", "Opus + CLAUDE.md + skills estilo-painted/audio/roteiro (teste-painted B)"),
     ("15s", "ps_popup", "Paper Pop-Up", "aprovado", "three.js, prompt style (lab rodada 3)"),
     ("15s", "ps_inktoon", "Ink and Toon", "aprovado", "three.js, prompt style (lab rodada 3)"),
     ("15s", "ps_softclay", "Soft Clay", "aprovado", "three.js, prompt style (lab rodada 3)"),
@@ -76,7 +79,7 @@ video{width:100%;display:block;background:#000}
 </header>
 <div id="lista"></div><div id="palco"></div>
 <script>
-const V=__VIDS__,F=__FRENTES__,G=__GRUPOS__,COR={aprovado:'var(--ok)',retestar:'var(--re)',reprovado:'var(--no)'};
+const V=__VIDS__,F=__FRENTES__,G=__GRUPOS__,COR={teste:'#6aa8e0',aprovado:'var(--ok)',retestar:'var(--re)',reprovado:'var(--no)'};
 let fr='15s',modo='1',sel=new Set();
 try{const s=JSON.parse(localStorage.getItem('catsel')||'null');if(s){sel=new Set(s.sel);modo=s.modo;fr=s.fr}}catch(e){}
 const $=id=>document.getElementById(id);
