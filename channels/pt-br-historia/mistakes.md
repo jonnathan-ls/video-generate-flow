@@ -38,3 +38,6 @@ Para registrar um erro novo: escreva o **princípio** (o que fazer na próxima v
 ## Texto
 17. Texto público passa por `slop_check.py` e espelha canais reais. Fala do assunto e do público, nunca do processo.
 18. Roteiro só chega ao usuário depois do fact-check linha a linha. Na 1ª menção de um nome que soa parecido com outro, a tela mostra um rótulo explicativo.
+
+## Produção a partir da referência (2026-11-22)
+19. A produção parte do **código e do caminho da referência aprovada**, não de um motor antigo parecido. O Vietnã Low-Poly foi para o motor `studio/lowpoly/` (da época da colagem) em vez do código do vídeo de 15 s aprovado (`lab/bakeoff-saigon/ps-lowpoly/`): saiu sem entorno (névoa no fundo), mar pobre, sem som casado e câmera menos fluida. O usuário só pegou porque acompanhava a página de produção ao vivo (`media/catalogo/producao.html`). Regra: antes do 1º bloco, a amostra é comparada lado a lado com a referência na página de produção, e o gancho de referência aparece ali desde o começo.

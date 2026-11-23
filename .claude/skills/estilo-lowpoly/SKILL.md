@@ -12,6 +12,9 @@ Um mundo só, de maquete facetada (papel dobrado, cores chapadas e quentes, luz 
 ## Os 5 princípios visuais que se provaram
 **Câmera sempre andando** (viagem contínua; a troca de lugar é a câmera indo até lá, ou um corte seco seguindo o mesmo sentido; nada parado por mais de ~3 s). **Duas coisas vivas por tomada** (rotor e fila de gente, fumaça e bandeira, tropa e poeira). **Nariz na direção do movimento** (avião, helicóptero, barco e veículo olham para onde vão; use `LPA.face`). **Nada sem chão** (tudo pousa em chão, telhado ou água; y = 0 é o chão ou a linha d'água). **Época certa** (veículo, uniforme, bandeira e prédio do ano narrado; sem fonte, deixe neutro em vez de inventar).
 
+## Base visual aprovada
+A régua é o vídeo de 15 s `media/catalogo/15s/ps_lowpoly.mp4`, feito com `lab/bakeoff-saigon/ps-lowpoly/` a partir de `lab/bakeoff-saigon/kits/kit-style-video-prompts/low-poly.md` inteiro. O motor `studio/lowpoly/` abaixo ficou abaixo dessa régua (entorno vazio, mar pobre, som não casado): não produza nele sem antes igualar a régua lado a lado.
+
 ## Motor: `studio/lowpoly/`
 - `style.js` (`window.LP`): paleta `LP.PAL`, render `LP.RENDER`, luz `LP.rig(S)` com modos `day|grey|night|dark`, `LP.ground`, `LP.smoke`, `LP.flag(kind)`, `LP.makeOverlay(words, labels)`, construtor de facetas `LP.B(seed).box/cyl/cone/ico(...).mesh()`.
 - `actors.js` (`window.LPA`): `soldier`, `column`, `crowd`, `water`, `ship/steamer/freighter`, `wake`, `crane`, `c47`, `c119`, `heli`, `jeep`, `tank`, `desk`, `house`, `powerplant`, `fire`, `blast`, `pillar`, `face`. Convenção: o ator olha para +x; veículo tem `update(distância)`, helicóptero `update(t)`.
