@@ -1,0 +1,1 @@
+Em 29 de abril, helicópteros dos Fuzileiros dos Estados Unidos evacuam pessoas de Saigon. No dia 30, tanques do Vietnã do Norte entram no palácio presidencial, e o presidente do Sul, Duong Van Minh, no cargo havia dois dias, manda as tropas deporem as armas.

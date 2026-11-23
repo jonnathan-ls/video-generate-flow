@@ -12,6 +12,12 @@ Leia `CLAUDE.md` e a skill do estilo em uso. O histórico antigo (protocolos, ru
 - Estilo aprovado para seguir: Low-Poly (âncora de 60 s com nota 7–8: `media/catalogo/60s/lowpoly_vietna_gancho.mp4`; faltou textura no mar e acabamento).
 - **Próximo:** se a nota do 15 s da skill for ≥ 7, produzir o vídeo inteiro em Low-Poly por blocos (`scenes/ANC.js` como modelo), seguindo o fluxo do CLAUDE.md.
 
+## Vídeo do Vietnã em Low-Poly, por blocos (iniciado 2026-11-22)
+- Plano de blocos, decisões e medição: `lab/vietna-lowpoly/medicao.md`. Saída: `media/pt-br-historia/vietna/lowpoly/`.
+- Pronto: nada renderizado ainda (sessão 1 só leu e decidiu; voz do Saigon 15 s confirmada pm_santa).
+- Próximo: ponte (voz + cena PNT) → B01 → B02 → `previa_1.mp4` → nota do usuário.
+- **Fact-check do roteiro cortado antes de qualquer publicação** (pendente, não feito).
+
 ## Pendências antes de publicar
 - Termos comerciais do Flow (se alguma imagem do Flow for usada). Fact-check do texto cortado contra `sources.md`.
 - Thumbnail e título já aprovados (packaging.md).
