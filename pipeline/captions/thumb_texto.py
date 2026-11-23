@@ -21,7 +21,7 @@ g = g.point(lambda v: int(max(0, (v - 110)) * 0.55))
 im = Image.composite(Image.new('RGB', (W, H), (10, 8, 6)), im, g)
 txt = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(txt)
 size = 190; f = ImageFont.truetype(FONT, size)
-while max(d.textlength(l, font=f) for l in linhas) > W * 0.46: size -= 6; f = ImageFont.truetype(FONT, size)
+while max(d.textlength(l, font=f) for l in linhas) > W * float(opt.get('larg', 0.46)): size -= 6; f = ImageFont.truetype(FONT, size)
 lh = int(size * 1.02); y0 = (H - lh * len(linhas)) // 2
 x0 = 60 if not dir_ else W - 60 - int(max(d.textlength(l, font=f) for l in linhas))
 sh = Image.new('RGBA', (W, H)); ds = ImageDraw.Draw(sh)

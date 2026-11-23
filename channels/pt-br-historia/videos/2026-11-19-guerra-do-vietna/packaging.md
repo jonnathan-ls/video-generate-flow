@@ -61,3 +61,13 @@ Aviso: elementos feitos em código (mapas Natural Earth, domínio público); sem
 ESCOLHA_USUARIO: "Vietnã: o dia em que os EUA pediram soldados ao Brasil + thumbnail A (E o Brasil foi?)"
 
 Escolha registrada a partir da mensagem do usuário no chat: "T01 a" (2026-11-19). Variantes para o Test & Compare: B com T01; C com T05.
+
+## Thumbnails v2 (2026-11-23), as que valem
+As thumbs A/B/C de 19/11 acima são de um fluxo antigo e **não servem**.
+Novas: Google Flow (Nano Banana, 0 crédito, projeto `lacre-vietna`), estilo low-poly do filme, seguindo a pesquisa de breakouts em `knowledge/packaging.md`. Arquivos em `media/pt-br-historia/vietna/thumbs_v2/`.
+| ID | Imagem | Texto | Fato que sustenta (sources.md) |
+|---|---|---|---|
+| A | LBJ aponta o dedo para Castelo Branco, bandeiras, telegrama | E O BRASIL / **FOI?** | EUA pressionaram por tropas em dez/1965 (FRUS) |
+| B | soldado brasileiro de 1965, selva em chamas, helicópteros | BRASIL / **NO VIETNÃ?** | pergunta; o vídeo responde que não foram tropas |
+| C | globo com arco Brasil → Vietnã e helicóptero | 1965: / **O PEDIDO** | o pedido de 1965 (FRUS) |
+Plano: subir as 3 no Testar e comparar.
