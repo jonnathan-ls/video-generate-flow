@@ -10,6 +10,7 @@ const load = (src) => new Promise((res, rej) => { const s = document.createEleme
 try {
   await load('./lib/stage.js');
   await load('./lib/sound.js');
+  await load('./lib/lowpoly.js');
   await load('./style.js');
   await document.fonts.load('400 150px "Anton"');
 
