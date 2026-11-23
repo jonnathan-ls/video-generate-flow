@@ -34,3 +34,6 @@ channels/**/research/raw/
 **/__pycache__/
 .flow-mcp/
 lab/**/vendor/
+studio/estilos/*/base/vendor/
+studio/estilos/node_modules/
+studio/estilos/*/base/stills/

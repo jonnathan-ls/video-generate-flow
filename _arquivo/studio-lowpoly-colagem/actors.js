@@ -19,6 +19,10 @@
     us: { shirt: PAL.olive, pants: PAL.oliveDark, helmet: '#5d6b45', kind: 'helmet' },
     civil: { shirt: PAL.cream, pants: PAL.slate, helmet: '#d9c48a', kind: 'conical' },
     civil2: { shirt: PAL.coral, pants: PAL.ink, helmet: '#d9c48a', kind: 'conical' },
+    suit: { shirt: '#3b4658', pants: '#2b3342', helmet: '#2a2724', kind: 'none' },
+    suitlight: { shirt: '#d8cdb4', pants: '#8a8472', helmet: '#2a2724', kind: 'none' },
+    monk: { shirt: '#e0902e', pants: '#d47f22', helmet: PAL.skin, kind: 'none' },
+    police: { shirt: '#eeeae0', pants: '#5b5f63', helmet: '#f2f0ea', kind: 'helmet' },
     civil3: { shirt: PAL.teal, pants: PAL.iron, helmet: PAL.paper, kind: 'none' },
   };
   const LEG = 0.92, AMP = 0.45, STEP = 2 * LEG * Math.sin(AMP); // comprimento do passo = distância por meio ciclo

@@ -186,6 +186,11 @@
         c.fillStyle = PAL.vmYellow; c.beginPath();
         for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 56 : 138; c[i ? 'lineTo' : 'moveTo'](W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); }
         c.closePath(); c.fill();
+      } else if (kind === 'br') {                            // Brasil (1965): verde, losango amarelo, círculo azul
+        c.fillStyle = '#1f8a45'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#f2cf2a'; c.beginPath(); c.moveTo(W / 2, 22); c.lineTo(W - 36, H / 2); c.lineTo(W / 2, H - 22); c.lineTo(36, H / 2); c.closePath(); c.fill();
+        c.fillStyle = '#25408f'; c.beginPath(); c.arc(W / 2, H / 2, 82, 0, 7); c.fill();
+        c.strokeStyle = '#f5f1e8'; c.lineWidth = 11; c.beginPath(); c.arc(W / 2, H / 2 + 120, 150, -1.95, -1.2); c.stroke();
       } else if (kind === 'fr') {                            // França: azul, branco, vermelho na vertical
         c.fillStyle = PAL.frFlagBlue; c.fillRect(0, 0, W / 3, H); c.fillStyle = '#f5f1e8'; c.fillRect(W / 3, 0, W / 3, H); c.fillStyle = PAL.frFlagRed; c.fillRect(2 * W / 3, 0, W / 3, H);
       } else if (kind === 'uk') {                            // Reino Unido: cruz e diagonais (ocupação britânica no sul, 1945)
@@ -194,6 +199,9 @@
         diag(46, '#f5f1e8'); diag(20, PAL.frFlagRed);
         c.fillStyle = '#f5f1e8'; c.fillRect(0, H / 2 - 40, W, 80); c.fillRect(W / 2 - 56, 0, 112, H);
         c.fillStyle = PAL.frFlagRed; c.fillRect(0, H / 2 - 24, W, 48); c.fillRect(W / 2 - 34, 0, 68, H);
+      } else if (kind === 'svn') {                           // Vietnã do Sul (1955-75): amarela com três listras vermelhas no meio
+        c.fillStyle = '#f2c91c'; c.fillRect(0, 0, W, H); c.fillStyle = '#d4202a';
+        for (let i = 0; i < 3; i++) c.fillRect(0, H * (0.375 + i * 0.1), W, H * 0.05);
       } else {                                               // EUA de 48 estrelas (6 x 8) e 13 listras
         for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? '#f5f1e8' : PAL.usRed; c.fillRect(0, i * H / 13, W, H / 13 + 1); }
         c.fillStyle = PAL.usBlue; c.fillRect(0, 0, W * 0.42, H * 7 / 13);

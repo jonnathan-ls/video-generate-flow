@@ -23,7 +23,7 @@ Nota abaixo de 7 duas vezes no mesmo estilo: trocar de estilo, não insistir.
 ## Skills (`.claude/skills/`)
 | Skill | Para quê |
 |---|---|
-| `estilo-lowpoly`, `estilo-popup`, `estilo-inktoon`, `estilo-softclay`, `estilo-diorama` | visão do estilo, motor, comandos e vídeo de referência |
+| `estilo-lowpoly`, `estilo-popup`, `estilo-inktoon`, `estilo-softclay`, `estilo-diorama` | apontam para `studio/estilos/<estilo>/` (prompt inteiro + base aprovada + régua) |
 | `audio` | voz Kokoro, efeitos, música, mixagem, `fx_check` |
 | `legenda` | tempo por palavra, legenda queimada ou arquivo `.srt` |
 | `roteiro` (+ `script`, `review`, `video-structure`) | gancho, retenção, texto sem "AI slop", fontes |
@@ -38,4 +38,4 @@ Gates: `pipeline/validate/render_check.py` (vídeo) e `fx_check.py` (som). Métr
 - Toda ação do usuário vem em passos numerados; comando de terminal num bloco. Dizer o que foi verificado, nunca "acho que deu certo".
 
 ## Pastas
-`.claude/skills` e `.claude/agents` (como fazer) · `channels/<canal>/` (marca, backlog, vídeos, learnings) · `knowledge/` (mercado, licenças, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo) · `studio/` (motores: `lowpoly/`, `remotion/`) · `lab/` (testes; nunca alimenta a produção) · `media/` (pesado, fora do git) · `ESTADO.md` (onde paramos) · `_arquivo/` (histórico).
+`.claude/skills` e `.claude/agents` (como fazer) · `channels/<canal>/` (marca, backlog, vídeos, learnings) · `knowledge/` (mercado, licenças, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo) · `studio/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `lab/` (testes; nunca alimenta a produção) · `media/` (pesado, fora do git) · `ESTADO.md` (onde paramos) · `_arquivo/` (histórico).
