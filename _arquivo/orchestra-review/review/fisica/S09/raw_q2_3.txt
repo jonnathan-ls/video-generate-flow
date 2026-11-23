@@ -1,0 +1,1 @@
+{"ator":"l2_icc_trio","ok":true,"motivo":"atores caminham firmemente sobre o chao/estrada em todos os quadros"}

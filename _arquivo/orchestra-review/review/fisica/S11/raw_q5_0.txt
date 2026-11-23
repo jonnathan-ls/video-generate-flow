@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_monks","ok":true,"motivo":"Todos os quadros mostram os monges caminhando sobre a estrada livre, sem contato com telhados, casas, tendas ou objetos similares; os pés estão firmemente no chão da rua."}

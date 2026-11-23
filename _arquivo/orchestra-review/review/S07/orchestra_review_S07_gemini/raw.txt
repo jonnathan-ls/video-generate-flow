@@ -1,0 +1,61 @@
+{
+  "cena": "S07",
+  "ciclo": "2",
+  "notas": {
+    "V1": 3.5,
+    "V2": 3.0,
+    "V3": 1.5,
+    "V4": 4.0,
+    "V5": 2.0,
+    "V6": 4.0,
+    "V7": 2.5,
+    "V9": 3.0,
+    "V10": 1.5
+  },
+  "media": 2.8,
+  "veredito": "REFAZER",
+  "defeitos": [
+    {
+      "prioridade": "alta",
+      "tempo": "08.95s",
+      "defeito": "Checagem (d) contato: Na tomada 2 (06.90s a 09.60s, a08-a12, m02), a coluna de soldados avança com os pés flutuando no vazio sobre o vão da trincheira e pisando no arame farpado, sem chão sólido nem máscara de oclusão.",
+      "correcao": "Alinhar o plano de caminhada dos soldados ao solo firme atrás do parapeito ou dentro da trincheira, aplicando máscara para ocultar pernas atrás dos sacos de areia."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "01.45s",
+      "defeito": "Checagem (b) pessoas andando: Deslizamento rígido ('patinando') em todas as tomadas de marcha (m00 em 01.45s, m01 em 04.80s, m02 em 08.95s e m05 em 17.17s). As pernas de soldados, lavrador e búfalo não alternam pose entre os 3 quadros de 0,1s. Na tomada 1, as rodas do canhão também não giram.",
+      "correcao": "Criar ciclo de caminhada com alternância de pernas/passos para figuras humanas e animais, além de animar a rotação das rodas da artilharia proporcional ao avanço."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "16.00s",
+      "defeito": "Checagem (f) tipografia e composição: Em 15.90s a 17.17s (a21-a23, m05), o texto temático 'A PERGUNTA PASSA A SER quem vai governar o país?' está sobreposto no centro da imagem, cobrindo o corpo do lavrador e do búfalo, além de duplicar a legenda inferior.",
+      "correcao": "Remover o texto sobreposto que oclui os personagens em movimento, mantendo apenas a legenda inferior ou reposicionando como card contextual no topo."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "14.54s",
+      "defeito": "Checagem (f) baixo contraste: Em 14.54s (a19), o rótulo 'ACORDO DE GENEBRA / o fim formal da guerra' usa texto branco sobre retângulo bege claro semitransparente contra céu claro, tornando-se ilegível em 640x360.",
+      "correcao": "Padronizar o rótulo de contexto conforme a âncora S05 (fundo escuro/antracite com barra vermelha vertical e texto branco de alto contraste)."
+    },
+    {
+      "prioridade": "media",
+      "tempo": "12.10s",
+      "defeito": "Checagem (a) bandeira e ação ligada à fala: A bandeira não sobe no mastro do bunker (surge estática entre 11.50s e 12.10s em a16/m03). Ela foi inserida numa haste improvisada à esquerda enquanto o mastro principal de madeira permanece vazio, possui faixas verticais escuras no tecido e não ondula nos quadros de m03.",
+      "correcao": "Animar a bandeira subindo progressivamente pelo mastro principal de madeira do bunker durante a locução ('a derrota decide a guerra') e adicionar animação contínua de ondulação no tecido."
+    },
+    {
+      "prioridade": "baixa",
+      "tempo": "01.68s",
+      "defeito": "O rótulo de contexto 'DIEN BIEN PHU' em 01.68s (a03) possui contraste deficiente contra a fumaça escura de fundo e surge tardiamente na tomada.",
+      "correcao": "Adicionar fundo escuro sólido para garantir legibilidade e sincronizar a entrada do rótulo desde o início do plano (0.3s)."
+    }
+  ],
+  "bom": [
+    "Atmosfera visual e pintura de fundos (V6) muito bem executadas, com iluminação volumétrica, névoa e paleta condizente com Dien Bien Phu, Genebra e Tonkin.",
+    "Sincronia rítmica dos cortes (V4) estritamente alinhada com as marcações temporais da locução.",
+    "Pesquisa de figurino e equipamento (V10) historicamente precisa para 1954 (capacetes coloniais, uniformes Viet Minh, obuseiro de montanha e barco a vapor de pás)."
+  ]
+}
+

@@ -1,0 +1,189 @@
+{
+ "mp4": "media/pt-br-historia/vietna/render/S08.mp4",
+ "votos_por_pergunta": 1,
+ "fails": 2,
+ "itens": [
+  {
+   "n": 1,
+   "ator": "l2_sedan_54",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_sedan_54 está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    1.05,
+    2.43,
+    3.8
+   ],
+   "tira": "orchestra/review/fisica/S08/q1.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 2,
+   "ator": "pasta",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "pasta desliza apoiado sobre a mesa (ou a superfície), sem entrar pelo alto nem flutuar?",
+   "t": [
+    5.05,
+    5.17,
+    5.3
+   ],
+   "tira": "orchestra/review/fisica/S08/q2.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 3,
+   "ator": "l2_cedula",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_cedula desliza apoiado sobre a mesa (ou a superfície), sem entrar pelo alto nem flutuar?",
+   "t": [
+    7.2,
+    7.6,
+    8.0
+   ],
+   "tira": "orchestra/review/fisica/S08/q3.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 4,
+   "ator": "l2_sampan",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_sampan está com o casco NA água do rio (água visível embaixo e ao redor do casco), e não por cima do cais, da margem ou dos prédios? Se em ALGUM quadro o casco estiver sobre o cais, a margem ou um telhado, ok=false.",
+   "t": [
+    9.45,
+    11.32,
+    13.2
+   ],
+   "tira": "orchestra/review/fisica/S08/q4.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 5,
+   "ator": "l2_vm_column_pa",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_vm_column_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    14.65,
+    16.02,
+    17.4
+   ],
+   "tira": "orchestra/review/fisica/S08/q5.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 6,
+   "ator": "l2_sampan",
+   "ok": false,
+   "motivo": "No primeiro quadro o sampan está encalhado/sobre a margem de terra, e no último quadro está sobreposto/atravessando os soldados",
+   "pergunta": "l2_sampan está com o casco NA água do rio (água visível embaixo e ao redor do casco), e não por cima do cais, da margem ou dos prédios? Se em ALGUM quadro o casco estiver sobre o cais, a margem ou um telhado, ok=false.",
+   "t": [
+    14.65,
+    16.02,
+    17.4
+   ],
+   "tira": "orchestra/review/fisica/S08/q6.jpg",
+   "votos": "0 ok / 1 falha"
+  },
+  {
+   "n": 7,
+   "ator": "l2_cedula",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_cedula desliza apoiado sobre a mesa (ou a superfície), sem entrar pelo alto nem flutuar?",
+   "t": [
+    18.85,
+    19.05,
+    19.25
+   ],
+   "tira": "orchestra/review/fisica/S08/q7.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 8,
+   "ator": "l2_cedula",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_cedula desliza apoiado sobre a mesa (ou a superfície), sem entrar pelo alto nem flutuar?",
+   "t": [
+    19.7,
+    19.95,
+    20.2
+   ],
+   "tira": "orchestra/review/fisica/S08/q8.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 9,
+   "ator": "l2_cedula",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_cedula desliza apoiado sobre a mesa (ou a superfície), sem entrar pelo alto nem flutuar?",
+   "t": [
+    20.6,
+    20.75,
+    20.9
+   ],
+   "tira": "orchestra/review/fisica/S08/q9.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 10,
+   "ator": "l2_farmer_buffalo",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_farmer_buffalo está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    21.95,
+    22.92,
+    23.9
+   ],
+   "tira": "orchestra/review/fisica/S08/q10.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 11,
+   "ator": "l2_vm_column_pa",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_vm_column_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    24.95,
+    25.42,
+    25.9
+   ],
+   "tira": "orchestra/review/fisica/S08/q11.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 12,
+   "ator": "l2_sampan",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_sampan está com o casco NA água do rio (água visível embaixo e ao redor do casco), e não por cima do cais, da margem ou dos prédios? Se em ALGUM quadro o casco estiver sobre o cais, a margem ou um telhado, ok=false.",
+   "t": [
+    26.95,
+    27.27,
+    27.6
+   ],
+   "tira": "orchestra/review/fisica/S08/q12.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 13,
+   "ator": "l2_cyclo",
+   "ok": false,
+   "motivo": "sem resposta válida do modelo",
+   "pergunta": "l2_cyclo está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    28.65,
+    28.86,
+    29.07
+   ],
+   "tira": "orchestra/review/fisica/S08/q13.jpg",
+   "votos": "0 ok / 0 falha"
+  }
+ ]
+}

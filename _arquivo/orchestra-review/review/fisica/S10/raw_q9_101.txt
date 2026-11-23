@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_h21","ok":false,"motivo":"o helicóptero está com o nariz apontado para a esquerda/frente, mas desloca-se para a direita (movendo-se de ré)"}

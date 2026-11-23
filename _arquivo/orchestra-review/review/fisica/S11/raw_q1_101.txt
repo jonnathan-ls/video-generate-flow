@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_sedan_54","ok":true,"motivo":"o carro desloca-se para a frente apoiado corretamente sobre o asfalto da rua"}

@@ -1,0 +1,68 @@
+{
+  "cena": "S08",
+  "ciclo": "2",
+  "notas": {
+    "V1": 3,
+    "V2": 4,
+    "V3": 2,
+    "V4": 3,
+    "V5": 2,
+    "V6": 4,
+    "V7": 3,
+    "V9": 3,
+    "V10": 2
+  },
+  "media": 2.89,
+  "veredito": "REFAZER",
+  "defeitos": [
+    {
+      "prioridade": "alta",
+      "tempo": "16.1s",
+      "defeito": "Checagem (b) e cue quebrados: os soldados da coluna marcham deslizando com as pernas 100% congeladas nos três quadros contínuos (m03_16.10.jpg), sem alternância de passos. Além disso, falta a segunda coluna na margem oposta descrita na ação ('duas colunas caminham, uma em cada margem').",
+      "correcao": "Animar ciclo de marcha com alternância real de passadas nas pernas dos soldados e incluir a coluna de soldados na margem oposta do rio para ilustrar ambos os lados."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "23.0s",
+      "defeito": "Checagens (b), (d) e (f): o lavrador e o búfalo deslizam sobre o arrozal com pernas e patas totalmente paradas (m05_23.00.jpg), flutuando sobre a água sem contato crível. O texto 'em datas diferentes' foi colocado solto no centro da imagem sobre os personagens/animais com baixo contraste contra a água clara, violando o padrão de rótulo e ficando ilegível em 640x360.",
+      "correcao": "Animar a caminhada das pernas do lavrador e patas do búfalo com interação na água/lama; remover o texto flutuante do meio da cena e inseri-lo no padrão de placa de contexto no canto superior esquerdo ('CESSAR-FOGO · DATAS DIFERENTES')."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "25.5s",
+      "defeito": "Checagem (b): a coluna do Norte desliza rigidamente em bloco pelo dique do arrozal sem mover ou alternar as pernas entre os três quadros sucessivos (m06_25.50.jpg).",
+      "correcao": "Implementar ciclo de caminhada com pernas alternadas para os soldados do Viet Minh."
+    },
+    {
+      "prioridade": "alta",
+      "tempo": "28.9s",
+      "defeito": "Checagens (b) e (d): no ciclo-riquixá em Saigon, o condutor não pedala (pernas imóveis nos pedais) e os raios das rodas não giram enquanto o veículo translada pelo asfalto (m08_28.93.jpg).",
+      "correcao": "Animar a rotação das rodas e a pedalada cíclica das pernas do condutor do ciclo-riquixá."
+    },
+    {
+      "prioridade": "media",
+      "tempo": "11.26s",
+      "defeito": "Checagem (f): o rótulo superior 'ZONA DESMILITARIZADA 5 km' surge em a11_11.26.jpg com baixíssimo contraste e sem caixa de fundo, sumindo contra o céu claro antes de ganhar tarja em a12_11.40.jpg. Além disso, o barqueiro em m02_11.40.jpg não rema (braços e remo congelados) e o casco não gera esteira na água.",
+      "correcao": "Manter a placa escura de contexto desde o primeiro frame do texto e animar a remada do barqueiro com leve marola/esteira d'água."
+    },
+    {
+      "prioridade": "media",
+      "tempo": "18.2s-19.25s",
+      "defeito": "A escrivaninha fica totalmente estática e vazia por mais de 1,2s (a18 a a21); as cédulas só surgem em a22_19.25.jpg, com atraso perceptível em relação à locução 'eleições' (18.6s). Checagem (e): os papéis parecem folhas pautadas de caderno escolar em vez de cédulas eleitorais de época.",
+      "correcao": "Adiantar o deslizamento dos papéis para entrar sincronizado com a palavra 'eleições' (18.6s) e ilustrar cédulas com grafismo eleitoral histórico da década de 1950."
+    },
+    {
+      "prioridade": "media",
+      "tempo": "27.35s",
+      "defeito": "Erro de sincronia e conteúdo na legenda: exibe 'NO NORTE, 1º DE AGOSTO' quando o áudio diz '1º de agosto no centro'. A tomada também reutiliza sem variações o mesmo fundo e sampan da tomada 2.",
+      "correcao": "Corrigir a legenda para '1º DE AGOSTO NO CENTRO' e alterar o ângulo ou elementos cênicos do rio para distinguir visualmente o Centro da DMZ."
+    }
+  ],
+  "bom": [
+    "Excelente iluminação e atmosfera pictórica com raios volumétricos nos cenários naturais e iluminação de abajur na mesa diplomática, próxima ao padrão da âncora.",
+    "Boa profundidade de planos cênicos separando vegetação em primeiro plano, rio/estradas e montanhas ao fundo.",
+    "Objetos de época na tomada da conferência (telefone de baquelite com disco, tinteiro de mesa e pasta de documentos com barbante) transmitem autenticidade histórica.",
+    "Design do sedã oficial de 1954 e dos uniformes com capacetes coloniais do Viet Minh fiéis ao contexto histórico."
+  ]
+}
+

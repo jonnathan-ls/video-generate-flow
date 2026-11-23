@@ -1,0 +1,1 @@
+{"ator":"l2_vm_column","ok":true,"motivo":"soldados com pés apoiados no chão da trincheira em todos os quadros"}

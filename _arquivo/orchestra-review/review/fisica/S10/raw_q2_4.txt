@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_advisor","ok":false,"motivo":"artefato de glitch severo cortando o corpo do personagem verticalmente e duplicando partes das pernas"}
+```

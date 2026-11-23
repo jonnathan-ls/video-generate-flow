@@ -1,0 +1,1 @@
+{"ator":"l2_advisor","ok":true,"motivo":"o ator esta caminhando corretamente na rua e na calçada sem flutuar ou passar por cima de estruturas"}

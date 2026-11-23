@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_gun_crew_pa","ok":true,"motivo":"pés e rodas apoiados no chão de terra/lama da estrada em todos os quadros"}

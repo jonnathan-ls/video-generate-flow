@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_vm_column","ok":true,"motivo":"os soldados caminham de forma coerente sobre a margem de terra firme, sem sobreposições indevidas em telhados ou flutuação"}
+```

@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_advisor","ok":true,"motivo":"O ator está sempre em contato com o chão da estrada, sem estar sobre casas, tendas, telhados ou caixotes em nenhum dos quadros."}

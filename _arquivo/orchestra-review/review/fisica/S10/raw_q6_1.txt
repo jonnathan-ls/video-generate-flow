@@ -1,0 +1,1 @@
+{"ator":"l2_h21","ok":true,"motivo":"o helicoptero voa da esquerda para a direita com o nariz apontado para a direita, sem flutuações anômalas ou movimento de ré"}

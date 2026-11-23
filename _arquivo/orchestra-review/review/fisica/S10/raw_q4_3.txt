@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_advisor","ok":true,"motivo":"pés apoiados corretamente no chão da pista de pouso sem sobreposição a estruturas"}
+```

@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_fr_column54","ok":true,"motivo":"os soldados caminham de forma coerente sobre o terreno plano na margem do rio, sem flutuar ou passar por cima de estruturas incorretas"}
+```

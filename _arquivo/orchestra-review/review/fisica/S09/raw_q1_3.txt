@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_sampan","ok":true,"motivo":"o sampan navega na água do rio corretamente em todos os quadros"}
+```

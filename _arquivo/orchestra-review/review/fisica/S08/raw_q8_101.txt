@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_cedula","ok":false,"motivo":"a cédula flutua verticalmente no ar sem deslizar apoiada sobre a superfície da mesa"}

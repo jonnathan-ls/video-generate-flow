@@ -1,0 +1,77 @@
+{
+ "mp4": "media/pt-br-historia/vietna/render/S07.mp4",
+ "votos_por_pergunta": 1,
+ "fails": 1,
+ "itens": [
+  {
+   "n": 1,
+   "ator": "l2_vm_column_pa",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_vm_column_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    0.45,
+    1.38,
+    2.3
+   ],
+   "tira": "orchestra/review/fisica/S07/q1.jpg",
+   "votos": "2 ok / 1 falha"
+  },
+  {
+   "n": 2,
+   "ator": "l2_gun_crew_pa",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_gun_crew_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    3.35,
+    4.73,
+    6.1
+   ],
+   "tira": "orchestra/review/fisica/S07/q2.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 3,
+   "ator": "l2_vm_column_pa",
+   "ok": false,
+   "motivo": "a coluna de soldados flutua sobre a trincheira e o arame farpado sem contato com o chão; a coluna de soldados flutua no ar sobre a trincheira e o arame farpado sem contato com o piso; coluna de soldados flutua sobre a trincheira e arames farpados sem contato físico com o chão",
+   "pergunta": "l2_vm_column_pa está com os pés no chão em todos os quadros, sem flutuar?",
+   "t": [
+    7.15,
+    8.88,
+    10.6
+   ],
+   "tira": "orchestra/review/fisica/S07/q3.jpg",
+   "votos": "0 ok / 3 falha"
+  },
+  {
+   "n": 4,
+   "ator": "l2_steamer",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_steamer está com o casco NA água do rio (água visível embaixo e ao redor do casco), e não por cima do cais, da margem ou dos prédios? Se em ALGUM quadro o casco estiver sobre o cais, a margem ou um telhado, ok=false.",
+   "t": [
+    13.45,
+    14.18,
+    14.9
+   ],
+   "tira": "orchestra/review/fisica/S07/q4.jpg",
+   "votos": "1 ok / 0 falha"
+  },
+  {
+   "n": 5,
+   "ator": "l2_farmer_buffalo",
+   "ok": true,
+   "motivo": "ok",
+   "pergunta": "l2_farmer_buffalo está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+   "t": [
+    16.15,
+    17.1,
+    18.05
+   ],
+   "tira": "orchestra/review/fisica/S07/q5.jpg",
+   "votos": "1 ok / 0 falha"
+  }
+ ]
+}

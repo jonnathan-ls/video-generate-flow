@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_jeep_us","ok":true,"motivo":"Veiculo apoiado corretamente na estrada pavimentada em todos os quadros."}
+```

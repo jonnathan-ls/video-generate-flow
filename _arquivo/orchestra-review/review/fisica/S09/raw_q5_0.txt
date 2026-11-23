@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_vm_column_pa","ok":true,"motivo":"Todos os quadros mostram o ator apoiado no chão livre da estrada (caminho de terra e ponte), sem contato com casas, telhados, barracas ou outros objetos estruturais."}

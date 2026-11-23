@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_sedan_54","ok":true,"motivo":"o carro está devidamente apoiado na pista em todos os quadros"}

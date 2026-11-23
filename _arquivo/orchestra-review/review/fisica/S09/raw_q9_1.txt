@@ -1,0 +1,1 @@
+{"ator":"l2_jeep_us","ok":true,"motivo":"veiculo apoiado corretamente na rua sem interferencias"}

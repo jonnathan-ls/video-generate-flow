@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_h21","ok":true,"motivo":"O nariz do helicóptero aponta para a direita em todos os quadros, e sua posição avança da esquerda para a direita entre os quadros, indicando movimento forward com o nariz na frente."}

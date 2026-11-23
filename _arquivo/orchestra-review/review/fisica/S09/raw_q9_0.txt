@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_jeep_us","ok":true,"motivo":"O jeeps está em contato com a estrada em todos os quadros onde aparece, sem estar sobre tendas, telhados, casas ou outros objetos. As rodas estão firmemente no chão livre da estrada, sem passar por cima de qualquer estrutura."}

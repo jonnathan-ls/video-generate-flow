@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_monks","ok":true,"motivo":"Todos os quadros mostram os monjes caminhando sobre o chão livre da estrada, sem contato com tendas, telhados, casas ou outros elementos estruturais; a linha de contato dos pés está claramente no pavimento da via."}

@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_sedan_54","ok":true,"motivo":"o carro está apoiado corretamente no chão da rua em todos os quadros"}

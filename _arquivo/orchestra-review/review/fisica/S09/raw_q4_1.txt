@@ -1,0 +1,1 @@
+{"ator":"l2_sedan_54","ok":true,"motivo":"o carro está apoiado corretamente no chão da estrada em todos os quadros, sem sobreposição com telhados ou flutuação"}

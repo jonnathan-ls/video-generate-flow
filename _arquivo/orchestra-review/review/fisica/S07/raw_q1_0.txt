@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_vm_column_pa","ok":false,"motivo":"soldados pisam e flutuam sobre trincheiras e fora da pista metálica"}

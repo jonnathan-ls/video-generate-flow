@@ -1,0 +1,127 @@
+[
+ {
+  "t": [
+   0.45,
+   1.38,
+   2.3
+  ],
+  "ator": "l2_vm_column_pa",
+  "pergunta": "l2_vm_column_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+  "cena": "S07",
+  "n": 1,
+  "pos": [
+   [
+    22.0,
+    80.0
+   ],
+   [
+    48.1,
+    80.0
+   ],
+   [
+    74.0,
+    80.0
+   ]
+  ]
+ },
+ {
+  "t": [
+   3.35,
+   4.73,
+   6.1
+  ],
+  "ator": "l2_gun_crew_pa",
+  "pergunta": "l2_gun_crew_pa está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+  "cena": "S07",
+  "n": 1,
+  "pos": [
+   [
+    16.0,
+    82.0
+   ],
+   [
+    40.1,
+    82.0
+   ],
+   [
+    64.0,
+    82.0
+   ]
+  ]
+ },
+ {
+  "t": [
+   7.15,
+   8.88,
+   10.6
+  ],
+  "ator": "l2_vm_column_pa",
+  "pergunta": "l2_vm_column_pa está com os pés no chão em todos os quadros, sem flutuar?",
+  "cena": "S07",
+  "n": 1,
+  "pos": [
+   [
+    22.0,
+    82.0
+   ],
+   [
+    48.1,
+    82.0
+   ],
+   [
+    74.0,
+    82.0
+   ]
+  ]
+ },
+ {
+  "t": [
+   13.45,
+   14.18,
+   14.9
+  ],
+  "ator": "l2_steamer",
+  "pergunta": "l2_steamer está com o casco NA água do rio (água visível embaixo e ao redor do casco), e não por cima do cais, da margem ou dos prédios? Se em ALGUM quadro o casco estiver sobre o cais, a margem ou um telhado, ok=false.",
+  "cena": "S07",
+  "n": 1,
+  "pos": [
+   [
+    30.0,
+    68.0
+   ],
+   [
+    64.5,
+    68.0
+   ],
+   [
+    98.5,
+    68.0
+   ]
+  ]
+ },
+ {
+  "t": [
+   16.15,
+   17.1,
+   18.05
+  ],
+  "ator": "l2_farmer_buffalo",
+  "pergunta": "l2_farmer_buffalo está apoiado no chão livre da estrada, e não por cima de casas, barracas, tendas ou telhados? Olhe embaixo das rodas/pés: se em ALGUM quadro estiverem sobre uma tenda, telhado, caixote ou casa, ok=false.",
+  "cena": "S07",
+  "n": 1,
+  "pos": [
+   [
+    20.0,
+    82.0
+   ],
+   [
+    50.0,
+    82.0
+   ],
+   [
+    80.0,
+    82.0
+   ]
+  ]
+ }
+]

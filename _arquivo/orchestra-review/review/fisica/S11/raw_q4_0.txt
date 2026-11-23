@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_crowd_run","ok":true,"motivo":"Todos os quadros mostram os pés do ator em contato com a estrada livre, sem estar sobre casas, telhados, tendas ou outros objetos; a linha de contato é claramente o chão da estrada."}

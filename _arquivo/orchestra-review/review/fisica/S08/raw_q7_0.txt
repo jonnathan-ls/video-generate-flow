@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_cedula","ok":true,"motivo":"desliza apoiado sobre a superfície da mesa"}

@@ -1,0 +1,1 @@
+{"ator":"l2_steamer","ok":true,"motivo":"o barco navega corretamente na agua do rio em todos os quadros sem tocar o cais ou margem"}

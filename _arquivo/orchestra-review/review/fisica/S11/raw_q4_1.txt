@@ -1,0 +1,1 @@
+{"ator":"l2_crowd_run","ok":true,"motivo":"atores apoiados corretamente no chão da estrada em todos os quadros"}

@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_sedan_54","ok":true,"motivo":"curto"}

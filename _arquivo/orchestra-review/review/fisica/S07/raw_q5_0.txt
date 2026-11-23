@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_farmer_buffalo","ok":true,"motivo":"O agricultor e o búfalo estão apoiados no chão/lama do arrozal em todos os quadros, sem sobrepor casas ou telhados."}

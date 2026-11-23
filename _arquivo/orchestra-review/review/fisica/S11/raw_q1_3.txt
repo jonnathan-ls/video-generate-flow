@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_sedan_54","ok":true,"motivo":"o carro está apoiado corretamente sobre a rua/estrada, alinhado ao solo e sem invadir telhados ou casas"}
+```

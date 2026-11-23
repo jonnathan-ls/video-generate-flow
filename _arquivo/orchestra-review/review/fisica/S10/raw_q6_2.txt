@@ -1,0 +1,1 @@
+{"ator":"l2_h21","ok":true,"motivo":"helicóptero desloca-se para a direita com o nariz apontado para a direita"}

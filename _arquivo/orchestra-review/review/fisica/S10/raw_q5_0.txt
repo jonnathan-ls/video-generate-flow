@@ -1,0 +1,2 @@
+[local]
+{"ator":"l2_jeep_us","ok":true,"motivo":"O jeep está em contato com a estrada em todos os quadros, sem estar sobre tendas, telhados, caixotes ou casas."}

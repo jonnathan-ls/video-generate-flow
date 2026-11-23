@@ -1,0 +1,2 @@
+[local]
+{"ator":"alfinetes do mapa","ok":true,"motivo":"os alfinetes estão fixos na superfície do mapa, sem flutuar, afundar ou passar por cima de elementos, com tamanho coerente com a representação do mapa"}

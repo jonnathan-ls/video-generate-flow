@@ -1,0 +1,1 @@
+{"ator":"l2_vm_column","ok":true,"motivo":"os soldados marcham sobre a pista de pouso e o solo plano da base, sem flutuar ou passar por cima de estruturas"}

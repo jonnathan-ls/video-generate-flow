@@ -1,0 +1,3 @@
+```json
+{"ator":"l2_vm_column","ok":true,"motivo":"os soldados marcham alinhados no chao da estrada, sem flutuar ou passar por cima de casas"}
+```

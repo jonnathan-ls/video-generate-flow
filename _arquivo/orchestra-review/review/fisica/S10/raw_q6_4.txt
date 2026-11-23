@@ -1,0 +1,1 @@
+{"ator":"l2_h21","ok":true,"motivo":"O helicóptero se desloca da esquerda para a direita com o nariz (cockpit) apontado para a direita, avançando corretamente para frente sem flutuações anômalas."}

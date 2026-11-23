@@ -1,0 +1,1 @@
+{"ator":"l2_sampan","ok":false,"motivo":"No terceiro quadro o barco está encalhado/sobre a margem de terra."}

@@ -1,0 +1,2 @@
+[agy]
+{"ator":"l2_vm_column_pa","ok":false,"motivo":"coluna de soldados flutua sobre a trincheira e arames farpados sem contato físico com o chão"}
