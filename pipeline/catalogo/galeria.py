@@ -71,7 +71,7 @@ button.on{background:var(--ac);color:#000;border-color:var(--ac)}
 video{width:100%;display:block;background:#000}
 .vazio{color:var(--mut);padding:40px;text-align:center}
 </style></head><body>
-<header><h1>Catálogo de estilos</h1>
+<header><h1>Catálogo de estilos</h1><a href="producao.html" style="color:var(--ac)">▶ Produção ao vivo</a>
 <span id="frentes"></span><span class="sep"></span>
 <button id="m1" class="on">Um por vez</button><button id="mN">Lado a lado</button><span class="sep"></span>
 <button id="play">▶ Tocar juntos</button><button id="pause">❚❚</button><button id="zero">⟲</button>
