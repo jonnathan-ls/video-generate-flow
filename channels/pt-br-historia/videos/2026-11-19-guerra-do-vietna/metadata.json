@@ -1,0 +1,34 @@
+{
+ "titulo": "Vietnã: o dia em que os EUA pediram soldados ao Brasil",
+ "descricao_arquivo": "descricao.txt",
+ "video": "media/pt-br-historia/vietna/render_v2/filme_legendado.mp4",
+ "legenda_srt": "media/pt-br-historia/vietna/render_v2/legenda.pt-BR.srt",
+ "thumbnails_teste": [
+  "media/pt-br-historia/vietna/thumbs_v2/A_lideres.jpg",
+  "media/pt-br-historia/vietna/thumbs_v2/B_soldado.jpg",
+  "media/pt-br-historia/vietna/thumbs_v2/C_mapa.jpg"
+ ],
+ "playlist": "Grandes temas do mundo",
+ "categoria": "Educação",
+ "idioma": "pt-BR",
+ "para_criancas": false,
+ "conteudo_sintetico": false,
+ "motivo_sintetico": "maquete low-poly claramente estilizada, nada realista",
+ "visibilidade": "privado",
+ "tags": [
+  "guerra do vietnã",
+  "vietnã",
+  "brasil",
+  "castelo branco",
+  "história",
+  "documentário",
+  "guerra fria",
+  "lyndon johnson",
+  "golfo de tonkin",
+  "ofensiva do tet",
+  "queda de saigon",
+  "ditadura militar",
+  "história do brasil",
+  "1965"
+ ]
+}

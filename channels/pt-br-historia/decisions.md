@@ -63,3 +63,7 @@
 - `protocols/scene-production.md` passa a ter 3 fases: A (Flow + gate de época + recortes de todas as cenas, sem render), B (specs conferidas por quadros parados; 1 cena-piloto renderizada por tipo de ação novo), C (render em bloco, máx. 2 na GPU, revisão por lote).
 - Motivo: o Flow não pesa a máquina; o render pesa e travava o PC quando ia junto com cada lote.
 - Vietnã: o ciclo 2 do lote 1 (c2-c, c2-d) termina como está e serve de **piloto de movimento** (navio, coluna, guindaste, jipe, multidão, documento). Depois da aprovação do lote 1, S07–S54 seguem pela fase A.
+
+## 2026-11-23: conteúdo sintético no vídeo do Vietnã (Low-Poly)
+- **Decisão:** não marcar "altered or synthetic content". O filme inteiro é maquete low-poly feita por código, claramente estilizada. As thumbnails (Flow) também são low-poly; Johnson e Castelo Branco aparecem como bonecos facetados, não como foto realista.
+- A voz é sintética (Kokoro); isso está escrito na descrição. A regra do YouTube pede marcação só para conteúdo realista.
