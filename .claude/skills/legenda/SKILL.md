@@ -5,8 +5,8 @@ description: Gera tempo por palavra e legendas (arquivo .srt para o upload, ou l
 # Legenda
 
 ## Padrão
-- **Vídeo longo:** sem legenda queimada. A legenda vai como arquivo `.srt` no upload (o YouTube mostra quando o espectador liga).
-- **Short vertical ou pedido do usuário:** legenda queimada, curta e no tempo da palavra.
+- **Vídeo longo (aprovado 2026-11-23, Vietnã):** legenda queimada no estilo abaixo **e** o `.srt` no upload.
+- **Short vertical:** legenda queimada, curta e no tempo da palavra.
 
 ## Tempo por palavra
 ```bash
@@ -23,8 +23,13 @@ Confira: `.venv/bin/python pipeline/validate/transcript_check.py` (narração = 
 - Texto igual ao roteiro (com acento e pontuação). Número como o roteiro escreveu.
 - Grave como `<pasta-do-vídeo>/legenda.pt-BR.srt` (UTF-8).
 
-## Legenda queimada
-- No máximo 6 palavras na tela; palavra falada em destaque (cor de acento do estilo), as já ditas em branco.
-- Fonte grossa e legível em celular, faixa escura semitransparente atrás, margem inferior de ~6% da altura.
-- No Low-Poly: `LP.makeOverlay(words, labels)` já faz isso; com `words = []` sai só o rótulo.
-- Nada de legenda por cima de número grande ou rótulo: um texto por vez na mesma região.
+## Legenda queimada (filme inteiro)
+```bash
+python3 pipeline/captions/filme_legenda.py <render>/filme.txt <render>/legenda [ID=words.json ...] --evitar=<render>/filme.mp4
+ffmpeg -i filme.mp4 -vf "ass=legenda.ass:fontsdir=fonts" -c:v h264_nvenc -preset p5 -cq 19 -c:a copy -movflags +faststart filme_legendado.mp4
+```
+Gera `legenda.ass` e `legenda.pt-BR.srt` juntos. Medido: 72 s de queima para 11:27 (GPU). `fonts/anton.ttf` ao lado.
+- **Estilo aprovado pelo usuário:** Anton 96, caixa alta, frase inteira na tela (até 7 palavras / 34 caracteres), palavra falada em dourado `#f5c542`, as outras creme `#f6f1e6`, **contorno preto suave** (4 px, alfa 40, blur 2), sem sombra, sem mudar tamanho, sem relevo. Centro em y=860 de 1080. Recusados: contorno fino vermelho, sombra, palavra que cresce.
+- **Placa ou texto embaixo:** `--evitar` mede a densidade de bordas na faixa de baixo; se a mediana durante a frase > 0,02 e o topo estiver livre, a frase sobe para y=190. Conferir as frases que subiram numa folha de quadros.
+- A frase nunca atravessa a troca de bloco; zero sobreposição (o script imprime a contagem).
+- Short no Low-Poly: `LP.makeOverlay(words, labels)`.

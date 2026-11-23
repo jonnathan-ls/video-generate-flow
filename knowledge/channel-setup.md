@@ -7,7 +7,7 @@ Fontes: leitura direta do Studio do canal Lacre (configurações, personalizaç�
 | 2 | País de residência | Configurações > Canal > Informações básicas | **Brasil (feito 2026-11-19)** | Brasil (exigido para monetização) | feito |
 | 3 | Palavras-chave do canal | idem | **6 palavras-chave (feito)** | história, documentário, história do Brasil, história do mundo, documentário histórico, mapas históricos | feito |
 | 4 | Público ("para crianças?") | Canal > Configurações avançadas | **"não é para crianças" (feito)** | já decidido; evita erro por vídeo | feito |
-| 5 | Recursos intermediários (vídeos > 15 min, miniaturas personalizadas) | Canal > Qualificação para recursos | "Qualificado" (não "Ativado"): falta verificação | **verificação por telefone (código SMS)**: obrigatória antes do 1º vídeo longo com thumbnail | **usuário** |
+| 5 | Recursos intermediários (vídeos > 15 min, miniaturas personalizadas) | Canal > Qualificação para recursos | **Ativado (2026-11-23): intermediários e avançados** | **verificação por telefone (código SMS)**: obrigatória antes do 1º vídeo longo com thumbnail | feito |
 | 6 | Padrões de envio: visibilidade | Padrões de envio > básicas | **Privado (feito)** | alinhado à R12 | feito |
 | 7 | Padrões de envio: categoria, idioma do vídeo e do título/descrição | > avançadas | **Educação; Português (Brasil) nos dois idiomas (feito)** | | feito |
 | 8 | Padrões de envio: título, descrição, tags padrão | > básicas | vazio | deixar vazio (cada vídeo tem `metadata.json`; texto repetido pesa como "inautêntico") | n/a |
