@@ -103,7 +103,7 @@ def check_events(fx: dict, scenes: list[dict], words: list[dict], r: Report) -> 
     print(f"Eventos: {len(ev)} em {dur:.0f}s · pesados {len(heavy)} · whooshes {len(wh)} · densidade {len(ev) / minutes:.0f}/min")
 
 
-def check_voice(voice: Path, mix: Path, r: Report) -> None:
+def check_voice(voice: Path, mix: Path, r: Report, fx: dict | None = None) -> None:
     import numpy as np
     import soundfile as sf
 
@@ -130,11 +130,17 @@ def check_voice(voice: Path, mix: Path, r: Report) -> None:
     rr = np.sqrt((res[: k * win].reshape(k, win) ** 2).mean(1))
     speech = vr > 0.1 * vr.max()
     ratio = 20 * np.log10((vr + 1e-9) / (rr + 1e-9))
-    bad = float(((ratio < 10) & speech).sum() / max(1, speech.sum()))
+    # nos 0,6 s de um som de ação (F13 pede que ele se ouça sob a fala), a voz só precisa ficar ≥ 4 dB acima: a ação
+    # cobre a fala por um instante, nunca a encobre. No resto, o fundo fica ≥ 10 dB abaixo.
+    need = np.full(k, 10.0)
+    for e in (fx or {}).get("events", []):
+        if e["kind"] not in QUIET:
+            need[int(e["t"] / 0.1):int((e["t"] + 0.6) / 0.1) + 1] = 4.0
+    bad = float(((ratio < need) & speech).sum() / max(1, speech.sum()))
     med = float(np.median(ratio[speech]))
-    print(f"F7 (faixa 200–4000 Hz): janelas de fala com voz < 10 dB acima do resto: {bad:.1%} · mediana voz/resto: {med:.1f} dB")
+    print(f"F7 (faixa 200–4000 Hz): janelas de fala com voz abaixo do mínimo (10 dB; 4 dB na ação): {bad:.1%} · mediana voz/resto: {med:.1f} dB")
     if bad > 0.05:
-        r.err(f"F7: {bad:.1%} das janelas de fala têm o fundo a menos de 10 dB da voz (máx. 5%)")
+        r.err(f"F7: {bad:.1%} das janelas de fala com a voz pouco acima do resto (máx. 5%)")
     if med < 16:
         r.err(f"F7: mediana voz/resto {med:.1f} dB (mín. 16 dB)")
 
@@ -189,6 +195,42 @@ def check_breath(words: list[dict], data: dict, fx: dict, mix: Path | None, r: R
         r.err(f"F10: {len(dead) * 0.5:.1f}s de silêncio no mix (>35 dB abaixo da fala), ex.: {dead[0]:.1f}s. Fundo contínuo por lugar")
 
 
+QUIET = {"ambient", "silence", "label", "pin", "paper", "sweep", "whoosh", "stroke"}  # sons de fundo ou de traço: não precisam furar a voz
+
+
+def check_audible(voice: Path, mix: Path, fx: dict, r: Report) -> None:
+    """F13: todo som de ação se ouve. Nos 0,5 s do evento, o pico do som (mix − voz, janela de 0,1 s) fica no máximo 12 dB abaixo
+    da voz; sem voz, sobe ≥ 3 dB acima do fundo do segundo anterior. Medido no B01: explosões a −23 dB = inaudíveis."""
+    import numpy as np
+    import soundfile as sf
+    v, sr = sf.read(voice)
+    m, _ = sf.read(mix)
+    v = v if v.ndim == 1 else v.mean(1)
+    m = m if m.ndim == 1 else m.mean(1)
+    n = min(len(v), len(m))
+    v, m = v[:n], m[:n]
+    a = float(np.dot(m, v) / (np.dot(v, v) or 1))
+    res, vv = m - a * v, a * v
+    db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9) if len(x) else -180.0
+    bad = []
+    for e in fx["events"]:
+        if e["kind"] in QUIET:
+            continue
+        i = int(e["t"] * sr)
+        w, pre = slice(i, i + int(0.5 * sr)), slice(max(0, i - sr), max(0, i - int(0.1 * sr)))
+        # pico do som: a janela de 0,1 s mais alta dentro dos 0,5 s (um estalo curto 12 dB abaixo da voz se ouve)
+        seg, h = res[w], int(0.1 * sr)
+        fxl = max((db(seg[j:j + h]) for j in range(0, max(1, len(seg) - h + 1), h // 2)), default=-180.0)
+        vl = db(vv[w])
+        ok = fxl >= vl - 12 if vl > -45 else fxl >= db(res[pre]) + 3
+        if not ok:
+            bad.append(f"{e['kind']}@{e['t']}s ({fxl - vl:+.0f} dB da voz)" if vl > -45 else f"{e['kind']}@{e['t']}s (some no fundo)")
+    tot = sum(1 for e in fx["events"] if e["kind"] not in QUIET)
+    print(f"F13: {tot - len(bad)} de {tot} sons de ação audíveis")
+    if bad:
+        r.err(f"F13: {len(bad)} som(ns) de ação inaudível(is): " + ", ".join(bad[:8]) + (" …" if len(bad) > 8 else ""))
+
+
 def asr_error(audio: Path, ref: list[str]) -> float:
     import numpy as np
     from faster_whisper import WhisperModel
@@ -221,7 +263,8 @@ def main() -> int:
     words = wdata["words"]
     check_events(fx, scenes, words, r)
     if a.voice and a.mix:
-        check_voice(Path(a.voice), Path(a.mix), r)
+        check_voice(Path(a.voice), Path(a.mix), r, fx)
+        check_audible(Path(a.voice), Path(a.mix), fx, r)
     check_breath(words, wdata, fx, Path(a.mix) if a.mix else None, r)
     if a.asr and a.voice and a.mix:
         ref = [norm_word(w) for w in Path(a.asr).read_text(encoding="utf-8").split()]
