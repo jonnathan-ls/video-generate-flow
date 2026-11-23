@@ -81,7 +81,7 @@ def level_act(voz, act, sr, fx, out, base=1.0, near=-6.0, far=-13.0, boost=14.0)
     pk = np.array([np.abs(a2[i * h:(i + 2) * h]).max() if i * h < n else 0 for i in range(k)])
     g = np.minimum(g, pk_cap / (pk + 1e-9))
     env = np.interp(np.arange(n) / sr, t, g)
-    sf.write(out, a2 * env[:, None], sr)
+    sf.write(out, a2 * env[:, None], sr, subtype="FLOAT")
 
 
 def _loud(f):
@@ -91,15 +91,33 @@ def _loud(f):
 
 
 def mix(voz, bed, act_lv, out, gb, lufs=-15.6, tpk=-1.2):
-    """Ganho fixo até `lufs` sem passar de `tpk` de pico (o pico dos efeitos já foi limitado em level_act)."""
+    """Voz intacta. O fundo cede à voz (sidechain); fundo + ações passam por um teto de pico calculado junto com a voz,
+    para o ganho final chegar a `lufs` sem passar de `tpk`. Nada comprime a voz."""
     tmp = Path(tempfile.mkdtemp())
-    fc = (f"[0:a]asplit=2[v1][v2];[1:a]volume={gb}[b];"
-          f"[b][v2]sidechaincompress=threshold=0.002:ratio=16:attack=5:release=150:makeup=1:mix=1[bd];"
-          f"[v1][bd][2:a]amix=inputs=3:normalize=0:duration=first")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voz, "-i", bed, "-i", act_lv, "-filter_complex", fc, "-ar", "48000", str(tmp / "pre.wav")], check=True)
-    li, tp = _loud(tmp / "pre.wav")
+    fc = (f"[1:a]volume={gb}[b];[b][0:a]sidechaincompress=threshold=0.002:ratio=16:attack=5:release=150:makeup=1:mix=1[bd]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voz, "-i", bed, "-filter_complex", fc, "-map", "[bd]", "-ar", "48000", str(tmp / "bd.wav")], check=True)
+    v, sr = sf.read(voz)
+    bd, _ = sf.read(tmp / "bd.wav")
+    ac, _ = sf.read(act_lv)
+    st = lambda x: x if x.ndim == 2 else np.stack([x, x], 1)
+    v, bd, ac = st(v), st(bd), st(ac)
+    n = min(len(v), len(bd), len(ac))
+    v, fx = v[:n], bd[:n] + ac[:n]
+    sf.write(tmp / "pre.wav", v + fx, sr, subtype="FLOAT")
+    li, _ = _loud(tmp / "pre.wav")
+    P = 10 ** ((tpk - 0.6) / 20) / 10 ** ((lufs - li) / 20)        # pico permitido antes do ganho final
+    h = int(HOP * sr)
+    k = n // h + 1
+    vp = np.array([np.abs(v[i * h:(i + 1) * h]).max(initial=0) for i in range(k)])
+    fp = np.array([np.abs(fx[i * h:(i + 1) * h]).max(initial=0) for i in range(k)])
+    g = np.clip((P - vp) / (fp + 1e-9), 0.0, 1.0)
+    g = np.minimum.reduce([np.roll(g, s_) for s_ in (-1, 0, 1)])
+    env = np.interp(np.arange(n), np.arange(k) * h + h / 2, g)
+    y = v + fx * env[:, None]
+    sf.write(tmp / "pre2.wav", y, sr, subtype="FLOAT")
+    li, tp = _loud(tmp / "pre2.wav")
     gain = min(lufs - li, tpk - tp)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp / "pre.wav"), "-af", f"volume={gain:.2f}dB", "-ar", "48000", out], check=True)
+    sf.write(out, y * 10 ** (gain / 20), sr, subtype="PCM_24")
 
 
 def score(voz, out, fx, words=None):

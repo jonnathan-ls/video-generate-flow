@@ -114,7 +114,7 @@ def check_voice(voice: Path, mix: Path, r: Report, fx: dict | None = None) -> No
     n = min(len(v), len(m))
     v, m = v[:n], m[:n]
     a = float(np.dot(m, v) / (np.dot(v, v) or 1))
-    res = m - a * v
+    res, v = m - a * v, a * v   # compara a voz como ela está no mix (com o ganho final), não o arquivo da voz
 
     def band(x: "np.ndarray", lo: float = 200.0, hi: float = 4000.0) -> "np.ndarray":
         X = np.fft.rfft(x)
