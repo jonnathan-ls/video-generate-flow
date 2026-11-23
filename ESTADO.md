@@ -8,6 +8,11 @@ Leia `CLAUDE.md`. Histórico antigo (protocolos, colagem, orchestra, motor `stud
 - Sons por objeto: `lab/vietna-ancora-v2/SOM.md`. Mix: `mix.sh voz_lim.wav sfx.wav mix.wav 0.5 0.002 16`.
 - Página de produção ao vivo: http://localhost:8780/producao.html (config `catalogo` do navegador do app; `media/catalogo/producao` → `render_v2/`).
 
+## Correção pendente (primeira coisa ao retomar)
+A âncora e os blocos foram feitos em `lab/` por erro meu: `lab/` é só teste. Assim que a sessão de B01/B02 terminar, mover
+`lab/vietna-ancora-v2/` → `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/cenas/ANC/` e `lab/vietna-blocos/<ID>/` → `.../cenas/<ID>/`
+(`git mv`, corrigir caminhos em ESTADO, SOM.md, RENDER.md, galeria.py, memória). Pesado (out/, vendor/) continua fora do git. Blocos novos já nascem em `cenas/`.
+
 ## Vídeo do Vietnã: blocos
 - Plano de blocos (parágrafos e tempos de voz `voz12b/`): `lab/vietna-lowpoly/medicao.md` (B01–B08).
 - **B01 e B02:** em produção na sessão "blocos B01 e B02" (código + som + quadros, sem render final). Andamento e próximo passo em `lab/vietna-blocos/medicao.md`; pastas `lab/vietna-blocos/<ID>/`.
