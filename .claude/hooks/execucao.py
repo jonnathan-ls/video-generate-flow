@@ -4,8 +4,8 @@
 PreToolUse Bash:
   1. GPU sempre (CLAUDE.md regra 5): bloqueia codificar com libx264/libx265, Chrome com SwiftShader ou
      sem GPU, e rodar modelo forçado no processador. Se a GPU falhar, conserta; nunca cai para a CPU.
-  2. Estimativa antes de execução longa: render, voz, radar, análise de referência, separação de áudio
-     só rodam se a descrição do comando (ou a última fala do Claude) disser o tempo esperado
+  2. Estimativa antes de render (só render: o resto é rápido ou não muda decisão dele)
+     só roda se a descrição do comando (ou a última fala do Claude) disser o tempo esperado
      ("~5 min, medido" / "chute: 10 min"). Basta pôr a estimativa na descrição do comando.
 Comandos de leitura (grep, cat, ls...) e --help passam sempre.
 """
@@ -23,9 +23,8 @@ CPU = [
     (re.compile(r"--device[ =]+[\"']?cpu\b|device=[\"']cpu[\"']|--cpu\b|--gl=swangle|--gl=swiftshader", re.I), "modelo ou render forçado no processador"),
     (re.compile(r"CUDA_VISIBLE_DEVICES=(\"\"|''|-1)(\s|$)"), "GPU escondida do programa"),
 ]
-LONGO = re.compile(
-    r"(bloco\.sh|short\.sh|render\.mjs|kokoro_tts\.py|trend_radar\.py|ref_analyze\.py|separa_audio\.py|demucs|"
-    r"legenda_yt\.py|profundidade\.py|mixagem\.py|align_words\.py|voz_bloco\.py)")
+# Só render (o usuário decide em cima da espera; pergunta e ferramenta rápida não precisam de estimativa, 2026-11-24)
+LONGO = re.compile(r"(^|[;&|(]\s*|\b(bash|sh|node|npx|exec|nohup|time)\s+)(\S*/)?(bloco\.sh|short\.sh|render\.mjs|filme\.sh|blender)\b", re.M)  # executado, não citado
 LEVE = re.compile(r"(--help|\s-h\b|--so-som|--dry|--list|--lista)")
 ESTIMATIVA = re.compile(r"(~|≈|\bcerca de\b|\buns\b|estimativa|chute|medid)|\d+([,.]\d+)?\s*(min|minutos?|s\b|seg|segundos?|h\b|horas?)", re.I)
 
