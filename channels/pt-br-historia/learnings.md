@@ -1,8 +1,44 @@
-# Learnings (regras derivadas de dados)
-Formato obrigatório. Uma regra vira **OBRIGATÓRIA** com ≥2 vídeos de evidência ou 1 falha grave.
+# Aprendizados do canal
 
-| ID | Regra | Tipo (embalagem/gancho/ritmo/tema/shorts/operação) | Evidência (vídeos + métrica) | Confiança (baixa/média/alta) | Status (hipótese/obrigatória/revogada) | Data |
+Um lugar só para o que o canal aprendeu. Substitui `mistakes.md` e o guia de estilo antigo (em `_arquivo/refatoracao-2026-11-24/`).
+- **Caderno:** pedidos do usuário que podem valer para outros vídeos, ainda **não** viraram regra.
+- **Regras:** princípios gerais já adotados. Cada uma vale para qualquer vídeo; o caso que a originou fica no histórico.
+- **Métricas:** regras que saem de dado de vídeo publicado (post-mortem, skill `canal` §4).
+
+## Caderno
+Formato: `- [ ] <etapa> · <o que ele pediu> · <AAAA-MM-DD>`. Anotar não muda regra. Em "aplica os aprendizados": proponha onde cada linha entra; ele escolhe; marque `[x] → <onde entrou>` ou `[-] (descartado)`.
+Método adaptado do fluxo de edição de Lucas Leite (github.com/LeiteZ/fluxo-de-edicao, MIT).
+
+
+## Regras
+### Imagem e movimento
+1. Nada parado na tela por mais de ~3 s: a câmera anda sempre, e algo entra ou se move na palavra que o nomeia.
+2. Toda tomada tem vida própria além da câmera (água, fumaça, fogo, luz, bandeira, gente, veículo). Fundo só com pan parece slide.
+3. A tomada mostra o que a frase diz naquele instante; texto e mapa acompanham uma cena, não são a cena.
+4. Física óbvia: o nariz do veículo aponta para onde ele anda, barco na água, carro na rua, quem não voa não desce do ar. Animação difícil (passada de perna) se evita com o que desliza.
+5. Transição não chama mais atenção que a cena: corte seco ou dissolução curta, a câmera seguindo o mesmo sentido.
+6. Documentário respira: pausa depois do acontecimento forte, cartão de capítulo, texto grande só para o número que importa.
+7. Recorte deslizando sobre foto parada tem teto baixo ("PowerPoint"); movimento vem da cena inteira ou de animação do próprio objeto. Não iterar nessa abordagem.
+8. Gate que conta elementos não prova que o olho vê movimento: afirme só depois de ver em vídeo ou quadros seguidos.
+9. A produção parte do código e do prompt do estilo aprovado, nunca de um motor antigo parecido; a amostra é comparada lado a lado com a régua antes do 1º bloco.
+
+### Som
+10. Som com motivo na tela, no tempo da imagem; voz sempre clara. Excesso, repetição e som fora da cena derrubam a atenção (usuário, 2026-11-19).
+11. Movimento relevante (linha de mapa, navio cruzando) tem som baixo com a duração do movimento; cena sem esse som soa vazia.
+12. Palavra repetida exige a ocorrência certa (`palavra#N`).
+
+### Texto
+13. Texto público passa por `slop_check.py` e fala do assunto, nunca do processo.
+14. Roteiro só chega ao usuário depois do fact-check linha a linha. Nome que soa parecido com outro ganha rótulo na 1ª menção.
+
+### Processo
+15. Falha de coleta nunca vira "zero": abaixo de 70% lido, o resultado é "falhou".
+16. Decisão (tema, nicho) exige medida que convirja em várias consultas; triagem rápida não decide.
+17. Estimativa de tempo vem do medido (`knowledge/tempos.md`), nunca de proporção chutada.
+18. Reflexão do usuário não é ordem: plano curto e "ok" antes; pedido aprovado vai até o fim.
+19. Ferramenta que falha 2 vezes do mesmo jeito: mude a abordagem. Render em lote confere se tudo saiu antes de juntar; falta de memória se resolve baixando a concorrência.
+20. Espera em segundo plano olha o arquivo de saída; depois de recompilar, encerre os processos antigos antes de testar.
+
+## Métricas (de vídeo publicado)
+| ID | Regra | Tipo | Evidência (vídeos + métrica, com fonte) | Confiança | Status (hipótese/obrigatória/revogada) | Data |
 |---|---|---|---|---|---|---|
-| L01 | **Som e efeito só entram com motivo narrativo e dentro de um orçamento.** Excesso, repetição, volume alto e descasamento com a cena atrapalham a narração e derrubam a atenção. Onde som e efeito casam com o que a cena narra, funciona | operação / ritmo | Feedback direto do usuário ao assistir os 3 testes de estilo (A2, B2, D2): ruim em cenas repetitivas e altas, bom no começo, onde combinava. Qualitativo, n=1, sem métricas de retenção ainda | média | **obrigatória** (decisão do usuário; ver R16 e `rubrics/sound-fx.md`) | 2026-11-19 |
-| L02 | **Sons de movimento valem mais que sons soltos.** Movimento relevante na tela (linha de mapa sendo traçada, navio cruzando o oceano, selo caindo, etiqueta entrando) deve ter um som baixo e com a duração do movimento. Cena de mapa sem som de movimento soa "vazia" | operação / ritmo | Feedback do usuário na rodada 3 do teste (qualitativo): os efeitos nas transições casaram bem, mas o mapa ficou sem som durante o traçado. Aplicado como F11 em `rubrics/sound-fx.md` | média | **obrigatória** (decisão do usuário) | 2026-11-19 |
-| L03 | **A voz precisa de nível constante.** Em alguns trechos a narração parecia mais baixa. Nivelar suavemente a voz (máx. +4/−3 dB) antes de mixar, e medir a relação voz/fundo na faixa da fala | operação | Feedback do usuário (qualitativo); aplicado em `level_voice` (`sound_design.py`) e F7/F8 do `fx_check` | média | hipótese até o usuário ouvir o v4 | 2026-11-19 |

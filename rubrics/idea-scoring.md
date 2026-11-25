@@ -14,7 +14,7 @@ Cada critério vale 0–5. **Nota = soma (máx. 30). Mínimo para seleção: 21 
 ## Regras
 - **Sem breakout, a ideia não é selecionada** (exceção só por decisão registrada do usuário). Demanda de canais grandes, sozinha, não prova que o tema está aberto a um canal novo.
 - O **ângulo original** só vale nota alta depois de checado contra os vídeos existentes (busca no YouTube). Ângulo apenas proposto vale no máximo 3.
-- Histórico: em 2026-11-19 a primeira seleção (Napoleão) teve nota 24/25 sem nenhum breakout. A rubrica antiga não pesava o sinal que o canal adotou como principal. Ver `channels/pt-br-historia/mistakes.md`.
+- Histórico: em 2026-11-19 a primeira seleção (Napoleão) teve nota 24/25 sem nenhum breakout. A rubrica antiga não pesava o sinal que o canal adotou como principal. Ver `_arquivo/refatoracao-2026-11-24/channels/mistakes.md`.
 
 ## Recência (regra do usuário, 2026-11-19)
 Um vídeo antigo acumula views com o tempo e não diz nada sobre o que funciona **agora**. O algoritmo, o público e o tema mudam. Por isso toda evidência tem idade, e a idade decide se ela vale:

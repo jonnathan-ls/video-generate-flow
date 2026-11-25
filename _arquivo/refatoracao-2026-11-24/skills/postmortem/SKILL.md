@@ -1,11 +1,11 @@
 ---
-name: weekly-review
-description: Revisão semanal de um canal — desempenho, experimentos, erros e ajustes para a próxima semana.
-argument-hint: "<canal>"
+name: postmortem
+description: Checkpoint de métricas e post-mortem de um vídeo publicado (24h/72h/7d/28d) com atualização de learnings.
+argument-hint: "<canal>/<id-do-video> <24h|72h|7d|28d>"
 ---
 
 ## Como fazer
-Agente `analyst` seguindo a seção "Revisão semanal" abaixo. Salve em `channels/$ARGUMENTS/reviews/semana-<AAAA-WW>.md` e apresente o resumo de 5 linhas e até 3 decisões ao usuário.
+Agente `analyst` seguindo a referência abaixo. Os dados vêm de `data/metrics.sqlite` (rode a coleta antes, se estiver desatualizada). No checkpoint de 28d, atualize `learnings.md` e avance para `analyzed`.
 
 ## Referência: postmortem-and-reviews
 **Agente:** analyst · **Fonte de dados:** `data/metrics.sqlite` (YouTube Analytics API). Nunca estimar métricas (R3).
@@ -22,7 +22,7 @@ Agente `analyst` seguindo a seção "Revisão semanal" abaixo. Salve em `channel
 1. **Impressões baixas** (< 50% da mediana do canal)? → tema/demanda ou sinal fraco de vídeos anteriores. Hipótese: tema.
 2. **CTR baixo** (< 70% da mediana do canal)? → embalagem.
 3. **Retenção aos 30 s baixa** (< 65% em longos)? → gancho não confirmou a promessa ou demorou.
-4. **Quedas acentuadas no meio** (inclinação maior que a média da curva)? → localizar o timestamp, abrir o `script.md` na cena correspondente e classificar (enchimento, tangente, visual monótono, áudio).
+4. **Quedas acentuadas no meio** (inclinação maior que a média da curva)? → `python3 pipeline/research/retencao_quedas.py <pasta-do-video> --salvar` dá o tempo, a frase e o bloco de cada queda; abrir o trecho e classificar (enchimento, tangente, visual monótono, áudio).
 5. **APV bom e inscritos/1k baixo?** → promessa do canal pouco clara ou falta de CTA para o próximo vídeo.
 6. **Shorts:** viewed < 60%? → frame 0 / primeira frase.
 

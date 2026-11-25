@@ -25,6 +25,13 @@ Onde fica cada coisa:
 A % de "movimento forte" **não separa** cena viva de câmera passeando sobre foto parada: a nossa colagem v2 (reprovada) mediu 91%, igual ao Coliseu em 3D (91%) e acima do Ampulheta (80%).
 O que separa, no olho: (1) a cena inteira se mexe (personagem atuando, mundo 3D, panorama maior que a tela), (2) cada tomada é uma imagem nova, sem fundo repetido. Os números servem para ritmo (duração das tomadas, cortes/min); a qualidade do movimento é julgada nas folhas e no vídeo.
 
+## Medir a câmera (proposta, ainda não implementada)
+Ideia do fluxo de Lucas Leite (github.com/LeiteZ/fluxo-de-edicao, MIT, `ref-analyze`): a régua acima diz *quanto* se mexe, não *como*. Para copiar a técnica de câmera de uma referência:
+1. Em cada tomada (cortes do `ref_analyze.py`), fluxo óptico entre quadros seguidos (Farnebäck ou pontos rastreados) e uma transformação afim robusta (RANSAC) por par: dá zoom (escala), pan (deslocamento) e giro por quadro, descartando o que se move dentro da cena.
+2. Saída por tomada: tipo (zoom in/out, pan, parado), amplitude total, duração e a **curva** (entra devagar? freia na chegada?). Comparar com a curva do nosso `K.path`/`K.track` no mesmo trecho.
+3. Onde entra: um modo novo do `ref_analyze.py` (`--camera`), gravando em `analysis.json`.
+Por que ainda não: OpenCV do pip roda no processador e a regra do canal é GPU para análise pesada; a versão certa usa fluxo óptico na GPU (RAFT do torchvision, já no `.venv-ferramentas`). Fazer quando a próxima referência pedir, com teste num vídeo já medido (Ampulheta).
+
 ## Modelo da ficha
 - **Vídeo:** título, canal, link, duração, views (de `analysis.json`)
 - **Números:** tomada mediana, cortes/min (geral e no gancho), % parada/lenta/forte, palavras/min

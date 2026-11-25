@@ -1,32 +1,40 @@
-# Estado para retomar (2026-11-23)
+# Estado para retomar (2026-11-24)
+Leia `CLAUDE.md` e use a skill `video`. Histórico em `_arquivo/`: não usar para produzir.
 
-Leia `CLAUDE.md`. Histórico antigo (protocolos, colagem, orchestra, motor `studio/lowpoly`) está em `_arquivo/`: não usar.
 
-## Vídeo do Vietnã (Low-Poly): produção completa renderizada
-- Filme montado: `media/pt-br-historia/vietna/render_v2/filme.mp4` = gancho (`GAN`, 15 s) + ponte `PNT` + **vinheta `VIN` (7,5 s, logo do Lacre)** + âncora `ANC` + `B01`…`B08` = 11:27. Cada parte também está solta em `render_v2/` e na página http://localhost:8780/producao.html (na rede local: http://192.168.15.10:8780/producao.html, depois de `sudo ufw allow from 192.168.15.0/24 to any port 8780 proto tcp`).
-- Nota do usuário: vídeo 9, áudio 9. Áudio corrigido sem refazer imagem (2026-11-23): plims 166 → 54, sons contínuos cortam na troca de lugar, fundo 0,5 → 0,2/0,3 com EQ nos efeitos. F13 ainda acusa ações baixas em vários blocos (já acusava antes; o ouvido do usuário manda).
-- **Próximo passo: publicação** (seção abaixo).
-- Código: `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/cenas/<ID>/style.js` sobre o kit `cenas/_motor/lib/lowpoly.js`. Voz, palavras, som e vídeo pesados em `media/pt-br-historia/vietna/blocos/<ID>/` (fora do git).
+## Vídeo em produção: cemitério embaixo do estacionamento em Salvador
+- Pasta: `channels/pt-br-historia/videos/2026-11-24-cemiterio-salvador/`.
+- **Roteiro v3.2 aprovado pelo revisor: 96/100.** Depois disso entraram as correções de repetição que ele pediu, e o máximo possível hoje é 98. O 100 depende de um vídeo do canal com tema parecido, que ainda não existe, para indicar no fim.
+- O roteiro tem 41 cenas, ~8,6 min e alvo de 9 min (provisório). O tom é de documentário: capítulos narrados e final fechado (regra na skill `roteiro`).
+- Página: `roteiro.html` (link pelo IP: `python3 pipeline/catalogo/link.py roteiro.html`).
+- **Voz:** Kokoro pm_santa 0.88 (decisão do usuário, 2026-11-24). A voz clonada do usuário ficou para depois de uma gravação limpa (`knowledge/voz-clonagem.md`).
+- **Próximo, pela skill `video`:**
+  1. Escolher o estilo visual (catálogo aprovado).
+  2. Fazer 15 s e depois 60 s, com nota ≥ 7.
+  3. Fazer o vídeo inteiro.
+- Pendências do vídeo: título e thumb confirmam "estacionamento + cemitério" e nunca no presente ("estacionam"); o F9 (no máximo 45 s de fala sem pausa) precisa ser conferido no áudio real.
+- **GPU (2026-11-24):**
+  - Whisper e Kokoro agora rodam só na GPU (`pipeline/gpu.py`, onnxruntime-gpu). Antes caíam no processador sem avisar.
+  - Se a GPU falhar, o programa para com erro, sem trocar para o processador.
 
-## Como ajustar sem refazer tudo
-- Imagem errada num trecho: editar `style.js` e `bash cenas/_motor/bloco.sh <ID> --redo 30-36` (refaz só os pedaços de 5 s que cobrem 30–36 s; o resto vem do cache). ~5 min por minuto de vídeo (medido: B06 297 s, B08 348 s); um trecho ~1 min.
-- Só som: `bash cenas/_motor/bloco.sh <ID> --so-som` (~1,5 min, medido).
-- Voz: `cenas/_motor/voz_bloco.py <ID> a b --at "palavra#n:dur:nota"` (corta a voz do bloco e insere respiros).
-- Remontar o filme: concat sem recodificar (todos h264 1920×1080 30 fps, AAC 48 kHz estéreo); lista em `render_v2/filme.txt`: `ffmpeg -f concat -safe 0 -i filme.txt -c:v copy -af "aresample=192000,alimiter=limit=0.76:level=disabled:attack=1:release=50,aresample=48000" -c:a aac -b:a 256k -movflags +faststart filme.mp4` (vídeo copiado; o áudio numa passada só com limiter sobreamostrado, senão o AAC sobe o pico para −0,8 dBTP). ~20 s, medido. `GAN.mp4` = gancho com áudio em 48 kHz estéreo.
+## Gestapo (escolhido em 2026-11-24, antes do cemitério; segue na fila)
+- Pré-produção fechada: página `pesquisa.html` do app (link pelo IP: `python3 pipeline/catalogo/link.py pesquisa.html`), dados em `channels/pt-br-historia/pre-producao/2026-11-24.json` e `.md`. Gestapo: procura 200 buscas, 1 concorrente em PT nos últimos 120 dias, prova só fora do Brasil (ES 289 mil).
+- Ângulo candidato (ainda não verificado): "a Gestapo era pequena e funcionava com a denúncia dos próprios vizinhos". Só existe um vídeo sobre Gestapo e Brasil (Olga Benário, Desarquivado, 1 mil views), que serve só como capítulo.
+- Próximo: criar `channels/pt-br-historia/videos/2026-11-24-gestapo/` (brief) e fazer a skill `video-research`, com o **passo 5b (recorte exato, PT e EN, transcrições)** antes de fixar narrativa e título. Riscos: nazismo (thumb sem símbolo em destaque, sem imagem de vítima).
 
-## Regras aprendidas no motor (estão nas skills `estilo-lowpoly` e `audio`)
-- Respiro em `RESP` `{s0: at−0,6, s1: at+3,0, d, at}`; troca de lugar ~1,9 s depois de `at`. Respiros mantêm a fala ≤ 45 s (F9). Toda ação visível soa (F13).
-- Variáveis de `sound()` no topo do módulo; `personGeo` escala 4–4,6 em close; `carGeo()` é Object3D; placas leem de +z.
+## Limpeza e próximo vídeo (2026-11-24)
+- Vietnã publicado (24/11 09:00): entrega em `media/pt-br-historia/vietna/final/` (filme, SH1–3, `.srt`, thumbs, capas). Cache de blocos, `render/`, `render_v2/`, vozes de teste e `lab/vietna-*` apagados (10 GB). **O Vietnã não pode mais ser refeito por trecho.** Fonte Anton em `media/pt-br-historia/brand/fonts/`.
+- Backlog e radar de 19/11 foram para `_arquivo/radar-2026-11-19/` (fluxo antigo). Próximo tema sai só da pré-produção atual (skill `radar`).
+- Regra contra acúmulo: `pipeline/limpeza.py` (skill `publicar`, passo de fechamento).
 
-## Publicação (próximo lote)
-Claude prepara, sem clicar em nada público:
-1. Fact-check do `script_12min.md` contra `sources.md` (skill `review`); placas novas (B05–B08, PNT) seguem o roteiro.
-2. Legenda `.srt` do filme inteiro (skill `legenda`, das palavras de cada bloco com o deslocamento de cada parte).
-3. `metadata.json`: título T01 + thumbnail A (`packaging.md`), descrição com fontes, capítulos (00:00 + um por bloco), tags, idioma PT-BR, categoria Educação, "não é para crianças". Conteúdo sintético: maquete low-poly não é realista → **não marcar**; registrar em `decisions.md`.
-4. Padrões do canal no Studio (uma vez): marca d'água `marca-dagua-150.png`, playlists de `brand.md`, padrões de upload (categoria, idioma, licença).
-O usuário: login/2FA no Studio; depois Claude sobe **privado** (skill `publicar`), manda o link; o usuário diz "publica" ou "agenda <dia/hora>" → `approval.md` → agenda.
-Acompanhamento: checkpoints 24 h, 72 h, 7 d, 28 d (skill `postmortem`, agente `analyst`, `data/metrics.sqlite`); Test & Compare com thumbs B e C.
+## Vietnã: acompanhamento
+- Publicado em 24/11 09:00 (4pRRuWLEJVQ); Shorts agendados 24/11, 25/11 e 26/11 com o longo como vídeo relacionado.
+- Falta: checkpoints 24 h, 72 h, 7 d e 28 d (skill `canal` §2 e §4); tornar pública a playlist "Grandes temas do mundo" (aguarda o ok do usuário); comentário fixado.
+- Histórico da produção (motor de blocos, ajustes, decisões): `_arquivo/refatoracao-2026-11-24/ESTADO-vietna-ate-2026-11-24.md`. O motor está em `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/cenas/_motor/` (como usar: skill `estilo` §Motor de blocos).
 
-## Outras pendências
-- Cartão de capítulo (item do fluxo, não feito).
-- Limpeza: `lab/vietna-ancora-v2`, `lab/vietna-blocos`, `lab/vietna-lowpoly` são histórico de teste (a produção está em `cenas/`).
+## Estrutura das instruções (2026-11-24)
+- Entrada: `CLAUDE.md` (regras) → skill **`video`** (diz a etapa e a referência). Uma referência por etapa, lida só na hora: `radar`, `estilo` (+ prompt inteiro do estilo), `video-research`, `package`, `roteiro` (+ `rubrics/roteiro.md`), `video/etapas/mapa-de-cenas.md`, `audio`, `legenda`, `publicar`, `canal`, `crescimento`.
+- Agentes: `producer` (render em contexto limpo) e `reviewer` (revisão independente).
+- Aprendizados num lugar só: `channels/<canal>/learnings.md` (Caderno + Regras + Métricas).
+- Hooks do projeto (`.claude/settings.json`): `guard.py` (publicação e licença) + verificação da resposta final e de render fora da GPU.
+- O que saiu e por quê: `_arquivo/refatoracao-2026-11-24/README.md`.

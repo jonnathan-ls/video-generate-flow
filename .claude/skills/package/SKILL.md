@@ -5,13 +5,15 @@ argument-hint: "<canal>/<id-do-video>"
 ---
 
 ## Como fazer
-Siga a referência abaixo com o agente `packager` para `channels/$ARGUMENTS/`. Gate: `python3 pipeline/validate/status_gate.py channels/$ARGUMENTS --to packaged` após registrar a escolha do usuário.
+Siga a referência abaixo para `channels/$ARGUMENTS/`. Gate: `python3 pipeline/validate/status_gate.py channels/$ARGUMENTS --to packaged` após registrar a escolha do usuário.
 
 ## Referência: packaging
-**Agente:** packager · **Status:** `researched` → `packaged` · **Usuário:** B3
+**Status:** `researched` → `packaged` · **Usuário:** escolhe título e thumbnail
 
 ## Leitura obrigatória
-`research.md` (hipóteses de embalagem), `knowledge/packaging.md`, `rubrics/packaging.md`, `learnings.md` (tipo embalagem), `style-guide.md` (thumbnail).
+`research.md` (hipóteses de embalagem), `knowledge/packaging.md`, `rubrics/packaging.md`, `learnings.md` (regras e caderno).
+
+**Thumbnail proibida:** rosto realista de pessoa real feito por IA, foto de vítima, sangue. Texto até 4 palavras, complementando o título.
 
 ## Passos
 1. Escrever a **promessa central** em 1 frase: "Depois de assistir, você vai <saber/ver/entender> <X>".

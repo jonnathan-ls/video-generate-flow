@@ -1,7 +1,7 @@
 # Pesquisa de nicho: canal PT-BR (2026-11-19, v2 corrigida)
 
 **Protocolo:** `protocols/niche-research.md` · **Rubrica:** `rubrics/niche-scoring.md` (versão com o critério de breakout)
-**Versão anterior:** `niche-pt-br-2026-11-19-v1-SUPERADA.md`
+**Versão anterior:** `_arquivo/refatoracao-2026-11-24/research/niche-pt-br-2026-11-19-v1-SUPERADA.md`
 
 ## O que mudou da v1 para a v2 (correção de erro, regra R9)
 A v1 recomendou **Geografia explicada** com base em um único canal **grande** (Capital Financeiro, 508 mil inscritos, outliers de ~3×). A rubrica misturava "demanda de canais grandes" com "canais pequenos explodindo", e o sinal mais importante para um canal novo ficou diluído:

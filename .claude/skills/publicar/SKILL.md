@@ -20,12 +20,31 @@ argument-hint: "<canal>/videos/<id-do-video>"
 
 ## Antes do upload (tudo pronto, nada clicado)
 1. `final.mp4` passou em `render_check` e `fx_check`, e o usuário deu a nota.
-2. `metadata.json`: título e thumbnail escolhidos pelo usuário (`packaging.md`); descrição simples com as fontes de `sources.md`; capítulos (`00:00 Título`, um por bloco, o primeiro em 00:00); tags; legenda `.srt` (skill `legenda`).
+2. `metadata.json`: título e thumbnail escolhidos pelo usuário (`packaging.md`); descrição na estrutura de `knowledge/descricao.md` (sem frase de aviso de IA), com as fontes de `sources.md`; capítulos (`00:00 Título`, um por bloco, o primeiro em 00:00); tags; legenda `.srt` (skill `legenda`).
 3. Descrição e título passam em `python3 pipeline/validate/slop_check.py <arquivo>` (texto sem "AI slop").
+   O vídeo passa em `python3 pipeline/validate/repeticao_check.py <pasta>` (não repete o próprio canal: risco de "conteúdo inautêntico"); `metadata.json` tem a chave `estilo`.
 4. **Conteúdo sintético** (`knowledge/policies-ai.md`): pessoa, lugar ou evento real mostrado de forma realista → marcar *altered or synthetic content*. Maquete low-poly, papel ou massinha claramente estilizada não é realista; registre a decisão em `decisions.md`.
 5. Música que pede atribuição: o crédito vai na descrição.
 
-## Upload no YouTube Studio (navegador do app)
+## Upload no YouTube Studio (automático, Chrome do projeto)
+O Claude faz tudo; o usuário só faz login uma vez. Nada de janela de arquivo na tela dele.
+- **Chrome do projeto:** `node pipeline/publish/studio.mjs abrir` (perfil `~/.config/lacre-studio-chrome`, porta 9333, flags que mantêm a página desenhando mesmo atrás de outras janelas). O Chrome padrão não serve: o Chrome 136+ bloqueia controle remoto no perfil padrão.
+- **Comandos** (`studio.mjs`): `js <arquivo>` roda um trecho na aba do Studio; `anexar <seletor> <arquivo>` põe o arquivo no `<input type=file>` sem abrir janela; `digitar <seletor> <txt>` troca o texto de um campo; `teclar <seletor> <txt>` digita tecla por tecla (Tags precisam disso, por causa das vírgulas); `ir <url>`.
+- **Cliques:** `elemento.click()` dentro de `js`. Foto da tela trava; leia a página pelo texto.
+- **Se a janela do Chrome estiver minimizada,** o diálogo de upload some (largura 0) e o envio pode se perder. Abrir o Chrome com `abrir` resolve.
+
+Caminho (Studio em PT-BR, 2026-11-23):
+1. Ir a `studio.youtube.com/channel/<ID>/videos/upload?d=ud` → `anexar 'ytcp-uploads-file-picker input[type=file]' <final.mp4>`.
+2. **Detalhes:** `digitar` em `ytcp-uploads-dialog #title-textarea #textbox` e `#description-textarea #textbox`.
+3. **Miniaturas:** botão `#ab-test-button` → chip "Somente miniatura" → os 3 `input[type=file]` do diálogo recebem as 3 imagens → "Começar teste". Uma só: `#select-button` "Enviar arquivo".
+4. **Playlist:** dropdown "Selecionar" → marcar; se não existir, "Criar playlist → Nova playlist" (visibilidade **Particular** até a publicação) → "Concluir".
+5. Rádios por `name`: `VIDEO_MADE_FOR_KIDS_NOT_MFK`, `VIDEO_HAS_ALTERED_CONTENT_NO` (ou `_YES`, item 4 acima), `VIDEO_PAID_PRODUCT_PLACEMENT_NO`.
+6. `#toggle-button` ("Mostrar mais") → `teclar` as tags (separadas por vírgula, com vírgula no fim) em `input#text-input[aria-label="Tags"]`. Idioma e categoria vêm dos padrões do canal; conferir.
+7. `#next-button` → **Elementos:** `#subtitles-button` → "Enviar arquivo" → rádio "Com marcação de tempo" → `anexar '[id=captions-file-loader]' <legenda.srt>` (não clicar em "Continuar": abriria a janela de arquivo) → "Pronto".
+8. `#next-button` 2× → rádio `PRIVATE` marcado → `#done-button` ("Salvar").
+9. Ler `ytcp-video-row` na lista de Conteúdo: título, "Privado", verificações.
+
+## Upload no YouTube Studio (manual, se a automação falhar)
 Uma ação por vez; depois de cada uma, leia a página e confira o resultado.
 1. studio.youtube.com → **Criar → Enviar vídeos** → escolher `final.mp4`.
 2. **Detalhes:** título, descrição, thumbnail, playlist; "Não é conteúdo para crianças".
@@ -42,4 +61,13 @@ Mande o link do privado + o que foi conferido (gates, nota, marcação sintétic
 1. Grave `approval.md` (formato acima) e rode o `status_gate --to publish_approved`.
 2. No Studio: Visibilidade → Público ou Programar (data/hora que o usuário disse, fuso de Brasília) → Salvar.
 3. Confira na lista de Conteúdo e informe o link e o horário.
-4. Marque os checkpoints de métricas (24 h, 72 h, 7 d, 28 d) para a skill `postmortem`.
+4. Marque os checkpoints de métricas (24 h, 72 h, 7 d, 28 d) (skill `canal` §2 e §4).
+5. **Fechamento (contra acúmulo):** mova a entrega para `media/<canal>/<video>/final/` (filme, Shorts, `.srt`, thumbs, capas); rode `python3 pipeline/limpeza.py video media/<canal>/<video>` (só lista), mostre o total ao usuário e, com o ok, rode de novo com `--apagar`. Cache de render, prévias, revisões e versões superadas saem; o código das cenas fica no git.
+
+## Short (aprendido em 2026-11-23)
+- Capa própria **existe** no upload de Short: `anexar 'ytcp-uploads-dialog #file-loader' <capa.jpg>` (1080×1920 aceita).
+- **Vídeo relacionado** fica no passo "Elementos do vídeo" → "Adicionar". O seletor só lista vídeo **público**: com o longo privado aparece "Nenhum resultado". Ligar depois, em Conteúdo → Short → Editar. Via `studio.mjs js`: `#linked-video-editor-link`.click() → no diálogo, `ytcp-entity-card` do longo `.click()` → `#save` da página (aviso "Alterações salvas"); confirmado em 2026-11-24.
+- Sem `.srt` quando a legenda é queimada. Sem teste A/B (não existe para Short).
+- Antes de digitar, rode `foto` (traz a aba para frente). Sem isso, o campo não recebe o texto.
+- Depois de "Salvar" pode abrir o diálogo "Processando vídeo" → "Fechar". Abrir o próximo upload só depois que ele fechar.
+- **Agendar um vídeo já enviado** (página de edição): `ytcp-video-metadata-visibility #icon-and-type` → `#second-container-expand-button` ("Programar") → data: selecione o texto de `ytcp-date-picker input` e `teclar` "25 de nov. de 2026" + Enter → hora: selecione `ytcp-visibility-scheduler #time-of-day-container input` e `teclar` "10:00" + Enter → `#save-button` ("Concluir") → `#save` da página. O fuso padrão é "(GMT-0300) Horário local" (Brasília).

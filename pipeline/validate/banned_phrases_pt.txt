@@ -1,5 +1,5 @@
 # Frases proibidas em roteiros e títulos PT-BR (enchimento, clichê de IA, clickbait vazio)
-# Uma por linha, minúsculas. O scriptwriter e o packager não podem usá-las.
+# Uma por linha, minúsculas. Roteiro e embalagem não podem usá-las.
 neste vídeo
 nesse vídeo
 fala galera

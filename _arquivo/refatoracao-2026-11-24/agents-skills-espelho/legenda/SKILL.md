@@ -27,10 +27,12 @@ Alternativa com alinhamento forçado (WhisperX, GPU), mesmo `words.json`: `.venv
 ## Legenda queimada (filme inteiro)
 ```bash
 python3 pipeline/captions/filme_legenda.py <render>/filme.txt <render>/legenda [ID=words.json ...] --evitar=<render>/filme.mp4
-ffmpeg -i filme.mp4 -vf "ass=legenda.ass:fontsdir=fonts" -c:v h264_nvenc -preset p5 -cq 19 -c:a copy -movflags +faststart filme_legendado.mp4
+python3 pipeline/captions/sombra_rodape.py sombra_rodape.png   # uma vez por resolução
+ffmpeg -i filme.mp4 -i sombra_rodape.png -filter_complex "[0:v][1:v]overlay=0:0,ass=legenda.ass:fontsdir=fonts" -c:v h264_nvenc -preset p5 -cq 19 -c:a copy -movflags +faststart filme_legendado.mp4
 ```
 Gera `legenda.ass` e `legenda.pt-BR.srt` juntos. Medido: 72 s de queima para 11:27 (GPU). `fonts/anton.ttf` ao lado.
 - **Estilo aprovado pelo usuário:** Anton 96, caixa alta, frase inteira na tela (até 7 palavras / 34 caracteres), palavra falada em dourado `#f5c542`, as outras creme `#f6f1e6`, **contorno preto suave** (4 px, alfa 40, blur 2), sem sombra, sem mudar tamanho, sem relevo. Centro em y=860 de 1080. Recusados: contorno fino vermelho, sombra, palavra que cresce.
+- **Sombra do rodapé (pedido do usuário 2026-11-23):** preto suave nos 38% de baixo, 60% de opacidade na borda indo a 0 no topo da faixa (como o fundo dos controles do player do YouTube). Vai por baixo da legenda e **só existe com legenda queimada** (sem legenda o usuário achou que não fica bom). Nada de vinheta pesada.
 - **Placa ou texto embaixo:** `--evitar` mede a densidade de bordas na faixa de baixo; se a mediana durante a frase > 0,02 e o topo estiver livre, a frase sobe para y=190. Conferir as frases que subiram numa folha de quadros.
 - A frase nunca atravessa a troca de bloco; zero sobreposição (o script imprime a contagem).
 - Short no Low-Poly: `LP.makeOverlay(words, labels)`.
