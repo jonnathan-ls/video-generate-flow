@@ -4,7 +4,7 @@ Origem do método: fluxo de edição de Lucas Leite (github.com/LeiteZ/fluxo-de-
 **Por quê:** mudar o plano aqui custa uma conversa; depois do render, custa um bloco inteiro.
 
 ## Mapa de cenas
-Parte do roteiro aprovado (`script.md`, marcas `[CENA ...]`), do `words.json` se a voz já existir e do prompt inteiro do estilo.
+Parte do roteiro aprovado (`script.md`, marcas `[CENA ...]`) e do prompt inteiro do estilo. O mapa vem **antes** da voz: a palavra-gatilho é a do texto; na etapa de voz, o `words.json` dá o tempo exato de cada uma.
 1. **Gancho primeiro, frase a frase.** Para cada frase do gancho: o que aparece, em que palavra entra, o que a câmera faz, o que soa. O gancho pesa mais na retenção; o corpo pode ir por cena.
 2. **Uma linha por cena** no `mapa.md` da pasta do vídeo:
    - **o que aparece** (a ideia visual numa frase, nascida *desta* fala; se serviria para qualquer vídeo, está fraca);

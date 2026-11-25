@@ -21,13 +21,13 @@ Esta skill só orienta. Cada etapa tem **uma** referência, lida **na hora** da 
 | 4 | Embalagem | skill `package` | `packaging.md` com `ESCOLHA_USUARIO` (título é o contrato; thumb final sai depois do render) |
 | 5 | Roteiro | skill `roteiro` | `review.md` APROVADO e `approval.md` `APROVADO_ROTEIRO: sim` com citação |
 | 6 | 60 s | skill `estilo` (trecho real do roteiro, lado a lado com a régua) | nota ≥ 7 |
-| 7 | Mapa de cenas | `etapas/mapa-de-cenas.md` (nesta pasta) | `mapa.md` aprovado pelo usuário na página |
+| 7 | Mapa de cenas | `etapas/mapa-de-cenas.md` (nesta pasta) + `studio/estilos/<estilo>/prompt.md` inteiro (quadros parados) | `mapa.md` aprovado pelo usuário na página |
 | 8 | Materiais | `etapas/mapa-de-cenas.md` §Materiais | todo material do mapa achado (com licença em `sources.md`) ou pedido ao usuário |
 | 9 | Voz | skill `audio` §Voz | `narration.wav` + `words.json` + respiros |
 | 10 | Render por blocos | skill `estilo` + `studio/estilos/<estilo>/prompt.md` **inteiro** | todo bloco renderizado na GPU |
 | 11 | Som | skill `audio` | `fx_check` e gate do `mix_auto` lidos e reportados |
 | 12 | Legenda | skill `legenda` | `.srt` (e queimada só em Short) |
-| 13 | Gates | `render_check.py` + `fx_check.py` | tudo PASS |
+| 13 | Gates | `render_check.py` no filme montado + `fx_check` do filme (skill `audio` §Gate) | tudo PASS no filme inteiro (a etapa 11 confere por bloco) |
 | 14 | Revisão do usuário | — | ele assistiu e marcou ajustes pelo tempo; ajustes feitos |
 | 15 | Upload privado | skill `publicar` | vídeo **privado** no Studio, conferido |
 | 16 | Aprovação | skill `publicar` | `approval.md` `APROVADO_PUBLICACAO: sim` + citação literal |

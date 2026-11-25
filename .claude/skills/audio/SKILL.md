@@ -34,7 +34,7 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 
 **Biblioteca (som de arquivo)**
 - Busca por texto (CLAP, GPU; inglês acerta mais): `.venv-ferramentas/bin/python pipeline/tools/sons.py busca <pasta> "metal door slam"`; `sons.py nota <som.wav> "<o que a cena pede>"` confere se combina; `sons.py indexa <pasta>` refaz o índice.
-- Para escolher, o índice precisa do **tempo até o pico** (cabe antes do evento?) e da duração útil (cabe até o próximo evento?). Proposta: acrescentar esses dois campos ao `sons.py indexa` (hoje ele só guarda a busca por texto).
+- Para escolher, o índice precisa do **tempo até o pico** (cabe antes do evento?) e da duração útil (cabe até o próximo evento?). Enquanto o `sons.py indexa` não guarda esses dois campos (melhoria pendente), meça o pico do candidato antes de usar.
 - Só pasta de licença livre registrada em `sources.md`. Faltou som bom: deixe sem e anote, não force um ruim.
 - Separar voz e música de som de arquivo: `pipeline/tools/separa_audio.py` (Demucs). Nunca reaproveitar música ou voz de terceiros.
 
@@ -63,7 +63,7 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 ```bash
 .venv/bin/python pipeline/validate/fx_check.py <events.json> <scenes.json> <words.json> --voice <voz.wav> --mix <mix.wav>
 ```
-- `events.json` = `{"events": [{"t", "kind", "reason", "note"}]}` (sai com o `--sfx` da base); `scenes.json` = `{"scenes": [{"id", "start", "end", "kind": "scene"}]}`; `words.json` = `{"words": [...]}`.
+- `events.json` = `{"events": [{"t", "kind", "reason", "note"}]}` (sai do `render.mjs --sfx <saida.wav>` da base do estilo; no motor de blocos, o `bloco.sh` gera e passa ao `mix_auto.py`); `scenes.json` = `{"scenes": [{"id", "start", "end", "kind": "scene"}]}`; `words.json` = `{"words": [...]}`.
 - Voz ≥ 10 dB acima do resto em 95% das janelas de fala (mediana ≥ 16 dB). **F9** fala ≤ 45 s sem respiro ≥ 3,5 s · **F12** respiro começa com evento (−1 a +1,5 s) · **F10** respiro ≥ fala − 18 dB, sem silêncio · **F13** (motor de blocos) toda ação com `ev` soa até 12 dB abaixo da voz: se falhar, suba o ganho ou mova o evento para um vão; som de fundo não leva `ev`.
 - Opcional: `--asr <roteiro.md>` compara a transcrição do mix com a da voz.
 

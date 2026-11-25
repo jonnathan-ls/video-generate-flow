@@ -58,8 +58,8 @@ Se a interface for diferente desta lista, pare, descreva a diferença e só ent�
 Mande o link do privado + o que foi conferido (gates, nota, marcação sintética) e pergunte: "pode publicar agora ou agendar para <data/hora>?". Sem resposta clara, não publique.
 
 ## Depois da aprovação
-1. Grave `approval.md` (formato acima) e rode o `status_gate --to publish_approved`.
-2. No Studio: Visibilidade → Público ou Programar (data/hora que o usuário disse, fuso de Brasília) → Salvar.
+1. Grave `approval.md` (formato acima; a citação é a frase dele como escreveu; data relativa vira data absoluta no `DATA` e no agendamento) e rode o `status_gate --to publish_approved`. A janela de 2 h cobre só o clique de publicar ou programar; a estreia pode ser depois.
+2. No Studio: Visibilidade → Público ou Programar (data/hora que o usuário disse, fuso de Brasília) → Salvar. Os cliques para programar valem para longo e Short: "Agendar um vídeo já enviado", na seção Short.
 3. Confira na lista de Conteúdo e informe o link e o horário.
 4. Marque os checkpoints de métricas (24 h, 72 h, 7 d, 28 d) (skill `canal` §2 e §4).
 5. **Fechamento (contra acúmulo):** mova a entrega para `media/<canal>/<video>/final/` (filme, Shorts, `.srt`, thumbs, capas); rode `python3 pipeline/limpeza.py video media/<canal>/<video>` (só lista), mostre o total ao usuário e, com o ok, rode de novo com `--apagar`. Cache de render, prévias, revisões e versões superadas saem; o código das cenas fica no git.

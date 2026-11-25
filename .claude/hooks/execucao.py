@@ -47,6 +47,16 @@ def ultima_fala_claude(path: str) -> str:
     return ""
 
 
+def sem_texto(cmd: str) -> str:
+    """Tira o que é texto e não execução: corpo de heredoc e strings entre aspas."""
+    cmd = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n.*?\n\s*\1\s*(\n|$)", "\n", cmd, flags=re.S)
+    return cmd
+
+
+def sem_aspas(cmd: str) -> str:
+    return re.sub(r"'[^']*'|\"[^\"]*\"", "''", cmd)
+
+
 def negar(motivo: str) -> None:
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
                                              "permissionDecisionReason": motivo}}, ensure_ascii=False))
@@ -61,13 +71,13 @@ def main() -> None:
     if payload.get("tool_name") != "Bash":
         return
     inp = payload.get("tool_input") or {}
-    cmd = str(inp.get("command", ""))
+    cmd = sem_texto(str(inp.get("command", "")))
     if LEITURA.match(cmd):
         return
     for rx, o_que in CPU:
-        if rx.search(cmd):
+        if rx.search(sem_aspas(cmd)):
             negar(f"GPU sempre (CLAUDE.md regra 5): {o_que}. Se a GPU falhou, conserte a causa; não troque para o processador.")
-    if LONGO.search(cmd) and not LEVE.search(cmd):
+    if LONGO.search(sem_aspas(cmd)) and not LEVE.search(cmd):
         desc = str(inp.get("description", ""))
         if not ESTIMATIVA.search(desc) and not ESTIMATIVA.search(ultima_fala_claude(payload.get("transcript_path", ""))):
             negar("Execução longa sem estimativa: diga ao usuário quanto tempo vai levar e se é medido "
