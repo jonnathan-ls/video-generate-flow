@@ -1,6 +1,6 @@
 ---
 name: estilo
-description: Faz cenas 3D por código (three.js) num estilo aprovado do catálogo - Low-Poly, Paper Pop-Up, Ink and Toon, Soft Clay, Diorama (e Painted, em teste) - a partir do prompt inteiro e da base aprovada em studio/estilos/<estilo>. Use para 15 s, amostra de 60 s, quadros do mapa de cenas e blocos de vídeo.
+description: Faz cenas 3D por código (three.js, ou Blender no Fotorreal) num estilo aprovado do catálogo - Low-Poly, Paper Pop-Up, Ink and Toon, Soft Clay, Diorama, Shadow Box, Pencil Sketch, Voxel, Spotlight Stage, Fotorreal (e Painted, em teste) - a partir do prompt inteiro e da base aprovada em studio/estilos/<estilo>. Use para 15 s, amostra de 60 s, quadros do mapa de cenas e blocos de vídeo.
 ---
 # Estilo (produção visual)
 
@@ -13,6 +13,11 @@ O **prompt inteiro do estilo** é o centro da produção visual. Esta skill só 
 | Ink and Toon | `studio/estilos/inktoon/` | `media/catalogo/15s/ps_inktoon.mp4` |
 | Soft Clay | `studio/estilos/softclay/` | `media/catalogo/15s/ps_softclay.mp4` |
 | Diorama | `studio/estilos/diorama/` | `media/catalogo/15s/diorama.mp4` |
+| Shadow Box | `studio/estilos/shadowbox/` | `media/catalogo/15s/titanic_shadowbox.mp4` |
+| Pencil Sketch | `studio/estilos/pencil/` | `media/catalogo/15s/titanic_pencil.mp4` |
+| Voxel (encher o quadro: sobrou fundo vazio na régua) | `studio/estilos/voxel/` | `media/catalogo/15s/titanic_voxel.mp4` |
+| Spotlight Stage | `studio/estilos/spotlight/` | `media/catalogo/15s/titanic_spot.mp4` |
+| Fotorreal (Blender + Cycles na GPU; render lento, minutos por tomada) | `studio/estilos/fotorreal/` | `media/catalogo/15s/blender_fotorreal.mp4` |
 | Painted (em teste, sem nota) | prompt `lab/bakeoff-saigon/kits/kit-style-video-prompts/painted.md`, base `lab/bakeoff-saigon/ps-painted-prompt/` | `media/catalogo/15s/ps_painted_prompt.mp4` |
 
 ## Passos

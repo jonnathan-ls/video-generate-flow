@@ -24,7 +24,7 @@ CPU = [
     (re.compile(r"CUDA_VISIBLE_DEVICES=(\"\"|''|-1)(\s|$)"), "GPU escondida do programa"),
 ]
 # Só render (o usuário decide em cima da espera; pergunta e ferramenta rápida não precisam de estimativa, 2026-11-24)
-LONGO = re.compile(r"(^|[;&|(]\s*|\b(bash|sh|node|npx|exec|nohup|time)\s+)(\S*/)?(bloco\.sh|short\.sh|render\.mjs|filme\.sh|blender)\b", re.M)  # executado, não citado
+LONGO = re.compile(r"(^|[;&|(]\s*|\b(bash|sh|node|npx|exec|nohup|time)\s+)(\S*/)?(bloco\.sh|short\.sh|render\.mjs|render_all\.sh|filme\.sh|blender)\b", re.M)  # executado, não citado
 LEVE = re.compile(r"(--help|\s-h\b|--so-som|--dry|--list|--lista)")
 ESTIMATIVA = re.compile(r"(~|≈|\bcerca de\b|\buns\b|estimativa|chute|medid)|\d+([,.]\d+)?\s*(min|minutos?|s\b|seg|segundos?|h\b|horas?)", re.I)
 
