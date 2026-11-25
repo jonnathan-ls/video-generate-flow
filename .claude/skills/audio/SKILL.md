@@ -32,6 +32,8 @@ Duas coisas que não mudam: a **voz sempre se entende** (o som baixa sob a fala)
 - **Pesados** (explosão, impacto) caem numa palavra ou numa imagem forte; tremor/flash visual só junto de um som pesado.
 - Régua de volume: a camada de efeitos não fica abaixo da régua de 15 s do estilo (`ps_lowpoly_sfx.wav`: média −35 dB). Os blocos do Vietnã reprovados tinham −41 dB.
 - **Densidade (regra no kit, `soundRules` em `cenas/_motor/lib/lowpoly.js`; vale para todo bloco):** só a 1ª placa de cada lugar toca plim (mín. 6 s entre plims); as outras levam um swish baixo sem `ev`. Som contínuo (marcha, multidão, máquina de escrever, bandeira) **corta 0,3 s depois da troca de lugar**: som de coisa que saiu do quadro incomoda. Intervalo mínimo por tipo (paper 0,7 · pop 0,45 · tick 0,5 · tock 0,3 · click 0,35 s). `PR` ignora as regras: use só em assinatura sonora (vinheta). O `--sfx` imprime a contagem (placas com plim, cortes, repetições puladas).
+- **Som de biblioteca (arquivo, não sintetizado):** `pipeline/tools/sons.py busca <pasta> "metal door slam"` acha o efeito pela descrição (CLAP, GPU; inglês acerta mais); `sons.py nota <som.wav> "<o que a cena pede>"` confere se o som combina. Só pasta de licença livre registrada em `sources.md`.
+- **Separar voz e música** (som de arquivo histórico, estudar a trilha de uma referência): `pipeline/tools/separa_audio.py` (Demucs). Nunca reaproveitar música ou voz de terceiros.
 - Os limites de quantidade do `fx_check` (pesados/min, whoosh) vieram da época da colagem: são aviso, não proibição, quando a imagem tem a ação.
 
 ## Música

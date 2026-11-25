@@ -15,6 +15,7 @@ source pipeline/env.sh
 ```
 O alinhamento parte do **texto do roteiro**, não da transcrição: nome próprio e número saem certos. Medido: 215 s para 9,4 min de voz (CPU).
 Confira: `.venv/bin/python pipeline/validate/transcript_check.py` (narração = roteiro) quando houver dúvida.
+Alternativa com alinhamento forçado (WhisperX, GPU), mesmo `words.json`: `.venv-ferramentas/bin/python pipeline/tools/palavras_wx.py <roteiro.md> <narration.wav> <words.json>`. Difere do padrão em mediana 0,04 s (Short 2 do Vietnã, 2026-11-24); ainda sem prova de que acerta mais: só troca o padrão com um teste de sincronia aprovado pelo usuário (`pipeline/tools/README.md`).
 
 ## Arquivo `.srt` a partir de `words.json`
 - Blocos de até **42 caracteres por linha, 2 linhas**, 1 a 6 s cada.

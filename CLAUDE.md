@@ -29,6 +29,7 @@ Nota abaixo de 7 duas vezes no mesmo estilo: trocar de estilo, não insistir.
 | `roteiro` (+ `script`, `review`, `video-structure`) | gancho, retenção, texto sem "AI slop", fontes |
 | `publicar` | upload privado, `approval.md`, agendamento |
 | `radar`, `video-research`, `package`, `select`, `postmortem` | ideias, pesquisa, embalagem, seleção, métricas |
+| `crescimento` | risco de monetização, onde o vídeo perdeu público, ferramentas, dicas de outros criadores |
 Gates: `pipeline/validate/render_check.py` (vídeo) e `fx_check.py` (som). Métrica do canal só de fonte real (Analytics, `data/metrics.sqlite`).
 
 ## Comunicação
@@ -38,4 +39,4 @@ Gates: `pipeline/validate/render_check.py` (vídeo) e `fx_check.py` (som). Métr
 - Toda ação do usuário vem em passos numerados; comando de terminal num bloco. Dizer o que foi verificado, nunca "acho que deu certo".
 
 ## Pastas
-`.claude/skills` e `.claude/agents` (como fazer) · `channels/<canal>/` (marca, backlog, vídeos, learnings) · `knowledge/` (mercado, licenças, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo) · `studio/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `lab/` (testes; nunca alimenta a produção) · `media/` (pesado, fora do git) · `ESTADO.md` (onde paramos) · `_arquivo/` (histórico).
+`.claude/skills` e `.claude/agents` (como fazer) · `channels/<canal>/` (marca, backlog, vídeos, learnings) · `knowledge/` (mercado, licenças, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo; `pipeline/tools/` = visão e áudio na GPU para foto e filme de arquivo: rosto/corpo, recorte, profundidade 2.5D, objeto, busca de som, separar voz, cortes, tempo por palavra; ambiente `.venv-ferramentas`, ver o README) · `studio/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `lab/` (testes; nunca alimenta a produção; `python3 pipeline/limpeza.py lab` lista o que está parado para apagar com o ok do usuário) · `media/` (pesado, fora do git) · `ESTADO.md` (onde paramos) · `_arquivo/` (histórico).
