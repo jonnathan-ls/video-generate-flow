@@ -2,7 +2,7 @@
 """Análise de um vídeo de referência: o que ele faz na tela, medido, para virar ficha em knowledge/referencias/.
 
 Faz, sem LLM (barato em token):
-  1. baixa o vídeo em 480p + legendas automáticas + metadados (media/reference/<slug>/, fora do git)
+  1. baixa o vídeo em 480p + metadados; a fala vem do legenda_yt.py (legenda do YouTube ou Whisper) (media/reference/<slug>/, fora do git)
   2. detecta os cortes (ffmpeg scdet) e mede a duração de cada tomada
   3. mede o movimento dentro de cada tomada (diferença entre quadros a 4 qps): parada / câmera lenta / movimento forte
   4. folhas para o olho do diretor de arte: gancho denso (1º minuto a 2 qps), uma janela densa opcional,
@@ -17,6 +17,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legenda_yt import fala  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -37,25 +40,13 @@ def download(url: str, d: Path) -> dict:
     if not (d / "video.mp4").exists():
         run(["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480]/b",
              "--merge-output-format", "mp4", "-o", str(d / "video.%(ext)s"), "--write-info-json", url])
-        # legenda à parte e opcional: pedir muitas línguas de uma vez dá HTTP 429 (2026-11-22)
-        subprocess.run(["yt-dlp", "-q", "--no-playlist", "--skip-download", "--write-auto-subs", "--write-subs",
-                        "--sub-langs", "pt-BR,pt,en", "--convert-subs", "srt", "-o", str(d / "video.%(ext)s"), url],
-                       capture_output=True)
     info = json.loads(next(d.glob("*.info.json")).read_text())
     return {k: info.get(k) for k in ("title", "channel", "uploader_id", "duration", "view_count", "upload_date", "webpage_url")}
 
 
-def transcript(d: Path) -> str:
-    srt = sorted(d.glob("*.srt"), key=lambda p: (".pt" not in p.name, p.name))
-    if not srt:
-        return ""
-    lines, last = [], ""
-    for l in srt[0].read_text(errors="ignore").splitlines():
-        l = re.sub(r"<[^>]+>", "", l).strip()
-        if not l or l.isdigit() or "-->" in l or l == last:
-            continue
-        lines.append(l); last = l
-    return " ".join(lines)
+def transcript(url: str) -> str:
+    falas, _ = fala(url)  # legenda do YouTube; sem ela, Whisper na GPU (legenda_yt.py)
+    return " ".join(t for _, t in falas)
 
 
 def cuts(video: Path, thr: float) -> list[float]:
@@ -101,7 +92,7 @@ def main() -> int:
     d = ROOT / "media/reference" / a.slug; d.mkdir(parents=True, exist_ok=True)
     meta = download(a.url, d); video = d / "video.mp4"
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]).stdout)
-    text = transcript(d); (d / "transcricao.txt").write_text(text)
+    text = transcript(a.url); (d / "transcricao.txt").write_text(text)
 
     cs = [0.0] + [c for c in cuts(video, a.thr) if c > 0.3] + [dur]
     g = frames_gray(video)
