@@ -1,0 +1,12 @@
+{"video": "2026-11-24-gestapo",
+ "tema": "Gestapo: a polícia secreta pequena que funcionava com a denúncia dos vizinhos",
+ "contexto": "Documentário de história (longo). Ângulo ainda a verificar: poucos agentes, muitas cartas de denúncia. Tom sério, sem símbolo nazista em destaque e sem imagem de vítima.",
+ "top": [
+  {"id": "nosso:shadowbox", "porque": "Noite, papel recortado e luz por trás: dá o clima de medo sem mostrar violência, e a moldura aceita documento e foto real da época.", "cuidado": "Foto real só com licença registrada; nada de suástica em destaque na moldura."},
+  {"id": "opuscar:archive-lighttable", "porque": "A história é contada pelas fichas: as cartas de denúncia que sobraram nos arquivos aparecem sob a lupa, que é exatamente a prova do ângulo.", "cuidado": "Depende de achar fichas e fotos de arquivo com licença livre; teste de 15 s antes."},
+  {"id": "nosso:spotlight", "porque": "A denúncia como teatro: o vizinho na janela, a carta que desce na vara, o agente que entra em cena. Pronto e já aprovado.", "cuidado": "Tom de palco não pode ficar leve demais; luz fria e poucas cores."},
+  {"id": "opuscar:woodcut", "porque": "Xilogravura é a arte da própria Alemanha daquela época (expressionismo): escura, forte e sem rosto real de vítima.", "cuidado": "Novo para nós e com risco de ficar parado; precisa de câmera em movimento contínuo no teste."},
+  {"id": "nosso:pencil", "porque": "Investigação desenhada: o lápis liga vizinho, carta e agente, e a borracha apaga o mito do espião em cada esquina.", "cuidado": "Fundo claro deixa o tema menos pesado; bom como capítulo, talvez não para o filme todo."},
+  {"id": "opuscar:isometric-picture-book", "porque": "Um prédio inteiro de vizinhos em corte: mostra bem a escala, poucos agentes para milhares de moradores.", "cuidado": "Visual limpo e alegre demais para nazismo; serviria para os trechos de números."},
+  {"id": "opuscar:visual-investigation", "porque": "Várias fontes na mesma linha do tempo apontando para a mesma conclusão: reforça que o ângulo tem prova.", "cuidado": "Muito texto na tela; pede cuidado para não virar apresentação de slides."}
+ ]}

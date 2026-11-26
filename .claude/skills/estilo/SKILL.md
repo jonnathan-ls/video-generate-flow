@@ -21,6 +21,7 @@ O **prompt inteiro do estilo** é o centro da produção visual. Esta skill só 
 | Painted (em teste, sem nota) | prompt `lab/bakeoff-saigon/kits/kit-style-video-prompts/painted.md`, base `lab/bakeoff-saigon/ps-painted-prompt/` | `media/catalogo/15s/ps_painted_prompt.mp4` |
 
 ## Passos
+0. **Estilo ainda não escolhido?** Primeiro a página de escolha (`studio/escolha-estilo/README.md`). Estilo do Opuscar escolhido: escrever o nosso `prompt.md` a partir do filme deles (o texto deles é não comercial), fazer o 15 s e, aprovado, criar `studio/estilos/<id>/`.
 1. **Leia `prompt.md` do estilo inteiro.** Não resuma. Não leia o prompt nem a base de outro estilo (contamina a cena).
 2. **Copie `base/`** para a pasta do trabalho (`lab/<teste>/` ou a pasta de cenas do vídeo) e escreva a cena sobre ela. Nunca parta de motor antigo nem de cena de outro estilo.
 3. **Assista à régua com som.** O trabalho novo tem pelo menos o mesmo entorno (cenário até o horizonte), movimento e som.
@@ -38,6 +39,9 @@ Base: medições do fluxo de Lucas Leite (`oficio-motion`, MIT), conferidas com 
 - **Troca de lugar:** o que sai acelera, o que entra chega na mesma direção e freia; a chegada nunca para seco. Varie o tipo de troca.
 - **Feedback geral** ("sem vida", "básico") pede refazer a cena, não retocar.
 
+### Física real (desabar, explodir, espalhar, pilha que cai)
+Aprovada em 2026-11-25 (prédio desabando). Ler `studio/fisica/README.md` quando a cena tiver coisa caindo, quebrando ou sendo atirada: grava a física uma vez (`fisica.mjs`, modelo `exemplos/predio.mjs`), o estilo desenha as peças do seu jeito e toca a gravação (`FISICA.posar`), e as pancadas viram som (`FISICA.sons`, já com descrição para o Earshot). Nunca animar queda de muitos pedaços à mão.
+
 ### Zoom em foto de arquivo
 - `rostos.py` dá onde está cada rosto (olhe a prévia e escolha pelo número; o foco automático é só o maior rosto).
 - **Plano fechado:** olhos a ~35% da altura do quadro, com ar em cima (centralizar no meio do rosto deixa a cabeça encostada no topo).
@@ -47,6 +51,6 @@ Base: medições do fluxo de Lucas Leite (`oficio-motion`, MIT), conferidas com 
 ## Vídeo inteiro: motor de blocos (Low-Poly; os outros estilos seguem o mesmo desenho)
 O motor de blocos do Vietnã está em `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/cenas/_motor/` (kit `lib/lowpoly.js`). Vídeo novo: copie `_motor/` para `cenas/` do vídeo novo; cada bloco é `cenas/<ID>/style.js` (`L.style({base, RESP, TS, lights, sea, build, keys, sound})`).
 - **Respiros** em `RESP` `{s0: at−0,6, s1: at+3,0, d, at}`: a cena desacelera, nunca para; a troca de lugar (`TS`) ~1,9 s depois de `at`. Depois de respiros, tempo real = tempo da cena + soma dos `d` anteriores.
-- Fechar um bloco: `bash cenas/_motor/bloco.sh <ID>` (som → mix → vídeo em trechos de 5 s com cache → gates). Ajuste: `--redo 30-36` refaz só aquele intervalo; `--so-som` troca só o áudio. Voz do bloco: `cenas/_motor/voz_bloco.py`. Tempos em `knowledge/tempos.md`.
+- Fechar um bloco: `bash cenas/_motor/bloco.sh <ID>` (som → timbre Earshot → mix → vídeo em trechos de 5 s com cache → gates). Ajuste: `--redo 30-36` refaz só aquele intervalo; `--so-som` troca só o áudio. Voz do bloco: `cenas/_motor/voz_bloco.py`. Tempos em `knowledge/tempos.md`.
 - Vinheta do canal: `cenas/VIN/style.js` (copiar e mudar só os anos e o céu final). Cartão de capítulo: `L.chapterCard`.
 - Armadilhas do kit: variáveis usadas em `sound()` ficam no topo do módulo; `personGeo` mede 0,37 (falante em close: escala 4–4,6); `carGeo()` é Object3D (posicione direto); placas `flag()` leem de +z (câmera de −z: `rotation.y = Math.PI`); `paperSheet` é dupla face.

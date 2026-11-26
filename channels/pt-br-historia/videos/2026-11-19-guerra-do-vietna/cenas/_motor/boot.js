@@ -11,6 +11,7 @@ try {
   await load('./lib/stage.js');
   await load('./lib/sound.js');
   await load('./lib/lowpoly.js');
+  await load('./lib/fisica.js');   // física gravada (studio/fisica): FISICA.posar / sons / tremida
   await load('./style.js');
   await document.fonts.load('400 150px "Anton"');
   await document.fonts.load('600 150px "Playfair"'); await document.fonts.load('600 150px "Inter"');
@@ -27,7 +28,10 @@ try {
   window.seek = (t) => S.seek(t);
   window.renderAt = (t) => S.seek(t);
   window.renderSound = async (sr = 48000, stem = null, act = null) => {
-    const out = await SOUND.renderOffline((k) => style.sound(k), style.duration, sr, { voiceover: true, stem, act });
+    const out = await SOUND.renderOffline((k) => style.sound(k), style.duration, sr, { voiceover: true, stem, act, dens: true });
+    // eventos de som que o filtro de densidade tirou saem da lista (o fx_check mede o que toca de fato)
+    if (out.dens && !stem && window.__events) { const K = out.dens.kept; window.__densStats = { gestos: out.dens.gestos, ficaram: out.dens.ficaram };
+      window.__events = window.__events.filter((e) => { const em = (L) => L.some(([a, b]) => e.t >= a - 0.2 && e.t <= b + 0.2); return ['ambient', 'silence'].includes(e.kind) || em(out.dens.spans) || !em(out.dens.fora); }); }
     // interleaved float stereo -> 16-bit WAV, base64
     const n = out.frames, buf = new ArrayBuffer(44 + n * 4), dv = new DataView(buf);
     const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };

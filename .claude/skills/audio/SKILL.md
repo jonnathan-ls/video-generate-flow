@@ -24,6 +24,13 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 - **Ambiente contínuo** em toda tomada, mais baixo, que **troca no corte**; **ações** por cima, com a duração do movimento. Nunca 1 s de silêncio.
 - O som combina com o tamanho e o material: grande e lento pede som grave e longo; pequeno e rápido, curto e agudo.
 
+**Timbre: Earshot (padrão desde 2026-11-25; validado no cemitério 15 s, preferido ao sintetizado)**
+- O kit decide quando e com que força (eventos + faixas sintetizadas); `pipeline/audio/earshot_sfx.py <sfx_act.wav> <sfx_bed.wav> <eventos.json>` troca só o timbre: pico do som no instante do evento, nível igual ao do sintetizado. O `bloco.sh` e o `short.sh` já rodam; `SINT=1` mantém o sintetizado (caminho antigo, só para comparar).
+- Descrição em inglês: campo `som` no evento (5º parâmetro de `ev()` no kit; ex.: `ev(t,'thud','caixão','word:caixão','a coffin lid slamming shut')`); sem ele, o padrão por tipo. `"som":"sint"` mantém o sintetizado; `som_ganho` ajusta o nível daquele evento.
+- **Leito** (som do lugar): `window.__leito = "steady heavy rain on a tarp"` na cena (vai para o JSON) ou `--leito`. Sem leito, o fundo sintetizado fica e o script avisa.
+- Cache em `media/earshot/cache` (refazer o bloco não gera de novo); os originais ficam como `*_sint.wav`. Medido: 20 sons em 43 s na primeira vez, 0,3 s do cache.
+- Licença: MIT, fontes CC0 (`knowledge/licenses.md`).
+
 **Sincronia e camadas** (fluxo de Lucas Leite, `etapa-sfx`, MIT; não substitui as regras de densidade abaixo)
 - **Whoosh:** o **pico** cai na chegada (quando o elemento freia ou a troca acontece), não no começo do movimento. O evento marca a chegada; o som começa antes, pelo tempo até o pico.
 - Impacto: o ataque no quadro do evento. Pop, clique, sino: começam no evento.
