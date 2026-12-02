@@ -39,3 +39,8 @@ studio/estilos/node_modules/
 studio/estilos/*/base/stills/
 channels/**/cenas/_motor/vendor/
 .venv-ferramentas/
+.venv-earshot/
+.claude/hooks/.tokens_estado.json
+.claude/hooks/tokens.log
+.claude/hooks/sessoes.csv
+.claude/hooks/.fala_aviso.json

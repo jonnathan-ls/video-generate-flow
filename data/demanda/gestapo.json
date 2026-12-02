@@ -1,0 +1,185 @@
+{
+ "slug": "gestapo",
+ "data": "2026-11-24",
+ "dias": 365,
+ "regex": "gestapo",
+ "consultas": [
+  "gestapo",
+  "gestapo história",
+  "gestapo documentário",
+  "gestapo história completa",
+  "gestapo nazista",
+  "gestapo e ss",
+  "polícia secreta nazista gestapo",
+  "gestapo segunda guerra",
+  "como funcionava a gestapo"
+ ],
+ "n_videos": 16,
+ "n_canais": 12,
+ "views_total": 572767,
+ "mediana": 5800.5,
+ "outliers": 9,
+ "outliers_pequenos": 7,
+ "videos": [
+  {
+   "id": "znTDejD49Z8",
+   "title": "O Interrogatório do Chefe da Gestapo Ernst Kaltenbrunner | Nuremberg 1946",
+   "channel": "Historiou",
+   "subs": 417000,
+   "age": 345,
+   "views": 281936,
+   "min": 37.8,
+   "mult": 5.1
+  },
+  {
+   "id": "DVJT_OISJgg",
+   "title": "GESTAPO: O Império do Terror que Dominou a Alemanha Durante 12 Anos | Documentário",
+   "channel": "Der Legionär Português",
+   "subs": 12600,
+   "age": 205,
+   "views": 103954,
+   "min": 88.2,
+   "mult": 455.9
+  },
+  {
+   "id": "EPRsLZv7Xdc",
+   "title": "A Judia Que Caçava Judeus para a Gestapo | A História de Stella Goldschlag",
+   "channel": "Fragmentos da História",
+   "subs": 26300,
+   "age": 150,
+   "views": 76502,
+   "min": 39.6,
+   "mult": 32.6
+  },
+  {
+   "id": "U8ef_teMKbY",
+   "title": "Reinhard Heydrich | O Homem Mais Temido da Gestapo e das SS",
+   "channel": "Der Legionär Português",
+   "subs": 12600,
+   "age": 217,
+   "views": 30773,
+   "min": 70.8,
+   "mult": 135.0
+  },
+  {
+   "id": "UrSV44_JfmU",
+   "title": "Gestapo: O Império Do Terror | Documentário Histórico Em PURA COR",
+   "channel": "Der Panzer Português",
+   "subs": 24900,
+   "age": 339,
+   "views": 30659,
+   "min": 69.7,
+   "mult": 4.6
+  },
+  {
+   "id": "ZLO90tio84w",
+   "title": "Como Funcionava REALMENTE a Gestapo? | A ORDEM NEGRA de Heydrich",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "age": 80,
+   "views": 20372,
+   "min": 94.2,
+   "mult": 4.5
+  },
+  {
+   "id": "CEZ2vR3E5LI",
+   "title": "Toda a História da GESTAPO pela Perspetiva ALEMÃ | 1933–1945",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "age": 178,
+   "views": 12203,
+   "min": 81.6,
+   "mult": 2.7
+  },
+  {
+   "id": "gj9HeN1OO_4",
+   "title": "Gestapo: O Terror Nazi No Seu Estado Mais PURO | Documentário Histórico a CORES",
+   "channel": "Der Panzer Português",
+   "subs": 24900,
+   "age": 285,
+   "views": 7369,
+   "min": 66.7,
+   "mult": 1.1
+  },
+  {
+   "id": "yyPOdWe92NQ",
+   "title": "Por que a Gestapo era uma das Organizações Mais Temidas da História? | Documentário",
+   "channel": "The Soldier ́s Diary PT",
+   "subs": 32900,
+   "age": 215,
+   "views": 4232,
+   "min": 67.7,
+   "mult": 0.8
+  },
+  {
+   "id": "GYHVdrbgUjA",
+   "title": "A História COMPLETA da Gestapo em 12 Minutos",
+   "channel": "Arquivos Históricos em Minutos",
+   "subs": 47,
+   "age": 11,
+   "views": 2583,
+   "min": 11.9,
+   "mult": 10.1
+  },
+  {
+   "id": "2er6nXRKM3s",
+   "title": "A HISTÓRIA COMPLETA da Gestapo e a Prisioneira que o Brasil Entregou",
+   "channel": "Desarquivado",
+   "subs": 21,
+   "age": 13,
+   "views": 1117,
+   "min": 10.8,
+   "mult": 7.5
+  },
+  {
+   "id": "Qoc7KlHkHBg",
+   "title": "GESTAPO (Night Train to Munich 1940) Filme Clássico de Espionagem Legendado Remasterizado",
+   "channel": "TV Remaster Brasil",
+   "subs": 457,
+   "age": 129,
+   "views": 628,
+   "min": 95.3,
+   "mult": 5.4
+  },
+  {
+   "id": "WidW2jYmsxg",
+   "title": "A Gestapo Revistou Seu Trem 7 Vezes… Sem Saber Que 14 Crianças Viajavam Nos Compartimentos De Carvão",
+   "channel": "WW2 Heroes Português",
+   "subs": 97,
+   "age": 236,
+   "views": 168,
+   "min": 51.5,
+   "mult": 1.2
+  },
+  {
+   "id": "Q-B6zMv1HsY",
+   "title": "A História COMPLETA da Gestapo em 13 Minutos",
+   "channel": "Dossiê inteiro",
+   "subs": 7,
+   "age": 8,
+   "views": 132,
+   "min": 13.2,
+   "mult": null
+  },
+  {
+   "id": "1zmaEe2SMqw",
+   "title": "A Gestapo Revistou sua Casa 9 Vezes… Sem Saber que 25 Crianças Estavam Sob a Escada",
+   "channel": "WW2 Heroes Português",
+   "subs": 97,
+   "age": 271,
+   "views": 95,
+   "min": 79.8,
+   "mult": 0.7
+  },
+  {
+   "id": "3xu5WVYRPVg",
+   "title": "A história completa da GESTAPO em 12 minutos",
+   "channel": "Dossiê Noir 911",
+   "subs": 34,
+   "age": 14,
+   "views": 44,
+   "min": 13.3,
+   "mult": 0.7
+  }
+ ]
+}

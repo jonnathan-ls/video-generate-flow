@@ -13,10 +13,8 @@
       "name": "catalogo",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "pipeline/catalogo/serve.py",
         "8780",
-        "-d",
         "media/catalogo"
       ],
       "port": 8780

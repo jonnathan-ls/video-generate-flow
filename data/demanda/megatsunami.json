@@ -1,0 +1,185 @@
+{
+ "slug": "megatsunami",
+ "data": "2026-11-24",
+ "dias": 365,
+ "regex": "tsunami|onda gigante|maior onda",
+ "consultas": [
+  "megatsunami",
+  "mega tsunami",
+  "maiores tsunamis da história",
+  "tsunami lituya",
+  "megatsunami alasca",
+  "maior onda já registrada",
+  "tsunami documentário",
+  "megatsunami canárias",
+  "ondas gigantes"
+ ],
+ "n_videos": 16,
+ "n_canais": 15,
+ "views_total": 3928475,
+ "mediana": 25983.0,
+ "outliers": 11,
+ "outliers_pequenos": 10,
+ "videos": [
+  {
+   "id": "6GSKGCbrLKU",
+   "title": "Assim foi o TSUNAMI no JAPÃO que MATOU mais de 20.000 PESSOAS em 2011 (Reconstrução por IA)",
+   "channel": "Patriota Em Foco",
+   "subs": 40600,
+   "age": 242,
+   "views": 2630512,
+   "min": 20.1,
+   "mult": 734.3
+  },
+  {
+   "id": "-eJG-qPFbLU",
+   "title": "O MOD QUE ADICIONA UM TSUNAMI GIGANTE NO MINECRAFT...",
+   "channel": "pizaah",
+   "subs": 263000,
+   "age": 16,
+   "views": 302974,
+   "min": 14.1,
+   "mult": 16.2
+  },
+  {
+   "id": "ca6q_8nFVI0",
+   "title": "O TSUNAMI DE 2004: A ONDA QUE CHEGOU SEM AVISO",
+   "channel": "GRAND ATLAS — Documentários",
+   "subs": 1270,
+   "age": 23,
+   "views": 273431,
+   "min": 30.5,
+   "mult": 458.8
+  },
+  {
+   "id": "uu4XBORUMDA",
+   "title": "A MAIOR ONDA JÁ REGISTRADA: 524 Metros no Alasca (História Real)",
+   "channel": "Fúria da Terra",
+   "subs": 2050,
+   "age": 41,
+   "views": 238994,
+   "min": 29.9,
+   "mult": 187.9
+  },
+  {
+   "id": "JlGHUnGuJ6Y",
+   "title": "A MAIOR ONDA DO MUNDO ESTÁ VINDO!",
+   "channel": "Índice",
+   "subs": 5810,
+   "age": 8,
+   "views": 144687,
+   "min": 18.8,
+   "mult": 339.6
+  },
+  {
+   "id": "1HwGSPEksd4",
+   "title": "Onda de 524 Metros no ALASCA: O Maior Tsunami da História | Documentário Completo",
+   "channel": "Últimos Minutos",
+   "subs": 3960,
+   "age": 77,
+   "views": 141939,
+   "min": 39.0,
+   "mult": 9.2
+  },
+  {
+   "id": "zihB0CeG_Lk",
+   "title": "A ONDA DE 524 METROS: A Tragédia de Lituya Bay, o Maior Tsunami da História | Documentário completo",
+   "channel": "A Lente Curiosa",
+   "subs": 4210,
+   "age": 36,
+   "views": 107942,
+   "min": 31.7,
+   "mult": 28.1
+  },
+  {
+   "id": "FTBfSGKV1nY",
+   "title": "TSUNAMI DE 2004: O Dia em Que o Mar MATOU 230 MIL Pessoas!",
+   "channel": "Planeta em Alerta",
+   "subs": 187,
+   "age": 23,
+   "views": 29080,
+   "min": 26.9,
+   "mult": 59.0
+  },
+  {
+   "id": "rkQTV7F7pUQ",
+   "title": "A TRAGÉDIA DE NANKAIDO: O Tsunami que o Japão Vive com Medo a Cada 100 Anos",
+   "channel": "Sessão Documentário",
+   "subs": 4590,
+   "age": 87,
+   "views": 22886,
+   "min": 56.0,
+   "mult": 2.5
+  },
+  {
+   "id": "bXosTGGjylc",
+   "title": "LITUYA BAY 1958: O Megatsunami de Mais de 500 Metros Que Devastou Tudo ao Redor",
+   "channel": "Instantes de Caos",
+   "subs": 999,
+   "age": 63,
+   "views": 14663,
+   "min": 26.8,
+   "mult": 11.4
+  },
+  {
+   "id": "xF-KoQVnJ3c",
+   "title": "A TRAGÉDIA DE MIYAKO: A Cidade Apagada por um Tsunami em Poucos Minutos | Documentário Completo",
+   "channel": "Últimos Minutos",
+   "subs": 3960,
+   "age": 82,
+   "views": 8388,
+   "min": 47.5,
+   "mult": 0.5
+  },
+  {
+   "id": "g4JsMWVdjl8",
+   "title": "ALASCA 1958: O maior tsunami já registrado atingiu a baía de Lituya | Documentário completo",
+   "channel": "Ponto Terra",
+   "subs": 172,
+   "age": 8,
+   "views": 8173,
+   "min": 55.2,
+   "mult": null
+  },
+  {
+   "id": "Rf0RiFD_Hwc",
+   "title": "O Maior Tsunami do Século: 2004 ou 2011?",
+   "channel": "Atlas das Curiosidades",
+   "subs": 25900,
+   "age": 271,
+   "views": 4623,
+   "min": 12.0,
+   "mult": 10.7
+  },
+  {
+   "id": "p82UFEFpg-I",
+   "title": "A MAIOR ONDA JÁ REGISTRADA: 524 METROS na Baía de Lituya, Alasca (1958)",
+   "channel": "Os Bastidores da Informação",
+   "subs": 166,
+   "age": 12,
+   "views": 91,
+   "min": 8.8,
+   "mult": null
+  },
+  {
+   "id": "QjM2AP9t584",
+   "title": "Os 5 Maiores Tsunamis da História que Desafiam a Lógica",
+   "channel": "Destinos Icônicos",
+   "subs": 14,
+   "age": 314,
+   "views": 89,
+   "min": 8.0,
+   "mult": 5.9
+  },
+  {
+   "id": "JThfnMyjKAg",
+   "title": "OS 10 MAIORES TSUNAMIS | maiores tsunamis da história | Fato Bruto",
+   "channel": "Fato Bruto",
+   "subs": 176,
+   "age": 69,
+   "views": 3,
+   "min": 8.9,
+   "mult": 0.0
+  }
+ ]
+}

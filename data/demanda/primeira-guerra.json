@@ -1,0 +1,165 @@
+{
+ "slug": "primeira-guerra",
+ "data": "2026-11-24",
+ "dias": 365,
+ "regex": "primeira guerra|grande guerra|1914",
+ "consultas": [
+  "primeira guerra mundial",
+  "primeira guerra mundial história completa",
+  "primeira guerra mundial documentário",
+  "primeira guerra mundial resumo",
+  "grande guerra 1914",
+  "1914 1918 guerra",
+  "primeira guerra mundial trincheiras",
+  "como começou a primeira guerra mundial",
+  "primeira guerra mundial animação"
+ ],
+ "n_videos": 14,
+ "n_canais": 14,
+ "views_total": 1614689,
+ "mediana": 55745.5,
+ "outliers": 9,
+ "outliers_pequenos": 4,
+ "videos": [
+  {
+   "id": "Xi8Vj7aDcvg",
+   "title": "PRIMEIRA GUERRA MUNDIAL: AULA COMPLETA (Débora Aladim)",
+   "channel": "Débora Aladim",
+   "subs": 4340000,
+   "age": 219,
+   "views": 621307,
+   "min": 57.4,
+   "mult": 18.7
+  },
+  {
+   "id": "IdvlTEQ72r8",
+   "title": "A Primeira Guerra Mundial em 17 minutos (1914–1918)",
+   "channel": "History Easy Guide",
+   "subs": 4100,
+   "age": 27,
+   "views": 274752,
+   "min": 17.5,
+   "mult": 147.2
+  },
+  {
+   "id": "9Fwdr-ZSeJQ",
+   "title": "PRIMEIRA GUERRA MUNDIAL: a história completa",
+   "channel": "Ampulheta",
+   "subs": 35500,
+   "age": 11,
+   "views": 185321,
+   "min": 96.2,
+   "mult": 70.4
+  },
+  {
+   "id": "6hxiXXwm4Mc",
+   "title": "PRIMEIRA GUERRA MUNDIAL: a história completa",
+   "channel": "Epopeia",
+   "subs": 3480,
+   "age": 17,
+   "views": 170390,
+   "min": 60.1,
+   "mult": 9.1
+  },
+  {
+   "id": "wsJsG9c8YN4",
+   "title": "1ª GUERRA MUNDIAL (1914–1918): A Guerra Que Destruiu Uma Geração e Moldou o Século XX",
+   "channel": "BattleHUB",
+   "subs": 3050,
+   "age": 45,
+   "views": 145501,
+   "min": 60.4,
+   "mult": 23.0
+  },
+  {
+   "id": "TAbyRJIyC1A",
+   "title": "PRIMEIRA GUERRA MUNDIAL: Resumo Completo para o ENEM | Causas, Fases e Consequências",
+   "channel": "Toda Matéria",
+   "subs": 1270000,
+   "age": 180,
+   "views": 72292,
+   "min": 9.4,
+   "mult": 24.0
+  },
+  {
+   "id": "GUkCAmsD21M",
+   "title": "TODA a Primeira Guerra Mundial pela perspectiva alemã | Documentário",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "age": 301,
+   "views": 67942,
+   "min": 88.5,
+   "mult": 15.1
+  },
+  {
+   "id": "zS8oAer6ZNI",
+   "title": "1914: A Primeira Guerra◾ DUBLADO EM PORTUGUÊS ◾ FILME COMPLETO ◾🎞 Movie Play",
+   "channel": "MoviePlay - Filmes em Português",
+   "subs": 395000,
+   "age": 290,
+   "views": 43549,
+   "min": 75.1,
+   "mult": 3.6
+  },
+  {
+   "id": "zabprEd9OB4",
+   "title": "1914: A Primeira Guerra // 🎬⭐️Cinemateca",
+   "channel": "Cinemateca",
+   "subs": 210000,
+   "age": 301,
+   "views": 15250,
+   "min": 75.1,
+   "mult": null
+  },
+  {
+   "id": "4yzoRC1uvZ4",
+   "title": "Primeira Guerra Mundial: tudo o que aconteceu de 1914 a 1918",
+   "channel": "Canal Milenar",
+   "subs": 44,
+   "age": 13,
+   "views": 6602,
+   "min": 29.9,
+   "mult": null
+  },
+  {
+   "id": "fJ_pHOMpeao",
+   "title": "TODA a Primeira Guerra Mundial pela Perspectiva de Hitler | Documentário",
+   "channel": "Frontline War Memoirs Português",
+   "subs": 19700,
+   "age": 257,
+   "views": 5819,
+   "min": 73.0,
+   "mult": 1.6
+  },
+  {
+   "id": "4e7IGZ1Op-8",
+   "title": "A HISTÓRIA DA PRIMEIRA GUERRA MUNDIAL: O Resumo Completo (1914-1918)",
+   "channel": "Canal Início de Tudo",
+   "subs": 68300,
+   "age": 237,
+   "views": 4908,
+   "min": 10.7,
+   "mult": 6.1
+  },
+  {
+   "id": "0fjA03Zmfpw",
+   "title": "A Primeira Guerra Mundial Completa: Das Origens ao Fim da Grande Guerra",
+   "channel": "O Passado Completo",
+   "subs": 2990,
+   "age": 36,
+   "views": 592,
+   "min": 49.5,
+   "mult": 1.0
+  },
+  {
+   "id": "AEb654fW-IU",
+   "title": "Assim Era Sobreviver nas Trincheiras da Primeira Guerra | Dormir Era um Pesadelo",
+   "channel": "ASSIM ERA",
+   "subs": 20,
+   "age": 85,
+   "views": 464,
+   "min": 21.0,
+   "mult": 1.6
+  }
+ ]
+}

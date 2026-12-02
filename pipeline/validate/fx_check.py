@@ -153,12 +153,18 @@ def respiros_of(words: list[dict], data: dict) -> list[tuple[float, float]]:
 
 
 def check_breath(words: list[dict], data: dict, fx: dict, mix: Path | None, r: Report) -> None:
+    if not words:  # bloco sem fala (vinheta, respiro): não há fala corrida para medir
+        print("F9: bloco sem fala (nada a medir)")
+        return
     resp = respiros_of(words, data)
     # F9: fala corrida no máximo 45 s sem um respiro de ≥ 3,5 s
     edges = [words[0]["start"]] + [x for a, b in resp for x in (a, b)] + [words[-1]["end"]]
     runs = [(edges[i], edges[i + 1]) for i in range(0, len(edges), 2)]
     longest = max(b - a for a, b in runs)
     print(f"F9: {len(resp)} respiro(s) · maior trecho de fala corrida {longest:.1f}s (máx. 45)")
+    # Short (≤ 60 s, vertical) não tem respiro: pausa de 3,5 s derruba a retenção (knowledge/shorts.md)
+    if words[-1]["end"] <= 60:
+        return
     for a, b in runs:
         if b - a > 45:
             r.err(f"F9: {b - a:.0f}s de fala sem respiro ({a:.1f}–{b:.1f}s). Marque [respiro 5] depois do acontecimento mais forte")
@@ -233,17 +239,13 @@ def check_audible(voice: Path, mix: Path, fx: dict, r: Report) -> None:
 
 def asr_error(audio: Path, ref: list[str]) -> float:
     import numpy as np
-    from faster_whisper import WhisperModel
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from pipeline.gpu import whisper
 
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    try:
-        model = WhisperModel("medium", device="cuda", compute_type="int8_float16")
-        segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language="pt", beam_size=5)
-        hyp = [norm_word(w) for s in segs for w in s.text.split()]
-    except RuntimeError:
-        model = WhisperModel("medium", device="cpu", compute_type="int8")
-        segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language="pt")
-        hyp = [norm_word(w) for s in segs for w in s.text.split()]
+    model = whisper("medium")  # só GPU (pipeline/gpu.py)
+    segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language="pt", beam_size=5)
+    hyp = [norm_word(w) for s in segs for w in s.text.split()]
     return 1 - difflib.SequenceMatcher(None, ref, hyp, autojunk=False).ratio()
 
 

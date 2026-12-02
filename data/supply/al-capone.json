@@ -1,0 +1,86 @@
+{
+ "slug": "al-capone",
+ "date": "2026-11-24",
+ "queries": [
+  "al capone",
+  "al capone história",
+  "al capone documentário",
+  "al capone máfia",
+  "al capone chicago",
+  "al capone história completa",
+  "quem foi al capone",
+  "al capone prisão",
+  "al capone vida"
+ ],
+ "new_per_query": [
+  [
+   "al capone",
+   8
+  ],
+  [
+   "al capone história",
+   11
+  ],
+  [
+   "al capone documentário",
+   11
+  ],
+  [
+   "al capone máfia",
+   3
+  ],
+  [
+   "al capone chicago",
+   11
+  ],
+  [
+   "al capone história completa",
+   3
+  ],
+  [
+   "quem foi al capone",
+   3
+  ],
+  [
+   "al capone prisão",
+   5
+  ],
+  [
+   "al capone vida",
+   1
+  ]
+ ],
+ "S_videos": 2,
+ "S_channels": 2,
+ "leader_views": 6044,
+ "median_without_leader": null,
+ "median_without_top2": null,
+ "share_below_5k": 1.0,
+ "convergence": false,
+ "meta_ok": "21/56",
+ "grade": "TRIAGEM (não serve para decidir)",
+ "videos": [
+  {
+   "id": "xotYivjkhW8",
+   "title": "Al Capone Usou o Dia dos Namorados I O Massacre Que Entrou Para a História Americana",
+   "channel": "Filmes de Faroeste - Western Movies",
+   "subs": 272000,
+   "date": "2026-08-28",
+   "age": 88,
+   "views": 6044,
+   "min": 93.0,
+   "lang": "pt"
+  },
+  {
+   "id": "N98EU8dXBl4",
+   "title": "A Rotina de Al Capone na Prisão Mais Dura dos EUA",
+   "channel": "The Mobcase Português",
+   "subs": 375,
+   "date": "2026-11-06",
+   "age": 18,
+   "views": 1005,
+   "min": 29.7,
+   "lang": "pt-PT"
+  }
+ ]
+}

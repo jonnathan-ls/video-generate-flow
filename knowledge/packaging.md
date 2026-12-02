@@ -40,7 +40,7 @@ Folha: `knowledge/referencias/thumbs/breakouts-2026-11-23.jpg`. São 22 vídeos 
 4. **Cena dramática e saturada atrás:** fogo, onda, multidão, mapa vermelho. Assunto claro e fundo mais escuro; evitar o vermelho, o branco e o preto da interface do YouTube como cor dominante (vidIQ).
 5. **Estilo próprio funciona:** o Ampulheta (vídeo feito por código) usa thumbs no mesmo traço chapado do vídeo e fez 1,6 mi. A thumb **não precisa** imitar foto realista; precisa de pessoa grande, contraste e texto curto.
 6. **Erros vistos nos fracos:** objeto sem gente em ambiente escuro, cena genérica sem foco e texto longo (5+ palavras).
-**Regra do canal:** thumb no estilo do vídeo + pessoa grande (⅓+) do lado direito + 1 a 4 palavras no lado esquerdo com uma palavra amarela + fundo dramático. Sempre fiel ao vídeo: a pergunta pode provocar, mas não pode prometer o que o vídeo não mostra.
+**Regra do canal:** imagem da thumb gerada no **Google Flow** (nunca quadro do vídeo feito por código; decisão do usuário, 2026-11-25), feita **depois do vídeo pronto** + pessoa grande (⅓+) do lado direito + 1 a 4 palavras no lado esquerdo com uma palavra amarela + fundo dramático. Sempre fiel ao vídeo: a pergunta pode provocar, mas não pode prometer o que o vídeo não mostra.
 
 ## Teste A/B (Test & Compare no YouTube Studio)
 - O Studio permite testar até 3 thumbnails (e, conforme a disponibilidade na conta, títulos) por vídeo. O vencedor é escolhido por tempo de exibição, não só por CTR. Verifique no Studio o que está disponível na conta antes de planejar.

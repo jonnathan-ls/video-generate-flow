@@ -1,0 +1,2684 @@
+[
+ {
+  "slug": "brasil",
+  "nome": "História do Brasil",
+  "consultas": [
+   "história do brasil documentário",
+   "brasil império história",
+   "brasil colônia história",
+   "ditadura militar brasil história"
+  ],
+  "buscados": 216,
+  "videos": 71,
+  "canais": 56,
+  "estouros": 43,
+  "estouros_pequenos": 31,
+  "canais_estouro": 35,
+  "views_max": 14424885,
+  "exemplos": [
+   {
+    "id": "RhDdAONYZeQ",
+    "title": "YANUNI | Inside the Battle for the Amazon | Oscar® Shortlisted Documentary Feature Film",
+    "channel": "Leonardo DiCaprio",
+    "subs": 67000,
+    "date": "2026-09-05",
+    "views": 14424885,
+    "mult": 1524.7,
+    "min": 113.7
+   },
+   {
+    "id": "Mj6Il4NWieA",
+    "title": "Revelando: Grandes Igrejas, Master Negócios, com Fábio Porchat | Ep #2",
+    "channel": "Calma Urgente",
+    "subs": 652000,
+    "date": "2026-09-21",
+    "views": 9391441,
+    "mult": 224.3,
+    "min": 30.6
+   },
+   {
+    "id": "Wm2_zoBSGAw",
+    "title": "A TRAGÉDIA DE PERALIYA: O tsunami que soterrou um trem com 1.700 pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-02",
+    "views": 3925490,
+    "mult": 4.4,
+    "min": 63.4
+   },
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100880,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "32bHM3Cr_UY",
+    "title": "Terra Pré-histórica: Como era o planeta há 200 milhões de anos | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-10-17",
+    "views": 2867552,
+    "mult": 3.2,
+    "min": 69.8
+   },
+   {
+    "id": "F0aBW8GcAtE",
+    "title": "Revelando: Pátria Submissa, com Wagner Moura | Ep  #06",
+    "channel": "REVELANDO",
+    "subs": 722000,
+    "date": "2026-10-16",
+    "views": 2540818,
+    "mult": 104.1,
+    "min": 28.4
+   },
+   {
+    "id": "wsYvujpyi28",
+    "title": "Caraguatatuba Instantes Antes da Serra Engolir a Cidade (1967)",
+    "channel": "AntigamenteBR",
+    "subs": 8210,
+    "date": "2026-08-28",
+    "views": 2079602,
+    "mult": 79.6,
+    "min": 23.0
+   },
+   {
+    "id": "aI1GIo6vSQY",
+    "title": "NÃO EXISTIU Ditadura no Brasil",
+    "channel": "Brasão de Armas",
+    "subs": 992000,
+    "date": "2026-10-20",
+    "views": 1574959,
+    "mult": 4.3,
+    "min": 33.3
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "RhDdAONYZeQ",
+    "title": "YANUNI | Inside the Battle for the Amazon | Oscar® Shortlisted Documentary Feature Film",
+    "channel": "Leonardo DiCaprio",
+    "subs": 67000,
+    "date": "2026-09-05",
+    "views": 14424885,
+    "mult": 1524.7,
+    "min": 113.7
+   },
+   {
+    "id": "Mj6Il4NWieA",
+    "title": "Revelando: Grandes Igrejas, Master Negócios, com Fábio Porchat | Ep #2",
+    "channel": "Calma Urgente",
+    "subs": 652000,
+    "date": "2026-09-21",
+    "views": 9391441,
+    "mult": 224.3,
+    "min": 30.6
+   },
+   {
+    "id": "Wm2_zoBSGAw",
+    "title": "A TRAGÉDIA DE PERALIYA: O tsunami que soterrou um trem com 1.700 pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-02",
+    "views": 3925490,
+    "mult": 4.4,
+    "min": 63.4
+   },
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100880,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "32bHM3Cr_UY",
+    "title": "Terra Pré-histórica: Como era o planeta há 200 milhões de anos | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-10-17",
+    "views": 2867552,
+    "mult": 3.2,
+    "min": 69.8
+   },
+   {
+    "id": "F0aBW8GcAtE",
+    "title": "Revelando: Pátria Submissa, com Wagner Moura | Ep  #06",
+    "channel": "REVELANDO",
+    "subs": 722000,
+    "date": "2026-10-16",
+    "views": 2540818,
+    "mult": 104.1,
+    "min": 28.4
+   },
+   {
+    "id": "wsYvujpyi28",
+    "title": "Caraguatatuba Instantes Antes da Serra Engolir a Cidade (1967)",
+    "channel": "AntigamenteBR",
+    "subs": 8210,
+    "date": "2026-08-28",
+    "views": 2079602,
+    "mult": 79.6,
+    "min": 23.0
+   },
+   {
+    "id": "aI1GIo6vSQY",
+    "title": "NÃO EXISTIU Ditadura no Brasil",
+    "channel": "Brasão de Armas",
+    "subs": 992000,
+    "date": "2026-10-20",
+    "views": 1574959,
+    "mult": 4.3,
+    "min": 33.3
+   },
+   {
+    "id": "g8DASiHNzu0",
+    "title": "Um Crime que Chocou o Brasil: O Caso Clodimar Pedrosa Lô",
+    "channel": "Marcos Campos",
+    "subs": 961000,
+    "date": "2026-10-09",
+    "views": 1288641,
+    "mult": 4.6,
+    "min": 47.1
+   },
+   {
+    "id": "540WYF6EKJE",
+    "title": "Como Era Viver no Brasil Durante a Ditadura Militar (1964–1985) Rotina, Repressão e Segredos",
+    "channel": "Era Esquecida do Brasil",
+    "subs": 7290,
+    "date": "2026-09-11",
+    "views": 1268106,
+    "mult": 1887.1,
+    "min": 15.6
+   },
+   {
+    "id": "5LbONLegNA0",
+    "title": "Povos Originários no Brasil Pré-Colonial",
+    "channel": "Escriba Flutuante",
+    "subs": 47900,
+    "date": "2026-09-12",
+    "views": 611181,
+    "mult": 11.0,
+    "min": 143.6
+   },
+   {
+    "id": "yCYQCsxDC-8",
+    "title": "Por Que o Brasil Cresceu Tanto Durante a Ditadura Militar?",
+    "channel": "O Diário de Titus Valério",
+    "subs": 25300,
+    "date": "2026-08-27",
+    "views": 307581,
+    "mult": 78.5,
+    "min": 26.1
+   },
+   {
+    "id": "VHpFPEcwyp0",
+    "title": "Como Funcionava REALMENTE a Escravidão no Brasil Colonial",
+    "channel": "Reconstrução Histórica",
+    "subs": 71100,
+    "date": "2026-08-31",
+    "views": 292170,
+    "mult": 36.0,
+    "min": 29.2
+   },
+   {
+    "id": "rkntaBgOg7g",
+    "title": "[ERA VARGAS DO ZERO] TUDO de ERA VARGAS pro Enem 2026",
+    "channel": "Pedro Assaad | ENEM 2026",
+    "subs": 635000,
+    "date": "2026-09-07",
+    "views": 264215,
+    "mult": 29.7,
+    "min": 432.1
+   },
+   {
+    "id": "r6D62jIAhLI",
+    "title": "MDB: A OPOSIÇÃO DE FACHADA da ditadura que virou o partido que TODO PRESIDENTE precisa?",
+    "channel": "Terra Brasilis",
+    "subs": 5840,
+    "date": "2026-11-09",
+    "views": 256659,
+    "mult": 6.8,
+    "min": 32.0
+   },
+   {
+    "id": "w8DwFl3ar6Q",
+    "title": "Assim Foi a Vida de Dom Pedro I como Imperador do Brasil (1822–1831) | Reconstrução com IA",
+    "channel": "O Reconstrutor",
+    "subs": 12500,
+    "date": "2026-09-02",
+    "views": 255949,
+    "mult": 3.6,
+    "min": 20.3
+   },
+   {
+    "id": "4aVC6zSlyc0",
+    "title": "NUNCA IMAGINEI VER ISSO, abandono | ENGENHO CAJAÍBA",
+    "channel": "Fazendas Antigas",
+    "subs": 631000,
+    "date": "2026-11-15",
+    "views": 187577,
+    "mult": 3.8,
+    "min": 22.6
+   },
+   {
+    "id": "BuPhKxglYTs",
+    "title": "ARENA: O partido da DITADURA que NUNCA ACABOU?",
+    "channel": "Terra Brasilis",
+    "subs": 5840,
+    "date": "2026-11-11",
+    "views": 183067,
+    "mult": 4.8,
+    "min": 30.1
+   },
+   {
+    "id": "Pp5oA3WQnCw",
+    "title": "20 Hábitos Proibidos Durante a Ditadura Militar no Brasil",
+    "channel": "Memória Das Cidades",
+    "subs": 53100,
+    "date": "2026-10-22",
+    "views": 158251,
+    "mult": 67.4,
+    "min": 24.9
+   },
+   {
+    "id": "81sVSPBSGQA",
+    "title": "A Emboscada que Matou Carlos Marighella",
+    "channel": "Decifrando Brasil",
+    "subs": 7550,
+    "date": "2026-10-14",
+    "views": 139133,
+    "mult": 8.2,
+    "min": 10.7
+   },
+   {
+    "id": "8t98KZVYXcU",
+    "title": "Assim Era a Vida da Imperatriz Teresa Cristina no Palácio Imperial de Petrópolis",
+    "channel": "Fóssil Medieval",
+    "subs": 15300,
+    "date": "2026-10-02",
+    "views": 111826,
+    "mult": 5.9,
+    "min": 23.5
+   },
+   {
+    "id": "_Fm524bLog0",
+    "title": "Ditadura Militar (1964–1985) em 12 minutos: tudo que cai no ENEM",
+    "channel": "Toda Matéria",
+    "subs": 1270000,
+    "date": "2026-10-29",
+    "views": 110403,
+    "mult": 36.6,
+    "min": 12.7
+   },
+   {
+    "id": "upWvHxvBSVA",
+    "title": "O que os Escravos Comiam Enquanto Trabalhavam nos Engenhos do Brasil Colonial",
+    "channel": "Reconstrução Histórica",
+    "subs": 71100,
+    "date": "2026-08-30",
+    "views": 108953,
+    "mult": 13.4,
+    "min": 26.7
+   },
+   {
+    "id": "2T56FWFnJNA",
+    "title": "ERA VARGAS: o resumo definitivo que cai no ENEM (1930-1945)",
+    "channel": "Toda Matéria",
+    "subs": 1270000,
+    "date": "2026-09-03",
+    "views": 108398,
+    "mult": 35.9,
+    "min": 8.6
+   },
+   {
+    "id": "hvs4VkdaJqI",
+    "title": "Como realmente era um casamento no Brasil Colonial (1750)",
+    "channel": "Reconstrução do Passado",
+    "subs": 69800,
+    "date": "2026-10-23",
+    "views": 97556,
+    "mult": 34.7,
+    "min": 16.6
+   },
+   {
+    "id": "PiekjwEuQuY",
+    "title": "Por que o \"Maranhão e Grão Pará\" era SEPARADO do Brasil?",
+    "channel": "História Ibérica",
+    "subs": 182000,
+    "date": "2026-10-04",
+    "views": 87570,
+    "mult": 5.2,
+    "min": 19.1
+   },
+   {
+    "id": "u3lJHYSOmEU",
+    "title": "Ditadura Militar no Brasil: a história completa (1964–1985) | CALE-SE",
+    "channel": "O Brasil Esqueceu",
+    "subs": 2470,
+    "date": "2026-10-20",
+    "views": 77359,
+    "mult": 590.5,
+    "min": 31.2
+   },
+   {
+    "id": "daNkoDIqU8E",
+    "title": "500 Anos em 25 Minutos: Toda a História do Brasil",
+    "channel": "Atlas das Eras",
+    "subs": 1590,
+    "date": "2026-11-07",
+    "views": 77322,
+    "mult": 166.3,
+    "min": 28.4
+   },
+   {
+    "id": "SJWMuNXW2NA",
+    "title": "Como o Comunismo Causou a Ditadura Militar No Brasil (1964–1985)",
+    "channel": "O Diário de Titus Valério",
+    "subs": 25300,
+    "date": "2026-09-20",
+    "views": 77251,
+    "mult": 19.7,
+    "min": 24.5
+   },
+   {
+    "id": "oIT1uCdFeCA",
+    "title": "A Primeira Ditadura do Brasil e o Terror da População",
+    "channel": "Memória Das Cidades",
+    "subs": 53100,
+    "date": "2026-11-11",
+    "views": 67234,
+    "mult": 28.6,
+    "min": 32.3
+   },
+   {
+    "id": "eN-R2p2eTA8",
+    "title": "TODAS as ELEIÇÕES Presidenciais do BRASIL - (1891 - 2026) ATUALIZADO",
+    "channel": "Acervo Electoral",
+    "subs": 17100,
+    "date": "2026-10-05",
+    "views": 59265,
+    "mult": 19.7,
+    "min": 18.8
+   },
+   {
+    "id": "SzByhOgbVbQ",
+    "title": "DURMA ESCUTANDO A HISTÓRIA DO GOLPE DE 64 (ditadura militar) ",
+    "channel": "SEREYAS ASMR",
+    "subs": 51200,
+    "date": "2026-10-09",
+    "views": 57735,
+    "mult": 5.4,
+    "min": 37.9
+   },
+   {
+    "id": "aiYUrR5sWF8",
+    "title": "HISTÓRIA DO IMPÉRIO DO BRASIL | Globalizando Conhecimento",
+    "channel": "Mikazi",
+    "subs": 69100,
+    "date": "2026-09-07",
+    "views": 50208,
+    "mult": 9.7,
+    "min": 19.5
+   },
+   {
+    "id": "UdszfSdW0Ac",
+    "title": "O Que Foi o AI-5 e Por Que Ele Mudou o Brasil?",
+    "channel": "Batalhas Reveladas",
+    "subs": 1640,
+    "date": "2026-10-15",
+    "views": 46103,
+    "mult": 220.6,
+    "min": 22.8
+   },
+   {
+    "id": "eEm2rxSz3ZM",
+    "title": "A História de LULA: Do Operário ao Presidente do Brasil",
+    "channel": "Marcado na história",
+    "subs": 446,
+    "date": "2026-09-13",
+    "views": 44401,
+    "mult": 148.3,
+    "min": 10.4
+   },
+   {
+    "id": "tNZd8FmhA9A",
+    "title": "A GRANDE SAGA que FINALMENTE CHEGOU ao BRASIL! - IMPÉRIO DO SILÊNCIO",
+    "channel": "Lendas & Lore",
+    "subs": 43500,
+    "date": "2026-11-11",
+    "views": 38396,
+    "mult": 5.4,
+    "min": 14.8
+   },
+   {
+    "id": "kh_u-ViL9Oc",
+    "title": "Assim Viviam as Escravas Domésticas nas Casas-Grandes do Brasil",
+    "channel": "Reconstrução Histórica",
+    "subs": 71100,
+    "date": "2026-09-16",
+    "views": 38188,
+    "mult": 4.7,
+    "min": 23.1
+   },
+   {
+    "id": "kJXnk3p-qCE",
+    "title": "Os Safra - A História Sombria por trás do Império Bancário Mais Poderoso do Brasil",
+    "channel": "Legados Ocultos",
+    "subs": 2600,
+    "date": "2026-11-12",
+    "views": 35497,
+    "mult": 4.0,
+    "min": 26.3
+   },
+   {
+    "id": "YduKQWzb-aI",
+    "title": "A GREVE QUE FEZ LULA ENFRENTAR A DITADURA",
+    "channel": "Aurélio Histórico",
+    "subs": 246,
+    "date": "2026-10-12",
+    "views": 27884,
+    "mult": 56.0,
+    "min": 12.6
+   },
+   {
+    "id": "odTG5B85w-o",
+    "title": "As Prisões do Brasil Colonial Eram Piores que a Morte",
+    "channel": "O Cronista Proibido",
+    "subs": 3200,
+    "date": "2026-10-16",
+    "views": 23533,
+    "mult": 59.0,
+    "min": 20.3
+   },
+   {
+    "id": "9b2LUUE5xFY",
+    "title": "20 Verdades Brutais Sobre Como os Escravizados Realmente Viviam no Brasil Colonial",
+    "channel": "O Cronista Proibido",
+    "subs": 3200,
+    "date": "2026-09-21",
+    "views": 17663,
+    "mult": 44.3,
+    "min": 16.6
+   },
+   {
+    "id": "gM5Y4MBZLCA",
+    "title": "O Barão que Vendeu a Própria Esposa ｜ Brasil Imperial 1869",
+    "channel": "Vozes Que a História Calou",
+    "subs": 758,
+    "date": "2026-10-31",
+    "views": 7411,
+    "mult": 7.2,
+    "min": 31.6
+   },
+   {
+    "id": "JPek58Jl0R4",
+    "title": "Brasil Colônia: Aulão de história do Brasil para a ETEC",
+    "channel": "Ana Júlia Tenório | ETEC 2027",
+    "subs": 16200,
+    "date": "2026-10-21",
+    "views": 7212,
+    "mult": 7.0,
+    "min": 21.9
+   }
+  ]
+ },
+ {
+  "slug": "misterios",
+  "nome": "Mistérios e enigmas da história",
+  "consultas": [
+   "mistério histórico nunca resolvido",
+   "desaparecimento misterioso história",
+   "enigma da história documentário",
+   "mistérios da história"
+  ],
+  "buscados": 212,
+  "videos": 17,
+  "canais": 14,
+  "estouros": 3,
+  "estouros_pequenos": 2,
+  "canais_estouro": 3,
+  "views_max": 2432384,
+  "exemplos": [
+   {
+    "id": "SLYoy5hCm1o",
+    "title": "DESAPARECIMENTOS na AMAZÔNIA, o RELATO ASSUSTADOR do PILOTO!!",
+    "channel": "PARANORMAL CORTES [Oficial]",
+    "subs": 885000,
+    "date": "2026-08-29",
+    "views": 1324725,
+    "mult": 162.5,
+    "min": 31.9
+   },
+   {
+    "id": "BxcXVq6yoUY",
+    "title": "Onde está o SS Waratah? O maior desaparecimento marítimo da história",
+    "channel": " O ARQUIVO OCULTO",
+    "subs": 855,
+    "date": "2026-10-20",
+    "views": 34624,
+    "mult": 101.2,
+    "min": 27.2
+   },
+   {
+    "id": "jgHQRVArULw",
+    "title": "10 MISTÉRIOS REAIS Que NUNCA Foram Resolvidos Casos Sem Solução",
+    "channel": "Lucca Lavezzi",
+    "subs": 635,
+    "date": "2026-09-13",
+    "views": 692,
+    "mult": 3.9,
+    "min": 12.3
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "SLYoy5hCm1o",
+    "title": "DESAPARECIMENTOS na AMAZÔNIA, o RELATO ASSUSTADOR do PILOTO!!",
+    "channel": "PARANORMAL CORTES [Oficial]",
+    "subs": 885000,
+    "date": "2026-08-29",
+    "views": 1324725,
+    "mult": 162.5,
+    "min": 31.9
+   },
+   {
+    "id": "BxcXVq6yoUY",
+    "title": "Onde está o SS Waratah? O maior desaparecimento marítimo da história",
+    "channel": " O ARQUIVO OCULTO",
+    "subs": 855,
+    "date": "2026-10-20",
+    "views": 34624,
+    "mult": 101.2,
+    "min": 27.2
+   },
+   {
+    "id": "jgHQRVArULw",
+    "title": "10 MISTÉRIOS REAIS Que NUNCA Foram Resolvidos Casos Sem Solução",
+    "channel": "Lucca Lavezzi",
+    "subs": 635,
+    "date": "2026-09-13",
+    "views": 692,
+    "mult": 3.9,
+    "min": 12.3
+   }
+  ]
+ },
+ {
+  "slug": "crimes",
+  "nome": "Crimes e casos históricos",
+  "consultas": [
+   "crime histórico documentário",
+   "caso real história assassino",
+   "serial killer história documentário",
+   "maior roubo da história"
+  ],
+  "buscados": 184,
+  "videos": 20,
+  "canais": 17,
+  "estouros": 6,
+  "estouros_pequenos": 3,
+  "canais_estouro": 6,
+  "views_max": 4044955,
+  "exemplos": [
+   {
+    "id": "g8DASiHNzu0",
+    "title": "Um Crime que Chocou o Brasil: O Caso Clodimar Pedrosa Lô",
+    "channel": "Marcos Campos",
+    "subs": 961000,
+    "date": "2026-10-09",
+    "views": 1288641,
+    "mult": 4.6,
+    "min": 47.1
+   },
+   {
+    "id": "HOGyu33DH-M",
+    "title": "SUZANE RICHTHOFEN - O que o DOCUMENTÁRIO NÃO te CONTOU",
+    "channel": "Bruno Felix",
+    "subs": 271000,
+    "date": "2026-11-12",
+    "views": 983507,
+    "mult": 22.0,
+    "min": 32.5
+   },
+   {
+    "id": "el7sYmGjcv8",
+    "title": "ASSALTO ao BANCO CENTRAL DO BRASIL - O maior roubo da história do país!",
+    "channel": "Arquivo Insólito",
+    "subs": 3410,
+    "date": "2026-10-10",
+    "views": 64348,
+    "mult": 17.6,
+    "min": 31.1
+   },
+   {
+    "id": "VhdFrS32LBU",
+    "title": "BINANCE HACKEADA: URGENTE! O maior roubo de bitcoin e criptomoedas da história!",
+    "channel": "Bernardo Pascowitch",
+    "subs": 372000,
+    "date": "2026-10-30",
+    "views": 56804,
+    "mult": 3.9,
+    "min": 13.8
+   },
+   {
+    "id": "y9NB3_oOG0w",
+    "title": "\"FOI O MAIOR ROUBO DA HISTÓRIA..\" MUITA REVOLTA APÓS LANCE POLÊMICO EM PALMEIRAS E VASCO!",
+    "channel": "Bola de primeira",
+    "subs": 71600,
+    "date": "2026-11-01",
+    "views": 41932,
+    "mult": 5.5,
+    "min": 9.9
+   },
+   {
+    "id": "iCnBp-csA0o",
+    "title": "Como um convite na saída de um bar virou o MAIOR ROUBO da história do Brasil.",
+    "channel": "Detetive Pixel",
+    "subs": 183,
+    "date": "2026-11-09",
+    "views": 17454,
+    "mult": 20.8,
+    "min": 20.4
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "g8DASiHNzu0",
+    "title": "Um Crime que Chocou o Brasil: O Caso Clodimar Pedrosa Lô",
+    "channel": "Marcos Campos",
+    "subs": 961000,
+    "date": "2026-10-09",
+    "views": 1288641,
+    "mult": 4.6,
+    "min": 47.1
+   },
+   {
+    "id": "HOGyu33DH-M",
+    "title": "SUZANE RICHTHOFEN - O que o DOCUMENTÁRIO NÃO te CONTOU",
+    "channel": "Bruno Felix",
+    "subs": 271000,
+    "date": "2026-11-12",
+    "views": 983507,
+    "mult": 22.0,
+    "min": 32.5
+   },
+   {
+    "id": "el7sYmGjcv8",
+    "title": "ASSALTO ao BANCO CENTRAL DO BRASIL - O maior roubo da história do país!",
+    "channel": "Arquivo Insólito",
+    "subs": 3410,
+    "date": "2026-10-10",
+    "views": 64348,
+    "mult": 17.6,
+    "min": 31.1
+   },
+   {
+    "id": "VhdFrS32LBU",
+    "title": "BINANCE HACKEADA: URGENTE! O maior roubo de bitcoin e criptomoedas da história!",
+    "channel": "Bernardo Pascowitch",
+    "subs": 372000,
+    "date": "2026-10-30",
+    "views": 56804,
+    "mult": 3.9,
+    "min": 13.8
+   },
+   {
+    "id": "y9NB3_oOG0w",
+    "title": "\"FOI O MAIOR ROUBO DA HISTÓRIA..\" MUITA REVOLTA APÓS LANCE POLÊMICO EM PALMEIRAS E VASCO!",
+    "channel": "Bola de primeira",
+    "subs": 71600,
+    "date": "2026-11-01",
+    "views": 41932,
+    "mult": 5.5,
+    "min": 9.9
+   },
+   {
+    "id": "iCnBp-csA0o",
+    "title": "Como um convite na saída de um bar virou o MAIOR ROUBO da história do Brasil.",
+    "channel": "Detetive Pixel",
+    "subs": 183,
+    "date": "2026-11-09",
+    "views": 17454,
+    "mult": 20.8,
+    "min": 20.4
+   }
+  ]
+ },
+ {
+  "slug": "desastres",
+  "nome": "Desastres e tragédias",
+  "consultas": [
+   "tragédia história documentário",
+   "naufrágio história",
+   "maior desastre da história",
+   "acidente que mudou a história"
+  ],
+  "buscados": 215,
+  "videos": 37,
+  "canais": 30,
+  "estouros": 21,
+  "estouros_pequenos": 16,
+  "canais_estouro": 17,
+  "views_max": 3925523,
+  "exemplos": [
+   {
+    "id": "Wm2_zoBSGAw",
+    "title": "A TRAGÉDIA DE PERALIYA: O tsunami que soterrou um trem com 1.700 pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-02",
+    "views": 3925523,
+    "mult": 4.4,
+    "min": 63.4
+   },
+   {
+    "id": "Yrrdzu5rGGc",
+    "title": "A TRAGÉDIA DE ACEH: O tsunami que soterrou uma cidade com 167 mil pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-16",
+    "views": 2824067,
+    "mult": 3.1,
+    "min": 64.3
+   },
+   {
+    "id": "wsYvujpyi28",
+    "title": "Caraguatatuba Instantes Antes da Serra Engolir a Cidade (1967)",
+    "channel": "AntigamenteBR",
+    "subs": 8210,
+    "date": "2026-08-28",
+    "views": 2079602,
+    "mult": 79.6,
+    "min": 23.0
+   },
+   {
+    "id": "ouBjZLGNiXg",
+    "title": "A TRAGÉDIA DE JERUSALÉM: O terror em Jerusalém nas 24 horas após a crucificação",
+    "channel": "Véu da Consciência",
+    "subs": 8050,
+    "date": "2026-10-15",
+    "views": 1678911,
+    "mult": 556.5,
+    "min": 39.9
+   },
+   {
+    "id": "hvRH5vmNzwM",
+    "title": "Especial 25 anos do 11 de Setembro: brasileiros relembram a tragédia | The Noite (10/09/26)",
+    "channel": "The Noite com Danilo Gentili",
+    "subs": 13800000,
+    "date": "2026-09-11",
+    "views": 1377175,
+    "mult": 9.5,
+    "min": 52.6
+   },
+   {
+    "id": "PW88Xpe1LGw",
+    "title": "A TRAGÉDIA DE SAINT-PIERRE: A cidade queimada por uma nuvem em dois minutos | Documentário completo",
+    "channel": "Camadas do Tempo",
+    "subs": 9950,
+    "date": "2026-08-29",
+    "views": 1259514,
+    "mult": 86.4,
+    "min": 49.4
+   },
+   {
+    "id": "QFw3sT9dMtw",
+    "title": "VOO 1907: 20 ANOS do acidente que mudou a aviação no Brasil - Ep 1455",
+    "channel": "Aviões e Músicas",
+    "subs": 4330000,
+    "date": "2026-09-29",
+    "views": 903985,
+    "mult": 17.0,
+    "min": 22.0
+   },
+   {
+    "id": "ZpsxLW7BncY",
+    "title": "A TRAGÉDIA DE ORÓS no CEARÁ: a barragem rompeu sobre sete cidades | Documentário Completo",
+    "channel": "Planeta de Antes",
+    "subs": null,
+    "date": "2026-09-07",
+    "views": 486943,
+    "mult": 883.7,
+    "min": 55.3
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "Wm2_zoBSGAw",
+    "title": "A TRAGÉDIA DE PERALIYA: O tsunami que soterrou um trem com 1.700 pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-02",
+    "views": 3925523,
+    "mult": 4.4,
+    "min": 63.4
+   },
+   {
+    "id": "Yrrdzu5rGGc",
+    "title": "A TRAGÉDIA DE ACEH: O tsunami que soterrou uma cidade com 167 mil pessoas | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-09-16",
+    "views": 2824067,
+    "mult": 3.1,
+    "min": 64.3
+   },
+   {
+    "id": "wsYvujpyi28",
+    "title": "Caraguatatuba Instantes Antes da Serra Engolir a Cidade (1967)",
+    "channel": "AntigamenteBR",
+    "subs": 8210,
+    "date": "2026-08-28",
+    "views": 2079602,
+    "mult": 79.6,
+    "min": 23.0
+   },
+   {
+    "id": "ouBjZLGNiXg",
+    "title": "A TRAGÉDIA DE JERUSALÉM: O terror em Jerusalém nas 24 horas após a crucificação",
+    "channel": "Véu da Consciência",
+    "subs": 8050,
+    "date": "2026-10-15",
+    "views": 1678911,
+    "mult": 556.5,
+    "min": 39.9
+   },
+   {
+    "id": "hvRH5vmNzwM",
+    "title": "Especial 25 anos do 11 de Setembro: brasileiros relembram a tragédia | The Noite (10/09/26)",
+    "channel": "The Noite com Danilo Gentili",
+    "subs": 13800000,
+    "date": "2026-09-11",
+    "views": 1377175,
+    "mult": 9.5,
+    "min": 52.6
+   },
+   {
+    "id": "PW88Xpe1LGw",
+    "title": "A TRAGÉDIA DE SAINT-PIERRE: A cidade queimada por uma nuvem em dois minutos | Documentário completo",
+    "channel": "Camadas do Tempo",
+    "subs": 9950,
+    "date": "2026-08-29",
+    "views": 1259514,
+    "mult": 86.4,
+    "min": 49.4
+   },
+   {
+    "id": "QFw3sT9dMtw",
+    "title": "VOO 1907: 20 ANOS do acidente que mudou a aviação no Brasil - Ep 1455",
+    "channel": "Aviões e Músicas",
+    "subs": 4330000,
+    "date": "2026-09-29",
+    "views": 903985,
+    "mult": 17.0,
+    "min": 22.0
+   },
+   {
+    "id": "ZpsxLW7BncY",
+    "title": "A TRAGÉDIA DE ORÓS no CEARÁ: a barragem rompeu sobre sete cidades | Documentário Completo",
+    "channel": "Planeta de Antes",
+    "subs": null,
+    "date": "2026-09-07",
+    "views": 486943,
+    "mult": 883.7,
+    "min": 55.3
+   },
+   {
+    "id": "BubBvLw9_mw",
+    "title": "Essa falha pode causar o MAIOR desastre da historia",
+    "channel": "Tudo Que Não Descobrimos ",
+    "subs": 1330,
+    "date": "2026-11-08",
+    "views": 480606,
+    "mult": 240.1,
+    "min": 13.7
+   },
+   {
+    "id": "5DvzXBlAKk8",
+    "title": "A Falha Que Pode Atingir 3 Continentes",
+    "channel": "Índice",
+    "subs": 5820,
+    "date": "2026-11-07",
+    "views": 378694,
+    "mult": 889.0,
+    "min": 32.3
+   },
+   {
+    "id": "gaM7kTBzY1g",
+    "title": "Óbidos Momentos Antes do Maior Naufrágio da História do Rio Amazonas (1981)",
+    "channel": "Vida Brasileira TV",
+    "subs": 10900,
+    "date": "2026-10-22",
+    "views": 311220,
+    "mult": 209.4,
+    "min": 37.7
+   },
+   {
+    "id": "pVh1VMlL34c",
+    "title": "GRÁVIDA, BEM-SUCEDIDA, AMADA… ATÉ QUE UM ACIDENTE MUDOU TUDO! | O PREÇO DA CONFIANÇA",
+    "channel": "Mundo dos Romances",
+    "subs": 10900,
+    "date": "2026-11-06",
+    "views": 294152,
+    "mult": 29.9,
+    "min": 175.8
+   },
+   {
+    "id": "AGqPgkUIZP0",
+    "title": "Por que o navio mais rápido do mundo vai ser afundado semana que vem",
+    "channel": "Ainda Está Lá",
+    "subs": 9400,
+    "date": "2026-11-02",
+    "views": 272240,
+    "mult": 210.5,
+    "min": 15.1
+   },
+   {
+    "id": "gMCAYw4hpyc",
+    "title": "A TRAGÉDIA DA ZELÂNDIA: o mar invadiu a Holanda à noite e levou 1.836 vidas | Documentário Completo",
+    "channel": "Camadas do Tempo",
+    "subs": 9950,
+    "date": "2026-09-18",
+    "views": 254565,
+    "mult": 17.5,
+    "min": 47.6
+   },
+   {
+    "id": "PVZRnPdVEsE",
+    "title": "A TRAGÉDIA DE GOLDAU: a montanha avisou durante semanas e ninguém saiu | Documentário Completo",
+    "channel": "Camadas do Tempo",
+    "subs": 9950,
+    "date": "2026-09-22",
+    "views": 240959,
+    "mult": 16.5,
+    "min": 46.3
+   },
+   {
+    "id": "uu4XBORUMDA",
+    "title": "A MAIOR ONDA JÁ REGISTRADA: 524 Metros no Alasca (História Real)",
+    "channel": "Fúria da Terra",
+    "subs": 2050,
+    "date": "2026-10-14",
+    "views": 238996,
+    "mult": 187.9,
+    "min": 29.9
+   },
+   {
+    "id": "RDcIJEXCXt4",
+    "title": "Rio de Janeiro Momentos Antes do Naufrágio do Bateau Mouche no Réveillon (1988)",
+    "channel": "Vida Brasileira TV",
+    "subs": 10900,
+    "date": "2026-10-28",
+    "views": 203319,
+    "mult": 136.8,
+    "min": 38.9
+   },
+   {
+    "id": "KHbTjFu57Ws",
+    "title": "O acidente que mudou o Muffato",
+    "channel": "Paraná Histórica",
+    "subs": 20300,
+    "date": "2026-10-11",
+    "views": 169176,
+    "mult": 44.0,
+    "min": 17.3
+   },
+   {
+    "id": "1HwGSPEksd4",
+    "title": "Onda de 524 Metros no ALASCA: O Maior Tsunami da História | Documentário Completo",
+    "channel": "Últimos Minutos",
+    "subs": 3960,
+    "date": "2026-09-08",
+    "views": 141940,
+    "mult": 9.2,
+    "min": 39.0
+   },
+   {
+    "id": "cZQwwOvHYPU",
+    "title": "A MORTE DE RONNIE PETERSON: O ACIDENTE QUE MUDOU A FÓRMULA 1",
+    "channel": "BOTECO F1",
+    "subs": 265000,
+    "date": "2026-11-11",
+    "views": 113578,
+    "mult": 26.1,
+    "min": 22.3
+   },
+   {
+    "id": "T_o7ps8anSY",
+    "title": "Um inesperado acidente mudou a historia da eletricidade ? a resposta foi incrível!",
+    "channel": "Tião Ancestral",
+    "subs": 18,
+    "date": "2026-09-29",
+    "views": 253,
+    "mult": 15.3,
+    "min": 14.9
+   }
+  ]
+ },
+ {
+  "slug": "guerras",
+  "nome": "Guerras mundiais",
+  "consultas": [
+   "segunda guerra mundial documentário",
+   "primeira guerra mundial história",
+   "batalha história documentário",
+   "nazismo história"
+  ],
+  "buscados": 199,
+  "videos": 8,
+  "canais": 6,
+  "estouros": 6,
+  "estouros_pequenos": 2,
+  "canais_estouro": 4,
+  "views_max": 3632051,
+  "exemplos": [
+   {
+    "id": "MigPotRBPzQ",
+    "title": "Como Hitler perdeu a segunda Guerra mundial?",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-08-29",
+    "views": 3632051,
+    "mult": 13.5,
+    "min": 22.7
+   },
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100855,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "mTVdsVL8Y0U",
+    "title": "SEGUNDA GUERRA MUNDIAL: do primeiro tiro ao último dia",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-26",
+    "views": 1642979,
+    "mult": 623.8,
+    "min": 49.0
+   },
+   {
+    "id": "x5BC8sPROxQ",
+    "title": "Esse era o MUNDO PERFEITO que HITLER planejou...",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-09-19",
+    "views": 1514032,
+    "mult": 5.6,
+    "min": 24.6
+   },
+   {
+    "id": "E8nYcuUPXZg",
+    "title": "7 Coisas que NUNCA te contaram sobre os CORPOS depois da Batalha de Berlim | 2ª Guerra Mundial",
+    "channel": "Curiosidades Incríveis",
+    "subs": 582000,
+    "date": "2026-09-08",
+    "views": 1350490,
+    "mult": 8.6,
+    "min": 23.2
+   },
+   {
+    "id": "lGbl3BFD17k",
+    "title": "QUEM FOI HITLER: a história completa",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-11-06",
+    "views": 821949,
+    "mult": 312.1,
+    "min": 37.2
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "MigPotRBPzQ",
+    "title": "Como Hitler perdeu a segunda Guerra mundial?",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-08-29",
+    "views": 3632051,
+    "mult": 13.5,
+    "min": 22.7
+   },
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100855,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "mTVdsVL8Y0U",
+    "title": "SEGUNDA GUERRA MUNDIAL: do primeiro tiro ao último dia",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-26",
+    "views": 1642979,
+    "mult": 623.8,
+    "min": 49.0
+   },
+   {
+    "id": "x5BC8sPROxQ",
+    "title": "Esse era o MUNDO PERFEITO que HITLER planejou...",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-09-19",
+    "views": 1514032,
+    "mult": 5.6,
+    "min": 24.6
+   },
+   {
+    "id": "E8nYcuUPXZg",
+    "title": "7 Coisas que NUNCA te contaram sobre os CORPOS depois da Batalha de Berlim | 2ª Guerra Mundial",
+    "channel": "Curiosidades Incríveis",
+    "subs": 582000,
+    "date": "2026-09-08",
+    "views": 1350490,
+    "mult": 8.6,
+    "min": 23.2
+   },
+   {
+    "id": "lGbl3BFD17k",
+    "title": "QUEM FOI HITLER: a história completa",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-11-06",
+    "views": 821949,
+    "mult": 312.1,
+    "min": 37.2
+   }
+  ]
+ },
+ {
+  "slug": "antiguidade",
+  "nome": "Antiguidade (Egito, Roma, Grécia)",
+  "consultas": [
+   "egito antigo documentário",
+   "império romano história",
+   "grécia antiga história",
+   "faraó história"
+  ],
+  "buscados": 213,
+  "videos": 30,
+  "canais": 24,
+  "estouros": 19,
+  "estouros_pequenos": 16,
+  "canais_estouro": 16,
+  "views_max": 3100928,
+  "exemplos": [
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100928,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "irvz7NKzXwo",
+    "title": "Depois de 4.500 Anos, a Porta da Grande Pirâmide Finalmente será Aberta",
+    "channel": "Canal Top10",
+    "subs": 10000000,
+    "date": "2026-09-04",
+    "views": 1379794,
+    "mult": 27.2,
+    "min": 34.7
+   },
+   {
+    "id": "UDLT_UR53Ss",
+    "title": "Cientistas reconstruíram o rosto de Akhenaton e o resultado calou a todos",
+    "channel": "Zona Curiosa",
+    "subs": 34800,
+    "date": "2026-10-14",
+    "views": 1176346,
+    "mult": 6.2,
+    "min": 28.5
+   },
+   {
+    "id": "eWTgUn_j-9c",
+    "title": "Abriram o CAIXÃO da rainha nefertari e o DNA deixou cientistas ASSUSTADOS",
+    "channel": "Zona Curiosa",
+    "subs": 34800,
+    "date": "2026-10-26",
+    "views": 896105,
+    "mult": 4.7,
+    "min": 25.9
+   },
+   {
+    "id": "zxQ30KkeSkU",
+    "title": "Estruturas MISTERIOSAS no Brasil MAIS ANTIGAS que as Pirâmides do Egito | Ciência não Explica",
+    "channel": "O Peregrino",
+    "subs": 11600,
+    "date": "2026-10-12",
+    "views": 765510,
+    "mult": 544.1,
+    "min": 28.7
+   },
+   {
+    "id": "j-OxTzyloF4",
+    "title": "OS MISTÉRIOS DO EGITO ANTIGO: PIRÂMIDES, MÚMIAS E FARAÓS | SACANI E HENRIQUE CALDEIRA",
+    "channel": "Longas Histórias",
+    "subs": 19700,
+    "date": "2026-09-04",
+    "views": 697694,
+    "mult": 7.0,
+    "min": 67.7
+   },
+   {
+    "id": "lqMuG2SShoA",
+    "title": "Como uma Leoa Defendeu uma Cristã Condenada às Feras No Império Romano?",
+    "channel": "Bíblia em Ruínas",
+    "subs": 11300,
+    "date": "2026-11-16",
+    "views": 633020,
+    "mult": 27.6,
+    "min": 13.2
+   },
+   {
+    "id": "fWq5Vaa1UPo",
+    "title": "30 Construções Antigas Que Não Têm Explicação | Documentário em 4K",
+    "channel": "Mundo Fascinante TV",
+    "subs": 54700,
+    "date": "2026-09-01",
+    "views": 468025,
+    "mult": 27.2,
+    "min": 47.0
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100928,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "irvz7NKzXwo",
+    "title": "Depois de 4.500 Anos, a Porta da Grande Pirâmide Finalmente será Aberta",
+    "channel": "Canal Top10",
+    "subs": 10000000,
+    "date": "2026-09-04",
+    "views": 1379794,
+    "mult": 27.2,
+    "min": 34.7
+   },
+   {
+    "id": "UDLT_UR53Ss",
+    "title": "Cientistas reconstruíram o rosto de Akhenaton e o resultado calou a todos",
+    "channel": "Zona Curiosa",
+    "subs": 34800,
+    "date": "2026-10-14",
+    "views": 1176346,
+    "mult": 6.2,
+    "min": 28.5
+   },
+   {
+    "id": "eWTgUn_j-9c",
+    "title": "Abriram o CAIXÃO da rainha nefertari e o DNA deixou cientistas ASSUSTADOS",
+    "channel": "Zona Curiosa",
+    "subs": 34800,
+    "date": "2026-10-26",
+    "views": 896105,
+    "mult": 4.7,
+    "min": 25.9
+   },
+   {
+    "id": "zxQ30KkeSkU",
+    "title": "Estruturas MISTERIOSAS no Brasil MAIS ANTIGAS que as Pirâmides do Egito | Ciência não Explica",
+    "channel": "O Peregrino",
+    "subs": 11600,
+    "date": "2026-10-12",
+    "views": 765510,
+    "mult": 544.1,
+    "min": 28.7
+   },
+   {
+    "id": "j-OxTzyloF4",
+    "title": "OS MISTÉRIOS DO EGITO ANTIGO: PIRÂMIDES, MÚMIAS E FARAÓS | SACANI E HENRIQUE CALDEIRA",
+    "channel": "Longas Histórias",
+    "subs": 19700,
+    "date": "2026-09-04",
+    "views": 697694,
+    "mult": 7.0,
+    "min": 67.7
+   },
+   {
+    "id": "lqMuG2SShoA",
+    "title": "Como uma Leoa Defendeu uma Cristã Condenada às Feras No Império Romano?",
+    "channel": "Bíblia em Ruínas",
+    "subs": 11300,
+    "date": "2026-11-16",
+    "views": 633020,
+    "mult": 27.6,
+    "min": 13.2
+   },
+   {
+    "id": "fWq5Vaa1UPo",
+    "title": "30 Construções Antigas Que Não Têm Explicação | Documentário em 4K",
+    "channel": "Mundo Fascinante TV",
+    "subs": 54700,
+    "date": "2026-09-01",
+    "views": 468025,
+    "mult": 27.2,
+    "min": 47.0
+   },
+   {
+    "id": "pUj3VFB4Uwk",
+    "title": "FILME ESPÍRITA: A Rainha Hatasou | Ela Governou o Antigo Egito… Mas o Passado Voltou",
+    "channel": "Filmes Espíritas",
+    "subs": 15800,
+    "date": "2026-09-17",
+    "views": 449861,
+    "mult": 19.0,
+    "min": 22.9
+   },
+   {
+    "id": "thQ5LBezD_g",
+    "title": "3 HORAS DE CURIOSIDADES DO MUNDO ANTIGO 🏛️🤯",
+    "channel": "Canal Top10",
+    "subs": 10000000,
+    "date": "2026-09-10",
+    "views": 412623,
+    "mult": 8.1,
+    "min": 180.8
+   },
+   {
+    "id": "Ri90q23nyu8",
+    "title": "KARNAL: A BÍBLIA É PROVA HISTÓRICA? O ENIGMA DO FARAÓ",
+    "channel": "Vetor Oculto",
+    "subs": 1200,
+    "date": "2026-10-03",
+    "views": 156628,
+    "mult": 229.7,
+    "min": 13.7
+   },
+   {
+    "id": "alBh1Urra80",
+    "title": "3.000 Anos em 25 Minutos: Toda a História do Egito Antigo",
+    "channel": "Atlas das Eras",
+    "subs": 1590,
+    "date": "2026-11-05",
+    "views": 148069,
+    "mult": 318.4,
+    "min": 24.9
+   },
+   {
+    "id": "GAkSH4pgBd8",
+    "title": "Arqueólogos descobriram por que o faraó Aquenáton tinha uma aparência alienígena",
+    "channel": "Antes da Bíblia",
+    "subs": 4780,
+    "date": "2026-09-27",
+    "views": 124554,
+    "mult": 27.2,
+    "min": 11.9
+   },
+   {
+    "id": "SxJNgjJGZG4",
+    "title": "A HISTÓRIA do FARAÓ DOS BITCOINS e toda sua FORTUNA",
+    "channel": "O axioma",
+    "subs": 11300,
+    "date": "2026-09-18",
+    "views": 57548,
+    "mult": 55.0,
+    "min": 20.0
+   },
+   {
+    "id": "SW-_OsMMmr8",
+    "title": "A múmia que grita era filho de um faraó, e o DNA revelou o crime",
+    "channel": "Zona Enigma",
+    "subs": 2990,
+    "date": "2026-10-02",
+    "views": 44504,
+    "mult": 41.4,
+    "min": 27.5
+   },
+   {
+    "id": "n9T_zLhwNWQ",
+    "title": "Arqueólogos descobrem pinturas inexplicáveis no túmulo de um faraó núbio",
+    "channel": "Mistério Eterno",
+    "subs": 1400,
+    "date": "2026-10-15",
+    "views": 24291,
+    "mult": 193.6,
+    "min": 29.9
+   },
+   {
+    "id": "0JFwFajQ8wc",
+    "title": "O que um faraó realmente fazia o dia inteiro?",
+    "channel": "Debaixo do Mapa",
+    "subs": 1450,
+    "date": "2026-09-08",
+    "views": 20961,
+    "mult": 34.3,
+    "min": 29.0
+   },
+   {
+    "id": "Hp9G7gBthOQ",
+    "title": "AQUENATÓN: O Faraó herege que mudou tudo",
+    "channel": "Antes da Bíblia",
+    "subs": 4780,
+    "date": "2026-10-03",
+    "views": 14177,
+    "mult": 3.1,
+    "min": 22.6
+   },
+   {
+    "id": "-NvibP9w9s4",
+    "title": "Assim Era a Vida de Sócrates na Grécia Antiga em 420 a.C. | Reconstrução com IA",
+    "channel": "Reconstrução do Passado",
+    "subs": 69800,
+    "date": "2026-09-09",
+    "views": 13837,
+    "mult": 4.9,
+    "min": 18.6
+   }
+  ]
+ },
+ {
+  "slug": "medieval",
+  "nome": "Idade Média",
+  "consultas": [
+   "idade média história",
+   "vikings história documentário",
+   "cruzadas história",
+   "vida na idade média"
+  ],
+  "buscados": 220,
+  "videos": 19,
+  "canais": 17,
+  "estouros": 9,
+  "estouros_pequenos": 6,
+  "canais_estouro": 9,
+  "views_max": 3100855,
+  "exemplos": [
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100855,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "qH45eSbWHaA",
+    "title": "TODA HISTÓRIA DA IDADE MÉDIA",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-30",
+    "views": 691792,
+    "mult": 262.6,
+    "min": 68.9
+   },
+   {
+    "id": "95eUEtIOkUU",
+    "title": "BOBOS DA CORTE: AS PESSOAS MAIS PERIGOSAS DA IDADE MÉDIA",
+    "channel": "Lip Font",
+    "subs": 693000,
+    "date": "2026-10-26",
+    "views": 676225,
+    "mult": 3.4,
+    "min": 13.1
+   },
+   {
+    "id": "ANBvYmLryck",
+    "title": "TUDO DE HISTÓRIA GERAL PRO ENEM 2026 (Antiguidade + Idade Média)",
+    "channel": "Pedro Assaad | ENEM 2026",
+    "subs": 635000,
+    "date": "2026-11-06",
+    "views": 407322,
+    "mult": 45.8,
+    "min": 336.8
+   },
+   {
+    "id": "suV2TVrBOCg",
+    "title": "Como Era Realmente a Vida Dentro de um Castelo Medieval no Inverno Anos 1200",
+    "channel": "Avesso",
+    "subs": 1550,
+    "date": "2026-11-02",
+    "views": 304248,
+    "mult": 130.1,
+    "min": 34.3
+   },
+   {
+    "id": "Swx3b99DEb0",
+    "title": "A BATALHA QUE ENTREGOU JERUSALÉM A SALADINO | BATALHA DE HATTIN (1187)",
+    "channel": "Histórias Milenares",
+    "subs": 70400,
+    "date": "2026-09-10",
+    "views": 237875,
+    "mult": 5.8,
+    "min": 12.8
+   },
+   {
+    "id": "b_wUWeilK3s",
+    "title": "Por que DORMIR no INVERNO era tão DIFÍCIL na Idade Média? | Noites do Passado",
+    "channel": "Noites do Passado",
+    "subs": 1220,
+    "date": "2026-10-14",
+    "views": 84567,
+    "mult": 6.9,
+    "min": 27.6
+   },
+   {
+    "id": "PYBbsT0AvXw",
+    "title": "Histórias Cruzadas (2011) Filme Completo em Português | Filme de Drama | Curiosidades e Explicação",
+    "channel": "MAQDIS TV",
+    "subs": 28900,
+    "date": "2026-10-01",
+    "views": 40555,
+    "mult": 5.5,
+    "min": 89.3
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "-8gzAYNfeXM",
+    "title": "TODA A HISTÓRIA DO MUNDO PARA O ENEM (Débora Aladim)",
+    "channel": "Débora Aladim",
+    "subs": 4340000,
+    "date": "2026-10-10",
+    "views": 3100855,
+    "mult": 93.4,
+    "min": 258.9
+   },
+   {
+    "id": "qH45eSbWHaA",
+    "title": "TODA HISTÓRIA DA IDADE MÉDIA",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-30",
+    "views": 691792,
+    "mult": 262.6,
+    "min": 68.9
+   },
+   {
+    "id": "95eUEtIOkUU",
+    "title": "BOBOS DA CORTE: AS PESSOAS MAIS PERIGOSAS DA IDADE MÉDIA",
+    "channel": "Lip Font",
+    "subs": 693000,
+    "date": "2026-10-26",
+    "views": 676225,
+    "mult": 3.4,
+    "min": 13.1
+   },
+   {
+    "id": "ANBvYmLryck",
+    "title": "TUDO DE HISTÓRIA GERAL PRO ENEM 2026 (Antiguidade + Idade Média)",
+    "channel": "Pedro Assaad | ENEM 2026",
+    "subs": 635000,
+    "date": "2026-11-06",
+    "views": 407322,
+    "mult": 45.8,
+    "min": 336.8
+   },
+   {
+    "id": "suV2TVrBOCg",
+    "title": "Como Era Realmente a Vida Dentro de um Castelo Medieval no Inverno Anos 1200",
+    "channel": "Avesso",
+    "subs": 1550,
+    "date": "2026-11-02",
+    "views": 304248,
+    "mult": 130.1,
+    "min": 34.3
+   },
+   {
+    "id": "Swx3b99DEb0",
+    "title": "A BATALHA QUE ENTREGOU JERUSALÉM A SALADINO | BATALHA DE HATTIN (1187)",
+    "channel": "Histórias Milenares",
+    "subs": 70400,
+    "date": "2026-09-10",
+    "views": 237875,
+    "mult": 5.8,
+    "min": 12.8
+   },
+   {
+    "id": "b_wUWeilK3s",
+    "title": "Por que DORMIR no INVERNO era tão DIFÍCIL na Idade Média? | Noites do Passado",
+    "channel": "Noites do Passado",
+    "subs": 1220,
+    "date": "2026-10-14",
+    "views": 84567,
+    "mult": 6.9,
+    "min": 27.6
+   },
+   {
+    "id": "PYBbsT0AvXw",
+    "title": "Histórias Cruzadas (2011) Filme Completo em Português | Filme de Drama | Curiosidades e Explicação",
+    "channel": "MAQDIS TV",
+    "subs": 28900,
+    "date": "2026-10-01",
+    "views": 40555,
+    "mult": 5.5,
+    "min": 89.3
+   },
+   {
+    "id": "l_DfZziMfIE",
+    "title": "A História COMPLETA das Cruzadas",
+    "channel": "Sacristia Explica",
+    "subs": 1740,
+    "date": "2026-11-11",
+    "views": 34208,
+    "mult": 25.4,
+    "min": 47.0
+   }
+  ]
+ },
+ {
+  "slug": "civilizacoes",
+  "nome": "Povos antigos e civilizações perdidas",
+  "consultas": [
+   "civilização perdida documentário",
+   "astecas história",
+   "maias história",
+   "incas história"
+  ],
+  "buscados": 229,
+  "videos": 25,
+  "canais": 19,
+  "estouros": 10,
+  "estouros_pequenos": 7,
+  "canais_estouro": 10,
+  "views_max": 2072443,
+  "exemplos": [
+   {
+    "id": "UbUqnWTdnIc",
+    "title": "Como Morreram os Criminosos Mais Procurados da História",
+    "channel": "Já pensou?",
+    "subs": 9820,
+    "date": "2026-10-22",
+    "views": 2072443,
+    "mult": 22.7,
+    "min": 20.9
+   },
+   {
+    "id": "VOCZljceqqw",
+    "title": "A \"escrita\" dos incas é inacreditável...",
+    "channel": "Estranha História",
+    "subs": 1270000,
+    "date": "2026-08-31",
+    "views": 1270521,
+    "mult": 3.6,
+    "min": 31.1
+   },
+   {
+    "id": "HxwJIerJNGo",
+    "title": "O FILME MAIS LINDO QUE VOCÊ VAI VER HOJE! A HISTÓRIA REAL POR TRÁS DA CANÇÃO DE NATAL | NOITE FELIZ",
+    "channel": "Tannure Filmes",
+    "subs": 71400,
+    "date": "2026-10-17",
+    "views": 1046983,
+    "mult": 5.7,
+    "min": 94.9
+   },
+   {
+    "id": "bNCMC6x3pow",
+    "title": "A HISTÓRIA MAIS ABS*RD4 QUE VOCÊ JÁ OUVIU KKKKKK",
+    "channel": "TICARACATICAST Cortes[OFICIAL]",
+    "subs": 1380000,
+    "date": "2026-09-11",
+    "views": 1014549,
+    "mult": 99.9,
+    "min": 19.5
+   },
+   {
+    "id": "A11K9Mjm9j8",
+    "title": "A EXPULSÃO MAIS IDIOTA DA HISTÓRIA DO PALMEIRAS - Athlético PR x Palmeiras - Melhores Momentos",
+    "channel": "Minuto Futebol",
+    "subs": 79600,
+    "date": "2026-10-17",
+    "views": 999638,
+    "mult": 3.6,
+    "min": 8.6
+   },
+   {
+    "id": "nS-dOuFNsrI",
+    "title": "🔫 MÁFIA: PABLO EMILIO ESCOBAR — A HISTÓRIA DE UM DOS CRIMINOSOS MAIS TEMIDOS DO MUNDO! 💰",
+    "channel": "Cine Nitro",
+    "subs": 4120,
+    "date": "2026-10-10",
+    "views": 792175,
+    "mult": 3459.3,
+    "min": 101.7
+   },
+   {
+    "id": "HTXAidUUqRk",
+    "title": "Nastya e seus amigos – História Não Consigo Dormir + Mais",
+    "channel": "Like Nastya PRT",
+    "subs": 27100000,
+    "date": "2026-09-26",
+    "views": 473950,
+    "mult": 5.4,
+    "min": 12.6
+   },
+   {
+    "id": "sP74cXr_KDA",
+    "title": "MARA LIMA ✝️ Louvores Que Fizeram História | Os Clássicos Mais Inesquecíveis | Cover",
+    "channel": "HINOS & MEMÓRIAS",
+    "subs": 26900,
+    "date": "2026-09-15",
+    "views": 424146,
+    "mult": 7.8,
+    "min": 70.2
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "UbUqnWTdnIc",
+    "title": "Como Morreram os Criminosos Mais Procurados da História",
+    "channel": "Já pensou?",
+    "subs": 9820,
+    "date": "2026-10-22",
+    "views": 2072443,
+    "mult": 22.7,
+    "min": 20.9
+   },
+   {
+    "id": "VOCZljceqqw",
+    "title": "A \"escrita\" dos incas é inacreditável...",
+    "channel": "Estranha História",
+    "subs": 1270000,
+    "date": "2026-08-31",
+    "views": 1270521,
+    "mult": 3.6,
+    "min": 31.1
+   },
+   {
+    "id": "HxwJIerJNGo",
+    "title": "O FILME MAIS LINDO QUE VOCÊ VAI VER HOJE! A HISTÓRIA REAL POR TRÁS DA CANÇÃO DE NATAL | NOITE FELIZ",
+    "channel": "Tannure Filmes",
+    "subs": 71400,
+    "date": "2026-10-17",
+    "views": 1046983,
+    "mult": 5.7,
+    "min": 94.9
+   },
+   {
+    "id": "bNCMC6x3pow",
+    "title": "A HISTÓRIA MAIS ABS*RD4 QUE VOCÊ JÁ OUVIU KKKKKK",
+    "channel": "TICARACATICAST Cortes[OFICIAL]",
+    "subs": 1380000,
+    "date": "2026-09-11",
+    "views": 1014549,
+    "mult": 99.9,
+    "min": 19.5
+   },
+   {
+    "id": "A11K9Mjm9j8",
+    "title": "A EXPULSÃO MAIS IDIOTA DA HISTÓRIA DO PALMEIRAS - Athlético PR x Palmeiras - Melhores Momentos",
+    "channel": "Minuto Futebol",
+    "subs": 79600,
+    "date": "2026-10-17",
+    "views": 999638,
+    "mult": 3.6,
+    "min": 8.6
+   },
+   {
+    "id": "nS-dOuFNsrI",
+    "title": "🔫 MÁFIA: PABLO EMILIO ESCOBAR — A HISTÓRIA DE UM DOS CRIMINOSOS MAIS TEMIDOS DO MUNDO! 💰",
+    "channel": "Cine Nitro",
+    "subs": 4120,
+    "date": "2026-10-10",
+    "views": 792175,
+    "mult": 3459.3,
+    "min": 101.7
+   },
+   {
+    "id": "HTXAidUUqRk",
+    "title": "Nastya e seus amigos – História Não Consigo Dormir + Mais",
+    "channel": "Like Nastya PRT",
+    "subs": 27100000,
+    "date": "2026-09-26",
+    "views": 473950,
+    "mult": 5.4,
+    "min": 12.6
+   },
+   {
+    "id": "sP74cXr_KDA",
+    "title": "MARA LIMA ✝️ Louvores Que Fizeram História | Os Clássicos Mais Inesquecíveis | Cover",
+    "channel": "HINOS & MEMÓRIAS",
+    "subs": 26900,
+    "date": "2026-09-15",
+    "views": 424146,
+    "mult": 7.8,
+    "min": 70.2
+   },
+   {
+    "id": "rgJVCQXB-8Y",
+    "title": "O robô GOPHER entrou no local da Arca de Noé — e revelou o que REALMENTE existe lá dentro",
+    "channel": "Civilizações Perdidas",
+    "subs": 2840,
+    "date": "2026-10-25",
+    "views": 259376,
+    "mult": 13.7,
+    "min": 33.5
+   },
+   {
+    "id": "6vyxEwaGx8M",
+    "title": "CÁUCASO | O Misterioso Mundo Perdido Escondido Entre a Europa e a Ásia | Documentário 4K",
+    "channel": "Planeta Brutal",
+    "subs": 27800,
+    "date": "2026-10-28",
+    "views": 222349,
+    "mult": 12.7,
+    "min": 76.4
+   }
+  ]
+ },
+ {
+  "slug": "lideres",
+  "nome": "Ditadores, reis e líderes",
+  "consultas": [
+   "biografia ditador história",
+   "rei mais cruel da história",
+   "imperador história documentário",
+   "líder que mudou a história"
+  ],
+  "buscados": 148,
+  "videos": 11,
+  "canais": 11,
+  "estouros": 3,
+  "estouros_pequenos": 3,
+  "canais_estouro": 3,
+  "views_max": 1822382,
+  "exemplos": [
+   {
+    "id": "ya4wUOKv5Fc",
+    "title": "Como nasceu o FASCISMO: a história completa de Mussolini",
+    "channel": "History In Bold",
+    "subs": 7620,
+    "date": "2026-10-29",
+    "views": 1117827,
+    "mult": 637.3,
+    "min": 21.7
+   },
+   {
+    "id": "O4054CTKHkY",
+    "title": "A AVÓ mais CRUEL da Bíblia 😱 (e o bebê que ela não achou)",
+    "channel": "Bíblia, mas calma",
+    "subs": 1890,
+    "date": "2026-10-20",
+    "views": 64965,
+    "mult": 12.0,
+    "min": 9.1
+   },
+   {
+    "id": "tW_IxUhWnmg",
+    "title": "Joseph Kabila: O Homem que mudou a história política da República Democrática do Congo",
+    "channel": "Kalayitu Tv",
+    "subs": 473,
+    "date": "2026-11-04",
+    "views": 3503,
+    "mult": 9.2,
+    "min": 21.3
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "ya4wUOKv5Fc",
+    "title": "Como nasceu o FASCISMO: a história completa de Mussolini",
+    "channel": "History In Bold",
+    "subs": 7620,
+    "date": "2026-10-29",
+    "views": 1117827,
+    "mult": 637.3,
+    "min": 21.7
+   },
+   {
+    "id": "O4054CTKHkY",
+    "title": "A AVÓ mais CRUEL da Bíblia 😱 (e o bebê que ela não achou)",
+    "channel": "Bíblia, mas calma",
+    "subs": 1890,
+    "date": "2026-10-20",
+    "views": 64965,
+    "mult": 12.0,
+    "min": 9.1
+   },
+   {
+    "id": "tW_IxUhWnmg",
+    "title": "Joseph Kabila: O Homem que mudou a história política da República Democrática do Congo",
+    "channel": "Kalayitu Tv",
+    "subs": 473,
+    "date": "2026-11-04",
+    "views": 3503,
+    "mult": 9.2,
+    "min": 21.3
+   }
+  ]
+ },
+ {
+  "slug": "sobrevivencia",
+  "nome": "Sobrevivência e expedições",
+  "consultas": [
+   "sobrevivência história real",
+   "expedição história documentário",
+   "exploradores história",
+   "náufragos história real"
+  ],
+  "buscados": 211,
+  "videos": 34,
+  "canais": 25,
+  "estouros": 13,
+  "estouros_pequenos": 13,
+  "canais_estouro": 10,
+  "views_max": 481148,
+  "exemplos": [
+   {
+    "id": "l0_qFh4mPY4",
+    "title": "ELA FOI ESQUECIDA EM UMA ILHA POR 18 ANOS — E MORREU 7 SEMANAS APÓS O RESGATE",
+    "channel": "Arquivos de Histórias Reais",
+    "subs": 3950,
+    "date": "2026-10-02",
+    "views": 481148,
+    "mult": 572.5,
+    "min": 24.6
+   },
+   {
+    "id": "gaM7kTBzY1g",
+    "title": "Óbidos Momentos Antes do Maior Naufrágio da História do Rio Amazonas (1981)",
+    "channel": "Vida Brasileira TV",
+    "subs": 10900,
+    "date": "2026-10-22",
+    "views": 311243,
+    "mult": 209.5,
+    "min": 37.7
+   },
+   {
+    "id": "PLSjwULqXJE",
+    "title": "Sobrevivência da tribo Hadzabe em África contra crocodilos gigantes  Caça primitiva",
+    "channel": "Povos da Terra",
+    "subs": 8240,
+    "date": "2026-09-25",
+    "views": 279219,
+    "mult": 11.2,
+    "min": 67.5
+   },
+   {
+    "id": "x5d2tI2QfbE",
+    "title": "O Que os Exploradores Acabaram de ENCONTRAR no Túmulo de Moisés ATERRORIZA os Fiéis!",
+    "channel": "Última Profecia X",
+    "subs": 7500,
+    "date": "2026-10-31",
+    "views": 222374,
+    "mult": 10.8,
+    "min": 38.0
+   },
+   {
+    "id": "Jxa_rpSSCsE",
+    "title": "O Rio Que Não Tem Nome — A Expedição Que Nunca Voltou.",
+    "channel": "Histórias da Amazônia",
+    "subs": 1440,
+    "date": "2026-09-11",
+    "views": 159198,
+    "mult": 87.2,
+    "min": 14.3
+   },
+   {
+    "id": "WtRD9eWKbak",
+    "title": "Caça Pré-Histórica Em África - A Dura Luta Pela Sobrevivência Da Tribo Hadzabe",
+    "channel": "Povos da Terra",
+    "subs": 8240,
+    "date": "2026-11-02",
+    "views": 82174,
+    "mult": 3.3,
+    "min": 67.3
+   },
+   {
+    "id": "-_VfDi1EVN8",
+    "title": "HISTÓRIAS ASSUSTADORAS DO MAR: Naufrágios, Mistérios e Relatos Reais com Sérgio Sacani e Jorge Souza",
+    "channel": "Uma Hora de História",
+    "subs": 2500,
+    "date": "2026-10-15",
+    "views": 62494,
+    "mult": 3.9,
+    "min": 62.4
+   },
+   {
+    "id": "YCzeu28CW9U",
+    "title": "Desapareceram por 8 anos. O que realmente aconteceu com a expedição de Narváez?",
+    "channel": "ONDE O MAPA TERMINA",
+    "subs": 1510,
+    "date": "2026-09-21",
+    "views": 62186,
+    "mult": 6.4,
+    "min": 88.6
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "l0_qFh4mPY4",
+    "title": "ELA FOI ESQUECIDA EM UMA ILHA POR 18 ANOS — E MORREU 7 SEMANAS APÓS O RESGATE",
+    "channel": "Arquivos de Histórias Reais",
+    "subs": 3950,
+    "date": "2026-10-02",
+    "views": 481148,
+    "mult": 572.5,
+    "min": 24.6
+   },
+   {
+    "id": "gaM7kTBzY1g",
+    "title": "Óbidos Momentos Antes do Maior Naufrágio da História do Rio Amazonas (1981)",
+    "channel": "Vida Brasileira TV",
+    "subs": 10900,
+    "date": "2026-10-22",
+    "views": 311243,
+    "mult": 209.5,
+    "min": 37.7
+   },
+   {
+    "id": "PLSjwULqXJE",
+    "title": "Sobrevivência da tribo Hadzabe em África contra crocodilos gigantes  Caça primitiva",
+    "channel": "Povos da Terra",
+    "subs": 8240,
+    "date": "2026-09-25",
+    "views": 279219,
+    "mult": 11.2,
+    "min": 67.5
+   },
+   {
+    "id": "x5d2tI2QfbE",
+    "title": "O Que os Exploradores Acabaram de ENCONTRAR no Túmulo de Moisés ATERRORIZA os Fiéis!",
+    "channel": "Última Profecia X",
+    "subs": 7500,
+    "date": "2026-10-31",
+    "views": 222374,
+    "mult": 10.8,
+    "min": 38.0
+   },
+   {
+    "id": "Jxa_rpSSCsE",
+    "title": "O Rio Que Não Tem Nome — A Expedição Que Nunca Voltou.",
+    "channel": "Histórias da Amazônia",
+    "subs": 1440,
+    "date": "2026-09-11",
+    "views": 159198,
+    "mult": 87.2,
+    "min": 14.3
+   },
+   {
+    "id": "WtRD9eWKbak",
+    "title": "Caça Pré-Histórica Em África - A Dura Luta Pela Sobrevivência Da Tribo Hadzabe",
+    "channel": "Povos da Terra",
+    "subs": 8240,
+    "date": "2026-11-02",
+    "views": 82174,
+    "mult": 3.3,
+    "min": 67.3
+   },
+   {
+    "id": "-_VfDi1EVN8",
+    "title": "HISTÓRIAS ASSUSTADORAS DO MAR: Naufrágios, Mistérios e Relatos Reais com Sérgio Sacani e Jorge Souza",
+    "channel": "Uma Hora de História",
+    "subs": 2500,
+    "date": "2026-10-15",
+    "views": 62494,
+    "mult": 3.9,
+    "min": 62.4
+   },
+   {
+    "id": "YCzeu28CW9U",
+    "title": "Desapareceram por 8 anos. O que realmente aconteceu com a expedição de Narváez?",
+    "channel": "ONDE O MAPA TERMINA",
+    "subs": 1510,
+    "date": "2026-09-21",
+    "views": 62186,
+    "mult": 6.4,
+    "min": 88.6
+   },
+   {
+    "id": "aQB-VGOJOjI",
+    "title": "Presos na Antártida: o que realmente aconteceu com a tripulação de Shackleton? | Endurance",
+    "channel": "ONDE O MAPA TERMINA",
+    "subs": 1510,
+    "date": "2026-09-17",
+    "views": 50042,
+    "mult": 5.2,
+    "min": 75.6
+   },
+   {
+    "id": "1IH8IJxtM_k",
+    "title": "A maior expedição da história: a última viagem de James Cook",
+    "channel": "ONDE O MAPA TERMINA",
+    "subs": 1510,
+    "date": "2026-09-27",
+    "views": 35942,
+    "mult": 3.7,
+    "min": 85.2
+   },
+   {
+    "id": "vr-VHvH3Kic",
+    "title": "129 HOMENS PARTIRAM PARA O ÁRTICO… NENHUM VOLTOU | O Mistério da Expedição Franklin",
+    "channel": "Mistérios Reais",
+    "subs": 158,
+    "date": "2026-09-17",
+    "views": 29918,
+    "mult": 230.1,
+    "min": 15.1
+   },
+   {
+    "id": "ctl_WpHluhM",
+    "title": "A EXPEDIÇÃO QUE DUROU 5 ANOS: OS SEGREDOS DO CONGO",
+    "channel": "Alienigenas Do Futuro",
+    "subs": 222,
+    "date": "2026-10-23",
+    "views": 4469,
+    "mult": 38.7,
+    "min": 23.1
+   },
+   {
+    "id": "RmlmrAeXcVs",
+    "title": "O naufrágio do Endurance e a maior história de sobrevivência humana #SemTempoIrmão",
+    "channel": "Sem Tempo, Irmão!",
+    "subs": 248,
+    "date": "2026-10-14",
+    "views": 3118,
+    "mult": 61.1,
+    "min": 16.3
+   }
+  ]
+ },
+ {
+  "slug": "guerrafria",
+  "nome": "Guerra Fria e espionagem",
+  "consultas": [
+   "guerra fria documentário",
+   "espionagem história",
+   "união soviética história",
+   "kgb história"
+  ],
+  "buscados": 215,
+  "videos": 28,
+  "canais": 21,
+  "estouros": 13,
+  "estouros_pequenos": 11,
+  "canais_estouro": 9,
+  "views_max": 3632051,
+  "exemplos": [
+   {
+    "id": "MigPotRBPzQ",
+    "title": "Como Hitler perdeu a segunda Guerra mundial?",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-08-29",
+    "views": 3632051,
+    "mult": 13.5,
+    "min": 22.7
+   },
+   {
+    "id": "mTVdsVL8Y0U",
+    "title": "SEGUNDA GUERRA MUNDIAL: do primeiro tiro ao último dia",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-26",
+    "views": 1642979,
+    "mult": 623.8,
+    "min": 49.0
+   },
+   {
+    "id": "Cv0Gr1n1TiI",
+    "title": "CEO DA NVIDIA DESTRÓI A EMPRESA - TRAIÇÃO, ESPIÃ CHINESA E PERDA DE TRILHÕES",
+    "channel": "Nerds de Negócios",
+    "subs": 4370000,
+    "date": "2026-11-12",
+    "views": 827044,
+    "mult": 3.9,
+    "min": 14.8
+   },
+   {
+    "id": "63uIJx0en8g",
+    "title": "\"UMA DAS TÉCNICAS DE ESPIONAGEM MAIS PRIMÁRIAS\": HOC SOBRE O CEO DA NVIDIA E A SUPOSTA ESPIÃ 🔥",
+    "channel": "Toca dos Cortes",
+    "subs": 2680,
+    "date": "2026-11-10",
+    "views": 707520,
+    "mult": 261.5,
+    "min": 18.7
+   },
+   {
+    "id": "tR8lsdo1BWk",
+    "title": "Como o Mossad Rastreou o Homem Que Vivia Sob Disfarces Constantes",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-09-14",
+    "views": 366999,
+    "mult": 36.0,
+    "min": 33.1
+   },
+   {
+    "id": "LI6RHZnElo8",
+    "title": "Como Andropov puniu os estupradores da filha? A vingança brutal do KGB",
+    "channel": "A URSS Esquecida",
+    "subs": 1880,
+    "date": "2026-09-05",
+    "views": 197636,
+    "mult": 1254.8,
+    "min": 59.2
+   },
+   {
+    "id": "xIxxvWaC0yg",
+    "title": "COMO ANDROPOV CASTIGOU OS VIOLADORES DA FILHA? A VINGANÇA BRUTAL DO KGB SEM JULGAMENTO",
+    "channel": "Arquivos de Moscovo",
+    "subs": 2640,
+    "date": "2026-10-31",
+    "views": 193554,
+    "mult": 181.4,
+    "min": 22.4
+   },
+   {
+    "id": "VrrEYab6-Ws",
+    "title": "TERESHKOVA ESCONDEU ISSO AO POUSAR | KGB PROCUROU POR 60 ANOS",
+    "channel": "Pistas da Era Soviética",
+    "subs": 1300,
+    "date": "2026-10-20",
+    "views": 126323,
+    "mult": 269.3,
+    "min": 22.8
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "MigPotRBPzQ",
+    "title": "Como Hitler perdeu a segunda Guerra mundial?",
+    "channel": "Fatos Desconhecidos",
+    "subs": 23000000,
+    "date": "2026-08-29",
+    "views": 3632051,
+    "mult": 13.5,
+    "min": 22.7
+   },
+   {
+    "id": "mTVdsVL8Y0U",
+    "title": "SEGUNDA GUERRA MUNDIAL: do primeiro tiro ao último dia",
+    "channel": "Ampulheta",
+    "subs": 35600,
+    "date": "2026-10-26",
+    "views": 1642979,
+    "mult": 623.8,
+    "min": 49.0
+   },
+   {
+    "id": "Cv0Gr1n1TiI",
+    "title": "CEO DA NVIDIA DESTRÓI A EMPRESA - TRAIÇÃO, ESPIÃ CHINESA E PERDA DE TRILHÕES",
+    "channel": "Nerds de Negócios",
+    "subs": 4370000,
+    "date": "2026-11-12",
+    "views": 827044,
+    "mult": 3.9,
+    "min": 14.8
+   },
+   {
+    "id": "63uIJx0en8g",
+    "title": "\"UMA DAS TÉCNICAS DE ESPIONAGEM MAIS PRIMÁRIAS\": HOC SOBRE O CEO DA NVIDIA E A SUPOSTA ESPIÃ 🔥",
+    "channel": "Toca dos Cortes",
+    "subs": 2680,
+    "date": "2026-11-10",
+    "views": 707520,
+    "mult": 261.5,
+    "min": 18.7
+   },
+   {
+    "id": "tR8lsdo1BWk",
+    "title": "Como o Mossad Rastreou o Homem Que Vivia Sob Disfarces Constantes",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-09-14",
+    "views": 366999,
+    "mult": 36.0,
+    "min": 33.1
+   },
+   {
+    "id": "LI6RHZnElo8",
+    "title": "Como Andropov puniu os estupradores da filha? A vingança brutal do KGB",
+    "channel": "A URSS Esquecida",
+    "subs": 1880,
+    "date": "2026-09-05",
+    "views": 197636,
+    "mult": 1254.8,
+    "min": 59.2
+   },
+   {
+    "id": "xIxxvWaC0yg",
+    "title": "COMO ANDROPOV CASTIGOU OS VIOLADORES DA FILHA? A VINGANÇA BRUTAL DO KGB SEM JULGAMENTO",
+    "channel": "Arquivos de Moscovo",
+    "subs": 2640,
+    "date": "2026-10-31",
+    "views": 193554,
+    "mult": 181.4,
+    "min": 22.4
+   },
+   {
+    "id": "VrrEYab6-Ws",
+    "title": "TERESHKOVA ESCONDEU ISSO AO POUSAR | KGB PROCUROU POR 60 ANOS",
+    "channel": "Pistas da Era Soviética",
+    "subs": 1300,
+    "date": "2026-10-20",
+    "views": 126323,
+    "mult": 269.3,
+    "min": 22.8
+   },
+   {
+    "id": "huPllroCf1Y",
+    "title": "Como o Mossad Usou Uma Falsa Turista Para Capturar Um Espião",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-09-26",
+    "views": 110112,
+    "mult": 10.8,
+    "min": 31.0
+   },
+   {
+    "id": "vAhjsE0BWd4",
+    "title": "Como o Mossad Matou o Homem Que a KGB Protegia",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-09-21",
+    "views": 81715,
+    "mult": 8.0,
+    "min": 33.4
+   },
+   {
+    "id": "AxGVJGNxhAA",
+    "title": "Como o Mossad Fingiu uma Pane no Avião para Espionar um Aeroporto em Uganda",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-10-20",
+    "views": 75114,
+    "mult": 7.4,
+    "min": 31.0
+   },
+   {
+    "id": "9LFrt1HkqYM",
+    "title": "Como o Mossad Caçou o Logístico Secreto da OLP na Europa",
+    "channel": "AlvoConfirmado",
+    "subs": 13900,
+    "date": "2026-09-20",
+    "views": 51328,
+    "mult": 5.0,
+    "min": 37.9
+   },
+   {
+    "id": "gDsdGoPKDaU",
+    "title": "A História COMPLETA da União Soviética (1922–1991) | TOTALMENTE em Cores | DOCUMENTÁRIO",
+    "channel": "Der Kommandant POR",
+    "subs": 54500,
+    "date": "2026-10-24",
+    "views": 20366,
+    "mult": 4.5,
+    "min": 80.9
+   }
+  ]
+ },
+ {
+  "slug": "arqueologia",
+  "nome": "Arqueologia e descobertas",
+  "consultas": [
+   "descoberta arqueológica",
+   "arqueologia documentário",
+   "achado arqueológico história",
+   "pré-história documentário"
+  ],
+  "buscados": 219,
+  "videos": 36,
+  "canais": 25,
+  "estouros": 15,
+  "estouros_pequenos": 8,
+  "canais_estouro": 14,
+  "views_max": 5125977,
+  "exemplos": [
+   {
+    "id": "OeXhPMhTUBI",
+    "title": "CIENTISTAS ENCONTRARAM A ARCA DE NOÉ? A Nova Descoberta na Turquia",
+    "channel": "Você Sabia?",
+    "subs": 47300000,
+    "date": "2026-09-17",
+    "views": 5125977,
+    "mult": 4.9,
+    "min": 10.3
+   },
+   {
+    "id": "YUc75EnUe_Y",
+    "title": "A ARCA DE NOÉ FOI ENCONTRADA NA TURQUIA? com Rodrigo Silva",
+    "channel": "Rodrigo Silva Arqueologia",
+    "subs": 3780000,
+    "date": "2026-09-28",
+    "views": 3380493,
+    "mult": 52.0,
+    "min": 57.4
+   },
+   {
+    "id": "32bHM3Cr_UY",
+    "title": "Terra Pré-histórica: Como era o planeta há 200 milhões de anos | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-10-17",
+    "views": 2867812,
+    "mult": 3.2,
+    "min": 69.8
+   },
+   {
+    "id": "JSMC1xrQ1FU",
+    "title": "MADAGASCAR PRÉ-HISTÓRICA | O Reino Perdido onde dinossauros viraram CANIBAIS | Documentário Completo",
+    "channel": "Reino Perdido",
+    "subs": 22200,
+    "date": "2026-09-19",
+    "views": 1930007,
+    "mult": 13.1,
+    "min": 47.3
+   },
+   {
+    "id": "0QdjGGIgH7M",
+    "title": "7 Lugares Citados no Êxodo e Como Estão Hoje — O Que Sobrou Prova a Bíblia",
+    "channel": "Vestígios da Bíblia ",
+    "subs": 24500,
+    "date": "2026-09-03",
+    "views": 1219342,
+    "mult": 47.4,
+    "min": 23.1
+   },
+   {
+    "id": "AhrIn16LuHM",
+    "title": "Por Que a Evolução Manteve o Autismo?",
+    "channel": "Quem Diria?",
+    "subs": 5440,
+    "date": "2026-11-08",
+    "views": 1053538,
+    "mult": 11.6,
+    "min": 26.4
+   },
+   {
+    "id": "t0B3spbUtrM",
+    "title": "Nova descoberta chocante no Egito mudará a história para sempre!",
+    "channel": "Uma Nova Realidade",
+    "subs": 354000,
+    "date": "2026-10-29",
+    "views": 827135,
+    "mult": 43.7,
+    "min": 16.2
+   },
+   {
+    "id": "1t5hc_XfN_o",
+    "title": "DESCOBERTAS ARQUEOLÓGICAS QUE PROVAM A BÍBLIA! com Rodrigo Silva e @IsraelcomAline",
+    "channel": "Rodrigo Silva Arqueologia",
+    "subs": 3780000,
+    "date": "2026-09-21",
+    "views": 689136,
+    "mult": 10.6,
+    "min": 34.0
+   }
+  ],
+  "estouros_lista": [
+   {
+    "id": "OeXhPMhTUBI",
+    "title": "CIENTISTAS ENCONTRARAM A ARCA DE NOÉ? A Nova Descoberta na Turquia",
+    "channel": "Você Sabia?",
+    "subs": 47300000,
+    "date": "2026-09-17",
+    "views": 5125977,
+    "mult": 4.9,
+    "min": 10.3
+   },
+   {
+    "id": "YUc75EnUe_Y",
+    "title": "A ARCA DE NOÉ FOI ENCONTRADA NA TURQUIA? com Rodrigo Silva",
+    "channel": "Rodrigo Silva Arqueologia",
+    "subs": 3780000,
+    "date": "2026-09-28",
+    "views": 3380493,
+    "mult": 52.0,
+    "min": 57.4
+   },
+   {
+    "id": "32bHM3Cr_UY",
+    "title": "Terra Pré-histórica: Como era o planeta há 200 milhões de anos | Documentário completo",
+    "channel": "Um Documentário",
+    "subs": 141000,
+    "date": "2026-10-17",
+    "views": 2867812,
+    "mult": 3.2,
+    "min": 69.8
+   },
+   {
+    "id": "JSMC1xrQ1FU",
+    "title": "MADAGASCAR PRÉ-HISTÓRICA | O Reino Perdido onde dinossauros viraram CANIBAIS | Documentário Completo",
+    "channel": "Reino Perdido",
+    "subs": 22200,
+    "date": "2026-09-19",
+    "views": 1930007,
+    "mult": 13.1,
+    "min": 47.3
+   },
+   {
+    "id": "0QdjGGIgH7M",
+    "title": "7 Lugares Citados no Êxodo e Como Estão Hoje — O Que Sobrou Prova a Bíblia",
+    "channel": "Vestígios da Bíblia ",
+    "subs": 24500,
+    "date": "2026-09-03",
+    "views": 1219342,
+    "mult": 47.4,
+    "min": 23.1
+   },
+   {
+    "id": "AhrIn16LuHM",
+    "title": "Por Que a Evolução Manteve o Autismo?",
+    "channel": "Quem Diria?",
+    "subs": 5440,
+    "date": "2026-11-08",
+    "views": 1053538,
+    "mult": 11.6,
+    "min": 26.4
+   },
+   {
+    "id": "t0B3spbUtrM",
+    "title": "Nova descoberta chocante no Egito mudará a história para sempre!",
+    "channel": "Uma Nova Realidade",
+    "subs": 354000,
+    "date": "2026-10-29",
+    "views": 827135,
+    "mult": 43.7,
+    "min": 16.2
+   },
+   {
+    "id": "1t5hc_XfN_o",
+    "title": "DESCOBERTAS ARQUEOLÓGICAS QUE PROVAM A BÍBLIA! com Rodrigo Silva e @IsraelcomAline",
+    "channel": "Rodrigo Silva Arqueologia",
+    "subs": 3780000,
+    "date": "2026-09-21",
+    "views": 689136,
+    "mult": 10.6,
+    "min": 34.0
+   },
+   {
+    "id": "xKfor11kgOI",
+    "title": "Um Robô Entrou na Suposta Arca de Noé na Turquia — Eles Encontraram um Objeto que Muda Tudo",
+    "channel": "Fatos Revelados",
+    "subs": 23600,
+    "date": "2026-09-29",
+    "views": 676988,
+    "mult": 266.2,
+    "min": 23.9
+   },
+   {
+    "id": "oOBOxUdJfMY",
+    "title": "Os animais mais espetaculares que já habitaram o Brasil!",
+    "channel": "ABC Terra",
+    "subs": 632000,
+    "date": "2026-08-28",
+    "views": 660553,
+    "mult": 3.6,
+    "min": 75.4
+   },
+   {
+    "id": "PeLghNA_77Q",
+    "title": "ANTES DAS PRIMEIRAS CIDADES: O Mundo Esquecido dos Humanos 10.000  Anos Atrás |  Documentário",
+    "channel": "Documentário Épico",
+    "subs": 1990,
+    "date": "2026-10-20",
+    "views": 509757,
+    "mult": 280.9,
+    "min": 66.4
+   },
+   {
+    "id": "SYsIldcDB_w",
+    "title": "Albert Lin digitalizou o Exército de Terracota — o que descobriu mudou tudo.",
+    "channel": "Além do Véu Cósmico",
+    "subs": 1570,
+    "date": "2026-10-28",
+    "views": 358568,
+    "mult": 924.1,
+    "min": 24.8
+   },
+   {
+    "id": "45sDdlZJ1tY",
+    "title": "20 fotos raras que comprovam que a Bíblia está certa",
+    "channel": "Fatos Sensacionais",
+    "subs": 297000,
+    "date": "2026-09-21",
+    "views": 48158,
+    "mult": 5.3,
+    "min": 43.5
+   },
+   {
+    "id": "idQAf58PwOs",
+    "title": "100 Descobertas Arqueológicas de Arrepiar",
+    "channel": "KirTop Os 100 Melhores",
+    "subs": 912,
+    "date": "2026-09-18",
+    "views": 13375,
+    "mult": 3.4,
+    "min": 82.8
+   },
+   {
+    "id": "KSyLLVpoUEU",
+    "title": "Crânio de Neandertal na Amazônia? Investigamos a história que viralizou",
+    "channel": "Antes do Agora",
+    "subs": null,
+    "date": "2026-10-25",
+    "views": 1887,
+    "mult": 7.1,
+    "min": 12.1
+   }
+  ]
+ }
+]

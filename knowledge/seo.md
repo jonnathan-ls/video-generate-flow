@@ -1,5 +1,7 @@
 # Metadados e SEO
 
+> **Descrição, tags e hashtags: a regra atual está em `knowledge/descricao.md`** (pesquisa com fontes, 2026-11-23). Este checklist fica para os outros itens.
+
 O SEO é secundário à embalagem e à retenção, mas ajuda na pesquisa e no contexto.
 
 ## Checklist de metadados (`metadata.json`)

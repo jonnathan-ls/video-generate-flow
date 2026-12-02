@@ -235,3 +235,15 @@ Google Flow, conta do usuário (plano Plus), Nano Banana 2.1, 16:9, x2, **0 cré
 | FLOW-L2 vm_column, gun_crew, fr_column54, arvn_col, us_col63, advisor, monks, crowd_run, police_line, icc_trio | S07–S11 | recortes sobre verde (chroma_cut) |
 | FLOW-L2 sedan_54, cyclo, jeep_us, us_truck, limo_61, h21, steamer, sampan, farmer_buffalo, camera, flag_vn, flag_sv, flag_bud | S07–S11 | veículos e objetos recortados |
 Desenhado por código: `l2_cedula.png` (papel em branco). **Pendente (R1):** referência iconográfica de H-21, M38A1, ônibus e uniformes não verificados fora da checagem do Gemini; o rótulo "Nada de texto/bandeiras" vale para as imagens. R13: termos comerciais do Flow seguem pendentes antes de publicar.
+
+## Música (Biblioteca de áudio do YouTube, baixada em 2026-11-23)
+Licença `CREATOR_MUSIC_LICENSE_TYPE_YOUTUBE`, filtro "Atribuição não é necessária" (nada a pôr na descrição). Mapa por capítulo: `mixagem.json` (substitui `musica.json` em 2026-11-23).
+| Faixa | Artista | trackId | Capítulos |
+|---|---|---|---|
+| CAVERNS | Density & Time | Dnouyg_m7qQ | 1 (Saigon), 5 (Tonkin), 9 (Pentágono e fim), trechos diferentes |
+| Under The Rug | Density & Time | bTt8LwAAAAA | 2 (o pedido de 1965) |
+| The Future Ancient Now | Nathan Moore | JWEdGAAAAAA | 3 (França), 6 (Brasil de Castelo), trechos diferentes |
+| AETHER | Density & Time | Sy5ebq0BeHA | 4 (Diem), 8 (perda de apoio), trechos diferentes |
+| In The Void | Amulets | g_c0OwAAAAA | 7 (Agente Laranja e Tet) |
+| No.8 Requiem | Esther Abrami | dyVrGQAAAAA | 10 (o documento) |
+Nível da música: 25 dB sob a voz nas janelas de fala de cada capítulo, medido depois do ducking (antes: LUFS igual por trecho, o que deixava trechos com mais médios mais presentes). Base: WCAG técnica G56 (https://www.w3.org/WAI/WCAG21/Techniques/general/G56.html, "pelo menos 20 dB abaixo") e guias de mixagem de documentário (18–24 dB); o usuário pediu 3 dB abaixo dos 20 dB iniciais em 2026-11-23.

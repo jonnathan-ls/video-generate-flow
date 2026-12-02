@@ -38,3 +38,11 @@ Dados coletados em 2026-11-19 (research/niche-pt-br-2026-11-19.md). Views típic
 | O Diário de Titus Valério | https://www.youtube.com/@ODiáriodeTitusValério | 25,3 mil | 40 | 2025-07 | 28 mil | Ditadura Militar 2,26 mi (81×); Brasil, ~25 min |
 | Sombras da Caatinga | https://www.youtube.com/@SombrasdaCaatinga | 9,58 mil | 38 | 2026-05 | 3,5 mil | Lampião 649 mil (186×) |
 | Reino Perdido | https://www.youtube.com/@ReinoPerdido | 19,2 mil | 35 | 2026-08 | 188 mil | Antes dos Dinossauros 2,14 mi (formato vizinho, pré-história) |
+
+## Vídeos com o mesmo recorte do Vietnã (yt-dlp, 2026-11-23)
+O pedido dos EUA para o Brasil mandar tropas já tem vídeo próprio:
+- Top Militar LHB, "As três vezes que os EUA pediram ajuda ao Brasil…" (2021, 134 mil views, canal com 377 inscritos);
+- Sala de Guerra, "Como o Brasil QUASE lutou na Guerra do Vietnã" (ago. 2025, 67 mil, 879 inscritos, 29 min);
+- Caminho do General (corte de podcast, 2026) e Aventureiros da História (2026), com menos de 300 views.
+
+O nosso se diferencia assim: a guerra inteira (1945–1975) com o Brasil como fio, a resposta lida no documento americano (FRUS) e a maquete low-poly. O tema em si não é exclusivo.

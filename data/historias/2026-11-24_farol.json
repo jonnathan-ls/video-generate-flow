@@ -1,0 +1,777 @@
+[
+ {
+  "slug": "cemiterio-salvador",
+  "territorio": "brasil",
+  "historia": "O cemitério com milhares de escravizados embaixo de um estacionamento em Salvador",
+  "publico": 3280636,
+  "publico_video": {
+   "id": "Eilq5SMk-xY",
+   "title": "Aqui você vai SENTIR a Dor da Escravidão | MUSEU DO ESCRAVO",
+   "channel": "Fazendas Antigas",
+   "date": "2025-11-02",
+   "views": 3280636,
+   "min": 50.7,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "narrativa": [
+   "g",
+   "Só notícias de TV (maior: 6 mil views). Ninguém contou a história."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://ufba.br/ufba_em_pauta/reconstruindo-memorias-pesquisa-da-ufba-localiza-possivel-cemiterio-de-escravizados",
+  "fato": "UFBA/Iphan, maio de 2025: uma tese cruzou mapas antigos com satélite, a escavação achou ossos a 2,7 m. Os 100 mil corpos são estimativa, não contagem.",
+  "parecidos": [
+   {
+    "id": "GHAxzS2DzTM",
+    "title": "Maior cemitério de escravizados da América Latina é descoberto na Bahia | LIVE CNN",
+    "channel": "CNN Brasil",
+    "date": "2025-05-27",
+    "views": 6268,
+    "min": 6.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "2_wgqTpLhMY",
+    "title": "Cemitério de escravizados do século 18 é descoberto em Salvador (BA)",
+    "channel": "RECORD BAHIA",
+    "date": "2025-05-27",
+    "views": 1132,
+    "min": 4.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "8j7kDqJ6t9c",
+    "title": "Cemitério de escravizados: Cerca de 100 mil corpos podem estar enterrados | ARATU NOTÍCIAS |TV ARATU",
+    "channel": "TV Aratu",
+    "date": "2025-05-14",
+    "views": 714,
+    "min": 3.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "4BAWuIzdrLs",
+    "title": "Especial dos 477 anos de Salvador: Maior Cemitério de escravizados",
+    "channel": "TV FTC",
+    "date": "2026-06-10",
+    "views": 26,
+    "min": 3.0,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "comodo-tunel",
+  "territorio": "antiguidade",
+  "historia": "O túnel do Coliseu onde tentaram matar o imperador do filme Gladiador",
+  "publico": 1276560,
+  "publico_video": {
+   "id": "L76k7-W06mg",
+   "title": "Coliseu - História das Estruturas",
+   "channel": "O Canal da Engenharia",
+   "date": "2020-10-16",
+   "views": 1276560,
+   "min": 19.2,
+   "lang": "pt"
+  },
+  "concorrencia": 2,
+  "narrativa": [
+   "g",
+   "Só uma notícia da CNN (19 mil). A vida de Cômodo já foi contada (177 mil), mas não o túnel nem o atentado."
+  ],
+  "entende": [
+   "y",
+   "Sim, se o título lembrar o filme Gladiador; 'Cômodo' sozinho pouca gente conhece"
+  ],
+  "fonte_url": "https://turismoroma.it/en/news/shadows-arena-light-so-called-passage-commodus-re-emerges",
+  "fato": "Parque do Coliseu, out/2025: a passagem abriu ao público. A ligação com o atentado (Cássio Dio) é incerta, e o vídeo diria isso.",
+  "parecidos": [
+   {
+    "id": "Ytny-0s5hGE",
+    "title": "A HISTÓRIA de CÔMODO: O Imperador Que se Tornou GLADIADOR",
+    "channel": "Histórias Romanas",
+    "date": "2021-11-19",
+    "views": 177030,
+    "min": 8.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "remtx0yIakU",
+    "title": "As Insanidades que o Imperador Cômodo fez em seu Reinado",
+    "channel": "Vou Te Contar Historias",
+    "date": "2023-02-08",
+    "views": 26288,
+    "min": 9.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "3Cxr6WYzsbY",
+    "title": "12. Roma (180dC - 192dC): Cômodo, o Imperador do filme Gladiador, e o Ano dos 5 Imperadores!",
+    "channel": "Livro Dorri",
+    "date": "2019-03-21",
+    "views": 9722,
+    "min": 54.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "CanA4ubda1s",
+    "title": "Cômodo na Arena do Coliseu: O Imperador Que Desafiou o Senado Romano",
+    "channel": "IMPERADORES",
+    "date": "2025-08-21",
+    "views": 4539,
+    "min": 76.3,
+    "lang": "pt",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "leoes-imperador",
+  "territorio": "antiguidade",
+  "historia": "Todo leão do Império Romano pertencia ao imperador",
+  "publico": 5206374,
+  "publico_video": {
+   "id": "mKCZ4ovXEPE",
+   "title": "ENTRE ERAS | NA ARENA ROMANA:  A DÍVIDA DO TRIGO",
+   "channel": "SONHO QUÂNTICO",
+   "date": "2026-10-31",
+   "views": 5206374,
+   "min": 18.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 6,
+  "narrativa": [
+   "g",
+   "Em português ninguém contou de onde vinham os leões nem que eram do imperador. O mais perto: o leão de Atlas exterminado (1 mil views). Vídeos sobre cristãos e leões são outro assunto."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://phys.org/news/2026-09-late-roman-decrees-uncover-military.html",
+  "fato": "Estudo de direito romano (Univ. Carlos III, set/2026). É uma fonte só: precisa de mais apoio na pesquisa.",
+  "parecidos": [
+   {
+    "id": "rJb5GkcEZvg",
+    "title": "O LEÃO DE ATLAS: O REI que os Romanos Temiam e o Homem Exterminou",
+    "channel": "Animais E Natureza",
+    "date": "2026-05-04",
+    "views": 1083,
+    "min": 8.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Q6vkt47lKrQ",
+    "title": "O Que Roma Realmente Fazia Antes de Soltar os Leões no Coliseu?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-28",
+    "views": 22927,
+    "min": 14.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "FGQFat3XyOY",
+    "title": "Lutou contra vinte animais selvagens | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-03-27",
+    "views": 1414393,
+    "min": 4.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "u8fJtgWqqpc",
+    "title": "O Que Roma Realmente Fazia com os Corpos dos Cristãos Depois dos Leões?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-22",
+    "views": 115905,
+    "min": 18.6,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "esni",
+  "territorio": "brasil",
+  "historia": "A escola que formava os espiões da ditadura",
+  "publico": 4451824,
+  "publico_video": {
+   "id": "0A8fvJKzhcc",
+   "title": "TUDO SOBRE A DITADURA MILITAR (1964-1985) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2024-06-20",
+   "views": 4451824,
+   "min": 97.2,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 9,
+  "narrativa": [
+   "g",
+   "Ninguém contou a escola. O mais perto é a criação do SNI, sobre Golbery (64 mil)."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/copy_of_noticias/novos-documentos-da-ditadura-passam-a-integrar-o-acervo-do-arquivo-nacional",
+  "fato": "Arquivo Nacional, 2026: 388 caixas da Escola Nacional de Informações. O link exato do acervo vai ser confirmado na pesquisa. Tema político: atrai briga nos comentários.",
+  "parecidos": []
+ },
+ {
+  "slug": "venatrices",
+  "territorio": "antiguidade",
+  "historia": "As mulheres que enfrentavam leopardos no Coliseu",
+  "publico": 5206374,
+  "publico_video": {
+   "id": "mKCZ4ovXEPE",
+   "title": "ENTRE ERAS | NA ARENA ROMANA:  A DÍVIDA DO TRIGO",
+   "channel": "SONHO QUÂNTICO",
+   "date": "2026-10-31",
+   "views": 5206374,
+   "min": 18.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 4,
+  "narrativa": [
+   "y",
+   "As gladiadoras já foram contadas, sem viralizar (67 mil). A caçadora de feras e o mosaico novo, não."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://www.scientificamerican.com/article/female-beast-hunters-battled-leopards-in-ancient-rome/",
+  "fato": "Mosaico de Reims, estudo de 2026.",
+  "parecidos": [
+   {
+    "id": "He6llspMupQ",
+    "title": "AS GLADIATRIX NA ROMA ANTIGA, AS MULHERES GLADIADORAS MAIS CORAJOSAS DO COLISEU",
+    "channel": "Segredos da Humanidade",
+    "date": "2023-04-03",
+    "views": 66837,
+    "min": 7.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "d8D5d6pkUGg",
+    "title": "A Espetacular Vida das Gladiadoras na Roma Antiga | Gladiatrix",
+    "channel": "Vou Te Contar Historias",
+    "date": "2021-10-22",
+    "views": 50813,
+    "min": 9.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Ezm04DyH1LU",
+    "title": "Mulheres Gladiadoras DE FATO Existiram?",
+    "channel": "Pensando RPG",
+    "date": "2022-02-25",
+    "views": 29217,
+    "min": 5.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "S5dZcDlvIm4",
+    "title": "Mévia: A Mulher Que Desafiou Roma | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-11-14",
+    "views": 4517,
+    "min": 9.7,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "sudario-dna",
+  "territorio": "antiguidade",
+  "historia": "O DNA do Sudário de Turim aponta para a Índia",
+  "publico": 859027,
+  "publico_video": {
+   "id": "2mCbU96LPew",
+   "title": "DESCOBERTA feita no Sudário de Turim poderá provar a RESSUREIÇÃO de Jesus!",
+   "channel": "Fatos Desconhecidos",
+   "date": "2024-02-01",
+   "views": 859027,
+   "min": 24.1,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "narrativa": [
+   "y",
+   "Já contada, sem viralizar (75 mil). Em inglês, muita gente contou."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://olhardigital.com.br/2026/07/15/ciencia-e-espaco/sudario-de-turim-saiba-o-que-os-cientistas-descobriram-em-novo-estudo/",
+  "fato": "Scientific Reports, jul/2026. O estudo não data o tecido. Tema religioso: atrai briga.",
+  "parecidos": [
+   {
+    "id": "DlnkK2K01CI",
+    "title": "Cientistas Descobriram DNA na Mortalha de Turim — a Descoberta CHOCOU o Mundo Inteiro",
+    "channel": "Verdade Histórica Descoberta",
+    "date": "2026-09-18",
+    "views": 74859,
+    "min": 33.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Y_Esz7A8xJ0",
+    "title": "CIENTISTAS ANALISAM DNA NO SANTO SUDÁRIO",
+    "channel": "Brasil Paralelo",
+    "date": "2026-08-02",
+    "views": 25236,
+    "min": 7.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "LuBbXHOBUH4",
+    "title": "Cientistas Analisaram o DNA do Santo Sudário — De Quem Podem Ser os Vestígios no Tecido",
+    "channel": "No Desconhecido",
+    "date": "2026-09-21",
+    "views": 5847,
+    "min": 16.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "5a2-VNJaiD0",
+    "title": "Verificação da autenticidade do Santo Sudário | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2022-01-27",
+    "views": 38354,
+    "min": 4.3,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "medico-pompeia",
+  "territorio": "antiguidade",
+  "historia": "O médico de Pompeia que tentou fugir do vulcão",
+  "publico": 3540866,
+  "publico_video": {
+   "id": "4FPzdBnlTeU",
+   "title": "Pompeia, a Cidade Romana Congelada no Tempo | GoEuropa",
+   "channel": "GoEuropa | Viagens para Europa",
+   "date": "2019-11-29",
+   "views": 3540866,
+   "min": 20.8,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 22,
+  "narrativa": [
+   "y",
+   "'Quem eram as vítimas do Vesúvio' já existe (203 mil). O médico em si, não."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://archaeologymag.com/2026/05/pompeii-victim-identified-as-roman-physician/",
+  "fato": "Tomografia de molde, maio/2026.",
+  "parecidos": [
+   {
+    "id": "ILZGYAwVZzI",
+    "title": "A FÚRIA DO VESÚVIO  - QUEM ERAM AS VÍTIMAS DO VULCÃO?",
+    "channel": "UMA HISTÓRIA A MAIS",
+    "date": "2021-02-14",
+    "views": 202939,
+    "min": 11.7,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "p40UgRgqkDo",
+    "title": "Vítimas da erupção de Pompeia | COMO NASCEU NOSSO PLANETA | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-05-30",
+    "views": 47398,
+    "min": 4.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "_KAS8sfocWw",
+    "title": "DESCOBERTAS RELACIONADAS ÀS VÍTIMAS PETRIFICADAS DE POMPÉIA - ITÁLIA",
+    "channel": "Vídeos Variados [por Janilson]",
+    "date": "2020-06-10",
+    "views": 1204,
+    "min": 6.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "on9i6eDsohE",
+    "title": "O JARDIM DOS FUGITIVOS",
+    "channel": "José Cabral",
+    "date": "2019-06-04",
+    "views": 240,
+    "min": 5.3,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "pompeia-depois",
+  "territorio": "antiguidade",
+  "historia": "Gente voltou a morar em Pompeia depois do vulcão",
+  "publico": 3540866,
+  "publico_video": {
+   "id": "4FPzdBnlTeU",
+   "title": "Pompeia, a Cidade Romana Congelada no Tempo | GoEuropa",
+   "channel": "GoEuropa | Viagens para Europa",
+   "date": "2019-11-29",
+   "views": 3540866,
+   "min": 20.8,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 22,
+  "narrativa": [
+   "y",
+   "Já contada por canais pequenos em 2026, sem views (menos de 300)."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://www.euronews.com/2026/08/21/pompeii-life-went-on-after-vesuvius-new-discovery-points-to-the-renaissance",
+  "fato": "Parque de Pompeia, ago/2026.",
+  "parecidos": [
+   {
+    "id": "ICEBqBkMYmM",
+    "title": "POMPEIA: A CIDADE QUE VIVEU, MORREU E VOLTOU PARA CONTAR (Versão LEGO)",
+    "channel": "Além dos Blocos",
+    "date": "2026-05-01",
+    "views": 215,
+    "min": 5.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "DPbvUI7fnhM",
+    "title": "Pompeia: A Cidade que Morreu em Horas e Voltou 1.700 Anos Depois.",
+    "channel": "Fragmentos do Mundo",
+    "date": "2026-02-27",
+    "views": 178,
+    "min": 12.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "kFoV4NmzRWQ",
+    "title": "Pompeia Nunca Foi Abandonada  Foi Apagada O Que Fizeram Com Ela Depois de 79 dC",
+    "channel": "Crônicas da Antiguidade",
+    "date": "2026-10-29",
+    "views": 158,
+    "min": 10.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ORoh-Hqr_-4",
+    "title": "O que ficou DEPOIS DA ERUPÇÃO em Pompeia",
+    "channel": "Ecos do Passado",
+    "date": "2026-08-17",
+    "views": 129,
+    "min": 7.6,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "aquiry",
+  "territorio": "brasil",
+  "historia": "A civilização de milhões de pessoas que existiu na Amazônia e sumiu",
+  "publico": 4156436,
+  "publico_video": {
+   "id": "IT9M-rIqSVw",
+   "title": "RATANABÁ, A CIDADE PERDIDA DA AMAZÔNIA - Entenda o Caso",
+   "channel": "Você Sabia?",
+   "date": "2022-06-16",
+   "views": 4156436,
+   "min": 10.8,
+   "lang": "pt"
+  },
+  "concorrencia": 17,
+  "narrativa": [
+   "r",
+   "Já contada: BBC News Brasil (1,5 mi views, set/2026), mais 2 canais."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://archaeology.org/news/2026/07/31/hundreds-of-geoglyphs-discovered-in-amazon-rainforest/",
+  "fato": "Nature, jul/2026.",
+  "parecidos": [
+   {
+    "id": "hAI4aOymVdM",
+    "title": "Civilização Aquiry: cientistas descobrem centenas de construções monumentais na Amazônia",
+    "channel": "BBC News Brasil",
+    "date": "2026-09-24",
+    "views": 1493545,
+    "min": 9.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "K8MWQgo-iXY",
+    "title": "As 'cidades perdidas' da Amazônia que ficaram ocultas por séculos",
+    "channel": "BBC News Brasil",
+    "date": "2026-11-12",
+    "views": 250185,
+    "min": 7.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "pq7v-jgwbw8",
+    "title": "Uma civilização esquecida da Amazônia | INEXPLICÁVEL COM DANTON MELLO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-12-20",
+    "views": 211105,
+    "min": 10.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "jtJo5QF1H1E",
+    "title": "Amazônia revelada: LiDAR mostra Brasil perdido (ou apagado)",
+    "channel": "TecMundo",
+    "date": "2022-06-19",
+    "views": 209609,
+    "min": 10.5,
+    "lang": "pt",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "genoma-egipcio",
+  "territorio": "antiguidade",
+  "historia": "O primeiro DNA completo de um egípcio antigo (e de onde ele vinha)",
+  "publico": 5730882,
+  "publico_video": {
+   "id": "PoIo9A02YKE",
+   "title": "GRANDES MISTÉRIOS DA HISTÓRIA - Quem construiu as pirâmides do Egito?🛸| HISTORY",
+   "channel": "Canal History Brasil",
+   "date": "2024-04-21",
+   "views": 5730882,
+   "min": 41.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "narrativa": [
+   "r",
+   "DNA do Egito antigo já foi muito contado (1 mi, 615 mil, 509 mil)."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "https://www.earth.com/science/complete-genome-of-an-ancient-egyptian-is-sequenced-for-the-first-time/",
+  "fato": "Nature, jul/2025.",
+  "parecidos": [
+   {
+    "id": "Gyds-osyAjs",
+    "title": "o DNA das filhas de tutancâmon revelou um segredo bizarro sobre ELAS",
+    "channel": "Zona Curiosa",
+    "date": "2026-10-16",
+    "views": 998745,
+    "min": 28.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "arDe7sy51go",
+    "title": "DNA DO FARAÓ EGÍPCIO NÃO É DESTE MUNDO",
+    "channel": "Mundo Proibido",
+    "date": "2021-03-31",
+    "views": 615150,
+    "min": 10.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "BYeg8cDZN4E",
+    "title": "DNA do faraó egípcio não é deste mundo - E se for verdade?",
+    "channel": "Fatos Desconhecidos",
+    "date": "2022-04-04",
+    "views": 508509,
+    "min": 14.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "58voF_e_pNo",
+    "title": "Os segredos do DNA de Tutankhamon | Nerdologia",
+    "channel": "Nerdologia",
+    "date": "2022-03-17",
+    "views": 140033,
+    "min": 8.8,
+    "lang": "pt",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "1494",
+  "territorio": "brasil",
+  "historia": "Portugal já sabia do Brasil antes de Cabral (e escondeu)",
+  "publico": 2284153,
+  "publico_video": {
+   "id": "amV13tcqti8",
+   "title": "O \"DESCOBRIMENTO\" DO BRASIL - HISTÓRIA DO BRASIL PELO BRASIL (Episódio 1) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2019-04-09",
+   "views": 2284153,
+   "min": 36.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 7,
+  "narrativa": [
+   "r",
+   "'Brasil antes de Cabral' já foi contada: Eduardo Bueno (644 mil) e o mesmo livro (36 mil)."
+  ],
+  "entende": [
+   "g",
+   "Sim"
+  ],
+  "fonte_url": "",
+  "fato": "Tese de livro, sem revisão de outros historiadores.",
+  "parecidos": [
+   {
+    "id": "l73_9kk4J8k",
+    "title": "PINZÓN DESCOBRIU, MAS NÃO LEVOU - EDUARDO BUENO",
+    "channel": "Buenas Ideias",
+    "date": "2020-04-08",
+    "views": 643648,
+    "min": 19.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "hsMcUujzuSs",
+    "title": "O Brasil antes de Cabral - PODCAST Não Ficção",
+    "channel": "Atila Iamarino",
+    "date": "2025-04-18",
+    "views": 133568,
+    "min": 84.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2BDyMEi7OUI",
+    "title": "O Segredo de 1494: Por que Dom João II Exigiu o Brasil no Tratado?",
+    "channel": "Caravelas ",
+    "date": "2026-04-24",
+    "views": 36285,
+    "min": 23.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "RBImlWUyRnk",
+    "title": "O SEGREDO DE 1494: PORQUE DOM JOÃO II EXIGIU O BRASIL NO TRATADO DE TORDESILHAS?",
+    "channel": "Caravelas ",
+    "date": "2026-09-26",
+    "views": 16293,
+    "min": 14.5,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "coronel-cie",
+  "territorio": "brasil",
+  "historia": "Os papéis da repressão que um coronel guardou em casa por 50 anos",
+  "publico": 4451824,
+  "publico_video": {
+   "id": "0A8fvJKzhcc",
+   "title": "TUDO SOBRE A DITADURA MILITAR (1964-1985) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2024-06-20",
+   "views": 4451824,
+   "min": 97.2,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 6,
+  "narrativa": [
+   "r",
+   "Já contada: 'Bandidos de farda: os crimes no arquivo do coronel' (41 mil) e a jornalista em podcasts (111 mil)."
+  ],
+  "entende": [
+   "y",
+   "Médio: precisa explicar o que era o CIE"
+  ],
+  "fonte_url": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-05/com-documentos-ineditos-filme-expoe-estrutura-clandestina-da-ditadura",
+  "fato": "Arquivo Nacional, jun/2026.",
+  "parecidos": [
+   {
+    "id": "cuegLbAeeJQ",
+    "title": "BANDIDOS DE FARDA : OS CRIMES DOS MILITARES NO ARQUIVO DO CORONEL CYRO ETCHEGOYEN - 17/05 ÀS 20h",
+    "channel": "Rede TVT",
+    "date": "2026-05-18",
+    "views": 41233,
+    "min": 175.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "HqOGmUA7zWc",
+    "title": "Juliana Dal Piva – Revelações da Ditadura e da Família Bolsonaro – Podcast 3 Irmãos #983",
+    "channel": "Podcast 3 irmãos",
+    "date": "2026-05-31",
+    "views": 111082,
+    "min": 124.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "hSdZgmpO7cQ",
+    "title": "POR TRÁS do EXÉRCITO BRASILEIRO na DITADURA | Juliana dal piva",
+    "channel": "Cortes Podcast 3 Irmãos [OFICIAL]",
+    "date": "2026-06-01",
+    "views": 70301,
+    "min": 30.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "YEHtzudMY6w",
+    "title": "Acervo escondido há décadas revela novos crimes da ditadura | BdF Entrevista Juliana Dal Piva",
+    "channel": "Brasil de Fato",
+    "date": "2026-05-19",
+    "views": 20790,
+    "min": 43.1,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ }
+]

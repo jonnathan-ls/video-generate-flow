@@ -5,7 +5,7 @@ Saída 1280x720 JPG (< 2 MB, limite do YouTube)."""
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FONT = 'media/pt-br-historia/vietna/render_v2/fonts/anton.ttf'
+FONT = 'media/pt-br-historia/brand/fonts/anton.ttf'
 a = [x for x in sys.argv[1:] if not x.startswith('--')]
 opt = dict(x[2:].split('=', 1) for x in sys.argv[1:] if x.startswith('--'))
 img, out, linhas = a[0], a[1], a[2:]

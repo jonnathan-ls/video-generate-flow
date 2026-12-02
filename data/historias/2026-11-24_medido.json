@@ -1,0 +1,5666 @@
+[
+ {
+  "slug": "aquiry",
+  "territorio": "brasil",
+  "historia": "A civilização de milhões de pessoas que existiu na Amazônia e sumiu",
+  "fonte": "Pärssinen et al., Nature, 29/07/2026 (432 estruturas, 396 inéditas; estimativa de até 3 mi de pessoas)",
+  "tema_q": [
+   "amazônia antiga civilização",
+   "geoglifos acre",
+   "civilização perdida amazônia",
+   "amazônia pré-colombiana"
+  ],
+  "tema_rx": "amaz[oô]nia|geoglifo|acre",
+  "angulo_q": [
+   "aquiry",
+   "aquiry civilização",
+   "geoglifos amazônia 2026",
+   "civilização perdida amazônia lidar",
+   "3 milhões de pessoas amazônia antiga",
+   "geoglifos acre descoberta"
+  ],
+  "angulo_rx": "aquiry|geoglif|lidar|civiliza[cç][aã]o (perdida|esquecida|escondida).*amaz|amaz.*civiliza|cidades perdidas.*amaz|amaz.*cidades perdidas",
+  "publico": 4156436,
+  "publico_video": {
+   "id": "IT9M-rIqSVw",
+   "title": "RATANABÁ, A CIDADE PERDIDA DA AMAZÔNIA - Entenda o Caso",
+   "channel": "Você Sabia?",
+   "date": "2022-06-16",
+   "views": 4156436,
+   "min": 10.8,
+   "lang": "pt"
+  },
+  "concorrencia": 17,
+  "tema_videos": 58,
+  "angulo": [
+   {
+    "id": "hAI4aOymVdM",
+    "title": "Civilização Aquiry: cientistas descobrem centenas de construções monumentais na Amazônia",
+    "channel": "BBC News Brasil",
+    "date": "2026-09-24",
+    "views": 1493545,
+    "min": 9.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "V_87B_zHqzY",
+    "title": "Civilización Aquiry: qué revelan cientos de estructuras monumentales descubiertas en la Amazonía",
+    "channel": "BBC News Mundo",
+    "date": "2026-10-03",
+    "views": 901441,
+    "min": 8.2,
+    "lang": "es-419",
+    "pt": false
+   },
+   {
+    "id": "K8MWQgo-iXY",
+    "title": "As 'cidades perdidas' da Amazônia que ficaram ocultas por séculos",
+    "channel": "BBC News Brasil",
+    "date": "2026-11-12",
+    "views": 250185,
+    "min": 7.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "pq7v-jgwbw8",
+    "title": "Uma civilização esquecida da Amazônia | INEXPLICÁVEL COM DANTON MELLO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-12-20",
+    "views": 211105,
+    "min": 10.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "jtJo5QF1H1E",
+    "title": "Amazônia revelada: LiDAR mostra Brasil perdido (ou apagado)",
+    "channel": "TecMundo",
+    "date": "2022-06-19",
+    "views": 209609,
+    "min": 10.5,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "OWceBWTKUuw",
+    "title": "Este Nuevo DESCUBRIMIENTO de la Civilización Aquiry en la Amazonía Puede Cambiar Todo en COLOMBIA",
+    "channel": "Ahora en Colombia 🇨🇴",
+    "date": "2026-11-21",
+    "views": 111558,
+    "min": 17.7,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "QRLzrqMqDtY",
+    "title": "Lidar scanner descobriu uma civilização desconhecida na Amazônia",
+    "channel": "Fatos Desconhecidos",
+    "date": "2023-08-22",
+    "views": 91075,
+    "min": 11.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2idApHygHCw",
+    "title": "LiDAR Reveals up to 30,000 Structures of a LOST Civilization",
+    "channel": "Ancient Architects",
+    "date": "2026-08-01",
+    "views": 79963,
+    "min": 8.1,
+    "lang": "en-GB",
+    "pt": false
+   },
+   {
+    "id": "5WktX-A2_is",
+    "title": "Civilização Aquiry: o Povo Que Desenhou a Amazônia e Desapareceu",
+    "channel": "Cronoverse: Arquivos Secretos da História",
+    "date": "2026-10-09",
+    "views": 67860,
+    "min": 31.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "IQFLiiP4NAs",
+    "title": "A civilização perdida encontrada na Amazônia equatoriana",
+    "channel": "BBC News Brasil",
+    "date": "2024-04-02",
+    "views": 41416,
+    "min": 6.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "NhHln089HtY",
+    "title": "Esta Nova DESCOBERTA da Civilização AQUIRY na Amazônia Pode Mudar a História do Brasil…",
+    "channel": "Investigando o Brasil",
+    "date": "2026-11-21",
+    "views": 39351,
+    "min": 19.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ED_bAvKphcQ",
+    "title": "🌳 RATANABÁ • Tecnologia LIDAR confirma existência da “Cidade Perdida” na Amazônia (Rafael Hungria)",
+    "channel": "Rafael Hungria",
+    "date": "2022-08-09",
+    "views": 27584,
+    "min": 4.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "BJ16uiTgKl8",
+    "title": "Cypher Aquiry - MC Anastacio - Kaemizê - Francês - Spartakus - MC Mensageiro",
+    "channel": "Nocivo Shomon",
+    "date": "2023-03-05",
+    "views": 10468,
+    "min": 7.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "k5AmItF6rRQ",
+    "title": "Terra da Gente - Acre - Bloco 02 - Fósseis e Geoglifos",
+    "channel": "Alexandre Viana",
+    "date": "2014-03-19",
+    "views": 8050,
+    "min": 7.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "4xFRrkmVT9g",
+    "title": "Novos Geoglifos descobertos no Acre reescrevem história da Amazônia no Brasil",
+    "channel": "EFE BRASIL",
+    "date": "2018-08-13",
+    "views": 7467,
+    "min": 3.4,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "LyIrxotcvfo",
+    "title": "Ratanabá: análise das imagens do LiDAR, minhas opiniões, sugestões. Cidade perdida na Amazônia?",
+    "channel": "André de Pierre",
+    "date": "2022-08-19",
+    "views": 6738,
+    "min": 32.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "TbM0RYwa9B0",
+    "title": "Geoglifos: \"tatuagens da terra\" no sudoeste da Amazônia / “Earth Tattoos” in the Western Amazonia",
+    "channel": "Moema Veloso",
+    "date": "2022-06-30",
+    "views": 6121,
+    "min": 8.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "HiYkGyKiM7w",
+    "title": "A ESTRUTURA SOB A AMAZÔNIA PROVA UMA CIVILIZAÇÃO SUPERIOR À NOSSA | Documentário Completo",
+    "channel": "O Peregrino",
+    "date": "2026-02-23",
+    "views": 6037,
+    "min": 21.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "cC2clecuy20",
+    "title": "Encontraram uma Cidade Perdida na Amazônia? A Descoberta do LiDAR",
+    "channel": "Historias desconhecidas",
+    "date": "2026-07-30",
+    "views": 5560,
+    "min": 7.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "AzT3Ub_ohyw",
+    "title": "Aquiry: la civilización antigua amazónica y su inesperado descubrimiento",
+    "channel": "Casa de América",
+    "date": "2025-02-13",
+    "views": 3505,
+    "min": 89.4,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "v0FvAbWOpgA",
+    "title": "ESTRUTURAS OCULTAS REVELAM QUE A AMAZÔNIA ABRIGOU UMA CIVILIZAÇÃO GIGANTE!",
+    "channel": "Ciência News",
+    "date": "2026-07-29",
+    "views": 2964,
+    "min": 7.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "IsNDWJhYqTw",
+    "title": "Ópera Aquiry A Luta de um Povo",
+    "channel": "scheylla Schultz",
+    "date": "2013-05-19",
+    "views": 2951,
+    "min": 99.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "_bTSabjlZEU",
+    "title": "A Civilização Perdida da Amazônia Que Ninguém Sabia Que Existia",
+    "channel": "Expedição Amazônia",
+    "date": "2026-09-24",
+    "views": 2949,
+    "min": 24.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Css8rVS2YQc",
+    "title": "¡La Civilización AMAZÓNICA Revelada! El LIDAR Descubre Ciudades Ocultas",
+    "channel": "Lo Puedes Creer?!",
+    "date": "2025-12-19",
+    "views": 2652,
+    "min": 30.7,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "Py6zb5q5Nwk",
+    "title": "Arismar do Espírito Santo | Benção do aquiry (Arismar do Espírito Santo) | Instrumental Sesc Brasil",
+    "channel": "Instrumental Sesc Brasil",
+    "date": "2017-08-14",
+    "views": 2319,
+    "min": 5.5,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "vbLn2pgIKWY",
+    "title": "Denise Schaan fala sobre os geoglifos do Acre",
+    "channel": "WtyEletro2011",
+    "date": "2011-09-13",
+    "views": 1788,
+    "min": 6.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "LHLPyfxy_Gc",
+    "title": "Minuto Arqueológico #03 Os Geoglifos da Amazônia. Quem fez?",
+    "channel": "Arqueocast",
+    "date": "2020-07-05",
+    "views": 1612,
+    "min": 5.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "wONd-aQ7r2s",
+    "title": "ESTADO DO ACRE É UM DOS LOCAIS NA AMAZÔNIA COM MAIOR PRESENÇA DE GEOGLIFOS DESCOBERTOS",
+    "channel": "TV Norte Acre | Afiliada do SBT ",
+    "date": "2025-09-19",
+    "views": 1499,
+    "min": 3.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "UEKv7Wl140I",
+    "title": "Pia Villa - Estrela Cadente (Sessão Aquiry)",
+    "channel": "Sessão Aquiry",
+    "date": "2021-11-09",
+    "views": 1400,
+    "min": 5.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "SNjOtWACvFY",
+    "title": "LiDAR Scan of the Amazon Just Revealed a Lost Civilization Bigger Than Ancient Egypt",
+    "channel": "New Discovery",
+    "date": "2026-04-23",
+    "views": 1296,
+    "min": 22.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "UmWG8y2l_IY",
+    "title": "A civilização perdida na Amazônia - O que os Geoglifos encontrados nos mostra?",
+    "channel": "Curioso por Natureza",
+    "date": "2025-04-01",
+    "views": 1142,
+    "min": 9.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "wH3imRycOP0",
+    "title": "Amazônia Urbana: A Civilização Antes de 1500",
+    "channel": "Entre Páginas da História",
+    "date": "2026-09-18",
+    "views": 1032,
+    "min": 42.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "i-qvWyU-5R0",
+    "title": "O que são os GEOGLIFOS ? Estão presentes na AMAZÔNIA ?",
+    "channel": "Arqueologia e Antropologia com Érika 𓇋 𓂋 𓇋 𓂓",
+    "date": "2026-10-09",
+    "views": 966,
+    "min": 98.7,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "iHRQMijQndo",
+    "title": "A Amazônia em 1000 d.C.: A Civilização que o Brasil Escondeu por 500 Anos",
+    "channel": "Curiosidade Insana",
+    "date": "2026-03-20",
+    "views": 909,
+    "min": 24.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ovMaTx8tsgI",
+    "title": "Internos da Unidade Aquiry Ferem Socioeducador 31 03 2015",
+    "channel": "TV GAZETA AC",
+    "date": "2015-04-05",
+    "views": 899,
+    "min": 5.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "HLTyBqMxBq4",
+    "title": "\"A Amazônia Não Era Uma Floresta: O LIDAR Revelou um IMPÉRIO OCULTO de 20 MILHÕES de Pessoas (2025)\"",
+    "channel": "MITOS E HISTÓRIAS",
+    "date": "2025-12-06",
+    "views": 790,
+    "min": 21.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "x9EpWc-w1vs",
+    "title": "Sérgio Souto - Sotaque Brasileiro (Sessão Aquiry)",
+    "channel": "Sessão Aquiry",
+    "date": "2022-02-27",
+    "views": 787,
+    "min": 4.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "JLIp66Bawh4",
+    "title": "LiDAR Flew 2,700 Miles Over the Amazon — Then a Civilization 3x Bigger Than Believed Appeared",
+    "channel": "Dr. James Croft ",
+    "date": "2026-10-13",
+    "views": 776,
+    "min": 20.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "P4bR31viZxs",
+    "title": "A civilização escondida debaixo da Amazônia | Aquiry",
+    "channel": "Era Uma Vez Real",
+    "date": "2026-10-07",
+    "views": 716,
+    "min": 9.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "aUsGkhMYCl4",
+    "title": "AQUIRY: The Lost Amazonian SUPER-CIVILIZATION: Archaeology News Today",
+    "channel": "Adrian Fort Movie Reviews, Books, and Vlogs",
+    "date": "2026-08-08",
+    "views": 666,
+    "min": 23.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "wLHTL6mA0HE",
+    "title": "The Aquiry - The Amazon's 3 Million People: No Cities, No Kings, No Problem",
+    "channel": "anthryn",
+    "date": "2026-08-07",
+    "views": 610,
+    "min": 9.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "_z6Wz45Ycf4",
+    "title": "Almanque Aquiry conta a história da estátua de São Sebastião em Xapuri",
+    "channel": "Governo do Acre",
+    "date": "2009-01-20",
+    "views": 586,
+    "min": 4.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "PUJcYtFtwLk",
+    "title": "O Segredo da Civilização Aquiry: A Verdade Escondida na Floresta",
+    "channel": "Arcaico",
+    "date": "2026-09-09",
+    "views": 566,
+    "min": 9.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "kXI3ZOLDOVg",
+    "title": "As Cidades Perdidas da Amazônia | Dossiê 2026",
+    "channel": "Mistérios Anômalos",
+    "date": "2026-10-13",
+    "views": 564,
+    "min": 35.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Yjw-bGiK6io",
+    "title": "Geoglifos na Amazônia: 450 figuras gigantes visíveis apenas do céu",
+    "channel": "Geheimnisse der Erde",
+    "date": "2026-10-01",
+    "views": 558,
+    "min": 14.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "P6qMAzSHlhU",
+    "title": "A Amazônia Escondia Centenas de Estruturas Gigantes — E o LiDAR Revelou Tudo",
+    "channel": "Conexo",
+    "date": "2026-09-11",
+    "views": 548,
+    "min": 13.0,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "DJ_cDMINlKA",
+    "title": "Os Geoglifos do Acre | Quem Construiu as Figuras Gigantes da Amazônia ?📜",
+    "channel": "Origens do Brasil",
+    "date": "2026-03-29",
+    "views": 485,
+    "min": 31.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "KR75H0jxs_A",
+    "title": "Geoglifos do Acre: valas de 5 metros escondidas na floresta",
+    "channel": "Antes do Brasil",
+    "date": "2026-11-05",
+    "views": 466,
+    "min": 28.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "mqSAQx9kdd4",
+    "title": "A Civilização Perdida da Amazônia Revelada Pela Tecnologia LiDAR",
+    "channel": "Fronteiras do Infinito | Frontiers of Infinity",
+    "date": "2026-07-24",
+    "views": 458,
+    "min": 122.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Ut6HFL3JLFg",
+    "title": "Ellu - Se Você Quiser (Sessão Aquiry)",
+    "channel": "Sessão Aquiry",
+    "date": "2022-02-27",
+    "views": 441,
+    "min": 5.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Oe09r8cuVao",
+    "title": "The Aquiry: The Lost Civilization Hidden Beneath the Amazon",
+    "channel": "Lost Relics & Riddles",
+    "date": "2026-09-26",
+    "views": 427,
+    "min": 15.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "_BIQMzpCBjM",
+    "title": "MATUTOS NA ROÇA 2023 PRIMEIRO ENSAIO - PORTAL AQUIRY",
+    "channel": "portal aquiry",
+    "date": "2023-01-30",
+    "views": 420,
+    "min": 7.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "cqygQg7DdN0",
+    "title": "Civilização Perdida dos Aquiry. Ciência Comprova 3 Milhões de Pessoas na Amazônia",
+    "channel": "Curiosidades com VDZ",
+    "date": "2026-07-31",
+    "views": 369,
+    "min": 35.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "QHFamW--zuc",
+    "title": "LA CIVILIZACIÓN OCULTA EN LA AMAZONÍA: el misterio de los AQUIRY (2500 años de historia)",
+    "channel": "Margarita Arnal Moscardó",
+    "date": "2026-08-09",
+    "views": 276,
+    "min": 17.2,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "FWeh2O40DXs",
+    "title": "A Civilização Perdida da Amazônia | Ciência para Dormir",
+    "channel": "Ciência para Dormir",
+    "date": "2025-10-09",
+    "views": 269,
+    "min": 79.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "N5QkDY--6UI",
+    "title": "Sou do Aquiry",
+    "channel": "Riquinho - Topic",
+    "date": "2025-06-20",
+    "views": 261,
+    "min": 3.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "vBjDNy-9f0I",
+    "title": "A Amazônia que Escondeu uma Civilização de Milhões",
+    "channel": "KAIROTHOS",
+    "date": "2026-08-19",
+    "views": 229,
+    "min": 11.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "rXBnPGN63GM",
+    "title": "O LiDAR Revelou 7 500 Estruturas Ocultas na Amazônia — A Cidade Que Não Deveria Existir",
+    "channel": "Historias desconhecidas",
+    "date": "2026-08-12",
+    "views": 220,
+    "min": 7.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "X2B4yfHz8w8",
+    "title": "O Mistério de Aquiry: O Que o LiDAR Revelou Sob a Floresta?",
+    "channel": "Muito Além dos Registros",
+    "date": "2026-09-15",
+    "views": 219,
+    "min": 11.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "f1FIYJ50bYY",
+    "title": "O Segredo Oculto da Amazônia: Os Aquiry e Geoglifos 🌳",
+    "channel": "Guerras e Impérios",
+    "date": "2026-08-14",
+    "views": 217,
+    "min": 3.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "epvSQXMpNDg",
+    "title": "Pedro Lucas - Meu e Teu Cheiro (Sessão Aquiry)",
+    "channel": "Sessão Aquiry",
+    "date": "2023-01-13",
+    "views": 214,
+    "min": 3.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Gupi2JOtL6w",
+    "title": "Geoglifos Ancestrais",
+    "channel": "Toada Generativa",
+    "date": "2026-08-28",
+    "views": 195,
+    "min": 3.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Oe_lVXVJmFg",
+    "title": "What Happened to the Aquiry Civilization? The Amazon's Final Silence | Episode - 4",
+    "channel": "Storied World",
+    "date": "2026-08-29",
+    "views": 194,
+    "min": 6.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Z96Aqlx44BU",
+    "title": "Como Alceu Ranzi descobriu os geoglifos milenares no Acre",
+    "channel": "Geheimnisse der Erde",
+    "date": "2026-08-27",
+    "views": 169,
+    "min": 14.4,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "8CsSEXD3C7k",
+    "title": "Instituto Geoglifos da Amazônia anuncia descoberta de novos geoglifos na região",
+    "channel": "Amz em Pauta",
+    "date": "2025-05-22",
+    "views": 146,
+    "min": 5.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "kZjl4wksxkI",
+    "title": "O que os geoglifos do Acre revelam sobre a Amazônia antiga",
+    "channel": "Fatos pra Contar",
+    "date": "2026-11-22",
+    "views": 110,
+    "min": 14.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "GMU2GfNHFrI",
+    "title": "O Mistério dos Geoglifos do Acre: Quem Desenhou a Amazônia?",
+    "channel": "Arquivo Misterioso BR",
+    "date": "2026-10-30",
+    "views": 107,
+    "min": 10.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "9IPao0ubI90",
+    "title": "Amazônia Perdida  A Incrível Descoberta de Monumentos Megalíticos e Geoglifos",
+    "channel": "Mistérios da História",
+    "date": "2023-06-14",
+    "views": 99,
+    "min": 5.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "uVtTx4BHVLY",
+    "title": "The Architecture of Earth and Trees: Uncovering the Ancient Aquiry Civilization",
+    "channel": "Himalayan Nectar",
+    "date": "2026-10-06",
+    "views": 98,
+    "min": 5.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "WFwk3qDMDYI",
+    "title": "La enigmática Cultura Aquiry amazónica descubierta que albergo millones de habitantes.",
+    "channel": "Origenex",
+    "date": "2026-08-11",
+    "views": 94,
+    "min": 10.2,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "NXlPP4LWpBc",
+    "title": "O caçador (Réquiem Aquiry) - Alex Polari",
+    "channel": "Escola Cósmica",
+    "date": "2021-12-08",
+    "views": 90,
+    "min": 5.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "IPRKWkhOjgU",
+    "title": "La Civilización Aquiry | Los Misteriosos Geoglifos del Amazonas | Historia Real",
+    "channel": "Los Enigmas Del Mundo",
+    "date": "2026-10-17",
+    "views": 78,
+    "min": 6.8,
+    "lang": "es-419",
+    "pt": false
+   },
+   {
+    "id": "AAEhmfxAOtA",
+    "title": "Serio Souto - Amores (Sessão Aquiry)",
+    "channel": "Sessão Aquiry",
+    "date": "2023-01-13",
+    "views": 74,
+    "min": 4.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "xJIsnnhp0eo",
+    "title": "A AMAZÔNIA QUE OS LIVROS ESCONDEM: a civilização de 3 milhões que mudou tudo",
+    "channel": "QUEM DECIDE",
+    "date": "2026-10-18",
+    "views": 68,
+    "min": 6.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "FChM_jWuUvk",
+    "title": "Geoglifos de Jacó Sa, Acre Brasil",
+    "channel": "Mente natural",
+    "date": "2024-11-16",
+    "views": 53,
+    "min": 3.7,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "IoCgXWrWnA0",
+    "title": "Descoberta de geoglifos no Acre revela habitação da Amazônia há 2.500 anos",
+    "channel": "World Minutes",
+    "date": "2018-08-17",
+    "views": 50,
+    "min": 3.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ibZTbq013w8",
+    "title": "Geoglifos do Acre: Quem Construiu as Figuras Gigantes da Amazônia?",
+    "channel": "Fatos em Aberto",
+    "date": "2026-09-09",
+    "views": 37,
+    "min": 14.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "aF-OzI5WOvM",
+    "title": "Um Laser Atravessou a Floresta Amazônica e Revelou uma Civilização de 3 Milhões de Pessoas",
+    "channel": "Explorar",
+    "date": "2026-11-23",
+    "views": 32,
+    "min": 18.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "mmMzvuisD5M",
+    "title": "Os Geoglifos do Acre: A Civilização Oculta da Amazônia Que a Ciência Ignorou",
+    "channel": "Terra Selvagem Brasil",
+    "date": "2026-10-13",
+    "views": 24,
+    "min": 28.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "uaW0nS-mGQM",
+    "title": "Os Aquiry: Segredos da Amazônia",
+    "channel": "Curiosidades Inexplicáveis",
+    "date": "2026-11-16",
+    "views": 18,
+    "min": 4.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "SV0st-cvIaM",
+    "title": "🌳 A AMAZÔNIA ESCONDE UMA CIVILIZAÇÃO PERDIDA?",
+    "channel": "Horizonte Oculto",
+    "date": "2026-08-16",
+    "views": 5,
+    "min": 10.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "hEWXcwZwWoE",
+    "title": "Aquiry: A Civilização PERDIDA Que o Laser Achou Debaixo da Amazônia",
+    "channel": "Crônicas da Antiguidade",
+    "date": "2026-11-15",
+    "views": 3,
+    "min": 8.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "WZ6Sc0a0KEc",
+    "title": "O Enigma da Civilização Perdida da Amazônia",
+    "channel": "Arquivo Arcano",
+    "date": "2026-08-20",
+    "views": 2,
+    "min": 8.4,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "coronel-cie",
+  "territorio": "brasil",
+  "historia": "Os papéis da repressão que um coronel guardou em casa por 50 anos",
+  "fonte": "Arquivo Nacional, 06/2026: ~3.000 páginas do Centro de Informações do Exército (1969-1974) vindas do acervo do cel. Cyro Etchegoyen",
+  "tema_q": [
+   "ditadura militar documentos",
+   "ditadura militar arquivos secretos",
+   "ditadura militar tortura documentos",
+   "centro de informações do exército"
+  ],
+  "tema_rx": "ditadura|ciex|\\bcie\\b|repress",
+  "angulo_q": [
+   "cyro etchegoyen",
+   "etchegoyen ditadura documentos",
+   "arquivo do coronel ditadura",
+   "documentos ditadura arquivo nacional 2026",
+   "papéis do CIE ditadura",
+   "juliana dal piva documentário"
+  ],
+  "angulo_rx": "etchegoyen|arquivo d[oa] coronel|pap[eé]is.*(cie|coronel)|dal piva",
+  "publico": 4451824,
+  "publico_video": {
+   "id": "0A8fvJKzhcc",
+   "title": "TUDO SOBRE A DITADURA MILITAR (1964-1985) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2024-06-20",
+   "views": 4451824,
+   "min": 97.2,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 6,
+  "tema_videos": 23,
+  "angulo": [
+   {
+    "id": "H9n1vVgpclA",
+    "title": "DOSSIÊ do PASSADO de FLÁVIO BOLSONARO | Juliana dal piva",
+    "channel": "Cortes Podcast 3 Irmãos [OFICIAL]",
+    "date": "2026-06-02",
+    "views": 505322,
+    "min": 31.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "3lx7MU5GZSk",
+    "title": "Juliana Dal Piva explica em detalhes todos os eventos do escândalo das joias de Bolsonaro",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2024-07-10",
+    "views": 417023,
+    "min": 35.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "JtIff9PTxD0",
+    "title": "O Negócio do Jair: Dal Piva lança livro sobre patrimônio do clã Bolsonaro e caso das rachadinhas",
+    "channel": "UOL",
+    "date": "2022-09-09",
+    "views": 404557,
+    "min": 16.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "5T7RkaqnEyA",
+    "title": "A VIDA SECRETA DA FAMÍLIA BOLSONARO: JULIANA DAL PIVA  - Inteligência Ltda. Podcast #1765",
+    "channel": "Inteligência Ltda",
+    "date": "2026-02-12",
+    "views": 379890,
+    "min": 124.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "-jjbdI02iBw",
+    "title": "O FIM DE BOLSONARO? - EDUARDO MOREIRA E JULIANA DAL PIVA - Inteligência Ltda. Podcast #1647",
+    "channel": "Inteligência Ltda",
+    "date": "2025-09-16",
+    "views": 228524,
+    "min": 152.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "znZ25Vruz-I",
+    "title": "Caso general Heleno: em áudios, coronel Dellamora e general Etchegoyen falam de grupo | Dal Piva",
+    "channel": "UOL",
+    "date": "2023-06-20",
+    "views": 131446,
+    "min": 6.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "HqOGmUA7zWc",
+    "title": "Juliana Dal Piva – Revelações da Ditadura e da Família Bolsonaro – Podcast 3 Irmãos #983",
+    "channel": "Podcast 3 irmãos",
+    "date": "2026-05-31",
+    "views": 111082,
+    "min": 124.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "qiV3g4YyFIY",
+    "title": "Juliana Dal Piva explica como deu a apuração da veracidade da foto de Flávio Bolsonaro com Sicário",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2026-07-15",
+    "views": 88360,
+    "min": 3.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "hSdZgmpO7cQ",
+    "title": "POR TRÁS do EXÉRCITO BRASILEIRO na DITADURA | Juliana dal piva",
+    "channel": "Cortes Podcast 3 Irmãos [OFICIAL]",
+    "date": "2026-06-01",
+    "views": 70301,
+    "min": 30.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ilXfY45iNns",
+    "title": "Juliana Dal Piva conta os bastidores do podcast \"A Vida Secreta de Jair\" | Jornalistas e Etc.",
+    "channel": "UOL",
+    "date": "2021-07-13",
+    "views": 69158,
+    "min": 34.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "3ijb5hSaOQM",
+    "title": "AS DENÚNCIAS e QUEBRAS de SIGILO contra FLÁVIO BOLSONARO - JULIANA DAL PIVA",
+    "channel": "Cortes do Inteligência [OFICIAL]",
+    "date": "2026-02-12",
+    "views": 61660,
+    "min": 15.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "-K6Lb48yEJ4",
+    "title": "As incríveis histórias do documentário “Bandidos de farda” | Juliana Dal Piva | Programa 20 Minutos",
+    "channel": "Opera Mundi",
+    "date": "2026-05-28",
+    "views": 57907,
+    "min": 94.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "EVa52B72vx8",
+    "title": "Dando a Real com Leandro Demori recebe a jornalista Juliana Dal Piva",
+    "channel": "TV Brasil",
+    "date": "2025-04-30",
+    "views": 54582,
+    "min": 51.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "i6lp_WYuHp8",
+    "title": "Torturra rebate general Etchegoyen, ex-GSI, e diz que “procurar culpados” se chama \"fazer justiça\"",
+    "channel": "TV Fórum",
+    "date": "2023-01-20",
+    "views": 46859,
+    "min": 13.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "cuegLbAeeJQ",
+    "title": "BANDIDOS DE FARDA : OS CRIMES DOS MILITARES NO ARQUIVO DO CORONEL CYRO ETCHEGOYEN - 17/05 ÀS 20h",
+    "channel": "Rede TVT",
+    "date": "2026-05-18",
+    "views": 41233,
+    "min": 175.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "_qFolKpwK0Y",
+    "title": "A ESTRATÉGIA de BOLSONARO para CONQUISTAR ESPAÇO na POLÍTICA  - JULIANA DAL PIVA",
+    "channel": "Cortes do Inteligência [OFICIAL]",
+    "date": "2026-02-12",
+    "views": 38740,
+    "min": 14.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "SL7gIeCqJcA",
+    "title": "BANDIDOS DE FARDA : OS CRIMES DOS MILITARES NO ARQUIVO De CYRO ETCHEGOYEN - 24/05, 20h - 2ª EXIBIÇÃO",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2026-05-25",
+    "views": 38045,
+    "min": 166.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "pGIO1Lys1kU",
+    "title": "SIGA O DINHEIRO! JULIANA DAL PIVA REVELA o passado sombrio de Flávio Bolsonaro no ICL NOTÍCIAS",
+    "channel": "A Voz Trabalhadora",
+    "date": "2026-08-18",
+    "views": 35650,
+    "min": 21.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "CousbKdhSQo",
+    "title": "JULIANA DAL PIVA EXPLICA A DERRUBADA DO PERFIL DE PORCHAT APÓS VÍDEO INVESTIGATIVO",
+    "channel": "MyNews",
+    "date": "2026-09-24",
+    "views": 35137,
+    "min": 6.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2_d4YyXZSwI",
+    "title": "Juliana dal piva FALA DE PERSEGUIÇÃO SOFRIDA E AMEÇAS",
+    "channel": "Podcast 3 Irmãos Lixeira",
+    "date": "2026-06-01",
+    "views": 29764,
+    "min": 5.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "YEHtzudMY6w",
+    "title": "Acervo escondido há décadas revela novos crimes da ditadura | BdF Entrevista Juliana Dal Piva",
+    "channel": "Brasil de Fato",
+    "date": "2026-05-19",
+    "views": 20790,
+    "min": 43.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "z3BdPLDo0Og",
+    "title": "Pauta Pública #49 | O negócio do Jair - com Juliana Dal Piva",
+    "channel": "Agência Pública",
+    "date": "2022-10-21",
+    "views": 19019,
+    "min": 34.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "xPohkX3l-Bk",
+    "title": "JULIANA DAL PIVA DÁ DETALHES DA FOTO DE SICÁRIO COM FLÁVIO BOLSONARO | PLANTÃO",
+    "channel": "Meteoro Brasil",
+    "date": "2026-07-17",
+    "views": 12780,
+    "min": 14.3,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "tc3F_4oIm90",
+    "title": "JULIANA DAL PIVA: QUAL O NEGÓCIO DE JAIR BOLSONARO? - SUB40 - 28/10/23",
+    "channel": "Opera Mundi",
+    "date": "2023-10-28",
+    "views": 12692,
+    "min": 69.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "6FV_AdBxcvQ",
+    "title": "Cofre secreto da família e falso moderantismo de Flávio Bolsonaro. Por Juliana Dal Piva.",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2026-08-10",
+    "views": 10992,
+    "min": 3.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "LxRId1invKo",
+    "title": "BANDIDOS DE FARDA: OS CRIMES DOS MILITARES NO ARQUIVO DO CORONEL CYRO ETCHEGOYEN - 17/05 ÀS 20h",
+    "channel": "A Voz Trabalhadora",
+    "date": "2026-05-18",
+    "views": 8228,
+    "min": 175.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "BHKpmKuNIVs",
+    "title": "BOLSONARO replicou TÉCNICAS da DITADURA MILITAR? | Juliana dal piva",
+    "channel": "Podcast 3 Irmãos Lixeira",
+    "date": "2026-06-02",
+    "views": 7329,
+    "min": 13.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "xv5pfkYHuJQ",
+    "title": "NO PÉ DO CLÃ BOLSONARO, UMA JORNALISTA DE DIREITOS HUMANOS: JULIANA DAL PIVA no #CAINARODA EP.55",
+    "channel": "TV GGN",
+    "date": "2021-08-14",
+    "views": 6398,
+    "min": 62.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2hCoZu6uAnE",
+    "title": "REPRISE - BANDIDOS DE FARDA : OS CRIMES DOS MILITARES NO ARQUIVO DO CORONEL CYRO ETCHEGOYEN - 24/05",
+    "channel": "Eduardo Moreira",
+    "date": "2026-05-25",
+    "views": 4862,
+    "min": 166.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "yOBxKY5qtNI",
+    "title": "Juliana Dal Piva fala do livro “Crime sem castigo: como os militares mataram Rubens Paiva”",
+    "channel": "Meio",
+    "date": "2025-03-03",
+    "views": 3431,
+    "min": 21.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "nnGfMPbTnlc",
+    "title": "JULIANA DAL PIVA revela como a FAMÍLIA BOLSONARO COMPROU TANTO IMÓVEL COM DINHEIRO VIVO",
+    "channel": "Folha TV",
+    "date": "2026-08-04",
+    "views": 3407,
+    "min": 20.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Oce12DNbiS8",
+    "title": "Lula foi vigiado pela elite dos t0rturadores da dit4dura. Confira comentário de Juliana Dal Piva",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2026-05-04",
+    "views": 3282,
+    "min": 5.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "09mV718n65k",
+    "title": "Juliana Dal Piva Revela os Documentos que Provam a Máquina de Extermínio da Ditadura",
+    "channel": "Opera Mundi",
+    "date": "2026-05-28",
+    "views": 2074,
+    "min": 9.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "4n7nB4jcckA",
+    "title": "Em Detalhes #548 - A fuga de Ramagem e os riscos à inteligência brasileira - Com Juliana Dal Piva",
+    "channel": "Instituto Conhecimento Liberta",
+    "date": "2025-11-28",
+    "views": 1911,
+    "min": 30.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "6Q_r8O8XTvk",
+    "title": "REPRISE - BANDIDOS DE FARDA : OS CRIMES DOS MILITARES NO ARQUIVO DO CORONEL CYRO ETCHEGOYEN - 24/05",
+    "channel": "Leandro Demori",
+    "date": "2026-05-25",
+    "views": 1389,
+    "min": 166.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "u5w3ySTeNcM",
+    "title": "#480 - Acervo escondido há décadas revela novos crimes da ditadura | BdF Entrevista Juliana Dal Piva",
+    "channel": "Brasil de Fato",
+    "date": "2026-05-20",
+    "views": 264,
+    "min": 43.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "83TqZVd9lps",
+    "title": "Assassinos de farda: nas entranhas da família militar  - os arquivos secretos de Cyro Etchegoyen",
+    "channel": "revista pasquinagem",
+    "date": "2026-05-29",
+    "views": 24,
+    "min": 88.0,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "EY1OG-K_i_8",
+    "title": "Juliana Dal Piva Revela os Documentos que Provam a Máquina de Extermínio da Ditadura!",
+    "channel": "Dilma Resistente",
+    "date": "2026-05-31",
+    "views": 10,
+    "min": 9.3,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "esni",
+  "territorio": "brasil",
+  "historia": "A escola que formava os espiões da ditadura",
+  "fonte": "Arquivo Nacional, 01/2026: 388 caixas da Escola Nacional de Informações (EsNI, criada em 1971); análise da historiadora Samantha Quadrat (UFF)",
+  "tema_q": [
+   "SNI ditadura",
+   "serviço nacional de informações",
+   "espionagem ditadura militar",
+   "espiões da ditadura"
+  ],
+  "tema_rx": "\\bsni\\b|servi[cç]o nacional de informa|espi[aãoõ]|ditadura",
+  "angulo_q": [
+   "escola nacional de informações",
+   "esni ditadura",
+   "escola de espiões ditadura",
+   "como eram treinados os agentes do sni",
+   "escola do sni"
+  ],
+  "angulo_rx": "escola nacional de informa|\\besni\\b|escola de espi|escola do sni|treinad.*(sni|agentes)",
+  "publico": 4451824,
+  "publico_video": {
+   "id": "0A8fvJKzhcc",
+   "title": "TUDO SOBRE A DITADURA MILITAR (1964-1985) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2024-06-20",
+   "views": 4451824,
+   "min": 97.2,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 9,
+  "tema_videos": 42,
+  "angulo": []
+ },
+ {
+  "slug": "cemiterio-salvador",
+  "territorio": "brasil",
+  "historia": "O cemitério com milhares de escravizados embaixo de um estacionamento em Salvador",
+  "fonte": "UFBA, 05/2025: escavação no estacionamento da Santa Casa (Nazaré); estimativa não comprovada de até 100 mil sepultamentos",
+  "tema_q": [
+   "escravidão no brasil",
+   "escravidão brasil colonial",
+   "cemitério de escravizados",
+   "cemitério dos pretos novos"
+  ],
+  "tema_rx": "escrav|pretos novos",
+  "angulo_q": [
+   "cemitério escravizados salvador",
+   "cemitério campo da pólvora salvador",
+   "santa casa salvador cemitério escavação",
+   "cemitério escravos estacionamento",
+   "cemitério dos pretos novos"
+  ],
+  "angulo_rx": "cemit[eé]rio.*(escrav|salvador|p[oó]lvora|pretos novos)|(escrav|ossada).*cemit",
+  "publico": 3280636,
+  "publico_video": {
+   "id": "Eilq5SMk-xY",
+   "title": "Aqui você vai SENTIR a Dor da Escravidão | MUSEU DO ESCRAVO",
+   "channel": "Fazendas Antigas",
+   "date": "2025-11-02",
+   "views": 3280636,
+   "min": 50.7,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "tema_videos": 39,
+  "angulo": [
+   {
+    "id": "SwSZfnCH1NE",
+    "title": "Cemitério de escravos - Escravidão Parte 3  #altashistorias #cemiteriodeescravos",
+    "channel": "Centro Cultural Cesgranrio",
+    "date": "2019-08-15",
+    "views": 240658,
+    "min": 10.7,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "WJSgVYbg20g",
+    "title": "Programa Campus - Cemitério dos Pretos Novos",
+    "channel": "Programa Campus",
+    "date": "2012-03-16",
+    "views": 29138,
+    "min": 13.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "YhIAWukmNvA",
+    "title": "CEMITÉRIO DOS ESCRAVOS: HISTÓRIAS E CURIOSIDADES (GRAVAMOS COM O BISNETO DO DONO DOS ESCRAVOS)",
+    "channel": "Vim te Mostrar",
+    "date": "2022-07-10",
+    "views": 20239,
+    "min": 26.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "GHAxzS2DzTM",
+    "title": "Maior cemitério de escravizados da América Latina é descoberto na Bahia | LIVE CNN",
+    "channel": "CNN Brasil",
+    "date": "2025-05-27",
+    "views": 6268,
+    "min": 6.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "oOrxvYMROn8",
+    "title": "Cemitério dos escravos - Iguassú Velha",
+    "channel": "Marcelo ambiental ",
+    "date": "2020-11-21",
+    "views": 4102,
+    "min": 9.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "kIk7WxmvuOw",
+    "title": "DOCUMENTÁRIO- CEMITÉRIO DOS PRETOS NOVOS: UMA ANATOMIA DA ESCRAVIDÃO NO BRASIL",
+    "channel": "Maya",
+    "date": "2018-12-05",
+    "views": 1957,
+    "min": 36.7,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "5GIV08xJ5Xk",
+    "title": "O cemitério dos Pretos Novos",
+    "channel": "Ligiahistoria",
+    "date": "2013-09-13",
+    "views": 1549,
+    "min": 5.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "2_wgqTpLhMY",
+    "title": "Cemitério de escravizados do século 18 é descoberto em Salvador (BA)",
+    "channel": "RECORD BAHIA",
+    "date": "2025-05-27",
+    "views": 1132,
+    "min": 4.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "vdT4RDR2Z_0",
+    "title": "Um cemitério cheio de história | História da Bahia | Desfrute Salvador",
+    "channel": "Mainha Manu",
+    "date": "2019-10-03",
+    "views": 951,
+    "min": 3.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "MBN_w4WBimw",
+    "title": "Explorando com um Drone o CEMITÉRIO BOSQUE DA PAZ  aqui em Salvador na Bahia!!!",
+    "channel": "Drones YSB",
+    "date": "2025-09-28",
+    "views": 833,
+    "min": 8.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "R1LJw8dKzAc",
+    "title": "#15 - Merced Guimarães no MNG: \"O cemitério dos pretos novos\"",
+    "channel": "MINAS NEGRAS GERAIS",
+    "date": "2020-10-28",
+    "views": 827,
+    "min": 51.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "fIajmq8y6hk",
+    "title": "Podomblé: Candomblé, cemitério dos escravizados e a ponte Salvador–Itaparica, com com Samuel Vida",
+    "channel": "FB Comunicação - Podcast",
+    "date": "2025-08-18",
+    "views": 740,
+    "min": 70.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "8j7kDqJ6t9c",
+    "title": "Cemitério de escravizados: Cerca de 100 mil corpos podem estar enterrados | ARATU NOTÍCIAS |TV ARATU",
+    "channel": "TV Aratu",
+    "date": "2025-05-14",
+    "views": 714,
+    "min": 3.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "0z7QUGYrnhE",
+    "title": "Museu Memorial Pretos Novos: Visitando o antigo Cemitério dos Pretos Novos | Gamboa - RJ",
+    "channel": "Memória Rádio Show",
+    "date": "2024-11-21",
+    "views": 461,
+    "min": 16.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "S3yQmmni_-U",
+    "title": "Freguesia de Santa Rita e o cemitério dos Pretos Novos",
+    "channel": "Feitiço Carioca",
+    "date": "2019-01-16",
+    "views": 346,
+    "min": 38.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "_c6kWhYh7f4",
+    "title": "Cemitério dos Pretos Novos, 130 anos de abolição e aí?",
+    "channel": "História Mais",
+    "date": "2018-01-24",
+    "views": 336,
+    "min": 3.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "3gUvV-vqZe8",
+    "title": "Programa Campus: Cemitério dos Pretos Novos",
+    "channel": "Núcleo de Memória Audiovisual da Uerj",
+    "date": "2023-07-19",
+    "views": 197,
+    "min": 13.3,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "DKD9LFVvXZs",
+    "title": "Prof. Júlio César Medeiros fala sobre a importância da descoberta do Cemitério dos Pretos Novos",
+    "channel": "História Mais",
+    "date": "2017-03-19",
+    "views": 169,
+    "min": 9.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "PPVcVDYWDGk",
+    "title": "O cemitério dos pretos novos no contexto do tráfico transatlântico de escravizados, no RJ",
+    "channel": "Historiadorxs Negrxs",
+    "date": "2020-10-06",
+    "views": 148,
+    "min": 55.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "T76gClt9ZbY",
+    "title": "Cemitério dos Africanos do Campo da Pólvora - Audiência Pública na Câmara Municipal de Salvador 2026",
+    "channel": "Samuel Vida",
+    "date": "2026-09-12",
+    "views": 137,
+    "min": 8.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "NyVZCp09W60",
+    "title": "Programa Campus   Cemitério dos Pretos Novos",
+    "channel": "INSTITUTO PRETOS NOVOS MUSEU MEMORIAL",
+    "date": "2016-12-12",
+    "views": 123,
+    "min": 13.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "jEbHfi6Ajs8",
+    "title": "Programa Campus: Cemitério dos Pretos Novos, Jango Perfil e Ditadura",
+    "channel": "Núcleo de Memória Audiovisual da Uerj",
+    "date": "2019-11-25",
+    "views": 63,
+    "min": 26.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "k-c3YE9sDoo",
+    "title": "Pretas Novas à Flor Terra no Cemitério dos Pretos Novos",
+    "channel": "História Mais",
+    "date": "2026-04-02",
+    "views": 39,
+    "min": 3.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "0h_NmDURtBo",
+    "title": "Cemitério dos Pretos Novos - RJ.",
+    "channel": "Sidney Sem Fronteiras",
+    "date": "2023-02-10",
+    "views": 34,
+    "min": 5.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "4BAWuIzdrLs",
+    "title": "Especial dos 477 anos de Salvador: Maior Cemitério de escravizados",
+    "channel": "TV FTC",
+    "date": "2026-06-10",
+    "views": 26,
+    "min": 3.0,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "1494",
+  "territorio": "brasil",
+  "historia": "Portugal já sabia do Brasil antes de Cabral (e escondeu)",
+  "fonte": "Manuel Rosa, livro '1494 – D. João II e o Segredo do Brasil' (2026): tese contestável, sem revisão de pares encontrada",
+  "tema_q": [
+   "descobrimento do brasil",
+   "pedro álvares cabral história",
+   "chegada dos portugueses ao brasil",
+   "cabral documentário"
+  ],
+  "tema_rx": "descobri|cabral|portugueses",
+  "angulo_q": [
+   "portugal já sabia do brasil",
+   "brasil descoberto antes de cabral",
+   "segredo do brasil 1494",
+   "tratado de tordesilhas segredo",
+   "cabral não descobriu o brasil",
+   "quem chegou ao brasil antes de cabral"
+  ],
+  "angulo_rx": "antes de cabral|j[aá] sabia|segredo|tordesilhas|n[aã]o descobriu|1494|duarte pacheco|pinz[oó]n",
+  "publico": 2284153,
+  "publico_video": {
+   "id": "amV13tcqti8",
+   "title": "O \"DESCOBRIMENTO\" DO BRASIL - HISTÓRIA DO BRASIL PELO BRASIL (Episódio 1) - Débora Aladim",
+   "channel": "Débora Aladim",
+   "date": "2019-04-09",
+   "views": 2284153,
+   "min": 36.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 7,
+  "tema_videos": 43,
+  "angulo": [
+   {
+    "id": "hPWrwYnqba8",
+    "title": "Rolando Lero - Quem traçou Tordesilhas?",
+    "channel": "Amado Mestre! Eterno Rolando Lero",
+    "date": "2021-06-07",
+    "views": 943358,
+    "min": 3.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "l73_9kk4J8k",
+    "title": "PINZÓN DESCOBRIU, MAS NÃO LEVOU - EDUARDO BUENO",
+    "channel": "Buenas Ideias",
+    "date": "2020-04-08",
+    "views": 643648,
+    "min": 19.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "hsMcUujzuSs",
+    "title": "O Brasil antes de Cabral - PODCAST Não Ficção",
+    "channel": "Atila Iamarino",
+    "date": "2025-04-18",
+    "views": 133568,
+    "min": 84.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2BDyMEi7OUI",
+    "title": "O Segredo de 1494: Por que Dom João II Exigiu o Brasil no Tratado?",
+    "channel": "Caravelas ",
+    "date": "2026-04-24",
+    "views": 36285,
+    "min": 23.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "RBImlWUyRnk",
+    "title": "O SEGREDO DE 1494: PORQUE DOM JOÃO II EXIGIU O BRASIL NO TRATADO DE TORDESILHAS?",
+    "channel": "Caravelas ",
+    "date": "2026-09-26",
+    "views": 16293,
+    "min": 14.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "8uqwFaPwdm8",
+    "title": "Dom João II: O Gênio Político que Planejou o Império em Segredo",
+    "channel": "Histórias que Todos Ouvem Até o Fim",
+    "date": "2026-01-16",
+    "views": 14534,
+    "min": 151.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "of7wTMVTR7U",
+    "title": "Família Borgia: Os Segredos do Clã Mais Polêmico do Renascimento",
+    "channel": "Perfis Dinásticos",
+    "date": "2026-02-21",
+    "views": 7845,
+    "min": 58.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Xk6Hki8-nbE",
+    "title": "O Brasil Antes de Cabral: Colombo, Pinzón e Vespúcio",
+    "channel": "Vosso passado",
+    "date": "2026-09-16",
+    "views": 3650,
+    "min": 21.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2GuIbaKLxBw",
+    "title": "Portugal Chegou ao Brasil Antes de Cabral? O Segredo de 1498",
+    "channel": "PORTUGAL PARA TODOS",
+    "date": "2026-08-14",
+    "views": 2215,
+    "min": 26.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "oJQyneJO5qA",
+    "title": "Tordesilhas na Espanha 🇪🇸 História do Tratado de Tordesilhas",
+    "channel": "Vagas pelo Mundo",
+    "date": "2022-10-15",
+    "views": 1710,
+    "min": 11.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "j_Qu5f1SEb0",
+    "title": "Resenha: 1494 - D. JOÃO II e o SEGREDO do BRASIL",
+    "channel": "São Paulo Antiga",
+    "date": "2026-10-02",
+    "views": 1355,
+    "min": 10.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "l5OYtQdTshI",
+    "title": "O Brasil Antes de Cabral: A História que Quase Ninguém Conhece",
+    "channel": "Historia Entre Tempos",
+    "date": "2026-07-21",
+    "views": 1295,
+    "min": 10.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Fc3XQKmmRw4",
+    "title": "O Tratado de Tordesilhas: Histórias do Mundo Documentário History Channel Brasil",
+    "channel": "hadji bize",
+    "date": "2018-02-28",
+    "views": 1286,
+    "min": 55.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "camfDZbd_v4",
+    "title": "1494: D. JOÃO II E O SEGREDO DO BRASIL ENTRE O MAPA E O MISTÉRIO",
+    "channel": "Alma Café Podcast",
+    "date": "2026-04-19",
+    "views": 1092,
+    "min": 114.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "8uWjUqbQeRk",
+    "title": "O navegador espanhol Vicente Pinzón chegou ao Brasil antes de Cabral?",
+    "channel": "Vozes da Nossa História",
+    "date": "2025-09-29",
+    "views": 722,
+    "min": 6.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "JjmVPoaO2SY",
+    "title": "O TRATADO DE TORDESILHAS: Como Portugal e Espanha dividiram o Mundo",
+    "channel": "BRASIL NAS SOMBRAS",
+    "date": "2026-10-18",
+    "views": 682,
+    "min": 17.1,
+    "lang": "zxx",
+    "pt": false
+   },
+   {
+    "id": "2CipIe-Jpf8",
+    "title": "CABRAL já sabia do Brasil?",
+    "channel": "Professor Felipe da Mata",
+    "date": "2024-11-22",
+    "views": 625,
+    "min": 6.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "9Ul4tA87y2A",
+    "title": "O Segredo do MST: Por que Eles Odeiam a Propriedade Privada?",
+    "channel": "Caravelas ",
+    "date": "2026-05-04",
+    "views": 505,
+    "min": 10.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "mEYi9x9kfJI",
+    "title": "15 Segredos surpreendentes Sobre o Descobrimento do Brasil",
+    "channel": "História Ilustrada Oficial",
+    "date": "2025-10-09",
+    "views": 391,
+    "min": 8.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "5UeoKLVDjAA",
+    "title": "O Brasil antes da chegada de Cabral -  Duarte Pacheco Pereira e Vicente Pinzón",
+    "channel": "Professor MAMUTE História ",
+    "date": "2020-11-19",
+    "views": 313,
+    "min": 4.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "0pIbQlhGRdo",
+    "title": "Quem Chegou ao Brasil Antes de Cabral? Pinzón, Lepe e Duarte Pacheco | Documentário Histórico",
+    "channel": "Arquivo do Tempo",
+    "date": "2026-09-27",
+    "views": 290,
+    "min": 36.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ubHRRMU5W6I",
+    "title": "Segredos Sobre o Descobrimento do Brasil | A Ordem de Cristo e o Segredo da Cruz",
+    "channel": "Impávido Colosso",
+    "date": "2025-05-07",
+    "views": 281,
+    "min": 18.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "7vtCIAVFQP8",
+    "title": "1494, D JOÃOII E O SEGREDO DO BRASIL COM MANUEL ROSA.",
+    "channel": "TV GUANABARA ",
+    "date": "2026-06-08",
+    "views": 267,
+    "min": 71.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "loc75a5fm1Q",
+    "title": "O Caso da Criança de Tordesilhas",
+    "channel": "spider79821edu",
+    "date": "2014-03-26",
+    "views": 248,
+    "min": 5.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "1LAAYYXPCc8",
+    "title": "Portugal Já Sabia do Brasil Antes de 1500? | Expansão Marítima",
+    "channel": "HISTÓRIA ALÉM DA IDEOLOGIA",
+    "date": "2026-06-04",
+    "views": 219,
+    "min": 6.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "v-6vNHK_TJU",
+    "title": "1494 D. JOÃO II E O SEGREDO DO BRASIL - Manuel Rosa - Canal Ocidente Neri Livros YouTube ",
+    "channel": "OCIDENTE NERI - LIVROS",
+    "date": "2026-06-10",
+    "views": 193,
+    "min": 42.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "qw7ATZvS17Y",
+    "title": "Vicente Pinzón: O Navegador que Chegou ao Brasil Antes de Cabral!",
+    "channel": "Leiwilson | História do Ceará",
+    "date": "2025-03-28",
+    "views": 184,
+    "min": 3.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ZrSJsE9f1Mo",
+    "title": "CABRAL NÃO DESCOBRIU O BRASIL!",
+    "channel": "YourSchool",
+    "date": "2020-06-07",
+    "views": 183,
+    "min": 10.0,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "ZwrbGY-ETSs",
+    "title": "Por que o Brasil é Português? O Segredo do Tratado de 1494",
+    "channel": "O Buscador da História",
+    "date": "2026-02-27",
+    "views": 166,
+    "min": 16.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "p0FQ3NMSxVU",
+    "title": "Cabral não descobriu o Brasil.",
+    "channel": "Homero Roberge ",
+    "date": "2020-03-03",
+    "views": 130,
+    "min": 6.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "7fsBmQ9XrBs",
+    "title": "O Maior SEGREDO do Brasil Revelado!",
+    "channel": "Gabinete de Curiosidades",
+    "date": "2025-09-12",
+    "views": 107,
+    "min": 10.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "4ZTyVO10RuU",
+    "title": "Vicente Pinzón chegou ao Brasil antes de Cabral? A história do Mucuripe surpreende",
+    "channel": "Câmara de Fortaleza",
+    "date": "2026-07-21",
+    "views": 88,
+    "min": 4.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "jp039ngb0fY",
+    "title": "brasil ANTES DE cabral",
+    "channel": "Portrait Imagens",
+    "date": "2020-05-13",
+    "views": 86,
+    "min": 20.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "xwP5uHEqTTc",
+    "title": "Por Que Só o BRASIL Fala Português na América do Sul? (O Acordo Secreto de 1494)",
+    "channel": "Bora Aprender Mais Oficial",
+    "date": "2026-11-17",
+    "views": 83,
+    "min": 4.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "5qBAcGrtScs",
+    "title": "O segredo por trás do tamanho do Brasil",
+    "channel": "Linhas Imaginárias",
+    "date": "2026-11-18",
+    "views": 82,
+    "min": 9.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "El-_HrCTwTc",
+    "title": "ANTES DO DESCOBRIMENTO: Quem foi o Espanhol que Chegou ao Brasil antes de Cabral em 1500",
+    "channel": "Brasil — O Nosso Lado da História",
+    "date": "2026-09-07",
+    "views": 69,
+    "min": 17.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "6BE7e2jQxhI",
+    "title": "Quem Descobriu Quem? O Brasil Antes de Cabral",
+    "channel": "Que isso, Brasil?",
+    "date": "2026-07-16",
+    "views": 58,
+    "min": 13.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "_s9DMx48a40",
+    "title": "7º Ano | História | Aula 29 | Grandes Navegações - Tratado de Tordesilhas",
+    "channel": "Educamais - Anos Finais",
+    "date": "2021-09-03",
+    "views": 58,
+    "min": 15.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "jm6_bOoe33I",
+    "title": "Tratado de Tordesilhas - A Promessa, o Segredo e a Expansão do Sertão",
+    "channel": "Vozes do Ofício",
+    "date": "2026-10-17",
+    "views": 55,
+    "min": 3.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "XRAF1Q81W-I",
+    "title": "MANUEL ROSA 1494 D  JOAO II E O SEGREDO DO BRASIL ENTRE O MAPA E O MISTERIO",
+    "channel": "MALGATODEMATEUS",
+    "date": "2026-10-08",
+    "views": 54,
+    "min": 114.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ej7y2MfdRDE",
+    "title": "Por Que o Brasil Nunca Pertenceu à Espanha? O Segredo Proibido da União Ibérica. #HistoriaDoBrasil",
+    "channel": " Heróis da História",
+    "date": "2025-12-26",
+    "views": 49,
+    "min": 11.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "djBjAYSUHc0",
+    "title": "A Maior Mentira da História ?  Como Eles Dividiram o Mundo em 1494",
+    "channel": "Voz Visual",
+    "date": "2025-11-08",
+    "views": 48,
+    "min": 4.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "OZrruAX5zqk",
+    "title": "Tratado de Tordesilhas: Como Portugal e Espanha Dividiram o Mundo",
+    "channel": "The Dark Horizon",
+    "date": "2025-09-11",
+    "views": 32,
+    "min": 3.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "vPeGWtoKndk",
+    "title": "O Acordo que Deu o Brasil a Portugal ANTES de Cabral | 1494",
+    "channel": "Pátria Profunda - Histórias do Brasil",
+    "date": "2026-11-22",
+    "views": 29,
+    "min": 15.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "6JzQj3ozcK0",
+    "title": "O Segredo de 1500 e Tordesilhas: Portugal Já Sabia que o Brasil Existia Antes de Cabral? | Ep 0",
+    "channel": "Entenda o tema",
+    "date": "2026-10-31",
+    "views": 25,
+    "min": 9.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "E4BTt3ADbVk",
+    "title": "O Acordo escondido entre Reis que mudou o Mundo | Segredos da História",
+    "channel": "Segredos da História",
+    "date": "2026-05-15",
+    "views": 24,
+    "min": 10.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "jdyHudqrL5g",
+    "title": "Quem Realmente Chegou Antes de Cabral ? BRASIL NO TEMPO",
+    "channel": "Brasil no Tempo",
+    "date": "2024-02-22",
+    "views": 20,
+    "min": 6.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "vgiiCZCaqbo",
+    "title": "1494: O ACORDO SECRETO que ROUBOU o Brasil da Espanha? A VERDADE do Tratado de Tordesilhas!",
+    "channel": "Se liga na História ",
+    "date": "2026-02-11",
+    "views": 20,
+    "min": 14.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "R2VWVhUoDaE",
+    "title": "Antes de Cabral: quem vivia no Brasil há 11 mil anos?",
+    "channel": "Trama do Tempo",
+    "date": "2026-10-20",
+    "views": 13,
+    "min": 14.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Eh7DDFbBk9s",
+    "title": "#37# PEDRO ÁLVARES CABRAL NÃO DESCOBRIU O BRASIL",
+    "channel": "Jose kormann",
+    "date": "2023-04-05",
+    "views": 12,
+    "min": 3.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Ga1lao1KWe8",
+    "title": "Pedro Alvares Cabral não descobriu o Brasil!",
+    "channel": "CANAL RESSURGIR",
+    "date": "2021-12-07",
+    "views": 12,
+    "min": 10.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "GokFDu0qTdM",
+    "title": "#367  Eles Esconderam a Verdade! O Segredo de 1494 que Muda a História do Mundo!",
+    "channel": "Darlan Corral",
+    "date": "2026-07-22",
+    "views": 7,
+    "min": 39.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "5ZTmbUBJm2Q",
+    "title": "E se o SUL do Brasil sumisse? (o segredo de 1494)",
+    "channel": "CuriosiGato",
+    "date": "2026-11-19",
+    "views": 2,
+    "min": 8.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Dh5BI0U2ztQ",
+    "title": "A fraude de 1494 que criou o Brasil",
+    "channel": "Códice Arcano",
+    "date": "2026-05-27",
+    "views": 2,
+    "min": 3.0,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "venatrices",
+  "territorio": "antiguidade",
+  "historia": "As mulheres que enfrentavam leopardos no Coliseu",
+  "fonte": "Estudo 2026 sobre mosaico de Reims (Scientific American): primeira prova física das venatrices, caçadoras de feras",
+  "tema_q": [
+   "gladiadores roma",
+   "coliseu história",
+   "gladiadores documentário",
+   "arena romana"
+  ],
+  "tema_rx": "gladiad|coliseu|arena",
+  "angulo_q": [
+   "mulheres gladiadoras",
+   "gladiadoras roma",
+   "venatrix",
+   "mulheres no coliseu",
+   "caçadoras de feras roma",
+   "gladiatrix"
+  ],
+  "angulo_rx": "gladiadora|gladiatri|venatri|mulher.*(coliseu|arena|gladia)|ca[cç]adora",
+  "publico": 5206374,
+  "publico_video": {
+   "id": "mKCZ4ovXEPE",
+   "title": "ENTRE ERAS | NA ARENA ROMANA:  A DÍVIDA DO TRIGO",
+   "channel": "SONHO QUÂNTICO",
+   "date": "2026-10-31",
+   "views": 5206374,
+   "min": 18.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 4,
+  "tema_videos": 40,
+  "angulo": [
+   {
+    "id": "iCqY7tc_qo0",
+    "title": "gladiatrici (women gladiators) all fights, HD",
+    "channel": "julianapostata",
+    "date": "2014-03-25",
+    "views": 2012342,
+    "min": 8.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "TLqE-_w3RUc",
+    "title": "Gladiadora NEGRA?! Spartacus House of Ashur tem PROBLEMINHA",
+    "channel": "Brasão de Armas",
+    "date": "2025-09-10",
+    "views": 523061,
+    "min": 17.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Y9tHUuuhheM",
+    "title": "¿Cuántas Mujeres Peleaban como Gladiadoras en Roma?",
+    "channel": "AncienTimez",
+    "date": "2026-04-04",
+    "views": 234838,
+    "min": 3.3,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "Ihxwn8vKhuQ",
+    "title": "Gladiatrix Revolutionizes DEADLY Colosseum Combat | Colosseum | History",
+    "channel": "HISTORY",
+    "date": "2022-08-08",
+    "views": 115519,
+    "min": 8.4,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "He6llspMupQ",
+    "title": "AS GLADIATRIX NA ROMA ANTIGA, AS MULHERES GLADIADORAS MAIS CORAJOSAS DO COLISEU",
+    "channel": "Segredos da Humanidade",
+    "date": "2023-04-03",
+    "views": 66837,
+    "min": 7.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "d8D5d6pkUGg",
+    "title": "A Espetacular Vida das Gladiadoras na Roma Antiga | Gladiatrix",
+    "channel": "Vou Te Contar Historias",
+    "date": "2021-10-22",
+    "views": 50813,
+    "min": 9.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "enM6JqujB1k",
+    "title": "Your Life as a Gladiatrix",
+    "channel": "Lost Legacy",
+    "date": "2026-10-10",
+    "views": 48018,
+    "min": 9.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "r31hP_ddSoU",
+    "title": "Gladiatrix: The Women Who Fought And Died In Rome's Arenas",
+    "channel": "Odyssey - Ancient History Documentaries",
+    "date": "2024-09-18",
+    "views": 47661,
+    "min": 70.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "wosHfAEXjhw",
+    "title": "Única MULHER - ANSELMO RALPH no Coliseu",
+    "channel": "José Alferes",
+    "date": "2024-01-20",
+    "views": 44968,
+    "min": 5.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "ks6Qr44duGo",
+    "title": "Bad Girls X Gladiadoras / Copa King Sharks : Jogo 4 - Eliminatórias",
+    "channel": "BAD GIRLS BALEADO",
+    "date": "2023-09-26",
+    "views": 31123,
+    "min": 12.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Ezm04DyH1LU",
+    "title": "Mulheres Gladiadoras DE FATO Existiram?",
+    "channel": "Pensando RPG",
+    "date": "2022-02-25",
+    "views": 29217,
+    "min": 5.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "fLwvgTxt8_c",
+    "title": "Women Gladiators In Rome - Gladiatrix - History Documentary",
+    "channel": "I Love Docs",
+    "date": "2024-01-21",
+    "views": 27463,
+    "min": 69.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "8wLUvBaOG14",
+    "title": "Gladiatrix",
+    "channel": "Jeanette S.",
+    "date": "2009-05-22",
+    "views": 21899,
+    "min": 3.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "kQ_ihZoKQWA",
+    "title": "Colosseum: Gladiatrix Revolutionizes DEADLY Colosseum Combat (Season 1) | History",
+    "channel": "HISTORY",
+    "date": "2024-09-13",
+    "views": 17860,
+    "min": 8.4,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "cav2RnGHwDU",
+    "title": "Gladiatrix Documentary Part One",
+    "channel": "Lanista1",
+    "date": "2008-10-10",
+    "views": 17853,
+    "min": 6.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "_RWzND549ao",
+    "title": "Notória luta entre duas mulheres | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-09-23",
+    "views": 15272,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "eKg6rKCqw7s",
+    "title": "A vida das mulheres na Roma Antiga | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-09-23",
+    "views": 10587,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "PqwCK7gkngs",
+    "title": "Colosseum: Gladiatrix Revolutionizes DEADLY Combat",
+    "channel": "Military Heroes",
+    "date": "2023-06-03",
+    "views": 9831,
+    "min": 8.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "TBwuzltCTLE",
+    "title": "Lucia Licinia: The Gladiatrix Who Challenged Rome#決闘 #fypシ ",
+    "channel": "Hardy Bonds",
+    "date": "2025-02-23",
+    "views": 8267,
+    "min": 5.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "LzquXywXI34",
+    "title": "Landrick há mulheres e mulheres ao vivo no coliseu 30-04-2015 concerto Anselmo Ralph",
+    "channel": "Iara Rodrigues",
+    "date": "2015-05-01",
+    "views": 7179,
+    "min": 4.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "nmeKiMAkj34",
+    "title": "LAS MUJERES QUE LUCHARON EN EL COLISEO: GLADIADORAS REALES",
+    "channel": "EL UMBRAL DEL TIEMPO",
+    "date": "2024-12-15",
+    "views": 6928,
+    "min": 7.8,
+    "lang": "es-ES",
+    "pt": false
+   },
+   {
+    "id": "Bdjl5SCCiw0",
+    "title": "Gladiatrix vs Lucius.AVI",
+    "channel": "SheeeepyBarbatus",
+    "date": "2011-06-06",
+    "views": 6578,
+    "min": 4.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "ItTLf0OR6J0",
+    "title": "Combate real MUJERES gladiadoras (Gladiatrix) Festum Almedinilla 2018 - Jornadas Íbero-romanas",
+    "channel": "Lelo Trini",
+    "date": "2018-08-14",
+    "views": 6417,
+    "min": 8.1,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "UzzOioD7nxs",
+    "title": "Mévia: ela preferiu lutar como gladiadora a ter filhos!⚔️ | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-11-14",
+    "views": 4982,
+    "min": 9.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "S5dZcDlvIm4",
+    "title": "Mévia: A Mulher Que Desafiou Roma | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-11-14",
+    "views": 4517,
+    "min": 9.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ISEJPsSmzRU",
+    "title": "O combate entre mulheres | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-09-23",
+    "views": 4260,
+    "min": 4.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "lTxwinoD1ZA",
+    "title": "Corvia versus Achillia Gladiatrix combat (Bignor Villa June 2017)",
+    "channel": "Goffanonn14",
+    "date": "2017-06-07",
+    "views": 4156,
+    "min": 3.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "2PTYID-Xh4I",
+    "title": "MULHERES GUARDA VIDAS RESGATAM ÀS GLADIADORAS DE BALNEÁRIO CAMBORIÚ MAKING OF ONDA DE CALOR RJ",
+    "channel": "PAULAO WAKANDA",
+    "date": "2022-03-10",
+    "views": 3244,
+    "min": 8.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "NjEGcwdyHS4",
+    "title": "Uma jovem mulher que queria lutar | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-09-23",
+    "views": 3242,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "zjuzuBNV-Sc",
+    "title": "RESUMEN: GLADIATRIX l De Esclavas a GLADIADORAS en la ANTIGUA ROMA!",
+    "channel": "Jakkon",
+    "date": "2024-11-08",
+    "views": 3142,
+    "min": 10.2,
+    "lang": "es-419",
+    "pt": false
+   },
+   {
+    "id": "IhLZBRL7PXg",
+    "title": "ZDF History: Gladiatrix – Roms weibliche Superstars (Dokumentation 2017, Deutsch/German)",
+    "channel": "Q'nqüra",
+    "date": "2022-03-16",
+    "views": 3074,
+    "min": 43.9,
+    "lang": "de-DE",
+    "pt": false
+   },
+   {
+    "id": "VYi7zm_dSHA",
+    "title": "VENATRIX ▶ ALL ENDINGS ▶ FULL GAME ▶ LONG PLAY ▶ WALKTROUGH ▶ NO COMMENTARY ▶ PC ▶ 4K",
+    "channel": "Horror Playtime",
+    "date": "2024-05-29",
+    "views": 3000,
+    "min": 139.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "R0vXFi_zfMQ",
+    "title": "Spartacus: House of Ashur | Achillia vs Scythian Gladiatrix – FULL FIGHT SCENE (NO CUTS)",
+    "channel": "FIGHT SCENEZZ",
+    "date": "2026-02-08",
+    "views": 2599,
+    "min": 3.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "dsCBf8wGK_k",
+    "title": "Roma Gladiatrix 💰💰💰🤑 400 to 10k 💰💰💰",
+    "channel": "SUPER LUCKY DAY",
+    "date": "2025-10-07",
+    "views": 2204,
+    "min": 5.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "c2eJtlvbGwg",
+    "title": "The Horrific Reality of Being a Gladiatrix (Rome’s Female Fighters)",
+    "channel": "The Hidden Past",
+    "date": "2026-07-25",
+    "views": 2089,
+    "min": 7.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "3U_w0JPUGfA",
+    "title": "GLADIATRIX: QUEEN OF DUST ⚔️🤖 | AngelDaDevil | Epic Fantasy Battle | Gaming | Official Music Video",
+    "channel": "AngelDaDevil",
+    "date": "2026-06-30",
+    "views": 1534,
+    "min": 4.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "_sz4vOl_KHY",
+    "title": "ROMA GLADIATRIX",
+    "channel": "FA CHAI Gaming (FC)",
+    "date": "2025-01-03",
+    "views": 1497,
+    "min": 3.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "DaIbPV9xp2s",
+    "title": "Martinho da Vila Mulheres no coliseu 2019",
+    "channel": "Dicas do Quim",
+    "date": "2019-05-14",
+    "views": 1449,
+    "min": 3.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "fnRc2iMYbb4",
+    "title": "indominus mechanus vs sirena Venatrix || fight animation ",
+    "channel": "JustinBlue",
+    "date": "2026-06-05",
+    "views": 1422,
+    "min": 4.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "mY-64oZ1E6A",
+    "title": "Gladiatrices: The Female Gladiators of Ancient Rome",
+    "channel": "Channel Legendarium",
+    "date": "2022-01-29",
+    "views": 1232,
+    "min": 7.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "XPnhAuBWFf4",
+    "title": "Your Life as a Female Gladiatrix",
+    "channel": "Bruce ",
+    "date": "2025-12-02",
+    "views": 1125,
+    "min": 10.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "MwLmHo2dipU",
+    "title": "Venatrix | Nintendo Switch Gameplay",
+    "channel": "NintendoGalaxy",
+    "date": "2023-09-25",
+    "views": 964,
+    "min": 8.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "QhLKdyMPElw",
+    "title": "Your Life as a Roman Gladiatrix Who Started as a Housewife (NO AI)",
+    "channel": "Battle Paws",
+    "date": "2026-10-05",
+    "views": 867,
+    "min": 15.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "_s8vuelp_kk",
+    "title": "Venatrix - Full Game Walkthrough - No Commentary",
+    "channel": "HelmetHead",
+    "date": "2024-05-30",
+    "views": 811,
+    "min": 94.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "8x4BWmaoxOk",
+    "title": "VENATRIX | El Origen - Episodio Piloto (6 Minutos)",
+    "channel": "Rolando Malandro (Films)",
+    "date": "2026-07-30",
+    "views": 706,
+    "min": 6.5,
+    "lang": "es-MX",
+    "pt": false
+   },
+   {
+    "id": "PdR5C78eTTo",
+    "title": "Gladiator vs Gladiatrices display by Legio Secunda Augusta at Battles Through History 2025",
+    "channel": "Andrew D - Tanks (and other things)",
+    "date": "2025-10-07",
+    "views": 592,
+    "min": 6.1,
+    "lang": "en-GB",
+    "pt": false
+   },
+   {
+    "id": "tLENgDexj2Y",
+    "title": "Creating an anti-personnel marine hybrid to rival @GojiCenter's Sirena venatrix",
+    "channel": "GAZAGOJI YT",
+    "date": "2026-03-15",
+    "views": 516,
+    "min": 7.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "tHoCpdcOtNk",
+    "title": "VENATRIX  PS5 JUEGO COMPLETO FULL GAME TERROR SURVIVAL HORROR GAME",
+    "channel": "gameRexa",
+    "date": "2024-04-26",
+    "views": 473,
+    "min": 112.7,
+    "lang": "es-ES",
+    "pt": false
+   },
+   {
+    "id": "IsZfhii9OZ8",
+    "title": "Tomorrow We Ride | Alexia Venatrix feat. Delta Venatrix | Official Music Video",
+    "channel": "Enchanted Music",
+    "date": "2026-11-05",
+    "views": 220,
+    "min": 6.2,
+    "lang": "en-CA",
+    "pt": false
+   },
+   {
+    "id": "JV-tgXXlfY0",
+    "title": "Gladiatrix BTS",
+    "channel": "Urban Canyons Channel",
+    "date": "2025-06-06",
+    "views": 200,
+    "min": 3.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "rqwPW4k_HfE",
+    "title": "Venatrix - DON'T BUY THIS GAME ON PS4!!! | NÃO COMPREM ESSE JOGO NO PS4!!!",
+    "channel": "Witch Kaira",
+    "date": "2025-02-14",
+    "views": 156,
+    "min": 35.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "cK_3B7P3lsk",
+    "title": "Venatrix Full Cirlce Album",
+    "channel": "DJ Nathaniel",
+    "date": "2026-11-13",
+    "views": 150,
+    "min": 32.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "hPw68mzZIZ4",
+    "title": "Roma Gladiatrix amazing game feature",
+    "channel": "Casino jackpots ",
+    "date": "2026-07-01",
+    "views": 129,
+    "min": 17.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "rWf-IrFoa7U",
+    "title": "Você Não Vai Acreditar: MULHERES Lutavam Como Gladiadoras na Roma Antiga!",
+    "channel": "Professor Viégas",
+    "date": "2026-02-14",
+    "views": 128,
+    "min": 6.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "thbTbPpNHqM",
+    "title": "GLADIADORAS",
+    "channel": "DOCUMENTALES 24H",
+    "date": "2022-01-21",
+    "views": 128,
+    "min": 50.1,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "LxBwl946P94",
+    "title": "THE MYSTERY IS CRAZY | Venatrix",
+    "channel": "D. Dragon Gaming",
+    "date": "2024-10-29",
+    "views": 98,
+    "min": 41.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Qx3T-SN9awA",
+    "title": "Your Life as a Gladiatrix — They Watch You Bleed",
+    "channel": "Ash Ledger",
+    "date": "2026-10-19",
+    "views": 45,
+    "min": 9.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Mk-ukGqx0U8",
+    "title": "Venatrix the Unflinching",
+    "channel": "DJ Nathaniel",
+    "date": "2026-11-13",
+    "views": 35,
+    "min": 4.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "jPmu_Mx_3RA",
+    "title": "Venatrix, Part 2 [PS5]",
+    "channel": "GDMretrogameage",
+    "date": "2024-04-11",
+    "views": 22,
+    "min": 54.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "-D4vEzvdXWU",
+    "title": "EXS - 13 mulheres | Coliseu do Porto | 2-05-2015",
+    "channel": "Cláu Freitas",
+    "date": "2015-05-04",
+    "views": 20,
+    "min": 4.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "aAt7AwhUf50",
+    "title": "InFesTV - Gladiadoras de Salto",
+    "channel": "Infes Tv",
+    "date": "2019-07-18",
+    "views": 16,
+    "min": 7.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "1qrrgthntqc",
+    "title": "1. Code - Venatrix",
+    "channel": "Venatrix",
+    "date": "2022-03-13",
+    "views": 11,
+    "min": 3.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "YI6QdyhMDgk",
+    "title": "JOGO 13 - GLADIADORAS vs MULHERES DE AREIA",
+    "channel": "2° CFM RS ",
+    "date": "2024-03-28",
+    "views": 6,
+    "min": 34.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "9MHgYK9HoZE",
+    "title": "A Vida Secreta das Gladiadoras",
+    "channel": "Destinos de Ferro",
+    "date": "2026-02-07",
+    "views": 4,
+    "min": 10.5,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "leoes-imperador",
+  "territorio": "antiguidade",
+  "historia": "Todo leão do Império Romano pertencia ao imperador",
+  "fonte": "Estudo de direito romano (Univ. Carlos III de Madri), 09/2026: monopólio estatal de leões na Antiguidade tardia",
+  "tema_q": [
+   "gladiadores roma",
+   "coliseu história",
+   "animais no coliseu",
+   "arena romana"
+  ],
+  "tema_rx": "gladiad|coliseu|arena|animais",
+  "angulo_q": [
+   "leões do coliseu",
+   "de onde vinham os animais do coliseu",
+   "como roma capturava leões",
+   "animais exóticos coliseu",
+   "leões roma antiga"
+  ],
+  "angulo_rx": "le[aãoõ]|animais.*(coliseu|roma|arena)|feras",
+  "publico": 5206374,
+  "publico_video": {
+   "id": "mKCZ4ovXEPE",
+   "title": "ENTRE ERAS | NA ARENA ROMANA:  A DÍVIDA DO TRIGO",
+   "channel": "SONHO QUÂNTICO",
+   "date": "2026-10-31",
+   "views": 5206374,
+   "min": 18.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 6,
+  "tema_videos": 35,
+  "angulo": [
+   {
+    "id": "Vw2RHOXMCuE",
+    "title": "Paulo e prisioneiros precisam enfrentar leões famintos | Paulo, O Apóstolo",
+    "channel": "RECORD EUROPA",
+    "date": "2025-08-18",
+    "views": 5713446,
+    "min": 8.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "FGQFat3XyOY",
+    "title": "Lutou contra vinte animais selvagens | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-03-27",
+    "views": 1414393,
+    "min": 4.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "u8fJtgWqqpc",
+    "title": "O Que Roma Realmente Fazia com os Corpos dos Cristãos Depois dos Leões?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-22",
+    "views": 115905,
+    "min": 18.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "-H0KLq9SVmU",
+    "title": "O Que Roma Realmente Fazia Quando um Cristão Sobrevivia às Feras?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-13",
+    "views": 68838,
+    "min": 14.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "jYazqqk0ngA",
+    "title": "CRISTÃOS JOGADOS NA ARENA COM LEÕES  ( O VIVER É CRISTO )",
+    "channel": "SERVOS DO SENHOR",
+    "date": "2023-02-17",
+    "views": 64915,
+    "min": 6.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "MpyEUTaEFKI",
+    "title": "Por Que Este Cristão Pediu Para Ser Jogado aos Leões No Coliseu Romano?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-11-13",
+    "views": 29049,
+    "min": 11.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Q6vkt47lKrQ",
+    "title": "O Que Roma Realmente Fazia Antes de Soltar os Leões no Coliseu?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-28",
+    "views": 22927,
+    "min": 14.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "WRqJ-I-VvoY",
+    "title": "Como Nem os Leões de Roma Conseguiram Destruir o Cristianismo?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-10-20",
+    "views": 8853,
+    "min": 15.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "CuJoGTSySI8",
+    "title": "Por Que Roma Condenava Uns à Espada e Outros aos Leões?",
+    "channel": "Bíblia em Ruínas",
+    "date": "2026-11-01",
+    "views": 8404,
+    "min": 12.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "qbpu73LC1w4",
+    "title": "O Gladiador que Matou um Leão com as Próprias Mãos | A Lenda do Macedônio na Arena Romana",
+    "channel": "Realidade Brutal Da Roma Antiga",
+    "date": "2025-08-30",
+    "views": 5883,
+    "min": 20.0,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "quq0heNj0EY",
+    "title": "¿Cómo llevaban los romanos leones vivos hasta el Coliseo?",
+    "channel": "Romanos en apuros",
+    "date": "2026-09-21",
+    "views": 5666,
+    "min": 23.4,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "Tov2s0BjonQ",
+    "title": "Ideia Fatal Leões no Coliseu!!!",
+    "channel": "Alan Mola",
+    "date": "2015-07-15",
+    "views": 1145,
+    "min": 4.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Y3jPRpPy6lM",
+    "title": "Império Romano -  Leão I -  A Salvação de Roma?",
+    "channel": "História com o Zelota",
+    "date": "2019-11-16",
+    "views": 1085,
+    "min": 27.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "rJb5GkcEZvg",
+    "title": "O LEÃO DE ATLAS: O REI que os Romanos Temiam e o Homem Exterminou",
+    "channel": "Animais E Natureza",
+    "date": "2026-05-04",
+    "views": 1083,
+    "min": 8.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "DZQ-77C6r6c",
+    "title": "Cristões jogados aos leões",
+    "channel": "Fernando Oliveira",
+    "date": "2011-02-06",
+    "views": 662,
+    "min": 6.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "FNo4n6SMwNo",
+    "title": "Fácil Demais Com os Leões no Coliseu",
+    "channel": "Roger Nogueira - Topic",
+    "date": "2014-05-21",
+    "views": 215,
+    "min": 3.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "msVaSA4tYUk",
+    "title": "Como Roma capturava e transportava feras para o Coliseu?",
+    "channel": "O mundo em perguntas",
+    "date": "2026-11-08",
+    "views": 165,
+    "min": 9.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "R_XUKJlb_sE",
+    "title": "Como os Leões do Coliseu Eram Capturados ?",
+    "channel": "Entrelinhas da História",
+    "date": "2026-11-12",
+    "views": 116,
+    "min": 11.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "06s9E8w86o0",
+    "title": "Como o Papa Leão Salvou Roma: A Coragem de um Santo Diante de Átila | Católico Devoto",
+    "channel": "Católico Devoto",
+    "date": "2025-05-19",
+    "views": 115,
+    "min": 4.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "6yAshWjmbwY",
+    "title": "A História Entre Espadas e Feras: As Grandes Batalhas do Anfiteatro Flaviano...",
+    "channel": "Yuri: História e Teologia.",
+    "date": "2026-04-28",
+    "views": 34,
+    "min": 5.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "k9N-nJxA3Tc",
+    "title": "Androcles e o Leão (Legendado,1952) #históriaantiga #romaantiga",
+    "channel": "canal EL Mendonça",
+    "date": "2026-07-07",
+    "views": 29,
+    "min": 98.1,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "medico-pompeia",
+  "territorio": "antiguidade",
+  "historia": "O médico de Pompeia que tentou fugir do vulcão",
+  "fonte": "Tomografia de molde do Jardim dos Fugitivos (Archaeology Magazine, 05/2026); rosto por IA de vítima (Pompeia + Univ. Pádua, 04/2026)",
+  "tema_q": [
+   "pompeia",
+   "pompeia documentário",
+   "vesúvio erupção",
+   "pompeia história"
+  ],
+  "tema_rx": "pomp[eé]i|ves[uú]vio",
+  "angulo_q": [
+   "médico de pompeia",
+   "vítimas de pompeia identificadas",
+   "rosto vítima pompeia inteligência artificial",
+   "jardim dos fugitivos pompeia",
+   "quem eram as vítimas de pompeia"
+  ],
+  "angulo_rx": "m[eé]dico|identifica|rosto|fugitivos|quem eram|v[ií]timas",
+  "publico": 3540866,
+  "publico_video": {
+   "id": "4FPzdBnlTeU",
+   "title": "Pompeia, a Cidade Romana Congelada no Tempo | GoEuropa",
+   "channel": "GoEuropa | Viagens para Europa",
+   "date": "2019-11-29",
+   "views": 3540866,
+   "min": 20.8,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 22,
+  "tema_videos": 79,
+  "angulo": [
+   {
+    "id": "dSZ_eJwJTaY",
+    "title": "Exclusivo: Responsável por degolar diarista em São Paulo é identificado e preso",
+    "channel": "Cidade Alerta",
+    "date": "2023-01-12",
+    "views": 250807,
+    "min": 8.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ILZGYAwVZzI",
+    "title": "A FÚRIA DO VESÚVIO  - QUEM ERAM AS VÍTIMAS DO VULCÃO?",
+    "channel": "UMA HISTÓRIA A MAIS",
+    "date": "2021-02-14",
+    "views": 202939,
+    "min": 11.7,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "p40UgRgqkDo",
+    "title": "Vítimas da erupção de Pompeia | COMO NASCEU NOSSO PLANETA | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-05-30",
+    "views": 47398,
+    "min": 4.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "_KAS8sfocWw",
+    "title": "DESCOBERTAS RELACIONADAS ÀS VÍTIMAS PETRIFICADAS DE POMPÉIA - ITÁLIA",
+    "channel": "Vídeos Variados [por Janilson]",
+    "date": "2020-06-10",
+    "views": 1204,
+    "min": 6.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "on9i6eDsohE",
+    "title": "O JARDIM DOS FUGITIVOS",
+    "channel": "José Cabral",
+    "date": "2019-06-04",
+    "views": 240,
+    "min": 5.3,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "pompeia-depois",
+  "territorio": "antiguidade",
+  "historia": "Gente voltou a morar em Pompeia depois do vulcão",
+  "fonte": "Parque Arqueológico de Pompeia (Euronews, 08/2026): uso da Insula Meridionalis após 79 d.C., até o Renascimento",
+  "tema_q": [
+   "pompeia",
+   "pompeia documentário",
+   "vesúvio erupção",
+   "pompeia história"
+  ],
+  "tema_rx": "pomp[eé]i|ves[uú]vio",
+  "angulo_q": [
+   "pompeia depois da erupção",
+   "quem voltou para pompeia",
+   "sobreviventes de pompeia",
+   "o que aconteceu com pompeia depois",
+   "pompeia foi habitada de novo"
+  ],
+  "angulo_rx": "depois|voltou|voltaram|sobreviv|habitad|reocup",
+  "publico": 3540866,
+  "publico_video": {
+   "id": "4FPzdBnlTeU",
+   "title": "Pompeia, a Cidade Romana Congelada no Tempo | GoEuropa",
+   "channel": "GoEuropa | Viagens para Europa",
+   "date": "2019-11-29",
+   "views": 3540866,
+   "min": 20.8,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 22,
+  "tema_videos": 79,
+  "angulo": [
+   {
+    "id": "ICEBqBkMYmM",
+    "title": "POMPEIA: A CIDADE QUE VIVEU, MORREU E VOLTOU PARA CONTAR (Versão LEGO)",
+    "channel": "Além dos Blocos",
+    "date": "2026-05-01",
+    "views": 215,
+    "min": 5.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "DPbvUI7fnhM",
+    "title": "Pompeia: A Cidade que Morreu em Horas e Voltou 1.700 Anos Depois.",
+    "channel": "Fragmentos do Mundo",
+    "date": "2026-02-27",
+    "views": 178,
+    "min": 12.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "kFoV4NmzRWQ",
+    "title": "Pompeia Nunca Foi Abandonada  Foi Apagada O Que Fizeram Com Ela Depois de 79 dC",
+    "channel": "Crônicas da Antiguidade",
+    "date": "2026-10-29",
+    "views": 158,
+    "min": 10.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "jXnrI78S2PI",
+    "title": "Sobreviventes - Apocalipse (Ao vivo no Black Bier Bar) 11/10/14.",
+    "channel": "Sobreviventes Oficial",
+    "date": "2016-07-01",
+    "views": 148,
+    "min": 4.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "ORoh-Hqr_-4",
+    "title": "O que ficou DEPOIS DA ERUPÇÃO em Pompeia",
+    "channel": "Ecos do Passado",
+    "date": "2026-08-17",
+    "views": 129,
+    "min": 7.6,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "FhrkXLnZkWE",
+    "title": "Você Sobreviveria em Pompeia? (Eles Não Viraram Pedra)",
+    "channel": "MaDesenhista",
+    "date": "2026-10-25",
+    "views": 14,
+    "min": 14.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "HOIudUeUm4U",
+    "title": "POMPEIA: o comandante que navegou rumo ao Vesúvio e nunca voltou!",
+    "channel": "Além do que se conta",
+    "date": "2026-11-19",
+    "views": 10,
+    "min": 10.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "wrxvWqpdcTA",
+    "title": "Pompeia Foi Destruída. Então Por Que Alguém Voltou?",
+    "channel": "Caio José — Fora do Registro",
+    "date": "2026-10-23",
+    "views": 9,
+    "min": 4.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "HimvOe4x15I",
+    "title": "Fuja de Pompeia: 12 Km no Escuro (Você Decide O Que Acontece Depois)",
+    "channel": "Acordei na História",
+    "date": "2026-10-28",
+    "views": 8,
+    "min": 5.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "_Ns9MiBdxoI",
+    "title": "Pompeia: Fogo ou Tremor? As Novas Descobertas e a Luta dos Sobreviventes no Caos do Vesúvio em 79",
+    "channel": "Crônicas do Planeta",
+    "date": "2026-11-23",
+    "views": 1,
+    "min": 57.4,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "genoma-egipcio",
+  "territorio": "antiguidade",
+  "historia": "O primeiro DNA completo de um egípcio antigo (e de onde ele vinha)",
+  "fonte": "Morez Jacobs et al., Nature, 07/2025: genoma de homem de Nuwayrat (~4.500 anos), 80% norte da África, 20% Mesopotâmia",
+  "tema_q": [
+   "egito antigo",
+   "egito antigo documentário",
+   "múmias egito",
+   "faraós história"
+  ],
+  "tema_rx": "egit|eg[ií]pc|m[uú]mia|fara[oó]",
+  "angulo_q": [
+   "dna egípcio antigo",
+   "genoma egípcio",
+   "dna egito antigo descoberta",
+   "de onde vieram os egípcios dna",
+   "dna múmia revela origem",
+   "egípcios eram negros dna"
+  ],
+  "angulo_rx": "dna|genoma|gen[eé]tic",
+  "publico": 5730882,
+  "publico_video": {
+   "id": "PoIo9A02YKE",
+   "title": "GRANDES MISTÉRIOS DA HISTÓRIA - Quem construiu as pirâmides do Egito?🛸| HISTORY",
+   "channel": "Canal History Brasil",
+   "date": "2024-04-21",
+   "views": 5730882,
+   "min": 41.5,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "tema_videos": 38,
+  "angulo": [
+   {
+    "id": "Gyds-osyAjs",
+    "title": "o DNA das filhas de tutancâmon revelou um segredo bizarro sobre ELAS",
+    "channel": "Zona Curiosa",
+    "date": "2026-10-16",
+    "views": 998745,
+    "min": 28.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "arDe7sy51go",
+    "title": "DNA DO FARAÓ EGÍPCIO NÃO É DESTE MUNDO",
+    "channel": "Mundo Proibido",
+    "date": "2021-03-31",
+    "views": 615150,
+    "min": 10.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "BYeg8cDZN4E",
+    "title": "DNA do faraó egípcio não é deste mundo - E se for verdade?",
+    "channel": "Fatos Desconhecidos",
+    "date": "2022-04-04",
+    "views": 508509,
+    "min": 14.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "UvuOVTbq7x8",
+    "title": "Zeus era NEGRO e o DNA Grego PROVA Isso!",
+    "channel": "Brasão de Armas",
+    "date": "2026-03-11",
+    "views": 310923,
+    "min": 26.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "oh3y4FydRNU",
+    "title": "Mummy DNA of Ancient Egypt - ROBERT SEPEHR",
+    "channel": "Robert Sepehr",
+    "date": "2022-12-28",
+    "views": 228726,
+    "min": 14.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "udgnwdSiqeM",
+    "title": "Ancient Egyptian Mummy DNA Results Left Scientists Speechless",
+    "channel": "Dust & Data",
+    "date": "2026-02-01",
+    "views": 200395,
+    "min": 16.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "KqWmrv8Xn-I",
+    "title": "Faraó egípcio Akhenaton pode ter DNA alienígena | ALIENÍGENAS DO PASSADO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2020-01-12",
+    "views": 161050,
+    "min": 5.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "7qBtY49vtqc",
+    "title": "Explicando o DNA do faraó Tutankhamon!",
+    "channel": "Arqueologia pelo Mundo",
+    "date": "2022-03-29",
+    "views": 140189,
+    "min": 23.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "58voF_e_pNo",
+    "title": "Os segredos do DNA de Tutankhamon | Nerdologia",
+    "channel": "Nerdologia",
+    "date": "2022-03-17",
+    "views": 140033,
+    "min": 8.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "_kJC6EW-Q5A",
+    "title": "The Oldest Mummies In Egypt Have DNA That Doesn't Match Any Living Human",
+    "channel": "Origin Decoder",
+    "date": "2026-03-21",
+    "views": 126852,
+    "min": 25.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "hpEoCCp-rwM",
+    "title": "O DNA da rainha Nefertiti foi finalmente analisado!",
+    "channel": "Fatos Desconhecidos",
+    "date": "2026-02-16",
+    "views": 126702,
+    "min": 15.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2FiJ8QLmKYg",
+    "title": "They Finally Found Full Ancient Egyptian DNA… New Evidence!",
+    "channel": "HomeTeam History",
+    "date": "2025-07-18",
+    "views": 85437,
+    "min": 8.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "kYnAB-MEISY",
+    "title": "O DNA de Tutancâmon revelou um segredo familiar sombrio",
+    "channel": "Primeiros Humanos",
+    "date": "2026-06-07",
+    "views": 79799,
+    "min": 11.7,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Y2ih6P4G334",
+    "title": "Origins of the Egyptians (DNA)",
+    "channel": "Study of Antiquity and the Middle Ages",
+    "date": "2021-01-02",
+    "views": 71569,
+    "min": 64.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "k2rK6JvQXzs",
+    "title": "O DNA da Rainha Nefertiti Revela uma Verdade Aterrorizante — Ela Não É Quem a História Afirmou",
+    "channel": "Verdade Histórica Descoberta",
+    "date": "2026-07-10",
+    "views": 71469,
+    "min": 56.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "-an2Vdw91b4",
+    "title": "O DNA que não deveria existir! 😱🧬 | ALIENÍGENAS DO PASSADO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-03-07",
+    "views": 71342,
+    "min": 10.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "990BDR3CUTg",
+    "title": "O DNA revelou: Ele não era quem pensávamos",
+    "channel": "Fatos Desconhecidos",
+    "date": "2026-07-13",
+    "views": 61830,
+    "min": 21.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "MNCCMQk_fAs",
+    "title": "ATA, o Humanoide do Atacama, Não é um Extraterrestre Indica Sequenciamento do DNA (#778 - N. A.)",
+    "channel": "AssombradO.com.br",
+    "date": "2018-03-23",
+    "views": 46854,
+    "min": 4.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "zU8mHib13gE",
+    "title": "O DNA humano é mais antigo que a Terra? | ALIENÍGENAS DO PASSADO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-03-07",
+    "views": 42016,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "B3SK6_V2k1k",
+    "title": "DNA de Cleópatra revela história chocante sobre quem ela realmente foi",
+    "channel": "Enigma Velado",
+    "date": "2025-12-31",
+    "views": 37107,
+    "min": 11.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "U7Swl7CtDBo",
+    "title": "As múmias mais velhas do Egito têm DNA que não corresponde a nenhum ser humano vivo",
+    "channel": "História Genética",
+    "date": "2026-04-07",
+    "views": 28578,
+    "min": 27.5,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "iJ-LjF3TMDQ",
+    "title": "What DNA Revealed About ANCIENT EGYPT's Royal Bloodline",
+    "channel": "Dust & Data",
+    "date": "2026-03-14",
+    "views": 28402,
+    "min": 21.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "mMSiP2W2ovE",
+    "title": "J.A.#209: Crânios de Paracas tem DNA Misterioso! Terra Plana x Falcon Heavy! Reviravolta Caso RS",
+    "channel": "AssombradO.com.br",
+    "date": "2018-02-08",
+    "views": 22106,
+    "min": 32.5,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "OO6wY5lcHdc",
+    "title": "The Paracas Elongated Skulls - DNA Finally Reveals What They Really Were",
+    "channel": "Hooper Britt",
+    "date": "2026-11-22",
+    "views": 21921,
+    "min": 20.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "owwsxUphH1A",
+    "title": "Cientistas sequenciaram o DNA de um EGÍPCIO ANTIGO!",
+    "channel": "Egito Antigo com Márcia Jamille",
+    "date": "2025-07-08",
+    "views": 18755,
+    "min": 21.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "jjsVKWVT_T8",
+    "title": "Were The Ancient Egyptians not Black? True DNA",
+    "channel": "Egyptian Planet",
+    "date": "2025-04-28",
+    "views": 12766,
+    "min": 10.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "wsyFh_73FlA",
+    "title": "O DNA de uma Múmia de 7.000 Anos Foi Revelado — E a História Nunca Mais Foi a Mesma",
+    "channel": "Ecos do Desconhecido",
+    "date": "2026-03-14",
+    "views": 12334,
+    "min": 28.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "p-87RDxUbNs",
+    "title": "Nefertiti's Origins Historians Cannot Explain — What Royal Mummy DNA Suggests",
+    "channel": "Genetic Legacy",
+    "date": "2026-04-09",
+    "views": 10799,
+    "min": 18.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "6A0v4sylk5E",
+    "title": "Ancient Egyptian DNA Results SHOCKED Scientists in 2017!",
+    "channel": "Historia Africana",
+    "date": "2024-06-03",
+    "views": 9993,
+    "min": 14.6,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "BYJ6Li96TCc",
+    "title": "Ancient DNA Finally Reveals the REAL Origin of the Egyptian Mummies' Bloodline",
+    "channel": "Nubian Undone",
+    "date": "2026-09-08",
+    "views": 9964,
+    "min": 26.6,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "kiRQJvlMPOE",
+    "title": "O verdadeira explicação do DNA dos egípcios 🧬| ALIENÍGENAS DO PASSADO | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-05-08",
+    "views": 9114,
+    "min": 9.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Zu6sBgNDeOo",
+    "title": "Egypt’s Old Kingdom DNA: What the Evidence Really Shows",
+    "channel": "Somali Nexsus",
+    "date": "2025-12-24",
+    "views": 6710,
+    "min": 8.8,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "5bwLcamPsBA",
+    "title": "Análise do DNA da “múmia de Nefertiti” revela uma verdade chocante!",
+    "channel": "PIPA",
+    "date": "2026-05-11",
+    "views": 6612,
+    "min": 13.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "18UFkX_dRaI",
+    "title": "COMO ERAM OS EGÍPCIOS DE 4.500 ANOS ATRÁS? O DNA DEU A RESPOSTA",
+    "channel": "Arquivo Egípcio",
+    "date": "2025-12-19",
+    "views": 6301,
+    "min": 21.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Gy1H9R-O1U8",
+    "title": "Os resultados do DNA de Cleópatra acabaram de ser divulgados – os historiadores estão em choque",
+    "channel": "Mistério sem Resposta",
+    "date": "2026-01-24",
+    "views": 5279,
+    "min": 38.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "hrEITll7s-4",
+    "title": "The Mayan DNA Genome Was Finally Unlocked, And It Reveals an Origin Nobody Can Explain",
+    "channel": "The Black Record",
+    "date": "2025-10-22",
+    "views": 4775,
+    "min": 14.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "oNBRFgQeUHI",
+    "title": "New DNA Evidence for the Ancient Egyptians - Archaeological Science Ep 7",
+    "channel": "Madam Archaeologist",
+    "date": "2025-02-07",
+    "views": 4205,
+    "min": 19.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Txa0Ty94RnA",
+    "title": "O DNA de AKHENATON revelou o segredo que o Egito tentou apagar",
+    "channel": "Zona Enigma",
+    "date": "2026-09-20",
+    "views": 4009,
+    "min": 31.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "iYD3NvgpsPM",
+    "title": "O DNA do Tutancâmon REVELOU o maior rolo da família do faraó!",
+    "channel": "Mistérios do Passado",
+    "date": "2026-03-27",
+    "views": 3096,
+    "min": 22.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "OXwF3bNq-3U",
+    "title": "Os povos do mar nunca foram quem pensávamos – o DNA finalmente provou isso",
+    "channel": "História Genética",
+    "date": "2026-04-09",
+    "views": 2981,
+    "min": 22.0,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "RKe6aJ_IqQ0",
+    "title": "Scientists Finally Decoded Queen Nefertiti's DNA — The Results Left Experts Speechless!",
+    "channel": "The Sealed Scroll",
+    "date": "2026-07-20",
+    "views": 2762,
+    "min": 22.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "73WcsWffhyI",
+    "title": "Resultados de DNA de múmia egípcia antiga deixaram cientistas sem palavras",
+    "channel": "História Genética",
+    "date": "2026-05-09",
+    "views": 2330,
+    "min": 16.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "CkUI8aXnxwM",
+    "title": "O DNA da Rainha Hatshepsut revela uma descoberta estranha sobre a governante egípcia",
+    "channel": "Segredos Escondidos",
+    "date": "2025-12-22",
+    "views": 2235,
+    "min": 33.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Qzy-jsmUYgQ",
+    "title": "Os Manuscritos do Mar Morto acabaram de ser testados em DNA – e os resultados são chocantes",
+    "channel": "Terra das Maravilhas",
+    "date": "2026-06-20",
+    "views": 2068,
+    "min": 29.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "MkDDsowOu1I",
+    "title": "O que o DNA revelou sobre a linhagem real do EGITO ANTIGO",
+    "channel": "DNA i Historia",
+    "date": "2026-05-03",
+    "views": 1879,
+    "min": 20.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "bUqrinNZdkA",
+    "title": "O MISTERIOSO DNA EGÍPCIO ANTIGO PARTE 1",
+    "channel": "Mistérios de ELOHIM",
+    "date": "2024-12-23",
+    "views": 1867,
+    "min": 12.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "4_gbEejKhhk",
+    "title": "Os resultados do DNA de Cleópatra acabaram de ser divulgados – os historiadores estão em choque",
+    "channel": "Mundo Oculto",
+    "date": "2026-01-18",
+    "views": 1851,
+    "min": 43.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "pVC4nVVKjn8",
+    "title": "NOVA DESCOBERTA DA GENÉTICA MOSTRA COMO ERAM OS EGÍPCIOS ANTIGOS ",
+    "channel": "Mistérios de ELOHIM",
+    "date": "2026-02-27",
+    "views": 1836,
+    "min": 8.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "wbnWhq8RBq4",
+    "title": "A ORIGEM DA GENÉTICA DOS EGÍPCIOS ANTIGOS E MODERNOS PARTE 1",
+    "channel": "Mistérios de ELOHIM",
+    "date": "2024-05-16",
+    "views": 1631,
+    "min": 12.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "tNo2KuvYP10",
+    "title": "The DNA Evidence From 6 Bog Mummies Across 5 Continents Shouldn't Be Possible!?",
+    "channel": "DNA Decoded",
+    "date": "2026-04-14",
+    "views": 1481,
+    "min": 30.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "V8EfugozcPc",
+    "title": "O DNA Que Revelou o Segredo da Família de Tutancâmon",
+    "channel": "Ecos da Evolução",
+    "date": "2026-02-04",
+    "views": 1347,
+    "min": 10.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "n1lxJIZaLjc",
+    "title": "Eles finalmente encontraram o DNA completo do Antigo Egito...",
+    "channel": "CanalRS",
+    "date": "2025-07-23",
+    "views": 1315,
+    "min": 11.3,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Fpn77qMna7U",
+    "title": "DNA Study Reveals The Tocharians Originated From Where Nobody Expected",
+    "channel": "Strand Unbound",
+    "date": "2026-05-31",
+    "views": 1258,
+    "min": 15.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "by27K0kPkBw",
+    "title": "DNA DE CLEÓPATRA REVELA UM SEGREDO QUE PODE REESCREVER A HISTÓRIA",
+    "channel": "Uma gota de conhecimento ",
+    "date": "2025-12-23",
+    "views": 1208,
+    "min": 9.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "xcooQtR_3w4",
+    "title": "Geneticists Revealed The Black Pharaohs Of Egypt Were Never Who We Thought  Here's What The DNA",
+    "channel": "DNA Exposed",
+    "date": "2026-10-17",
+    "views": 1111,
+    "min": 21.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "UxwkSNnFNN8",
+    "title": "Teste de DNA reescreve a História do Egito Antigo!🔎𓁏𓀰 Conectando Mesopotâmia e Egito!",
+    "channel": "Arqueologia e Antropologia com Érika 𓇋 𓂋 𓇋 𓂓",
+    "date": "2025-07-19",
+    "views": 1068,
+    "min": 98.5,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "wnq9QnGBQ4c",
+    "title": "O rei Tutancâmon tem DNA que não corresponde a nenhum ser humano vivo na Terra",
+    "channel": "História Genética",
+    "date": "2026-04-05",
+    "views": 1047,
+    "min": 36.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "r1Mo57kIeI8",
+    "title": "DNA antigo revela as origens misteriosas dos Manuscritos do Mar Morto!",
+    "channel": "Primeiros Humanos",
+    "date": "2026-08-18",
+    "views": 995,
+    "min": 10.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "3KsdraXP3y4",
+    "title": "COMO SE PARECIAM OS FARAÓS??? - ESTUDO DE DNA REVELA OS ANTIGOS EGÍPCIOS",
+    "channel": "Renato Santos",
+    "date": "2021-10-06",
+    "views": 966,
+    "min": 10.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "j7s0J-QKuXE",
+    "title": "Scientists Compared Ancient Egyptian DNA to Native Americans - The Results Make No Sense",
+    "channel": "Ancestry Code with Marcus",
+    "date": "2026-05-18",
+    "views": 946,
+    "min": 12.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "FPea6k-N49I",
+    "title": "Scientists Compared Egyptian DNA To Every Ancient Civilization. Only One Matched",
+    "channel": "Genome Chronicles",
+    "date": "2026-10-14",
+    "views": 934,
+    "min": 19.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "kARWwwfmyhk",
+    "title": "O OCULTO DNA EGÍPCIO ANTIGO E SUA GENÉTICA PARTE 1",
+    "channel": "Mistérios de ELOHIM",
+    "date": "2026-09-27",
+    "views": 929,
+    "min": 12.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "MGCw9ulnGv8",
+    "title": "Scientists Analyzed an Ancient Mummy — And the DNA Revealed Egypt’s Lost Builders",
+    "channel": "Egypt Unveiled",
+    "date": "2026-08-04",
+    "views": 902,
+    "min": 28.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "NdePYlgl_mE",
+    "title": "This DNA Changed What We Know About Ancient Egypt",
+    "channel": "Hidden Strata",
+    "date": "2026-01-06",
+    "views": 878,
+    "min": 9.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "NQPkReha0Pk",
+    "title": "DNA de Nefertiti Revela uma História ATERRORIZANTE — a Rainha Pode não ser Quem a História Contou",
+    "channel": "História Oculta Revelada",
+    "date": "2026-09-01",
+    "views": 833,
+    "min": 28.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "afQrW8De-C0",
+    "title": "CIENTISTAS SEQUENCED DNA DE UM HOMEM EGÍPCIO ANTIGO PELA PRIMEIRA VEZ",
+    "channel": "Mistérios de ELOHIM",
+    "date": "2025-07-08",
+    "views": 822,
+    "min": 8.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "z4s2GlnylNI",
+    "title": "Why Egyptian DNA is More Unique Than We Thought",
+    "channel": "Ancestors & Extinction",
+    "date": "2025-12-28",
+    "views": 746,
+    "min": 13.2,
+    "lang": "en-CA",
+    "pt": false
+   },
+   {
+    "id": "yv8BgGw5cMk",
+    "title": "O que o DNA revela sobre as linhagens reais do antigo Egito",
+    "channel": "Mistérios do Passado",
+    "date": "2026-06-11",
+    "views": 725,
+    "min": 21.0,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "BvvFB5JbsRM",
+    "title": "O DNA do pai de Tutancâmon foi finalmente decodificado – e reescreve toda a história do Egito",
+    "channel": "Genomas Antigos",
+    "date": "2026-05-23",
+    "views": 620,
+    "min": 21.2,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "2K5i_6OrjcI",
+    "title": "O DNA de CLEÓPATRA foi decifrado… e o RESULTADO é simplesmente ATERRORIZANTE!",
+    "channel": "Aventura e Mente",
+    "date": "2026-02-14",
+    "views": 561,
+    "min": 21.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "hSJf2ffK7hc",
+    "title": "Grok AI Compared Ancient Egyptian DNA to Every Race on Earth — The Results Were Unexpected",
+    "channel": "The Silent Clue",
+    "date": "2026-08-18",
+    "views": 519,
+    "min": 24.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "RjV1SA3g6TE",
+    "title": "O DNA das Filhas de Tutancâmon Revelou Algo Bizarro Sobre o Qual Ninguém Fala",
+    "channel": "VESTÍGIOS OCULTOS",
+    "date": "2026-10-18",
+    "views": 506,
+    "min": 14.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "IqP6kCz61sc",
+    "title": "Sangue Sagrado ou Maldição? O DNA Oculto dos Faraós",
+    "channel": "Echoes of Curiosity 2.0",
+    "date": "2025-09-04",
+    "views": 466,
+    "min": 9.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "R5g8b_4vABg",
+    "title": "Scientists Finally Sequenced an Ancient Egyptian | Here's What The DNA Shows",
+    "channel": "DNA Origins",
+    "date": "2026-10-18",
+    "views": 390,
+    "min": 20.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "aWytb7my65I",
+    "title": "Scientists Compared Ancient Egyptian DNA to People Alive Today — Who Were They Really?",
+    "channel": "The Human Evidence",
+    "date": "2026-10-26",
+    "views": 347,
+    "min": 14.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "lZzAC_1hBZs",
+    "title": "O DNA do pai de Tutancâmon foi finalmente decodificado – e reescreve toda a história do Egito",
+    "channel": "Mistério sem Resposta",
+    "date": "2026-02-13",
+    "views": 339,
+    "min": 24.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "P0Tau0VKT-8",
+    "title": "O DNA ANCESTRAL Revela a Verdadeira Origem do Povo de Israel (Surpreendente)",
+    "channel": "Monte Que Fala",
+    "date": "2025-12-12",
+    "views": 305,
+    "min": 18.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "MhEKLXNHTpA",
+    "title": "Ancient Egyptian DNA Explained: What the First Egyptian Genome Reveals",
+    "channel": "The Genetic Record",
+    "date": "2026-09-28",
+    "views": 300,
+    "min": 3.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "CNV0IiliQoQ",
+    "title": "Cientistas compararam o DNA do antigo Egito com o de todas as populações da Terra e ninguém esperava",
+    "channel": "Ocultos no Tempo",
+    "date": "2026-04-08",
+    "views": 282,
+    "min": 37.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "1BCb57EvvuU",
+    "title": "The Ancient Egyptians Were Never Who We Thought — DNA Revealed Their True Origins",
+    "channel": "DNA Unlocked",
+    "date": "2026-10-05",
+    "views": 272,
+    "min": 29.6,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "5q_H6DDaefE",
+    "title": "DNA do pai de Tutancâmon decodificado – ele reescreve a história do Egito",
+    "channel": "Mundo Oculto",
+    "date": "2026-01-27",
+    "views": 256,
+    "min": 27.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "SipeJMBAGlo",
+    "title": "DNA do pai de Tutancâmon decodificado – a história do Egito reescrita",
+    "channel": "Mundo Oculto",
+    "date": "2026-03-15",
+    "views": 243,
+    "min": 27.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "E09stZyskqY",
+    "title": "O DNA dos Faraós Revela o Que as Pirâmides Escondem Há 4.500 Anos",
+    "channel": "Segredos da Realidade",
+    "date": "2026-05-20",
+    "views": 238,
+    "min": 16.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "th9lhZzk2n8",
+    "title": "Ancient Egyptian DNA Revealed Their Hidden Ancestry — History Was More Complex",
+    "channel": "Ivaan Donald",
+    "date": "2026-11-08",
+    "views": 230,
+    "min": 22.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "gDOqmv1bLjU",
+    "title": "O DNA acaba de revelar a verdade chocante que conecta Göbekli Tepe ao Egito Antigo",
+    "channel": "Genomas Antigos",
+    "date": "2026-05-14",
+    "views": 206,
+    "min": 18.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "x29gxCw-RmU",
+    "title": "Identificado genoma mais antigo dos Humanos modernos",
+    "channel": "ROBOLIZANDO",
+    "date": "2021-04-08",
+    "views": 189,
+    "min": 4.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "BDcZhN1IbPQ",
+    "title": "De Onde VEM o DNA Egípcio? O GENOMA Mais Antigo Já Sequenciado",
+    "channel": "Checando os fatos",
+    "date": "2026-01-09",
+    "views": 185,
+    "min": 58.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "VIxIjx9Yf5k",
+    "title": "O DNA das Filhas de Tutancâmon Revelou um Segredo BIZARRO Sobre ELAS!",
+    "channel": "História Oculta Revelada",
+    "date": "2026-11-04",
+    "views": 185,
+    "min": 21.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "3gvOg9qWmoo",
+    "title": "Ancient Egyptian DNA: What Do We Really Know?",
+    "channel": "DNA of History",
+    "date": "2026-04-05",
+    "views": 182,
+    "min": 8.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "dH3hf_cwTCE",
+    "title": "DNA Antigo Revela: Esta Múmia Egípcia Tinha Origem Completamente Diferente",
+    "channel": "Arqueologia Digital",
+    "date": "2026-03-08",
+    "views": 179,
+    "min": 17.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "1mRNdiJ9lrA",
+    "title": "Cientistas Analisaram o DNA de Nefertiti e o Que Encontraram Dentro Dela É Chocante!",
+    "channel": "Universo Digital",
+    "date": "2026-02-12",
+    "views": 160,
+    "min": 13.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "edbH3TAZCgQ",
+    "title": "Resultados de DNA de múmia egípcia antiga deixaram cientistas sem palavras",
+    "channel": "DNA i Historia",
+    "date": "2026-04-22",
+    "views": 156,
+    "min": 14.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "lJD4bLjiQqg",
+    "title": "DNA of Ancient Egyptian | Guest Lecture by Ali Kesserwani | Emory University",
+    "channel": "Ali Kesserwani",
+    "date": "2026-03-02",
+    "views": 150,
+    "min": 22.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "AU24DlEMUog",
+    "title": "Scientists Sequenced Ancient Tarim Basin Mummies — Their DNA Revealed A Surprising Origin",
+    "channel": "Pak-Indo DNA",
+    "date": "2026-10-31",
+    "views": 122,
+    "min": 26.7,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "r9CV1jXimU8",
+    "title": "DNA do faraó egípcio não é deste planeta - será verdade?",
+    "channel": "CURIOSIDADE ALEATÓRIA",
+    "date": "2022-04-12",
+    "views": 116,
+    "min": 8.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "6Bq_Gtca7cg",
+    "title": "Ancient Egyptian DNA Tested Against Modern Arabs — The Result Shocked Scientists 🔥",
+    "channel": "DNA Hidden Truth",
+    "date": "2026-09-27",
+    "views": 100,
+    "min": 12.2,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "WoR289o9txY",
+    "title": "O DNA das filhas de Tutancâmon revelou um segredo bizarro sobre elas",
+    "channel": "Vestígios do Passado",
+    "date": "2026-10-25",
+    "views": 94,
+    "min": 27.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "i5GI5v0E7bw",
+    "title": "As múmias mais velhas do Egito têm DNA que não corresponde a nenhum ser humano vivo",
+    "channel": "DNA i Historia",
+    "date": "2026-04-24",
+    "views": 81,
+    "min": 25.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "D9W6072AXhw",
+    "title": "Cientistas Extraíram DNA de Múmias e Destruíram Tudo Que Sabíamos",
+    "channel": "Essência Humana",
+    "date": "2026-06-30",
+    "views": 70,
+    "min": 24.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "3eQqvOCQzYw",
+    "title": "DNA Evidence Just Rewrote the Origin of Ancient Egypt",
+    "channel": "Reliving Ancient Lives",
+    "date": "2026-10-27",
+    "views": 56,
+    "min": 12.6,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "u8IydJng47g",
+    "title": "The Genetic Origins of Ancient Egypt",
+    "channel": "DNA of History",
+    "date": "2025-11-25",
+    "views": 45,
+    "min": 10.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "UXXvg4p0YaM",
+    "title": "De onde vieram os filisteus? Egito, Bíblia e DNA respondem",
+    "channel": "A Bíblia que Ninguém te Ensinou",
+    "date": "2026-11-23",
+    "views": 31,
+    "min": 39.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "yHhs91IYfVE",
+    "title": "Ancient Egyptian Mummy DNA Was Reanalyzed — What It Found Splits Egyptology",
+    "channel": "DNA Unlocked",
+    "date": "2026-10-30",
+    "views": 29,
+    "min": 26.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "ptj94VVbGaU",
+    "title": "Tutankhamun's DNA Results Finally Revealed — This Changes Everything",
+    "channel": "Unknown Chronicles",
+    "date": "2026-04-12",
+    "views": 24,
+    "min": 8.5,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "Zf1L1BKoAkE",
+    "title": "O DNA das múmias incas revela que elas não eram quem pensávamos.",
+    "channel": "Mistérios da Origem",
+    "date": "2026-04-01",
+    "views": 10,
+    "min": 17.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "054h1_E_ZAI",
+    "title": "🚨 DNA EGÍPCIO: A genética revela a verdade sobre a LINHAGEM de Moisés que o Egito ocultou",
+    "channel": "Ciência do Êxodo",
+    "date": "2026-05-14",
+    "views": 8,
+    "min": 15.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "TLrPCfzCLZs",
+    "title": "O rei Tutancâmon tinha DNA que não corresponde ao de nenhum ser humano vivo na Terra",
+    "channel": "Ocultos no Tempo",
+    "date": "2026-04-20",
+    "views": 4,
+    "min": 34.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "L5f7-kibtBU",
+    "title": "El genoma egipcio: la verdad sobre una raza independiente y el código genético.",
+    "channel": "ألواح ودسر",
+    "date": "2026-05-03",
+    "views": 2,
+    "min": 7.8,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "0cCv8J_dxq0",
+    "title": "O que o DNA revelou sobre a mumificação no antigo Egito é extremamente interessante.",
+    "channel": "Ocultos no Tempo",
+    "date": "2026-04-11",
+    "views": 1,
+    "min": 25.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "LwXFfxcp7Y4",
+    "title": "O DNA acaba de revelar a chocante verdade que liga Göbekli Tepe ao Egito Antigo",
+    "channel": "Ocultos no Tempo",
+    "date": "2026-04-16",
+    "views": 0,
+    "min": 21.3,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "comodo-tunel",
+  "territorio": "antiguidade",
+  "historia": "O túnel do Coliseu onde tentaram matar o imperador",
+  "fonte": "Parque do Coliseu, 02/2026: abertura da Passagem de Cômodo; teoria do atentado sem prova definitiva",
+  "tema_q": [
+   "coliseu história",
+   "imperador cômodo",
+   "império romano imperadores",
+   "coliseu documentário"
+  ],
+  "tema_rx": "coliseu|c[oô]modo|imperador",
+  "angulo_q": [
+   "passagem de cômodo",
+   "túnel do coliseu",
+   "cômodo atentado coliseu",
+   "túnel secreto coliseu",
+   "cômodo imperador história"
+  ],
+  "angulo_rx": "t[uú]nel|passagem|c[oô]modo",
+  "publico": 1276560,
+  "publico_video": {
+   "id": "L76k7-W06mg",
+   "title": "Coliseu - História das Estruturas",
+   "channel": "O Canal da Engenharia",
+   "date": "2020-10-16",
+   "views": 1276560,
+   "min": 19.2,
+   "lang": "pt"
+  },
+  "concorrencia": 2,
+  "tema_videos": 34,
+  "angulo": [
+   {
+    "id": "zUbFtYzrMug",
+    "title": "INVADI O NOVO CÔMODO SECRETO DO LUCCAS NETO [+10]",
+    "channel": "Felipe Neto",
+    "date": "2019-04-11",
+    "views": 10525532,
+    "min": 12.0,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "LavQqRcT0VM",
+    "title": "ENCONTREI UM CÔMODO SECRETO NO HOUSE FLIPPER",
+    "channel": "funBABE",
+    "date": "2019-02-11",
+    "views": 1006892,
+    "min": 14.7,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "CnT0f-PEzcU",
+    "title": "Incríveis e Engenhosos Cômodos Ocultos e Móveis Secretos",
+    "channel": "ZONA INSANA",
+    "date": "2026-07-13",
+    "views": 221708,
+    "min": 25.4,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "Ytny-0s5hGE",
+    "title": "A HISTÓRIA de CÔMODO: O Imperador Que se Tornou GLADIADOR",
+    "channel": "Histórias Romanas",
+    "date": "2021-11-19",
+    "views": 177030,
+    "min": 8.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "remtx0yIakU",
+    "title": "As Insanidades que o Imperador Cômodo fez em seu Reinado",
+    "channel": "Vou Te Contar Historias",
+    "date": "2023-02-08",
+    "views": 26288,
+    "min": 9.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "3Cxr6WYzsbY",
+    "title": "12. Roma (180dC - 192dC): Cômodo, o Imperador do filme Gladiador, e o Ano dos 5 Imperadores!",
+    "channel": "Livro Dorri",
+    "date": "2019-03-21",
+    "views": 9722,
+    "min": 54.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "9vQqRwulOZc",
+    "title": "Marco Aurélio: A Sucessão de Cômodo e o Fim da Era de Ouro de Roma",
+    "channel": "IMPERADORES",
+    "date": "2025-11-06",
+    "views": 8700,
+    "min": 84.3,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "CZQUJhYhfxc",
+    "title": "Imperador Cômodo como gladiador na luta principal | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-07-08",
+    "views": 6970,
+    "min": 4.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "CanA4ubda1s",
+    "title": "Cômodo na Arena do Coliseu: O Imperador Que Desafiou o Senado Romano",
+    "channel": "IMPERADORES",
+    "date": "2025-08-21",
+    "views": 4539,
+    "min": 76.3,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "gC_O1VM1sjo",
+    "title": "Frustações do Senado com Cômodo | COLISEU | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-07-08",
+    "views": 3480,
+    "min": 4.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "k1YDBaquB9M",
+    "title": "CÔMODOS! O IMPERADOR NUTELLA!",
+    "channel": "Cotidiano tem fim",
+    "date": "2020-10-31",
+    "views": 997,
+    "min": 14.2,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "YxqL7e9ATFc",
+    "title": "81 - O governo de Cômodo (imperador romano 180 - 192 d.C.)",
+    "channel": "Questões religiosas e falsas doutrinas",
+    "date": "2023-01-01",
+    "views": 777,
+    "min": 3.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "VOs-MDkttxY",
+    "title": "O Imperador Que Destruiu Roma de Dentro: A História de Cômodo e Sua Queda Violenta",
+    "channel": "CrônicasdosGuerreirosRomanos",
+    "date": "2025-07-03",
+    "views": 463,
+    "min": 8.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "2Uh8TW65dIQ",
+    "title": "A história real de Cômodo: o imperador gladiador que enlouqueceu",
+    "channel": "History Profiles em Português",
+    "date": "2026-02-26",
+    "views": 397,
+    "min": 25.4,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "vc6zvLATIXo",
+    "title": "CÔMODO - COMO UM IMPERADOR QUASE DESTRUIU O IMPÉRIO?",
+    "channel": "Caminhos da História",
+    "date": "2023-12-30",
+    "views": 218,
+    "min": 9.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "R8tUaDR1Wxc",
+    "title": "Banheiro Micro-Zen: Como Ter um Spa no Menor Cômodo da Casa",
+    "channel": "Desacelera",
+    "date": "2026-04-11",
+    "views": 190,
+    "min": 8.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "9T8FNx9weRg",
+    "title": "El Túnel Prohibido Del COLISEO: El Secreto De CÓMODO Finalmente Abierto En ROMA",
+    "channel": "Mundos Enterrados",
+    "date": "2026-01-19",
+    "views": 184,
+    "min": 10.9,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "FfabD3U9eOs",
+    "title": "MARCO AURÉLIO CÔMODO: O CONTROVERSO Imperador Gladiador - História Bizarra",
+    "channel": "Passou Virou História",
+    "date": "2025-07-04",
+    "views": 170,
+    "min": 9.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "xVfXCbf0mM4",
+    "title": "Episódio 9. Cômodo, o imperador gladiador (Comentário por Pedro Vieira Marques de Oliveira)",
+    "channel": "ANTIQUITAS",
+    "date": "2020-09-19",
+    "views": 141,
+    "min": 18.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "99adKmgyFM8",
+    "title": "Cômodo: o imperador que transformou Roma em um espetáculo de violência",
+    "channel": "Ecos da História",
+    "date": "2026-01-01",
+    "views": 104,
+    "min": 5.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "3bY73P8QXh0",
+    "title": "\"A Incrível História de Cômodo, o Imperador Gladiador!\"",
+    "channel": "Canal Eu quero saber ",
+    "date": "2024-04-27",
+    "views": 93,
+    "min": 8.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "V3SQQ7YkcNY",
+    "title": "Ryse: Son of Rome- Luta contra Cômodo",
+    "channel": "Fabiano Lima",
+    "date": "2018-09-24",
+    "views": 80,
+    "min": 10.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Ti70ZmtvMjc",
+    "title": "trabalho de história sobre Comodo imperador romano.",
+    "channel": "Laiza Meneghetti",
+    "date": "2021-11-03",
+    "views": 36,
+    "min": 3.8,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "7AgVJsyWQL4",
+    "title": "Como fazer um cômodo secreto na sua casa(2)",
+    "channel": "youtuber world 2019",
+    "date": "2019-07-15",
+    "views": 31,
+    "min": 5.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Ig9-CarYXS4",
+    "title": "Ryse : Son of Rome - A Batalha Final contra Cômodo !! #10",
+    "channel": "Ignatios Games",
+    "date": "2017-06-27",
+    "views": 26,
+    "min": 25.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "LyBAlLfFJuA",
+    "title": "El túnel PROHIBIDO del Coliseo… y lo que oculta cambiará la HISTORIA",
+    "channel": "Tentando el Secreto",
+    "date": "2025-10-09",
+    "views": 21,
+    "min": 11.8,
+    "lang": "es",
+    "pt": false
+   },
+   {
+    "id": "H3XNgLaK8Uo",
+    "title": "BUG DE TRANCAR PORTA DE QUALQUER CÔMODO DA CASA !!!!",
+    "channel": "Dimensão Da Malu",
+    "date": "2021-06-27",
+    "views": 19,
+    "min": 3.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "qpXdeniWxcU",
+    "title": "Cômodo - O Imperador Louco - Documentário para Dormir",
+    "channel": "Historia para Dormir ",
+    "date": "2025-09-05",
+    "views": 15,
+    "min": 52.5,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "KVHol8JGhUw",
+    "title": "Por que você entra em um cômodo e esquece o que foi fazer?",
+    "channel": "Tiago Maeta | Padrões Mentais",
+    "date": "2026-10-03",
+    "views": 6,
+    "min": 3.8,
+    "lang": "pt-BR",
+    "pt": true
+   }
+  ]
+ },
+ {
+  "slug": "sudario-dna",
+  "territorio": "antiguidade",
+  "historia": "O DNA do Sudário de Turim aponta para a Índia",
+  "fonte": "Scientific Reports, 07/2026 (Univ. Pádua): 7 de 12 amostras de 1978; ~40% do DNA humano com origem indiana; não data o tecido",
+  "tema_q": [
+   "sudário de turim",
+   "santo sudário",
+   "sudário de turim documentário",
+   "sudário de jesus"
+  ],
+  "tema_rx": "sud[aá]rio",
+  "angulo_q": [
+   "sudário de turim dna",
+   "dna sudário índia",
+   "sudário dna estudo 2026",
+   "santo sudário dna",
+   "sudário de turim nova descoberta"
+  ],
+  "angulo_rx": "dna|gen[eé]tic|[ií]ndia",
+  "publico": 859027,
+  "publico_video": {
+   "id": "2mCbU96LPew",
+   "title": "DESCOBERTA feita no Sudário de Turim poderá provar a RESSUREIÇÃO de Jesus!",
+   "channel": "Fatos Desconhecidos",
+   "date": "2024-02-01",
+   "views": 859027,
+   "min": 24.1,
+   "lang": "pt-BR"
+  },
+  "concorrencia": 2,
+  "tema_videos": 33,
+  "angulo": [
+   {
+    "id": "rp_txtU9vvc",
+    "title": "Scientists Can't Explain the NEW DNA Found on the Shroud of Turin — And It's Not Human",
+    "channel": "What Stayed",
+    "date": "2026-03-01",
+    "views": 249883,
+    "min": 13.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Amw-_6-Fx4M",
+    "title": "Scientists Found DNA code in the Turin Shroud — What It Revealed Shocked Everyone!",
+    "channel": "MYSTERY NEXUS",
+    "date": "2026-04-02",
+    "views": 140102,
+    "min": 29.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "mpHUc6nUHag",
+    "title": "Shroud of Turin DNA Analysis - What It Reveals about Jesus' Blood",
+    "channel": "Nelson Walters",
+    "date": "2024-11-21",
+    "views": 122434,
+    "min": 17.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "cEd5dW-wnFA",
+    "title": "DNA Found On The Shroud Of Turin Is Forcing Scientists To Rethink Everything",
+    "channel": "Dust & Data",
+    "date": "2026-03-23",
+    "views": 84807,
+    "min": 24.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "FlEndXOTLM4",
+    "title": "Scientists Can't Explain the NEW DNA Found on the Shroud of Turin — And It's Not Human",
+    "channel": "Mystery Decoded",
+    "date": "2026-03-03",
+    "views": 80950,
+    "min": 20.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "rnlERImKMvg",
+    "title": "New DNA Study Stuns Scientists — The Shroud of Turin, Jesus' Blood & the Mystery of the Crucifixion",
+    "channel": "Mystery Decoded",
+    "date": "2026-07-12",
+    "views": 80929,
+    "min": 31.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "DlnkK2K01CI",
+    "title": "Cientistas Descobriram DNA na Mortalha de Turim — a Descoberta CHOCOU o Mundo Inteiro",
+    "channel": "Verdade Histórica Descoberta",
+    "date": "2026-09-18",
+    "views": 74859,
+    "min": 33.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "xKgHw9JRTlA",
+    "title": "New DNA Study Shocks the Vatican — Shroud of Turin, Jesus’ Blood & Crucifixion Decoded",
+    "channel": "The Uncharted Signal",
+    "date": "2026-07-08",
+    "views": 70277,
+    "min": 36.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "PCzH2odew_8",
+    "title": "NEW DNA STUDY REVEALS INDIAN ORIGIN OF JESUS?",
+    "channel": "Harry Sahota",
+    "date": "2026-04-24",
+    "views": 52339,
+    "min": 17.7,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "MHqbzXMTbws",
+    "title": "Scientists Found DNA Code in the Turin Shroud – What it Revealed Left them Speechless!",
+    "channel": "Medieval Mind",
+    "date": "2026-01-30",
+    "views": 50809,
+    "min": 7.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "5a2-VNJaiD0",
+    "title": "Verificação da autenticidade do Santo Sudário | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2022-01-27",
+    "views": 38354,
+    "min": 4.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "K6MQY1DaH-I",
+    "title": "The Turin Shroud's DNA Was Finally Sequenced — The Results Matched No Living Population",
+    "channel": "The Parallax File",
+    "date": "2026-03-06",
+    "views": 36428,
+    "min": 21.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "HXDcbKi2AOA",
+    "title": "DNA Study Finds Shroud of Turin's Lineage To India | Xplained By NewsX",
+    "channel": "NewsX Live",
+    "date": "2026-04-02",
+    "views": 29744,
+    "min": 6.4,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "9_G7jt7J3TA",
+    "title": "Scientists Just Found DNA Code in the Turin Shroud — What It Revealed Left Them Stunned!",
+    "channel": "Ultimate Finding",
+    "date": "2026-03-27",
+    "views": 28664,
+    "min": 30.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Y_Esz7A8xJ0",
+    "title": "CIENTISTAS ANALISAM DNA NO SANTO SUDÁRIO",
+    "channel": "Brasil Paralelo",
+    "date": "2026-08-02",
+    "views": 25236,
+    "min": 7.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "emvdkRO4atg",
+    "title": "JUST NOW: Scientists Found DNA Traces In The Shroud Of Turin — What It Revealed Left Them Shocked",
+    "channel": "UnderxGalaxy",
+    "date": "2026-01-11",
+    "views": 20301,
+    "min": 20.1,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "fs9KzJnR8qE",
+    "title": "Autenticidade do Sudário de Turim | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-03-17",
+    "views": 11189,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Aej4ewD1R9k",
+    "title": "They Finally Sequenced the Shroud of Turin's DNA — It Didn't Answer Anything",
+    "channel": "ArchaeoVault",
+    "date": "2026-08-19",
+    "views": 10644,
+    "min": 8.4,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "eMkZjoFg2Z0",
+    "title": "O sangue encontrado no Santo Sudário | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-12-20",
+    "views": 10339,
+    "min": 4.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "yGE2JGGtHCU",
+    "title": "Scientists Re-Tested DNA From the Turin SHROUD and What They Found is Immensely Interesting!",
+    "channel": "Ancestry Decoder",
+    "date": "2026-03-01",
+    "views": 10229,
+    "min": 15.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "T9qthAqbiyM",
+    "title": "Scientists Found DNA Code on the Shroud of Turin — What It Revealed Left Them SPEECHLESS",
+    "channel": "Ambrose Faith",
+    "date": "2026-11-21",
+    "views": 8306,
+    "min": 21.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "LuBbXHOBUH4",
+    "title": "Cientistas Analisaram o DNA do Santo Sudário — De Quem Podem Ser os Vestígios no Tecido",
+    "channel": "No Desconhecido",
+    "date": "2026-09-21",
+    "views": 5847,
+    "min": 16.5,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "oNJlsb7zDDo",
+    "title": "Mel Gibson: \"We Found NEW DNA on the Shroud of Turin That Scientists Can’t Explain\"",
+    "channel": "Mystery Decoded",
+    "date": "2026-03-06",
+    "views": 5665,
+    "min": 21.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "UpyAdPOp0s0",
+    "title": "Encontram SANGUE no Sudário de Turim🩸| EM BUSCA DO DNA DE JESUS | HISTORY 2",
+    "channel": "Canal History Brasil",
+    "date": "2024-12-19",
+    "views": 5185,
+    "min": 4.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "1r49Z6KLZlQ",
+    "title": "Barrie Schwortz: “We Found NEW DNA on the Shroud of Turin And Scientists Are Terrified to Explain\"",
+    "channel": "Ultimate Finding",
+    "date": "2026-03-22",
+    "views": 4566,
+    "min": 18.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Qz8sxnf5m-o",
+    "title": "DNA do Sudário de Turim — Descoberta inexplicável CHOCA especialistas",
+    "channel": "Descoberta Real",
+    "date": "2026-04-12",
+    "views": 4460,
+    "min": 23.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "qyh6xaz62Lg",
+    "title": "Cientistas Descobrem Código Secreto no DNA do Sudário de Turim — e o Resultado Chocou o Mundo",
+    "channel": "Ecos do Desconhecido",
+    "date": "2026-03-16",
+    "views": 3648,
+    "min": 28.3,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "_fgzweo6TB0",
+    "title": "A autenticidade do Santo Sudário | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-12-21",
+    "views": 3303,
+    "min": 5.0,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "MQBUgSRRjIE",
+    "title": "What the DNA on the Shroud of Turin Reveals",
+    "channel": "Under Seal",
+    "date": "2026-07-31",
+    "views": 3148,
+    "min": 28.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Aj4IGXnEV4k",
+    "title": "Imagem no Santo Sudário não seria de Jesus? | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2023-03-15",
+    "views": 2787,
+    "min": 4.8,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "saytCEyRoH8",
+    "title": "Breaking News : Shroud of Turin DNA Shock — Indian Origins Detected in Holy Relic Study",
+    "channel": "Globe7News",
+    "date": "2026-04-01",
+    "views": 2579,
+    "min": 3.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "cyIyBVEfCRw",
+    "title": "Novo DNA no Sudário de Turim Intriga Cientistas — e Não é Humano",
+    "channel": "Ecos do Desconhecido",
+    "date": "2026-03-04",
+    "views": 2397,
+    "min": 14.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "37bvfCQezkk",
+    "title": "O Mistério Perdido Do Sudário De Turim | EM BUSCA DO DNA DE JESUS | HISTORY",
+    "channel": "Canal History Brasil",
+    "date": "2026-03-24",
+    "views": 1876,
+    "min": 9.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "wpRQHKIBQYM",
+    "title": "Scientists Located a Strange DNA code in the Turin Shroud — What It Revealed Left Them Speechless",
+    "channel": "Frontier Explorers",
+    "date": "2026-02-21",
+    "views": 1852,
+    "min": 22.4,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "JocmB-e_9XE",
+    "title": "They Sequenced the DNA on the Shroud of Turin — It Isn't Who You Think",
+    "channel": "Stone & Bone",
+    "date": "2026-10-20",
+    "views": 1749,
+    "min": 33.0,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "PTSGTp_Tqw4",
+    "title": "O DNA do Sudário de Turim Acaba de Ser Mapeado — E Suas Revelações Abrangem 3 Continentes",
+    "channel": "Mundo Restrito",
+    "date": "2026-04-14",
+    "views": 1495,
+    "min": 24.6,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "1efLRv7dFDY",
+    "title": "Jesus, India, and the Turin Shroud",
+    "channel": "Radha Mohan Das - Vedic Science and history",
+    "date": "2026-04-18",
+    "views": 1266,
+    "min": 7.6,
+    "lang": "en-GB",
+    "pt": false
+   },
+   {
+    "id": "fSosNaiakz4",
+    "title": "Novo estudo de DNA choca o Vaticano – Sudário de Turim, sangue de Jesus e crucificação decodificados",
+    "channel": "Os Grandes Enigmas",
+    "date": "2026-06-09",
+    "views": 1148,
+    "min": 21.6,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "ttuFmqopKpw",
+    "title": "Shroud of Turin DNA Analysis Reveals Something Impossible",
+    "channel": "SIGNS OF END TIMES",
+    "date": "2026-01-18",
+    "views": 1098,
+    "min": 14.0,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "KKMlYT_aKfk",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim – o que foi revelado os deixou sem palavras",
+    "channel": "Terra das Maravilhas",
+    "date": "2026-06-20",
+    "views": 919,
+    "min": 32.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "bsjO92EYpms",
+    "title": "Scientists Finally Sequenced the Shroud of Turin's DNA — It Didn't Answer Anything",
+    "channel": "ArchaeoVault",
+    "date": "2026-10-17",
+    "views": 870,
+    "min": 9.3,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "iNSUEhqcji4",
+    "title": "O Sudário de Turim: Evidência do Legado de Jesus? | Ep. 7 – Jesus Viveu na Índia",
+    "channel": "Estrelas Védicas ",
+    "date": "2023-09-04",
+    "views": 826,
+    "min": 16.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "4QfjDrm4ki8",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim – o que ele revelou chocou a todos!",
+    "channel": "Descoberta Real",
+    "date": "2026-05-23",
+    "views": 754,
+    "min": 33.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "rLpGVdjUCLo",
+    "title": "DNA no Sudário de Turim está forçando os cientistas a repensar a história",
+    "channel": "História Genética",
+    "date": "2026-06-04",
+    "views": 736,
+    "min": 28.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "AtlBCnlcNus",
+    "title": "Cientistas Encontraram Código de DNA no Sudário de Turim — O Que Ele Revelou os Deixou Chocados!",
+    "channel": "Timeline",
+    "date": "2026-07-24",
+    "views": 666,
+    "min": 10.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "nvjsAwPUqf8",
+    "title": "DNA SHOCK: The Shroud of Turin’s Hidden Link to India 🇮🇳🧬",
+    "channel": "pre history ",
+    "date": "2026-04-05",
+    "views": 653,
+    "min": 3.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "isEbwOgg3oo",
+    "title": "Mitochondrial DNA Haplogroups M, R, U Found on the Shroud of Turin | @harrysahota_hh",
+    "channel": "Tarun Bindlish Clips",
+    "date": "2026-04-25",
+    "views": 644,
+    "min": 9.8,
+    "lang": "hi",
+    "pt": false
+   },
+   {
+    "id": "Hhdt5WqYfJM",
+    "title": "Barrie Schwortz: “We Found NEW DNA on the Shroud of Turin That Scientists Can’t Explain”",
+    "channel": "never Told You",
+    "date": "2026-06-10",
+    "views": 627,
+    "min": 26.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "HvXYTqJJUZg",
+    "title": "New DNA Findings From the Shroud of Turin Spark Intense Debate | We Know",
+    "channel": "We Know",
+    "date": "2026-06-04",
+    "views": 616,
+    "min": 8.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "9D20FWHpl24",
+    "title": "Evidência de DNA Encontrada no Sudário de Turim Mudou o Debate Para Sempre!",
+    "channel": "ExploraFronteiras",
+    "date": "2026-04-13",
+    "views": 572,
+    "min": 25.9,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "d9Gn-VuhyX8",
+    "title": "O DNA encontrado no Sudário de Turim está obrigando os cientistas a repensarem tudo.",
+    "channel": "Mistérios do Passado",
+    "date": "2026-05-18",
+    "views": 566,
+    "min": 25.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "nndIN7j_MR8",
+    "title": "Cientistas Descobrem Código de DNA Oculto no Sudário de Turim—A Revelação Chocou Cristãos",
+    "channel": "Ecos do Desconhecido",
+    "date": "2026-03-06",
+    "views": 538,
+    "min": 30.1,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "34-N4CfzVT4",
+    "title": "Two Lies About the Burial Cloth of Jesus | Shroud of Turin & “Indian DNA” Truth",
+    "channel": "TheExChristian India",
+    "date": "2026-04-06",
+    "views": 488,
+    "min": 15.2,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "QfHuJinCgDg",
+    "title": "Cientistas encontraram um código secreto de DNA no Sudário de Turim – e o que ele revelou",
+    "channel": "Mundo Oculto",
+    "date": "2026-03-23",
+    "views": 463,
+    "min": 29.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "ltgJmZZhLeg",
+    "title": "Scientists Found DNA From Five Continents On The Shroud Of Turin — And It Changed The Question",
+    "channel": "DNA Archives",
+    "date": "2026-06-03",
+    "views": 451,
+    "min": 25.6,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "KqMOmFu_e5g",
+    "title": "DNA REVELA SEGREDO CHOCANTE no SANTO SUDÁRIO – Especialistas ficam SEM PALAVRAS!",
+    "channel": "Aventura e Mente",
+    "date": "2026-02-04",
+    "views": 436,
+    "min": 34.0,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "Ns6_TZHir2Y",
+    "title": "Scientists Discovered a DNA Code in the Turin Shroud — What It Revealed Shocked Them!",
+    "channel": "Elias Stone",
+    "date": "2026-11-09",
+    "views": 412,
+    "min": 27.6,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "7DbwtD09n7s",
+    "title": "Analisando o DNA do SUDÁRIO DE TURIM",
+    "channel": "JV Jornalismo Verdade ",
+    "date": "2026-08-01",
+    "views": 408,
+    "min": 5.7,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "QoHDYMTOpKw",
+    "title": "Novo DNA encontrado no Sudário de Turim revela uma história que ninguém esperava",
+    "channel": "Descobertas Proibidas",
+    "date": "2026-04-10",
+    "views": 351,
+    "min": 29.3,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "fkZ_vg8Bjbc",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim – o que foi revelado os deixou sem palavras",
+    "channel": "Segredos Descobertos",
+    "date": "2026-04-02",
+    "views": 349,
+    "min": 13.5,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "7FDma6Cgqi4",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim – e não é o que pensávamos!",
+    "channel": "Chaves do Mistério",
+    "date": "2026-04-14",
+    "views": 341,
+    "min": 29.2,
+    "lang": "pl",
+    "pt": false
+   },
+   {
+    "id": "DwbOLxVTFj4",
+    "title": "New DNA Study Shocks the Vatican — Shroud of Turin, Jesus’ Blood & Crucifixion Decoded",
+    "channel": "The DNA Files",
+    "date": "2026-09-01",
+    "views": 281,
+    "min": 14.3,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "FKLBzXgyfio",
+    "title": "New DNA Evidence From the Shroud of Turin Changes the Mystery",
+    "channel": "StarDiscovery",
+    "date": "2026-09-10",
+    "views": 280,
+    "min": 16.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "e4vtoSG7MiM",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim — o que foi revelado os deixou sem palavras",
+    "channel": "Descoberta Real",
+    "date": "2026-04-17",
+    "views": 266,
+    "min": 9.5,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "-CedkDmK2lw",
+    "title": "Scientists Discovered Unidentified DNA on the Shroud of Turin — And It’s Not Human!",
+    "channel": "The Lost Mystery",
+    "date": "2026-05-16",
+    "views": 255,
+    "min": 19.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "Sev9opAqp2U",
+    "title": "Cientistas encontraram DNA secreto codificado em 3D no ‘Sudário de Turim’",
+    "channel": "História Genética",
+    "date": "2026-05-12",
+    "views": 229,
+    "min": 26.1,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "_rx5q4XWgtA",
+    "title": "Did Jesus’ Burial Cloth Really Come from India? The Shroud of Turin DNA Mystery",
+    "channel": "historybygeet",
+    "date": "2026-04-05",
+    "views": 201,
+    "min": 3.5,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "fjSm9QM5WOk",
+    "title": "Novo estudo de DNA choca o Vaticano – Sudário de Turim, sangue de Jesus e crucificação decodificados",
+    "channel": "Mistérios da Humanidade",
+    "date": "2026-06-04",
+    "views": 184,
+    "min": 17.4,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "EouhvuA6oYs",
+    "title": "O \"SEGREDO\" EXPOSTO DO DNA DO SANTO SÚDARIO",
+    "channel": "Canal NBS",
+    "date": "2026-07-30",
+    "views": 158,
+    "min": 8.4,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "p4GVkgcDOXY",
+    "title": "Cientistas analisaram o DNA do SUDÁRIO DE TURIM. O resultado é estranho.",
+    "channel": "Traço Curioso",
+    "date": "2026-11-09",
+    "views": 151,
+    "min": 8.9,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "OrhAvJoAOjc",
+    "title": "The Shroud of Turin: What the New DNA Evidence Really Reveals",
+    "channel": "Ancient Revealed TV",
+    "date": "2026-10-22",
+    "views": 92,
+    "min": 12.1,
+    "lang": "en",
+    "pt": false
+   },
+   {
+    "id": "EPHrMXeY43s",
+    "title": "Novo estudo de DNA choca o Vaticano – Sudário de Turim, sangue de Jesus e crucificação decodificados",
+    "channel": "Mistérios Sem Explicação",
+    "date": "2026-06-13",
+    "views": 90,
+    "min": 17.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "VM_kg3vvIH8",
+    "title": "Cientistas encontraram código de DNA no Sudário de Turim – o que foi revelado os deixou sem palavras",
+    "channel": "Genomas Antigos",
+    "date": "2026-05-28",
+    "views": 90,
+    "min": 32.8,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "MXOp8C_3JRQ",
+    "title": "Sudário de Turim: o DNA que reacendeu o maior mistério da cristandade",
+    "channel": "Arquivos Ocultos Mundo",
+    "date": "2026-05-22",
+    "views": 89,
+    "min": 13.1,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ZjFCerd0CL4",
+    "title": "Jesus's Burial Cloth Has 40% Indian DNA — Scientists Have No Explanation | Curioshastra",
+    "channel": "CurioShastra",
+    "date": "2026-04-04",
+    "views": 84,
+    "min": 4.8,
+    "lang": "en-IN",
+    "pt": false
+   },
+   {
+    "id": "WJD4XCCIazs",
+    "title": "O SANTO SUDÁRIO VEIO DA ÍNDIA? O DNA REVELA O SEGREDO!",
+    "channel": "Curiosidades com VDZ",
+    "date": "2026-04-17",
+    "views": 83,
+    "min": 13.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "F7TgEtNxvxQ",
+    "title": "Novas revelações de DNA aumentam o mistério do SANTO SUDÁRIO",
+    "channel": "JV Jornalismo Verdade ",
+    "date": "2026-04-04",
+    "views": 73,
+    "min": 18.2,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "TbpmaxuEX6E",
+    "title": "O DNA do Santo Sudário Levou a Um Nome — O Que Aconteceu em 1978?",
+    "channel": "No Desconhecido",
+    "date": "2026-10-23",
+    "views": 45,
+    "min": 20.4,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "Md0vuSjmWEE",
+    "title": "Cientistas encontraram um código secreto de DNA no Sudário de Turim – e o que ele revelou",
+    "channel": "Enigmas do Mundo",
+    "date": "2026-05-08",
+    "views": 32,
+    "min": 27.9,
+    "lang": "pt-BR",
+    "pt": true
+   },
+   {
+    "id": "ClAUDR7HZr8",
+    "title": "O que o DNA achado no Sudário de Turim revela, e o que ele não revela",
+    "channel": "Histórias que Não te Contam",
+    "date": "2026-11-15",
+    "views": 17,
+    "min": 5.4,
+    "lang": "pt-PT",
+    "pt": true
+   },
+   {
+    "id": "rnofhukGpi8",
+    "title": "Was the Shroud of Turin Woven in Ancient India? Shocking New DNA Evidence (2025)",
+    "channel": "InspireUSA",
+    "date": "2026-04-12",
+    "views": 10,
+    "min": 5.8,
+    "lang": "en-US",
+    "pt": false
+   },
+   {
+    "id": "-VVaHq9k3do",
+    "title": "NEW DNA STUDY: Is the Shroud of Turin Actually from INDIA? 🇮🇳",
+    "channel": "KL Follow SOLO",
+    "date": "2026-04-03",
+    "views": 8,
+    "min": 3.0,
+    "lang": "en-GB",
+    "pt": false
+   },
+   {
+    "id": "CL8uA38vvR8",
+    "title": "Cientistas encontram código de DNA no Sudário de Turim, descoberta os deixa sem palavras",
+    "channel": "Realidade não resolvida",
+    "date": "2026-04-25",
+    "views": 3,
+    "min": 28.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "VPYso6T6Vb4",
+    "title": "Cientistas descobrem DNA codificado em 3D no Sudário de Turim, descobertas chocantes",
+    "channel": "Realidade não resolvida",
+    "date": "2026-04-22",
+    "views": 1,
+    "min": 28.9,
+    "lang": "pt",
+    "pt": true
+   },
+   {
+    "id": "wn8CvJxgxbI",
+    "title": "Cientistas encontraram DNA no Sudário de Turim – a revelação do segredo",
+    "channel": "Niewyjaśnione Zjawiska",
+    "date": "2026-04-18",
+    "views": 1,
+    "min": 30.9,
+    "lang": "pt-PT",
+    "pt": true
+   }
+  ]
+ }
+]

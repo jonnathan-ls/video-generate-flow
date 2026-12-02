@@ -26,7 +26,7 @@ Claude confere lendo o Studio (só leitura). Clique em Salvar e qualquer termo f
 3. Aprovação do usuário → `approval.md` → público ou agendado.
 4. Checkpoints (rodar `analytics.py coleta <id>` antes de cada um; diagnóstico pela seção 4):
    - **24 h:** impressões, CTR, views. CTR < 60% da mediana do canal com ≥ 1.000 impressões e sem teste rodando → trocar thumb.
-   - **72 h:** retenção aos 30 s, duração média, origem do tráfego.
+   - **48–72 h:** retenção aos 30 s, duração média, origem do tráfego; primeira leitura da curva (queda aos 30 s, trechos planos ou íngremes) — Aprilynne lê o gráfico 2 dias depois (iUNQyMGAx8s 8:16).
    - **7 d:** curva de retenção (`pipeline/research/retencao_quedas.py <pasta> --salvar` aponta frase e bloco de cada queda), inscritos por 1.000 views → post-mortem v1.
    - **28 d:** post-mortem final → `learnings.md`.
 5. Registrar em `channels/<canal>/videos/<id>/metrics.md`: valor, data e "fonte: Analytics API" ou "fonte: Studio (print)".

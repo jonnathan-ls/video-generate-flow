@@ -1,0 +1,108 @@
+{
+ "slug": "mussolini",
+ "date": "2026-11-24",
+ "queries": [
+  "mussolini",
+  "mussolini história",
+  "mussolini documentário",
+  "como nasceu o fascismo",
+  "fascismo italiano",
+  "mussolini morte",
+  "benito mussolini",
+  "mussolini história completa",
+  "fascismo história"
+ ],
+ "new_per_query": [
+  [
+   "mussolini",
+   10
+  ],
+  [
+   "mussolini história",
+   7
+  ],
+  [
+   "mussolini documentário",
+   16
+  ],
+  [
+   "como nasceu o fascismo",
+   3
+  ],
+  [
+   "fascismo italiano",
+   2
+  ],
+  [
+   "mussolini morte",
+   12
+  ],
+  [
+   "benito mussolini",
+   3
+  ],
+  [
+   "mussolini história completa",
+   2
+  ],
+  [
+   "fascismo história",
+   3
+  ]
+ ],
+ "S_videos": 4,
+ "S_channels": 4,
+ "leader_views": 1114764,
+ "median_without_leader": 8319,
+ "median_without_top2": null,
+ "share_below_5k": 0.33,
+ "convergence": true,
+ "meta_ok": "34/58",
+ "grade": "NÍVEL DECISÃO",
+ "videos": [
+  {
+   "id": "ya4wUOKv5Fc",
+   "title": "Como nasceu o FASCISMO: a história completa de Mussolini",
+   "channel": "History In Bold",
+   "subs": 7600,
+   "date": "2026-10-29",
+   "age": 26,
+   "views": 1114764,
+   "min": 21.7,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "knZiS5Kg2Uk",
+   "title": "O que é o fascismo, afinal? Como Mussolini chegou ao poder. #fascismo #politica",
+   "channel": "Compasso Histórico",
+   "subs": 2630,
+   "date": "2026-10-27",
+   "age": 28,
+   "views": 208957,
+   "min": 18.0,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "xmxb0MOJB7I",
+   "title": "TODA a Segunda Guerra Mundial Pela Perspectiva de MUSSOLINI (1939–1945)",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "date": "2026-08-10",
+   "age": 106,
+   "views": 8319,
+   "min": 75.5,
+   "lang": "pt"
+  },
+  {
+   "id": "hmwS3v4Jy8U",
+   "title": "Como Nasceu o FASCISMO: A História Completa de Mussolini",
+   "channel": "Vida Paralela",
+   "subs": 19,
+   "date": "2026-11-13",
+   "age": 11,
+   "views": 229,
+   "min": 17.1,
+   "lang": "pt-PT"
+  }
+ ]
+}

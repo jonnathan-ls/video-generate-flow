@@ -65,3 +65,44 @@ Flow 1 imagem (folha de marcha): 1 min 33 s, 2026-11-22
 | Earshot no fluxo (troca de timbre do bloco) | 20 sons 43,2 s na 1ª vez · 0,1–0,3 s do cache | 2026-11-25, cemitério 15 s (cópia) |
 | Física Rapier: instalação / simulação do prédio (389 peças, 6,5 s, 240 passos/s) | instalação 2 s; simulação 1,3 s (CPU, só uma vez) | 2026-11-25, lab/predio-fisica |
 | Low-Poly 6 s 1920×1080, 40 amostras, 389 peças com física (three.js, GPU) | render 40 s; estimativa era 25 s (escala do 60 s medido); 6 quadros de teste 960×540 ~3 s | 2026-11-25, lab/predio-fisica |
+| Quadros-chave do mapa de cenas Low-Poly (8 stills 1920×1080, 56 amostras, three.js GPU) | render 1,0–1,6 s por quadro (testes 960×540 ~1 s); total com escrita das 8 cenas e 2 rodadas de correção 16,8 min | 2026-11-26, cemitério de Salvador (cenas 03, 10, 29, 37, 43, 50, 52, 56) |
+| Voz Kokoro pm_santa 0,88, vídeo longo (cemitério, 1569 palavras, 790 s de áudio) + tempo por palavra, GPU | 26 s voz + 49 s alinhamento | 2026-11-26 |
+| Voz Kokoro refeita (título de capítulo duplicado removido), 780,5 s + alinhamento, GPU | 71 s no total | 2026-11-26, cemitério |
+| Render fase 1 do cemitério (Low-Poly, three.js GPU, 1920×1080, 40 amostras): vinheta, 8 cartões de capítulo, bloco B01 de 40,65 s | VIN 34 s inteiro / 12 s só som; cartões ~39 s cada / ~13 s só som; B01 507 s inteiro (vídeo 6,2 min em 9 trechos; estimativa era ~4 min, chute) e ~60 s por refação só de som; quadros de teste 960×540 ~1 s cada | 2026-11-26, cemitério de Salvador |
+| Cemitério B02 retomado do cache (83,5 s de vídeo; 9 de ~17 trechos já prontos) | 455 s | 2026-11-26, medido |
+| Cemitério B03 inteiro (47,4 s de vídeo) | 346 s (~7,3 s de render por s de vídeo) | 2026-11-26, medido |
+| Cemitério B04 (55,7 s de vídeo) | 320 s inteiro; só som 99–151 s | 2026-11-26, medido |
+| Cemitério B05 (45,5 s de vídeo) | 264 s | 2026-11-26, medido |
+| Cemitério B06 (52,6 s; multidão 336 + física) | 401 s inteiro; só som 88 s | 2026-11-26, medido |
+| Cemitério B07 (53,5 s de vídeo) | 306 s inteiro; só som 71–82 s | 2026-11-26, medido |
+| Cemitério B08 (74,1 s de vídeo) | 456 s (~6,2 s por s) | 2026-11-26, medido |
+| Cemitério B09 (41,4 s de vídeo) | 236 s (~5,7 s por s) | 2026-11-26, medido |
+| Cemitério B12 (52,7 s de vídeo) | ~217 s inteiro (~4,1 s por s; vídeo 126 s, 1ª rodada 214 s + `--so-som` 45 s; 2ª correção `--so-som` F13: 45 s) | 2026-11-28, medido |
+| Cemitério B13 (42,8 s de vídeo) | 167 s inteiro (~3,9 s por s; vídeo 92 s); correção fade (2 trechos em cache): 77 s (vídeo 21 s); correção `--so-som` F13: 38 s | 2026-11-28, medido |
+| Mixagem do filme inteiro do cemitério (`mixagem.py`: 22 blocos em camadas + 9 partes musicais niveladas + mux, 13:00 / 780,5 s) | 147 s | 2026-11-28, medido |
+| Voz Kokoro pm_santa 0,88, vídeo longo v7 (cemitério Opção A, 1.503 palavras, 639,2 s / 10:39 de áudio) + alinhamento `align_words.py`, GPU | 17,5 s voz + 31,1 s alinhamento (48,5 s total) | 2026-11-29, medido |
+| Cemitério v7 Lote 1 — 4 cartões curtos de 2,0 s (`CP1`–`CP4`, Low-Poly 1080p 32 spp GPU + Earshot + mix) | CP1 19 s · CP2 13 s · CP3 14 s · CP4 14 s (~5 s vídeo cada; total 60 s) | 2026-11-29, medido |
+| Cemitério v7 Lote 1 — `B01` Cold Open 3D (50,69 s, 1080p 32 spp GPU, 11 trechos) | 250 s inteiro (vídeo 151 s / 2,5 min; ~3,0 s/s); `--so-som` 49 s; `--redo 0-5` 74 s (vídeo 12 s); 12 stills 960×540 em 6 s | 2026-11-29, medido |
+| Cemitério v7 Lote 1 — `B02` Ato 1a (59,77 s, 1080p 32 spp GPU, 12 trechos) | 234 s inteiro (vídeo 129 s / 2,2 min; ~2,2 s/s); `--so-som` 65–94 s; 10 stills 960×540 em 5 s | 2026-11-29, medido |
+| Cemitério v7 Lote 2 — `B03` Ato 1b (69,42 s, 1080p 32 spp GPU, 14 trechos) | 306 s inteiro (vídeo 175 s / 2,9 min; ~2,5 s/s); `--so-som` 85–86 s; 9 stills 960×540 em 5 s | 2026-11-29, medido |
+| Cemitério v7 Lote 2 — `B04` Ato 1c (77,06 s, 1080p 32 spp GPU, 16 trechos, multidão 252 + física Rapier `bake.json`) | 301 s inteiro (vídeo 182 s / 3,0 min; ~2,4 s/s); `--so-som` 79 s; 12 stills 960×540 em 5 s | 2026-11-29, medido |
+| Cemitério v7 Lote 3 — `B05` Ato 2a (64,56 s, 1080p 32 spp GPU, 13 trechos, escritório + Frézier 1716 + Bellin 1764 + macro lupa) | 276 s inteiro (vídeo 186 s / 3,1 min; ~2,9 s/s); `--so-som` 54 s; 8 stills 960×540 em ~4 s | 2026-11-29, medido |
+| Cemitério v7 Lote 3 — `B06` Ato 2b (58,13 s, 1080p 32 spp GPU, 12 trechos, 3 mapas alinhados + satélite Salvador + Iphan + chuva) | 208 s inteiro (vídeo 129 s / 2,2 min; ~2,2 s/s); 1ª passada 0 erro som; 8 stills 960×540 em ~4 s | 2026-11-29, medido |
+| Cemitério v7 Lote 4 — `B07` Ato 3a (61,27 s, 1080p 32 spp GPU, 13 trechos, cerimônia 14/05 + temporal/lona 4 dias + corte 3 m) | 270 s inteiro (vídeo 139 s / 2,3 min; ~2,3 s/s); 1ª passada 0 erro som; 8 stills 960×540 em ~3 s | 2026-11-29, medido |
+| Cemitério v7 Lote 4 — `B08` Ato 3b (56,95 s, 1080p 32 spp GPU, 12 trechos, chão original + épico 5º dia pincel/dentes + mapa cruz/Y + livros) | 232 s inteiro (vídeo 138 s / 2,3 min; ~2,4 s/s); 2× `--so-som` (65 s cada) para F13/silêncio; 8 stills 960×540 em ~3 s | 2026-11-29, medido |
+| Cemitério v7 Lote 5 — `B09` Ato 4a (82,03 s, 1080p 32 spp GPU, 17 trechos, arquivo 11 livros + esquife + página real Banguê + virada/comparativo 80–100 mil vs Pretos Novos + UNESCO + 2 lados) | 391 s inteiro (vídeo 282 s / 4,7 min; ~3,4 s/s); 1ª passada 0 erro som; 9 stills 960×540 em ~5 s | 2026-11-29, medido |
+| Cemitério v7 Lote 5 — `B10` Ato 4b (52,69 s, 1080p 32 spp GPU, 11 trechos, peso carros/osso + acordo/cavaletes/placa + auditório/memorial + Enquadramento 3 m/cruz + mapa Brasil CTA) | 200 s inteiro (vídeo 123 s / 2,1 min; ~2,3 s/s); 1ª passada 0 erro som; 9 stills 960×540 em ~4 s | 2026-11-29, medido |
+| Mixagem do filme inteiro v7 (`mixagem.py`: 14 peças em camadas + 7 trechos musicais de 6 faixas licenciadas + mux, 10:40,4 / 640,4 s) | 90–101 s; recálculo `--so-som` de B01–B04 para F12: 63 s + 58 s + 79 s + 70 s | 2026-11-29, medido |
+| Preenchimento e agendamento no YouTube Studio por CDP (`studio.mjs`: substituir 3 thumbs A/B + criar playlist pública + rádios + 13 tags + `.srt` + programar 29/11 10:00 + conferência) | ~17 min (03:24–03:41; inclui ~3,5 min no anexo da legenda `.srt`) | 2026-11-29, cemitério de Salvador |
+| Short vertical 1080×1920 (SH1 cemitério, 38,3 s, 12 fatias Low-Poly) | 291 s inteiro = 7,6 s de render por s de vídeo; só som (--so-som) 43 s | medido 2026-11-30 |
+| Short vertical 1080×1920 (SH2 cemitério, 44,5 s, 9 fatias Low-Poly) | 265 s inteiro = 6,0 s de render por s de vídeo; refazer 1 fatia + montar com cache 85 s; só som (--so-som) 43 s | medido 2026-11-30 |
+| Short SH2 correção, 3 fatias refeitas (17,8 s de vídeo, 1080×1920) + montagem | 77 s as 3 fatias --full (4,3 s de render por s) + 79 s montagem com cache, som e master = 156 s | medido 2026-11-30 |
+| Short vertical 1080×1920 (SH3 cemitério, 42,0 s, 8 fatias Low-Poly) | 273 s inteiro = 6,5 s de render por s de vídeo; só som (--so-som, Earshot) 34–48 s por rodada | medido 2026-11-30 |
+| Correção de Short (SH3: refazer 1 fatia de 7,8 s na GPU + juntar + refazer o som) | 71 s (fatia 24 s + som 41 s); só som de novo 35 s | medido 2026-12-01 |
+| Correção de Short SH2 (refazer 1 fatia de 6,96 s na GPU + juntar 9 fatias com cache + som + master) | fatia 28 s + montagem 76 s = 104 s | medido 2026-12-01 |
+| Correção de Short SH1 (refazer 2 fatias, 9,8 s de vídeo na GPU + juntar 12 fatias com cache + som + master) | fatias 62 s + montagem 85 s = 147 s; quadros de teste 540×960 ~20 s por rodada | medido 2026-12-01 |
+| Correção de Short SH1 ciclo 2 (refazer 1 fatia de 5,6 s na GPU + juntar 12 fatias com cache + som + master) | fatia 33 s + montagem 86 s = 119 s | medido 2026-12-01 |
+| Correção de Short ciclo 2 (SH3b reenquadrada: 1 fatia de 7,8 s na GPU + juntar + refazer o som) | 65 s (fatia 0,4 min + som) | medido 2026-12-01 |
+| Correção de Short ciclo 3 (SH3b rótulos presos à cabeça: 1 fatia de 7,8 s na GPU + juntar + refazer o som) | 66 s (fatia 30 s + som 35 s); quadros de teste 6 por rodada ~5 s | medido 2026-12-01 |
+| Upload privado de 2 Shorts no Studio por CDP (título, descrição, capa, rádios, vídeo relacionado, Privado) + conferência dos 3 nas páginas de edição | ~10 min os dois (14:42–14:52), depois da confirmação de identidade feita pelo usuário | medido 2026-12-01 |
+| Agendar 3 Shorts já enviados no Studio por CDP (página de edição: data, hora, Concluir, Salvar) + conferência na lista | ~14 min os três (12:16–12:30) | medido 2026-12-01 |

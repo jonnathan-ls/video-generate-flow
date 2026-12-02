@@ -63,7 +63,7 @@ def check(video: Path, target: str, r: Report) -> None:
         if not rs.exists():
             r.err("research.md não existe (_arquivo/protocols/video-research.md)")
         else:
-            miss = missing_sections(rs, ["## Panorama", "## Referências estruturais", "## Modelo identificado", "## Lacunas e ângulo", "## Dossiê de fontes", "## Hipóteses de embalagem", "## Riscos"])
+            miss = missing_sections(rs, ["## Panorama", "## Referências estruturais", "## Modelo identificado", "## Lacunas e ângulo", "## Recorte já feito", "## Dossiê de fontes", "## Hipóteses de embalagem", "## Riscos"])
             if miss:
                 r.err("research.md sem as seções: " + ", ".join(miss))
             urls = len(re.findall(r"https?://", rs.read_text(encoding="utf-8")))

@@ -2,7 +2,7 @@
 id: 2026-11-19-guerra-do-vietna
 canal: pt-br-historia
 formato: longo   # longo | short
-status: script_approved
+status: scheduled
 duracao_alvo_min: 22
 ---
 # Brief
@@ -35,3 +35,8 @@ Padrão observado nos breakouts do formato: 18 a 25 min, abertura com cena fria 
 - 2026-11-19: structured → scripted
 - 2026-11-19: scripted → reviewed
 - 2026-11-19: reviewed → script_approved
+- 2026-11-23: script_approved → produced
+- 2026-11-23: produced → qa_passed
+- 2026-11-23: qa_passed → uploaded_private
+- 2026-11-23: uploaded_private → publish_approved
+- 2026-11-23: publish_approved → scheduled

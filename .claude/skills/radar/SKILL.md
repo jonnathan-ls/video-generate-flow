@@ -27,6 +27,10 @@ O usuário decide **olhando a página** `pesquisa.html` do app (link pelo IP da 
 Ordem: menos alertas (vermelho ou cinza) nas 3 primeiras perguntas, depois mais verdes. Na calibração, o número de concorrentes sozinho não previu resultado (procura previu): a página diz isso na régua; quem decide o peso é o usuário.
 Filtros antes do top 7 continuam: medida NÍVEL DECISÃO (TRIAGEM entra só para completar, marcada), sem homônimo dominando a procura. O `.md` do dia guarda o detalhe textual para histórico.
 
+## Tema amplo x micro-história (2026-12-01)
+Dos 99 estouros históricos em PT de canais < 100 mil (≥ 3× a mediana do canal), 68% são temas amplos (época, guerra, figura famosa) e 32% casos pequenos; os pequenos que estouraram quase sempre têm gatilho extremo (morte, espionagem, número chocante). Fonte: `knowledge/referencias/estouros/diagnostico.md`. Na página, marcar cada tema como **amplo** ou **micro** e, se micro, qual é o gatilho e a âncora conhecida que vai no título. **Proporção (decidida pelo Claude, o usuário delegou em 2026-12-01; provisória):** 2 de cada 3 vídeos em tema amplo, 1 em micro-história com gatilho forte e âncora conhecida no título. Origem: 68% dos estouros são amplos; o canal tem 9 inscritos e ainda precisa que o YouTube entenda o nicho. Recalibrar depois de 6 vídeos publicados, comparando clique e retenção dos dois tipos.
+Antes de propor, o tema se vende a um desconhecido em 1–3 frases e passa na embalagem: sem título forte possível, o tema cai (Aprilynne §1).
+
 ## Depois da escolha
 1. Criar `channels/<canal>/videos/<AAAA-MM-DD-slug>/` a partir de `channels/_template/videos/_video-template/` e preencher `brief.md` (promessa, ângulo, números do `supply.py` e da procura com a fonte, regras do caderno que se aplicam).
 2. Variedade: no máximo 2 vídeos seguidos do mesmo sub-tema, salvo aprendizado que mande dobrar.

@@ -1,0 +1,75 @@
+{
+ "slug": "feb",
+ "date": "2026-11-24",
+ "queries": [
+  "força expedicionária brasileira",
+  "feb segunda guerra",
+  "pracinhas brasileiros",
+  "brasil na segunda guerra mundial",
+  "monte castelo",
+  "feb itália",
+  "brasileiros na segunda guerra",
+  "a cobra vai fumar",
+  "brasil segunda guerra documentário"
+ ],
+ "new_per_query": [
+  [
+   "força expedicionária brasileira",
+   8
+  ],
+  [
+   "feb segunda guerra",
+   10
+  ],
+  [
+   "pracinhas brasileiros",
+   4
+  ],
+  [
+   "brasil na segunda guerra mundial",
+   1
+  ],
+  [
+   "monte castelo",
+   2
+  ],
+  [
+   "feb itália",
+   6
+  ],
+  [
+   "brasileiros na segunda guerra",
+   1
+  ],
+  [
+   "a cobra vai fumar",
+   0
+  ],
+  [
+   "brasil segunda guerra documentário",
+   0
+  ]
+ ],
+ "S_videos": 1,
+ "S_channels": 1,
+ "leader_views": 26099,
+ "median_without_leader": null,
+ "median_without_top2": null,
+ "share_below_5k": 0.0,
+ "convergence": true,
+ "meta_ok": "31/32",
+ "grade": "NÍVEL DECISÃO",
+ "videos": [
+  {
+   "id": "Z75XwmgbKxk",
+   "title": "O BRASIL NA SEGUNDA GUERRA MUNDIAL",
+   "channel": "Petricor",
+   "subs": 638,
+   "date": "2026-11-06",
+   "age": 18,
+   "views": 26099,
+   "min": 46.7,
+   "lang": "pt-PT"
+  }
+ ]
+}

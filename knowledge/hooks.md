@@ -38,3 +38,8 @@ Para o Lacre:
 - O trailer mostra uma contradição humana que o vídeo promete explicar, e guarda a resposta para o trecho em que ela aparece. Revelar a origem do sinal cedo demais enfraquece o loop.
 - Movimento sem destino não segura o gancho. Cada imagem do trailer tem um acontecimento.
 - Limite: sem dados de retenção do canal de referência. Tratar como hipótese a testar em `experiments.md`.
+
+## Cold open e 1º minuto (hipótese de insumos, 2026-11-28)
+Origem: insumos de criadores (`BqhNa86q8s4`, `NB_BgdAWqBk`, `N6iqRTF5MZM`, `goywHYyxG-E`, `ZWjO2eRC6vQ`) — **opinião a validar em experimento** no canal.
+- **Sem quebra de embalo:** eliminar vinheta longa e cartão longo logo após o gancho; entrar direto do *cold open* para a 1ª cena em **≤ 2 s**.
+- **Maior esforço visual no 1º minuto:** concentrar nos primeiros 60 s a maior densidade de micro-ações visuais frase-a-frase (sem poluir a tela), evitando queda precoce por plano parado ou burocrático.

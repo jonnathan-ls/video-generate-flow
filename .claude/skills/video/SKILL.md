@@ -28,15 +28,16 @@ Esta skill só orienta. Cada etapa tem **uma** referência, lida **na hora** da 
 | 11 | Som | skill `audio` | `fx_check` e gate do `mix_auto` lidos e reportados |
 | 12 | Legenda | skill `legenda` | `.srt` (e queimada só em Short) |
 | 13 | Gates | `render_check.py` no filme montado + `fx_check` do filme (skill `audio` §Gate) | tudo PASS no filme inteiro (a etapa 11 confere por bloco) |
-| 14 | Revisão do usuário | — | ele assistiu e marcou ajustes pelo tempo; ajustes feitos |
-| 15 | Upload privado | skill `publicar` | vídeo **privado** no Studio, conferido |
-| 16 | Aprovação | skill `publicar` | `approval.md` `APROVADO_PUBLICACAO: sim` + citação literal |
-| 17 | Publicação | skill `publicar` | público ou agendado, conferido no Studio |
-| 18 | Fechamento | skill `publicar` §Fechamento + skill `canal` | só `final/` em `media/`; checkpoints 24 h/72 h/7 d/28 d marcados |
+| 14 | Revisão do usuário | antes, o `reviewer` faz o passe do tédio no filme (marca todo trecho > 5 s sem evento visual ou > 45 s sem virada) e corrige | ele assistiu e marcou ajustes pelo tempo, inclusive **onde pegaria o celular**; ajustes feitos |
+| 15 | Shorts (obrigatório) | `etapas/shorts.md` (nesta pasta) | 3 roteiros aprovados (`APROVADO_SHORTS: sim`), renderizados, gates PASS e enviados privados com vídeo relacionado = o longo |
+| 16 | Upload privado | skill `publicar` | vídeo **privado** no Studio, conferido |
+| 17 | Aprovação | skill `publicar` | `approval.md` `APROVADO_PUBLICACAO: sim` + citação literal |
+| 18 | Publicação | skill `publicar` | público ou agendado (longo e Shorts), conferido no Studio |
+| 19 | Fechamento | skill `publicar` §Fechamento + skill `canal` | Shorts da etapa 15 enviados e ligados; só `final/` em `media/`; checkpoints 24 h/72 h/7 d/28 d marcados |
 
 - Duas notas < 7 no mesmo estilo (passos 2 ou 6): trocar de estilo, não insistir.
 - Estilo e 15 s podem vir antes ou depois da pesquisa; o 60 s precisa do roteiro (trecho real).
-- Short: mesmas etapas, curtas; formato e embalagem em `knowledge/shorts.md`.
+- Shorts: etapa 15, nunca pular; o vídeo não fecha sem eles. Mesma régua do longo (fonte, revisão, aprovação, cena nova, gates).
 
 ## 3. Quem faz: conversa enxuta, ajudantes isolados
 Por quê: cada ação relê a conversa inteira. Quadro 1 do cemitério: 216 ações numa conversa de ~143 mil tokens = ~31 milhões lidos (22% da cota). Trabalho pesado fora da conversa principal custa só o contexto do ajudante.
@@ -46,6 +47,18 @@ Por quê: cada ação relê a conversa inteira. Quadro 1 do cemitério: 216 aç�
 - **Volta do ajudante:** no máximo ~10 linhas: resultado, caminhos, gates PASS/FAIL, tempo medido, o que ficou fraco. Log, frames e saída longa vão para arquivo na pasta do vídeo (`logs/`), nunca colados na conversa.
 - **Um ajudante por vez** em render (a GPU é uma só; dois renders juntos disputam a placa). Pesquisa ou revisão sem GPU podem ir em paralelo.
 - Para ver um resultado, abra o arquivo que o ajudante apontou, não peça a ele para colar.
+
+### Divisão por modelo (obrigatória: o Opus não faz trabalho mecânico)
+Ordem de preferência: **script** (0 token) → **Gemini leve** → **Sonnet** → **Gemini forte** → **Opus**. Desça na lista só quando a de cima não dá conta.
+| Trabalho | Quem | Como |
+|---|---|---|
+| Baixar, transcrever (GPU), cortar, medir, rodar gate, métricas | script | `pipeline/…` direto; nunca um modelo lendo o resultado bruto |
+| Resumir/extrair muito texto (transcrições, fontes, comentários), listar, checar formato | Gemini leve (Hydrogen) | `pipeline/agy.sh leve <brief.md> <saida>` |
+| Operar etapa mecânica que exige vários comandos (organizar, subir privado, coletar, conferir) | Sonnet | ajudante `operador` |
+| Síntese longa, segunda opinião de roteiro/fato, análise de concorrente | Gemini forte (Neon) | `pipeline/agy.sh forte <brief.md> <saida>` |
+| Direção de arte, roteiro, mapa de cenas, código do estilo (render), decisão, revisão final | Opus | conversa principal, `producer`, `reviewer` |
+- Antes de cada etapa, diga a si mesmo qual linha da tabela vale; se o Opus vai fazer algo das três primeiras linhas, pare e delegue.
+- Do que vier de Gemini/Sonnet, o Opus lê só a saída curta e confere uma amostra (fonte, número) antes de usar.
 
 ## 4. O que é do usuário
 Escolher tema, estilo, título/thumb; dar nota no 15 s e no 60 s; aprovar mapa de cenas e roteiro; assistir; dizer "publica" ou "agenda". Login, 2FA, CAPTCHA e termos também. Todo o resto (cliques, downloads, decisões técnicas) é do Claude.

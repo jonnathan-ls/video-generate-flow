@@ -563,7 +563,8 @@ window.LP = function () {
     const R = soundRules(TS);
     const EV = []; window.__events = EV;
     const W = CLK.W, tm = (t, o) => { const r = Object.assign({}, o); if (o.dur != null) r.dur = W(t + o.dur) - W(t); if (o.after != null) r.after = W(t + (o.dur || 0) + o.after) - W(t + (o.dur || 0)); if (o.hold != null && o.dur == null) r.hold = W(t + o.hold) - W(t); return r; };
-    const ev = (t, kind, note, reason) => { const r = W(t); EV.push({ t: +r.toFixed(2), kind, reason: reason || `scene:${id}@${r.toFixed(2)}`, note }); };
+    // som: pedido em inglês para o Earshot (ex.: 'a distant artillery boom'); sem ele, o padrão do tipo
+    const ev = (t, kind, note, reason, som) => { const r = W(t); EV.push(Object.assign({ t: +r.toFixed(2), kind, reason: reason || `scene:${id}@${r.toFixed(2)}`, note }, som ? { som } : {})); };
     const P = (n, t, o = {}) => { o = R.pre(n, t, o); if (o) k.play(n, W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 1 : o.gain })); };
     const PR = (n, r, o = {}) => k.play(n, r, Object.assign({}, o, { gain: o.gain == null ? 1 : o.gain }));
     const N = (t, o) => k.noise(W(t), Object.assign(tm(t, o), { gain: o.gain == null ? 0.3 : o.gain }));
@@ -632,7 +633,48 @@ window.LP = function () {
     };
   }
 
-  return { THREE, K, FONT, PAL, tone, jitter, facet, merge, MAT, B, U, wave, waveify, swayMat, SWAY, CROWDM, glowMat,
+  // ---------------------------------------------------------------- cartão de parte (formato do canal: corte seco, título, sem voz)
+  // chapterCard({ id, part, kicker, title, light, dur, build(G, upd), keys, fov, sound(k) })
+  // A folha do título viaja presa à câmera (sempre no mesmo lugar do quadro) e cai girando como as placas do filme.
+  function chapterCard(c) {
+    const DUR = c.dur || 5, IN = 0.45;
+    const fit = (ctx, txt, font, maxW, size) => { let s = size; do { ctx.font = font(s); s -= 4; } while (ctx.measureText(txt).width > maxW && s > 20); };
+    return style({
+      id: c.id, name: `Low-Poly: cartão ${c.part}`, base: DUR, RESP: [], TS: [],
+      lights: [c.light || 'day'], sea: c.sea ? [0] : [], night: c.night ? [0] : [], amp: [c.amp == null ? 1 : c.amp],
+      build(ctx) {
+        const { GR, upd, camera, scene } = ctx;
+        c.build(GR[0], upd[0], ctx);
+        if (c.noCard) return;   // só a cena (ex.: fundo da capa do canal)
+        const sheet = paperSheet(5.6, 1.9, (g, W, H) => {
+          g.fillStyle = '#f4efe2'; g.fillRect(0, 0, W, H);
+          for (let k = 0; k < 1400; k++) { g.fillStyle = `rgba(120,90,60,${0.02 + 0.03 * K.hash(k, 7)})`; g.fillRect(K.hash(k, 1) * W, K.hash(k, 2) * H, 2, 2); }
+          g.fillStyle = '#c8352f'; g.fillRect(0, H - H * 0.075, W, H * 0.075);
+          g.textAlign = 'center'; g.fillStyle = '#9b2a25';
+          fit(g, c.kicker, (s) => `italic 600 ${s}px "Playfair"`, W * 0.8, Math.round(H * 0.16)); g.fillText(c.kicker, W / 2, H * 0.3);
+          g.fillStyle = '#22303c'; fit(g, c.title, (s) => `400 ${s}px "Anton"`, W * 0.88, Math.round(H * 0.42)); g.fillText(c.title, W / 2, H * 0.76);
+        }, { px: 1600, glow: 0.9, cast: false });
+        const hold = new THREE.Group(); hold.add(sheet); camera.add(hold); if (!camera.parent) scene.add(camera);
+        sheet.material.transparent = true;
+        upd[0].push((t) => {
+          const s = K.spring(t - IN, 2.4, 0.55), u = K.seg(t, IN, IN + 0.55);
+          hold.position.set(0, -0.35 + 0.04 * Math.sin(t * 1.6), -7);
+          hold.rotation.set(-1.25 * (1 - u) * (1 - u) + 0.02 * Math.sin(t * 1.1), 0.03 * Math.sin(t * 0.8), 0);
+          hold.scale.setScalar(Math.max(0.001, 0.86 + 0.14 * s));
+          sheet.material.opacity = Math.min(1, K.seg(t, IN - 0.05, IN + 0.2));
+          hold.visible = t > IN - 0.05;
+        });
+      },
+      keys: c.keys, fov: c.fov || [[0, 40], [DUR, 38]], ap: [[0, 0.0], [DUR, 0.0]],
+      render: c.render,
+      sound(k) {
+        k.P('paper', IN, { gain: 1.2 }); k.P('swish', IN - 0.05, { gain: 0.5 }); k.P('thud', IN + 0.5, { gain: 0.5 }); k.ev(IN, 'paper', `cartão: ${c.title}`);
+        if (c.sound) c.sound(k);
+      },
+    });
+  }
+
+  return { chapterCard, THREE, K, FONT, PAL, tone, jitter, facet, merge, MAT, B, U, wave, waveify, swayMat, SWAY, CROWDM, glowMat,
     pineGeo, treeGeo, palmGeo, personGeo, crowdGeo, cloudGeo, shipGeo, destroyerGeo, planeGeo, hueyParts, carGeo, lstGeo, karstGeo,
     tankGeo, truckGeo, b52Geo, houseGeo, house, SMOKE_MID, hutGeo, paperSheet, born, walkers, blasts,
     flag, clothFlag, drawBrazil, drawVietMinh, drawFrance, drawUS48, drawUS50, drawSVN, drawNVN, drawRed, drawWhite,

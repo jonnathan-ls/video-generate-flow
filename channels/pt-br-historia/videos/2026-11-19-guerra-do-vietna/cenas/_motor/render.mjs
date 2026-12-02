@@ -64,8 +64,8 @@ if (SFX) {
   const ev = await page.evaluate('window.__events || []');
   ACT = ev.filter((e) => !QUIET.has(e.kind)).map((e) => e.t);   // faixa de ação = sons que começam num evento marcado
   await wav('bed', path.join(OUTD, 'sfx_bed.wav')); await wav('act', path.join(OUTD, 'sfx_act.wav'));
-  fs.writeFileSync(path.join(OUTD, 'sfx.events.json'), JSON.stringify({ duration: DUR, events: ev }, null, 1));
-  const st = await page.evaluate('window.__soundStats || null'); if (st) console.log(`densidade: ${st.plim} placas com plim, ${st.quiet} placas em silêncio, ${st.cut} sons cortados na troca de lugar, ${st.skip} repetições puladas`);
+  fs.writeFileSync(path.join(OUTD, 'sfx.events.json'), JSON.stringify(Object.assign({ duration: DUR, events: ev }, (await page.evaluate('window.__leito || null')) ? { leito: await page.evaluate('window.__leito') } : {}), null, 1));
+  const st = await page.evaluate('window.__soundStats || null'); const ds = await page.evaluate('window.__densStats || null'); if (ds) console.log(`filtro de densidade: ${ds.ficaram} de ${ds.gestos} efeitos curtos ficaram`); if (st) console.log(`densidade: ${st.plim} placas com plim, ${st.quiet} placas em silêncio, ${st.cut} sons cortados na troca de lugar, ${st.skip} repetições puladas`);
   console.log(`som: ${ev.length} eventos -> ${OUTD} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
 }
 

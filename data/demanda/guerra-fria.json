@@ -1,0 +1,85 @@
+{
+ "slug": "guerra-fria",
+ "data": "2026-11-24",
+ "dias": 365,
+ "regex": "guerra fria",
+ "consultas": [
+  "guerra fria",
+  "guerra fria história completa",
+  "guerra fria documentário",
+  "guerra fria resumo",
+  "guerra fria eua urss",
+  "guerra fria explicada",
+  "guerra fria corrida espacial",
+  "guerra fria muro de berlim",
+  "o que foi a guerra fria"
+ ],
+ "n_videos": 6,
+ "n_canais": 6,
+ "views_total": 151955,
+ "mediana": 5555.5,
+ "outliers": 1,
+ "outliers_pequenos": 1,
+ "videos": [
+  {
+   "id": "qe3PAHar5oc",
+   "title": "GUERRA FRIA: A História Completa (o mundo esteve a um passo do fim)",
+   "channel": "Viajante do Tempo",
+   "subs": 780,
+   "age": 20,
+   "views": 112815,
+   "min": 33.5,
+   "mult": null
+  },
+  {
+   "id": "XI3yuaN8n4A",
+   "title": "GUERRA FRIA: a história completa",
+   "channel": "Epopeia",
+   "subs": 3480,
+   "age": 11,
+   "views": 27887,
+   "min": 54.2,
+   "mult": 1.5
+  },
+  {
+   "id": "jhvfLhOlkVU",
+   "title": "GUERRA FRIA: da bomba atômica à queda do Muro",
+   "channel": "Lamparina",
+   "subs": 71,
+   "age": 7,
+   "views": 10379,
+   "min": 35.9,
+   "mult": 32.0
+  },
+  {
+   "id": "Uyc0I1hYbm0",
+   "title": "A HISTÓRIA da GUERRA FRIA: O CONFLITO que QUASE DESTRUIU o MUNDO! Documentário para dormir",
+   "channel": "Dormindo com História",
+   "subs": 2810,
+   "age": 343,
+   "views": 732,
+   "min": 129.0,
+   "mult": 2.7
+  },
+  {
+   "id": "SdBmpqn8Gt0",
+   "title": "A HISTÓRIA DA GUERRA FRIA: EUA x URSS — A Disputa que Dividiu o Mundo (1947–1991)",
+   "channel": "Assuntos militares",
+   "subs": 91,
+   "age": 216,
+   "views": 79,
+   "min": 12.9,
+   "mult": 0.1
+  },
+  {
+   "id": "9ng_2ddOPkg",
+   "title": "FATO! A GUERRA FRIA como você Nunca viu! Documentário",
+   "channel": "FATOS HISTÓRICOS",
+   "subs": 1540,
+   "age": 266,
+   "views": 63,
+   "min": 13.7,
+   "mult": 0.2
+  }
+ ]
+}

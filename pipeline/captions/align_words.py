@@ -16,10 +16,12 @@ import json
 import re
 import subprocess
 import unicodedata
+import sys
 from pathlib import Path
 
 import numpy as np
-from faster_whisper import WhisperModel
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pipeline.gpu import whisper  # noqa: E402
 
 
 def norm(w: str) -> str:
@@ -43,13 +45,9 @@ def main() -> int:
 
     # marcas [respiro N | nota] não são faladas (pipeline/tts/kokoro_tts.py)
     script_words = re.sub(r"\[respiro[^\]]*\]", " ", a.text.read_text(encoding="utf-8"), flags=re.I).split()
-    try:
-        model = WhisperModel(a.model, device="cuda", compute_type="int8_float16")
-        segs, _ = model.transcribe(load_audio(a.audio), language="pt", word_timestamps=True, beam_size=5)
-        segs = list(segs)
-    except RuntimeError:
-        model = WhisperModel(a.model, device="cpu", compute_type="int8")
-        segs = list(model.transcribe(load_audio(a.audio), language="pt", word_timestamps=True)[0])
+    model = whisper(a.model)  # só GPU (pipeline/gpu.py)
+    segs, _ = model.transcribe(load_audio(a.audio), language="pt", word_timestamps=True, beam_size=5)
+    segs = list(segs)
     heard = [w for s in segs for w in (s.words or [])]
 
     ref = [norm(w) for w in script_words]

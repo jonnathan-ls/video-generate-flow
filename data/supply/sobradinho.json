@@ -1,0 +1,141 @@
+{
+ "slug": "sobradinho",
+ "date": "2026-11-24",
+ "queries": [
+  "sobradinho",
+  "cidades submersas",
+  "cidades afogadas represa",
+  "sobradinho cidades",
+  "represa cidade submersa",
+  "cidade embaixo da água brasil",
+  "casa nova sobradinho",
+  "remanso sento sé",
+  "cidades que sumiram represa"
+ ],
+ "new_per_query": [
+  [
+   "sobradinho",
+   6
+  ],
+  [
+   "cidades submersas",
+   5
+  ],
+  [
+   "cidades afogadas represa",
+   4
+  ],
+  [
+   "sobradinho cidades",
+   5
+  ],
+  [
+   "represa cidade submersa",
+   0
+  ],
+  [
+   "cidade embaixo da água brasil",
+   0
+  ],
+  [
+   "casa nova sobradinho",
+   2
+  ],
+  [
+   "remanso sento sé",
+   0
+  ],
+  [
+   "cidades que sumiram represa",
+   0
+  ]
+ ],
+ "S_videos": 7,
+ "S_channels": 7,
+ "leader_views": 240270,
+ "median_without_leader": 1689.0,
+ "median_without_top2": 1184,
+ "share_below_5k": 0.67,
+ "convergence": true,
+ "meta_ok": "21/22",
+ "grade": "NÍVEL DECISÃO",
+ "videos": [
+  {
+   "id": "SKECk2kRT50",
+   "title": "Sobradinho Não Foi Só uma Represa: Casa Nova e Mais 3 Cidades Sumiram Debaixo d’Água",
+   "channel": "Brasil de Outrora",
+   "subs": 3520,
+   "date": "2026-11-01",
+   "age": 23,
+   "views": 240270,
+   "min": 21.1,
+   "lang": "pt-PT"
+  },
+  {
+   "id": "i2576tjE55Y",
+   "title": "A TRAGÉDIA DE GUAPÉ: a cidade que uma represa engoliu em 1963 | Documentário completo",
+   "channel": "Vestígio",
+   "subs": 2510,
+   "date": "2026-10-23",
+   "age": 32,
+   "views": 117575,
+   "min": 18.7,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "M4C9RSYG8wY",
+   "title": "SOBRADINHO/RS-EP. 23-Cristo Acolhedor, Casarão Cella, Praças, Balneário Curva do Rio, Vinícola Redin",
+   "channel": "Nós Entre Lugares | Marlon e Mayra ",
+   "subs": 2370,
+   "date": "2026-11-08",
+   "age": 16,
+   "views": 6782,
+   "min": 42.9,
+   "lang": "pt-PT"
+  },
+  {
+   "id": "HV2K3foJ67g",
+   "title": "A História de Sobradinho (1974–2026) — Como Uma REPRESA GIGANTE Engoliu Cidades e Mudou...",
+   "channel": "Allahrakkha Allahrakkha",
+   "subs": 250,
+   "date": "2026-09-11",
+   "age": 74,
+   "views": 2194,
+   "min": 17.1,
+   "lang": "pt-PT"
+  },
+  {
+   "id": "98Sj3JJ8o64",
+   "title": "A TRAGÉDIA DE SOBRADINHO: 4 cidades afogadas e as ruínas voltaram à tona | Documentário Completo",
+   "channel": "Arquivo da Humanidade",
+   "subs": 328,
+   "date": "2026-10-11",
+   "age": 44,
+   "views": 1184,
+   "min": 32.0,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "yKZv9yqfRtE",
+   "title": "O Lago de Sobradinho Engoliu Quatro Cidades para Acender o Brasil",
+   "channel": "A Decisão",
+   "subs": 1440,
+   "date": "2026-10-12",
+   "age": 43,
+   "views": 378,
+   "min": 23.3,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "atxcagPLW7c",
+   "title": "A Barragem de Sobradinho: 70 Mil Pessoas e Cidades Apagadas do Mapa",
+   "channel": "Cidades do Tempo",
+   "subs": 7,
+   "date": "2026-10-13",
+   "age": 42,
+   "views": 162,
+   "min": 22.6,
+   "lang": "pt-BR"
+  }
+ ]
+}

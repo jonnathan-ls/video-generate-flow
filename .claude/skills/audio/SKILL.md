@@ -13,10 +13,11 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 - Tempo por palavra (GPU; rode `source pipeline/env.sh` antes): `.venv/bin/python pipeline/captions/align_words.py <roteiro.md> <pasta_voz>/narration.wav <pasta_voz>/words.json`. Se a GPU falhar, o programa para: conserte, nunca rode no processador.
 - Número escrito por extenso quando a leitura errar ("dois dias"). Tempos medidos em `knowledge/tempos.md`.
 
-## Respiros (medido na Ampulheta, `knowledge/referencias/externas/ampulheta-primeira-guerra.md`)
-- 4 a 6 s sem voz logo **depois** de um acontecimento forte; um a cada ~30 s; nunca mais de 45 s de fala corrida (F9). A velocidade da voz está certa (≈ 156 palavras/min falando; Ampulheta 162): faltavam respiros, não lentidão.
+## Respiros e capítulos (regra aprovada 2026-11-28)
+- **Pausas/respiros:** meio-termo de **`1,5–2,5 s`** sem voz logo **depois** de frases fortes (`3–4 s` apenas em viradas grandes; evitar silêncios longos de 4–6 s que quebram retenção); um a cada ~30 s; nunca mais de 45 s de fala corrida (F9). A velocidade da voz está certa (≈ 156 palavras/min falando; Ampulheta 162): o ritmo vem de pausas na medida certa, não de lentidão.
 - O respiro **começa com o som do acontecimento** e segue com o fundo do lugar e algo se mexendo; nunca vira silêncio (~10 dB abaixo da fala).
-- Roteiro marca `[respiro 5 | o que se vê]`; o `kokoro_tts.py` insere e grava em `manifest.json`. Voz já gravada: `pipeline/audio/respiro.py voz.wav words.json saida/ --at "palavra:4.5:nota"`.
+- Roteiro marca `[respiro 2 | o que se vê]` (ou `3`–`4` em viradas grandes); o `kokoro_tts.py` insere e grava em `manifest.json`. Voz já gravada: `pipeline/audio/respiro.py voz.wav words.json saida/ --at "palavra:2.0:nota"`.
+- **Capítulos:** cartão só com o nome do capítulo (sem "Parte 1/2/3"), curto (`1,5–2,5 s`), **sem narração do título** — apenas batida/transição sonora curta entrando direto na próxima frase (corte seco na música).
 
 ## Efeitos
 **Onde e qual**

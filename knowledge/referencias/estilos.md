@@ -2,8 +2,9 @@
 
 O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página: `python3 pipeline/catalogo/galeria.py`, servida pela configuração `catalogo` do navegador do app, porta 8780).
 
-**Frentes**
-- **15 s:** a mesma narração (queda de Saigon, `lab/bakeoff-saigon/BRIEF.md`) em todos os estilos. Serve para comparar estilos entre si.
+**Trechos de teste (bancadas).** Estilo só se compara no mesmo trecho: mesma voz, mesmo texto, mesma duração. Comparar trechos diferentes mistura assunto com estilo.
+- **Vietnã 15 s:** queda de Saigon (`lab/bakeoff-saigon/BRIEF.md`). Primeira bancada.
+- **Titanic 15 s:** gancho da luz verde no Carpathia (`lab/titanic-lab/`, voz e tempos em `words.json`). Bancada atual: estilo novo passa por aqui.
 - **60 s:** amostra-âncora num trecho de vídeo real. Confirma que o estilo aguenta duração e narrativa antes da produção completa.
 
 **Estados:** **aprovado** (pode ir para a âncora ou produção), **retestar** (reprovado, mas vale uma nova rodada de melhoria), **reprovado** (não usar sem motivo novo).
@@ -15,11 +16,26 @@ O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página
 | Ink and Toon | three.js com traço de tinta | `ps_inktoon` | — | aprovado (15 s) |
 | Soft Clay | three.js, prompt style | `ps_softclay` | — | aprovado (15 s) |
 | Diorama | cena em camadas + câmera | `diorama` | — | aprovado (15 s); dá para melhorar |
+| Fotorreal (Blender) | Blender + Cycles na GPU, texturas e céus CC0, câmera física; prompt e base em `studio/estilos/fotorreal/` | `blender_fotorreal` | — | aprovado (2026-11-24: "a qualidade ficou boa") |
+| Low-Poly (Blender) | O Low-Poly aprovado refeito no Blender + Cycles; código em `lab/blender-lowpoly/lowpoly.py` | `blender_lowpoly` | 8–9 | aprovado (2026-11-24: "nota 8, 9"; ficou parecido com o de código, mas o render é ~90× mais lento) |
 | claude-video: Porto | HTML + GSAP | `cv_porto` | — | retestar |
 | Código 3D | three.js genérico | `codigo3d` | — | retestar |
 | claude-video: Documento | HTML + GSAP | `cv_documento` | — | retestar |
 | Colagem (Flow + recortes) | Remotion | `colagem`; vídeo inteiro `media/pt-br-historia/vietna/film12b/` | — | reprovado ("PowerPoint") |
 | Kit director-de-collage, pedido direto, Risografia, Sessão na mesa | vários | `dirco`, `direto`, `claudevideo`, `cv_mesa` | — | reprovado |
+
+**Bancada Titanic 15 s** (nota do usuário em 2026-11-23; todos com o prompt inteiro do kit + foto real de Rostron, domínio público)
+
+| Estilo | Técnica | 15 s | Estado |
+|---|---|---|---|
+| Spotlight Stage | three.js, teatrinho de papel com holofotes (`studio/estilos/spotlight/`) | `titanic_spot` | aprovado |
+| Shadow Box | three.js, caixa de papel recortado com luz atrás (`studio/estilos/shadowbox/`) | `titanic_shadowbox` | aprovado |
+| Voxel | three.js, maquete de cubos (`studio/estilos/voxel/`) | `titanic_voxel` | aprovado; candidato do vídeo do Titanic, mas precisa preencher o quadro inteiro (sobra fundo vazio) |
+| Voxel · quadro cheio | igual ao Voxel, sem pedestal: mar de cubos até a borda do quadro e frente em corte (`lab/titanic-lab/voxel2/`) | `titanic_voxel2` | em teste |
+| Pencil Sketch | desenho a lápis animado (`studio/estilos/pencil/`) | `titanic_pencil` | aprovado |
+| Pin Wall | three.js, parede de pinos em relevo (`lab/titanic-lab/pin/`) | `titanic_pin` | reprovado |
+| Museum Gallery | three.js, sala de museu com quadros (`lab/titanic-lab/museum/`) | `titanic_museum` | reprovado |
+| 3D do projeto antigo | render 3D v5 antigo, sem prompt de estilo | `titanic_3d_atual` | reprovado; fica como norte do que já existia |
 
 ## Como foram feitos (importa para decidir o fluxo)
 Nenhum aprovado passou pelo protocolo completo de produção. Os de 15 s saíram de um brief de 26 linhas (narração, 4 batidas no tempo da palavra, 7 regras) mais o prompt do estilo. A âncora de 60 s saiu de uma tabela de câmera de 15 linhas (`lab/lowpoly-ancora/direcao.md`) mais os gates `fx_check` e `render_check`.

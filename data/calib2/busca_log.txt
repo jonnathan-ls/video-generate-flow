@@ -1,0 +1,40 @@
+['ai-5', 'alto e baixo egito', 'amazônia antiga', 'animais extintos']
+['apocalipse', 'aqueduto los angeles', 'aracnídeos pré-históricos', 'arranha-céus fundação']
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+['assassinato de lincoln', 'aterro do flamengo', 'babilônia', 'batalha de ecnomo']
+429? HTTP Error 429: unknown
+['batalha de midway', 'batalha de porta-aviões', 'bate-seba', 'belo monte']
+['belsazar', 'bilhão entediante', 'brasil império', 'brasil na segunda guerra']
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+['burj al arab', 'cabanagem', 'canudos', 'caraguatatuba 1967']
+['carbonífero', 'cartago', 'cavaleiros medievais', 'celtas']
+['citas', 'comuna de paris', 'conquista do méxico', 'construção de brasília']
+['corte de cana', 'cristo redentor', 'descobrimento do brasil', 'deslizamento nepal']
+['dessalinização', 'deuteronômio', 'ditador coreia do sul', 'dom pedro ii']
+['efialtes termópilas', 'egito antigo', 'escribas egito', 'espinossauro']
+429? HTTP Error 429: unknown
+['extinção', 'família real britânica', 'farc', 'ferrovia do aço']
+['fnm caminhão', 'forças especiais', 'gagarin', 'geada negra']
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+['getúlio vargas', 'grimaldi mônaco', 'guapé', 'guerra da coreia']
+['guerra das malvinas', 'guerra do pacífico', 'habsburgo', 'haile selassie']
+429? HTTP Error 429: unknown
+['hindenburg', 'hiroshima', 'holanda mar', 'holocausto']
+['imperatriz sissi', 'império mongol', 'império máuria', 'inquisição']
+429? HTTP Error 429: unknown
+429? HTTP Error 429: unknown
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests
+429? HTTP Error 429: Too Many Requests

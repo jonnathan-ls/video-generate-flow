@@ -12,7 +12,7 @@ Parte do roteiro aprovado (`script.md`, marcas `[CENA ...]`) e do prompt inteiro
    - **como:** o que a câmera faz (intenção em palavras: "desce devagar até o porto"), o que se move por conta própria, qual é o ápice;
    - **batidas de som:** os momentos fortes, que viram eventos na etapa de som;
    - **material:** o que não dá para fazer em código (foto de arquivo, documento, mapa histórico), com o termo de busca.
-3. **Duração:** a cena dura a fala que ilustra; acima de ~12 s, dividir em momentos com troca de lugar ou de plano. Nada parado por mais de ~3 s.
+3. **Duração:** a cena dura a fala que ilustra; acima de ~12 s, dividir em momentos com troca de lugar ou de plano. Nada parado por mais de ~3 s. No 1º minuto, um evento visual a cada ~1,5–2 s (MrBeast troca a cada 1,4 s na intro). Alternar escala (aberto/médio/close) e tipo de material (cena 3D, mapa, documento, foto de arquivo); em explicação complicada, voltar ao plano aberto para o espectador se localizar. No zoom, manter o ponto de interesse no mesmo lugar do quadro. O 1º quadro repete composição e cores da thumbnail. Fonte: `knowledge/referencias/aprilynne/mrbeast-de-ponta-a-ponta.md` itens 3, 7 e 8.
 4. **Tempo de leitura:** placa ou texto na tela fica **1–1,5 s depois da última palavra** que ele acompanha (salvo corte ou cena seguinte que obrigue).
 5. **Antes de mostrar, releia:** a energia combina com o ponto do vídeo? Estou repetindo a mesma entrada e o mesmo zoom em todas? Há um protagonista por vez?
 

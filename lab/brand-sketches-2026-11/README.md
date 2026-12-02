@@ -63,3 +63,10 @@ Os nove favoritos formam três famílias, refeitas em código (`studio/remotion/
 - Famílias montadas (`studio/remotion/src/brand/RealLogos.tsx`): **Mundo** (selo 5), **Selo L** (selo 7) e **Bússola e L** (selo 3). Peças em `media/pt-br-historia/brand/real/` (avatar 800×800, assinatura 1600×700, banner 2560×1440).
 - **Verificação:** o conteúdo de cada banner foi **medido** contra a área segura 1546×423 (dentro nas três). A assinatura vertical foi reduzida duas vezes (0,7 estourava a área; 0,6 ficava pequena; 0,63 coube).
 - Esses `Logos.tsx` (selo em código) ficam como histórico; não usar em produção.
+
+## Rodada 5 (2026-11-23): logo legível pequeno + capa nova
+- **Motivo:** o usuário não enxergava o lacre no avatar; pediu logo e capa novos no padrão de mercado (gerados no Flow, não retoque).
+- **Regras de mercado aplicadas:** símbolo único ocupando ~92% do círculo; letra grossa e de alto contraste (L romano dourado em latão sobre a cera) para ler a 32 px; capa com nome + frase grandes dentro da área segura 1546×423 (texto de y 542 a 898), frase em 2 linhas para o celular.
+- **Flow:** projeto "nov. 23 - 19:19", Nano Banana 2.1, 0 créditos (plano Plus). 4 selos com L vermelho, 4 com L dourado (1:1, fundo verde) e 2 fundos de mesa de arquivo (16:9, 1376×768). Originais em `media/pt-br-historia/brand/v3/flow-original/`.
+- **Download sem diálogo:** o botão de baixar não salva no disco a partir do navegador do app; usar `fetch` da imagem (`=s0` no fim da URL) e `POST` para um receptor local em 127.0.0.1 com o cabeçalho `Access-Control-Allow-Private-Network: true`.
+- **Arquivos:** `v3/selo-dourado-02|04.png` (recorte), `v3/avatar-dourado-02|04.png`, `v3/capa-mesa.png`, `v3/capa-cena.png`.

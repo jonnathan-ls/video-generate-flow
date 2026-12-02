@@ -20,3 +20,10 @@
 | Degrau abrupto no meio | Tangente, enchimento ou visual monótono | Localizar a cena no script e registrar o learning |
 | Picos (aumento) | Replays: momento de alto interesse | Fazer mais disso; candidato a short |
 | Queda forte no final antes do fim | Despedida longa / payoff fraco | Encurtar o fechamento |
+
+## Ajustes de retenção (hipótese de insumos, 2026-11-28)
+Origem: insumos de criadores (`BqhNa86q8s4`, `NB_BgdAWqBk`, `N6iqRTF5MZM`, `goywHYyxG-E`, `ZWjO2eRC6vQ`) — **opinião a validar em experimento** no canal.
+- **1º minuto sem quebra + pico visual:** entrar do *cold open* direto na 1ª cena em ≤ 2 s (sem vinheta/cartão longo) e concentrar o maior esforço de micro-ações visuais nos primeiros 60 s.
+- **Rehooks obrigatórios entre blocos:** nunca encerrar capítulo com ponto final seco + silêncio; abrir tensão, pergunta ou consequência antes do cartão curto (`1,5–2,5 s`, sem narração).
+- **Trava `[ÚNICO]` vs `[COMUM]`:** rotular cada bloco na estrutura; trechos `[COMUM]` (enciclopédicos ou burocráticos) precisam ser comprimidos ou enriquecidos com fonte primária/ironia documental.
+- **Enquadramento + CTA único (≤ 10–12 s):** fechar elevando o significado histórico e entregar **1 CTA único** (ponte narrativa para o próximo vídeo), sem pedir 3 ações nem segurar tela parada.

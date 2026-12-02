@@ -12,12 +12,14 @@ Histórico (protocolos, skills e agentes antigos) em `_arquivo/`; não ler para 
 6. **`.env` bloqueado.** Login, senha, 2FA, CAPTCHA e aceite de termos ficam com o usuário.
 7. **Conteúdo realista de IA** (pessoa ou evento real alterado) → marcar *altered or synthetic content* no upload.
 8. **Direção de arte com modelo bom (Opus).** Modelo menor ou local só faz trabalho mecânico com brief exato.
+9. **Opus não faz trabalho mecânico.** Ordem: script → Gemini leve (`pipeline/agy.sh leve`) → Sonnet (ajudante `operador`) → Gemini forte (`pipeline/agy.sh forte`) → Opus. Tabela na skill `video` §3.
 
 ## Como fazer um vídeo
 **Skill `video`** (mestra): lê `ESTADO.md` e a pasta do vídeo, diz em que etapa ele está e qual referência abrir agora (uma por etapa, só na hora). Etapas: tema → estilo → 15 s → pesquisa → embalagem → roteiro → 60 s → mapa de cenas → materiais → voz → render por blocos → som → legenda → gates → revisão do usuário → upload privado → aprovação → publicação → fechamento.
 O visual sai do **prompt inteiro do estilo** (`studio/estilos/<estilo>/prompt.md`), nunca de resumo. Fora de um vídeo: `radar` (próximo tema), `canal` (métricas e revisão), `crescimento` (risco e dicas).
 
 ## Comunicação
+- **Tokens:** conversa longa custa a cada ação; o hook `tokens.py` só avisa quando a conversa passa 100 mil acima do tamanho inicial (oferecer sessão nova no fim do pedido, nunca no meio) e trava acima de 3 ajudantes por mensagem.
 - Respostas curtas: no máximo 3 pontos, uma linha cada, só o que ele decide ou precisa saber. Nome de arquivo, programa, modelo e bastidor técnico ficam fora (técnico é meu); trabalho paralelo que ele não pediu só entra se mudar algo para ele.
 - Pergunta de fato ou de decisão (horário, estratégia, "faz diferença?"): pesquisa na web primeiro, fonte verificável (oficial do YouTube antes de blog), dado + fonte + método. O usuário decide; Claude informa e analisa. Sem palpite de LLM como afirmação.
 - Pedido novo com custo: plano curto antes (entendi / vou fazer / não vou fazer / custo) e esperar o "ok". Depois do "ok", ir até o fim sem pedir licença a cada passo.

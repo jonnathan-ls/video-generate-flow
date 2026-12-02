@@ -64,7 +64,9 @@ def videos(ids: list[str]) -> dict[str, dict]:
             pub = dt.date.fromisoformat(v["snippet"]["publishedAt"][:10])
             out[v["id"]] = {"id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
                             "cid": v["snippet"]["channelId"], "date": pub.isoformat(), "age": (today - pub).days,
-                            "views": int(v["statistics"].get("viewCount", 0)), "min": _dur(v["contentDetails"]["duration"]),
+                            "views": int(v.get("statistics", {}).get("viewCount", 0)),
+                            "likes": int(v.get("statistics", {}).get("likeCount", 0) or 0),
+                            "comments": int(v.get("statistics", {}).get("commentCount", 0) or 0), "min": _dur(v.get("contentDetails", {}).get("duration", "")),
                             "lang": (v["snippet"].get("defaultAudioLanguage") or v["snippet"].get("defaultLanguage") or "")}
     return out
 
@@ -76,7 +78,7 @@ def channels(cids: list[str]) -> dict[str, dict]:
         for c in d.get("items", []):
             st = c["statistics"]
             out[c["id"]] = {"title": c["snippet"]["title"], "subs": None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0)),
-                            "videos": int(st.get("videoCount", 0))}
+                            "videos": int(st.get("videoCount", 0)), "views": int(st.get("viewCount", 0))}
     return out
 
 

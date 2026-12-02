@@ -1,0 +1,156 @@
+0 império máuria 0 3 1
+1 trem-bala japão 1 6 0
+2 pântanos pré-históricos 2 1 0
+3 dom pedro ii 6 0 2
+4 guerra do pacífico 1 3 1
+7 deslizamento nepal 0 0 15
+5 ai-5 1 1 2
+8 cavaleiros medievais 1 6 2
+9 bilhão entediante 0 4 0
+11 comuna de paris 0 0 0
+13 tragédia nepal 0 0 20
+10 livro de enoque 10 15 7
+14 joão do pulo 0 0 1
+16 grimaldi mônaco 2 0 1
+15 família real britânica 0 2 1
+17 sete quedas 3 1 6
+18 submarinos nazistas 2 3 3
+19 nazistas fugitivos 1 0 0
+21 revolução neolítica 0 1 1
+20 tiradentes 4 0 5
+24 mastabas egito 0 0 0
+23 invasão do irã 1941 2 0 3
+22 inquisição 4 4 2
+25 megafauna 3 2 1
+27 origem dos anfíbios 2 0 0
+30 queda do império romano 0 7 0
+26 rodovia anchieta 2 0 8
+28 sus collor 3 0 5
+31 pré-história 4 5 0
+32 apocalipse 5 11 1
+33 império mongol 5 0 4
+34 cristo redentor 3 1 5
+35 primeira favela 2 0 2
+36 arranha-céus fundação 2 2 2
+37 burj al arab 0 1 0
+39 princesa haya 0 3 1
+38 batalha de porta-aviões 6 3 6
+40 imperatriz sissi 1 0 3
+42 luftwaffe 1 1 0
+43 mar de alagoas 3 0 4
+44 primeira guerra mundial 5 3 0
+49 livro de enoque 9 13 6
+46 haile selassie 0 1 0
+52 livro de enoque 12 15 8
+45 vinganças da história 8 4 4
+48 celtas 3 2 4
+51 viadutos dutra 4 5 6
+53 lago baikal 7 10 7
+54 belsazar 1 1 4
+55 animais extintos 2 4 1
+59 livro de enoque 11 15 8
+56 batalha de midway 7 4 6
+57 corte de cana 2 2 0
+60 josef kramer 0 1 0
+58 titanic 16 3 7
+61 egito antigo 5 2 0
+67 egito antigo 5 1 5
+68 titanic 15 3 4
+64 batalha de ecnomo 0 5 0
+66 extinção 0 1 1
+69 primeiras cidades 2 2 3
+70 monstros pré-históricos 1 3 3
+65 matarazzo 17 0 14
+74 egito antigo 5 1 5
+72 aracnídeos pré-históricos 2 0 0
+71 pangeia 9 2 10
+75 inundação de melaço boston 1 1 4
+73 krakatoa 6 5 9
+76 brasil na segunda guerra 2 0 0
+77 geada negra 2 0 3
+78 bate-seba 0 7 2
+79 khalid ibn al-walid 0 9 0
+80 efialtes termópilas 1 0 6
+81 países baixos 1 0 2
+82 hiroshima 5 8 4
+83 amazônia antiga 5 0 8
+84 reinos africanos 0 2 0
+86 carbonífero 3 0 1
+85 deuteronômio 6 1 2
+87 primeiras civilizações 6 11 5
+89 queda de constantinopla 2 1 3
+91 assassinato de lincoln 1 0 3
+93 viena 1 2 0
+92 caraguatatuba 1967 2 0 5
+94 suméria 7 5 1
+95 invenções nazistas 1 3 4
+96 cartago 1 0 1
+97 descobrimento do brasil 4 1 1
+98 canudos 7 0 5
+99 alto e baixo egito 1 2 3
+100 babilônia 2 4 2
+102 ditador coreia do sul 0 3 2
+106 brasil império 3 0 0
+105 hindenburg 0 0 3
+103 belo monte 3 0 2
+107 papa francisco 0 1 0
+112 ponte rio negro 1 2 2
+113 m1 garand 0 3 0
+108 holanda mar 1 0 3
+114 trótski 2 2 1
+115 submarinos segunda guerra 6 7 2
+116 senhora de engenho 3 0 1
+117 osíris 5 0 3
+118 construção de brasília 6 0 4
+119 livro de enoque 16 11 9
+121 farc 1 3 1
+123 guerra das malvinas 1 2 1
+124 mar de aral 3 3 5
+120 transnordestina 15 0 16
+125 líderes américa latina 1 2 1
+127 samuel bíblia 6 0 2
+128 mongóis império otomano 1 4 2
+129 gagarin 2 4 3
+131 cristo redentor 3 3 4
+130 citas 0 2 0
+132 quádruplas genain 0 3 0
+133 guerra da coreia 0 1 0
+135 nazistas antártida 2 6 1
+134 stalingrado 1 8 1
+136 prússia 1 1 0
+137 ferrovia do aço 1 0 1
+138 lituya bay 1 3 4
+139 praias perigosas sergipe 1 3 1
+140 terra há 1 bilhão de anos 1 2 0
+141 cabanagem 4 0 5
+142 espinossauro 3 2 0
+144 fnm caminhão 7 0 4
+143 ponte hercílio luz 6 0 6
+146 monte lamington 0 0 1
+150 lituya bay 1 3 7
+145 pompeia 7 4 12
+147 terremoto do chile 1960 1 1 3
+153 descobrimento do brasil 5 1 1
+156 cristo redentor 3 3 3
+149 forças especiais 5 6 2
+151 vikings 6 1 3
+155 guapé 11 0 3
+157 mortes pré-históricas 6 7 1
+158 holocausto 1 4 0
+159 ur caldeia 2 0 5
+161 aqueduto los angeles 0 0 0
+163 aterro do flamengo 3 0 7
+164 veículos segunda guerra 2 3 1
+168 livro de enoque 9 13 6
+165 torres gêmeas 0 1 0
+169 krakatoa 6 5 11
+166 revolução farroupilha 3 0 5
+167 conquista do méxico 1 0 3
+170 escribas egito 3 0 1
+172 tubarões pré-históricos 2 2 0
+171 mistérios das civilizações 7 4 9
+174 getúlio vargas 12 0 10
+176 habsburgo 4 7 2
+177 torre eólica 2 4 1
+179 dessalinização 1 2 0
+FIM 155 API {'used': 1799}

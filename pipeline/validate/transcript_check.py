@@ -68,16 +68,11 @@ def is_number_pair(exp: list[str], obs: list[str]) -> bool:
 
 
 def transcribe(audio: Path, model_name: str) -> list[str]:
-    from faster_whisper import WhisperModel
+    from pipeline.gpu import whisper
     from pipeline.captions.align_words import load_audio
     data = load_audio(audio)
-    try:
-        model = WhisperModel(model_name, device="cuda", compute_type="int8_float16")
-        segs, _ = model.transcribe(data, language="pt", beam_size=5)
-        segs = list(segs)
-    except RuntimeError:
-        model = WhisperModel(model_name, device="cpu", compute_type="int8")
-        segs = list(model.transcribe(data, language="pt")[0])
+    model = whisper(model_name)  # só GPU (pipeline/gpu.py)
+    segs = list(model.transcribe(data, language="pt", beam_size=5)[0])
     return [s.text for s in segs]
 
 

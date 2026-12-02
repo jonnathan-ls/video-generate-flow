@@ -71,3 +71,6 @@ Novas: Google Flow (Nano Banana, 0 crédito, projeto `lacre-vietna`), estilo low
 | B | soldado brasileiro de 1965, selva em chamas, helicópteros | BRASIL / **NO VIETNÃ?** | pergunta; o vídeo responde que não foram tropas |
 | C | globo com arco Brasil → Vietnã e helicóptero | 1965: / **O PEDIDO** | o pedido de 1965 (FRUS) |
 Plano: subir as 3 no Testar e comparar.
+
+## Título final (2026-11-23, revalidado depois do vídeo pronto)
+**Guerra do Vietnã: o que o Brasil respondeu aos EUA?** (51 caracteres). Assunto nas primeiras palavras (é o que se busca), estrutura "TEMA: pergunta" dos breakouts do nicho, e a pergunta é respondida no fim do vídeo (documento FRUS). Aprovado pelo usuário com a interrogação. Sem emoji: nenhum dos breakouts do nicho nem os primeiros resultados de "Guerra do Vietnã" usam.

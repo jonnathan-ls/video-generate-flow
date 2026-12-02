@@ -10,14 +10,21 @@ Conceitos verificados na resposta final (fora de blocos de código):
   2. Sem bastidor técnico: nome de arquivo, caminho, extensão de programa.
   3. Link do app pelo IP da rede, nunca localhost.
   4. Sem código interno (B03, T01, S05, CP2, mo01, F13, R16, L02...): descrever a cena ou a regra.
+Linha longa (só isso): não bloqueia. Uma reescrita relê a conversa inteira (6 reescritas = 0,74 milhão de
+tokens, medido em 2026-11-25), e linha longa é falha leve; fica registrada e vira lembrete na próxima mensagem
+do usuário (evento UserPromptSubmit). Excesso de pontos, bastidor, localhost e código interno seguem bloqueando.
 Escape: se o usuário pediu detalhe técnico na última mensagem, ou se o hook já pediu uma reescrita
 neste turno (stop_hook_active), a resposta passa. Nunca bloqueia ferramenta, só a forma da resposta.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
+
+AVISO = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".fala_aviso.json")
+LINHA_LONGA = "linha(s) com mais de"
 
 MAX_PONTOS = 3
 MAX_LINHAS = 5          # 3 pontos + uma abertura curta + um link
@@ -100,6 +107,12 @@ def stop(payload: dict) -> None:
     if not resp.strip() or PEDIU_TECNICO.search(user or ""):
         return
     p = problemas(resp)
+    if p and all(LINHA_LONGA in x for x in p):
+        try:
+            json.dump({"sessao": payload.get("session_id", ""), "problema": p[0]}, open(AVISO, "w"), ensure_ascii=False)
+        except Exception:
+            pass
+        return
     if p:
         print(json.dumps({"decision": "block", "reason":
             "Reescreva só a resposta final ao usuário (CLAUDE.md §Comunicação), sem refazer o trabalho: " + "; ".join(p) + "."},
@@ -118,6 +131,18 @@ def pergunta(payload: dict) -> None:
               ensure_ascii=False))
 
 
+def lembrete(payload: dict) -> None:
+    try:
+        a = json.load(open(AVISO))
+        os.remove(AVISO)
+    except Exception:
+        return
+    if a.get("sessao") == payload.get("session_id", ""):
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext":
+              "Na resposta anterior: " + a.get("problema", "") + ". Nesta, cada ponto em uma linha curta."}},
+              ensure_ascii=False))
+
+
 def main() -> None:
     try:
         payload = json.load(sys.stdin)
@@ -126,6 +151,8 @@ def main() -> None:
     ev = payload.get("hook_event_name", "")
     if ev == "Stop":
         stop(payload)
+    elif ev == "UserPromptSubmit":
+        lembrete(payload)
     elif ev == "PreToolUse" and payload.get("tool_name") == "AskUserQuestion":
         pergunta(payload)
 

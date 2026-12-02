@@ -1,0 +1,75 @@
+{
+ "slug": "gestapo",
+ "date": "2026-11-24",
+ "queries": [
+  "gestapo",
+  "gestapo história",
+  "gestapo documentário",
+  "gestapo história completa",
+  "gestapo nazista",
+  "gestapo e ss",
+  "polícia secreta nazista gestapo",
+  "gestapo segunda guerra",
+  "como funcionava a gestapo"
+ ],
+ "new_per_query": [
+  [
+   "gestapo",
+   18
+  ],
+  [
+   "gestapo história",
+   12
+  ],
+  [
+   "gestapo documentário",
+   14
+  ],
+  [
+   "gestapo história completa",
+   5
+  ],
+  [
+   "gestapo nazista",
+   10
+  ],
+  [
+   "gestapo e ss",
+   4
+  ],
+  [
+   "polícia secreta nazista gestapo",
+   9
+  ],
+  [
+   "gestapo segunda guerra",
+   5
+  ],
+  [
+   "como funcionava a gestapo",
+   3
+  ]
+ ],
+ "S_videos": 1,
+ "S_channels": 1,
+ "leader_views": 20371,
+ "median_without_leader": null,
+ "median_without_top2": null,
+ "share_below_5k": 0.0,
+ "convergence": true,
+ "meta_ok": "24/80",
+ "grade": "NÍVEL DECISÃO",
+ "videos": [
+  {
+   "id": "ZLO90tio84w",
+   "title": "Como Funcionava REALMENTE a Gestapo? | A ORDEM NEGRA de Heydrich",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "date": "2026-09-05",
+   "age": 80,
+   "views": 20371,
+   "min": 94.2,
+   "lang": "pt"
+  }
+ ]
+}

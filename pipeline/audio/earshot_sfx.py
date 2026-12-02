@@ -12,6 +12,8 @@ Uso (antes do mix_auto.py / mix.sh):
 - Descrição do som (inglês, o Earshot entende inglês): campo "som" do evento; sem ele, o padrão por tipo (PADRAO).
   "som": "sint" mantém o som sintetizado naquele evento.
 - Leito (som contínuo do lugar): --leito ou campo "leito" no topo do JSON. Sem leito, o fundo sintetizado fica.
+- "leito_env" no topo do JSON: [[t, ganho, abafado 0..1], ...] molda o leito no tempo (ex.: chuva abafada sob a lona).
+- Evento com "som_dur" (s) pede um som longo; com "som_inicio": true ele começa no evento (ambiente que entra, ex.: cidade).
 - Cache em media/earshot/cache: o mesmo pedido (descrição + semente) não é gerado duas vezes.
 """
 from __future__ import annotations
@@ -115,7 +117,7 @@ def main() -> int:
             rep.append((e["t"], e["kind"], "sintetizado", "acao" if isact else "fundo", ""))
             continue
         s = seen.get(want, 0); seen[want] = s + 1
-        f, m = make(want, s)
+        f, m = make(want, s, e.get("som_dur"))
         x = load(f)
         ref = oa if isact else ob
         pref = np.abs(ref[a0:b0]).max()
@@ -125,6 +127,8 @@ def main() -> int:
         g *= float(e.get("som_ganho", 1.0))
         st = int(e["t"] * SR) - pk
         y = x * g
+        if e.get("som_inicio"):                              # ambiente longo: começa no evento, com entrada suave
+            st = int(e["t"] * SR); fi = min(len(y), int(1.5 * SR)); y[:fi] *= np.linspace(0, 1, fi)
         if st < 0:
             y, st = y[-st:], 0
         y = y[: N - st].copy()
@@ -151,6 +155,15 @@ def main() -> int:
         lv = [rms(ob[j:j + w]) for j in range(0, N - w + 1, w)] or [rms(ob)]
         lr = [rms(r[j:j + w]) for j in range(0, N - w + 1, w)] or [rms(r)]
         gl = float(np.median(lv)) / max(float(np.median(lr)), 1e-9)
+        env = js.get("leito_env")                            # [[t, ganho, abafado 0..1], ...]: chuva abafada sob a lona etc.
+        if env:
+            tt = np.arange(N) / SR; ts = [k[0] for k in env]
+            ge = np.interp(tt, ts, [k[1] for k in env]); ab = np.interp(tt, ts, [k[2] if len(k) > 2 else 0 for k in env])
+            if ab.max() > 0:
+                from scipy.signal import butter, lfilter
+                b_, a_ = butter(2, 500 / (SR / 2)); lp = lfilter(b_, a_, r)
+                r = r * (1 - ab) + lp * ab * 1.6
+            r = r * ge
         bg += r * gl
         bg[keep_b] += ob[keep_b]
         rep.append((0, "leito", m["sound"], "fundo", f"ganho {gl:.2f}"))

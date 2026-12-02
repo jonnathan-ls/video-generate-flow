@@ -1,12 +1,10 @@
-# Teste de abordagens: a queda de Saigon (15 s), em 16:9 e 9:16
+# Teste de abordagens: a queda de Saigon (15 s)
 
-Laboratório: nada daqui entra na produção. O mesmo trecho é feito em 5 abordagens para comparar.
+Laboratório: nada daqui entra na produção. O mesmo trecho é feito em várias abordagens para comparar. O laboratório só valida o estilo: **um formato só (16:9)**. Vertical, versões extras e polimento são da produção. Quando o usuário valida, o teste para ali.
 
 - **Narração pronta:** `lab/bakeoff-saigon/narracao.wav` (15,0 s). Palavras com tempo: `lab/bakeoff-saigon/palavras.json`.
 - **Texto:** "Em 29 de abril, helicópteros dos Fuzileiros dos Estados Unidos evacuam pessoas de Saigon. No dia 30, tanques do Vietnã do Norte entram no palácio presidencial, e o presidente do Sul, Duong Van Minh, no cargo havia dois dias, manda as tropas deporem as armas."
-- **Entregas:** dois MP4 com a narração, 30 fps, 15 s:
-  - `out/<abordagem>_16x9.mp4`, em 1920×1080;
-  - `out/<abordagem>_9x16.mp4`, em 1080×1920. Recompor para o vertical; não basta cortar.
+- **Entrega:** um MP4 com a narração, 30 fps, 15 s: `out/<abordagem>_16x9.mp4`, em 1920×1080. (Os `_9x16` antigos ficam só como histórico.)
 
 ## Batidas (a ação cai na palavra, ±0,3 s)
 | Tempo | O que acontece |

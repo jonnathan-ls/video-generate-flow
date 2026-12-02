@@ -16,13 +16,14 @@
   - teorias da conspiração e pseudo-história (astronautas antigos etc.);
   - imagens de vítimas;
   - copiar títulos, visual ou sequência de temas do Ampulheta ou de qualquer concorrente.
-- **Tom de voz:** sério, envolvente, preciso.
-- **Narração:** Kokoro PT-BR ou a voz clonada do usuário (Chatterbox), decidida por teste A/B na produção.
+- **Tom de voz:** sério, envolvente, preciso. **Documentário, nunca telejornal** (história contada no passado, sem voz de repórter, final fechado; regra em `.claude/skills/roteiro/SKILL.md`).
+- **Narração:** Kokoro pm_santa (decisão do usuário, 2026-11-24, depois de ouvir o clone). Voz clonada do usuário fica para depois de uma gravação limpa (`knowledge/voz-clonagem.md`).
 
 ## Identidade visual (DECIDIDA em 2026-11-19: família "Selo L")
 - **Marca:** selo de cera **real** (imagem fotorrealista gerada no Flow e recortada) com um "L" ornamentado e fita de seda, sobre o nome **LACRE** em serifa. Escolha do usuário entre 3 famílias ("Escolho a família Selo L").
 - **Por quê selo real e não desenhado em código:** o selo em código foi rejeitado ("parece uma borra, uma mancha"). O usuário quer a textura e o relevo de lacre de verdade. Regra: o que depende de realismo vem do Flow; código faz tipografia, mapas e layout.
-- **Arquivos finais** (`media/pt-br-historia/brand/final/`):
+- **Versão em uso desde 2026-11-23 (rodada 5, aplicada no canal):** selo de cera com "L" dourado gerado no Flow (Nano Banana) e recortado, sobre papel creme; banner "mesa de arquivo" (foto de mesa com documentos gerada no Flow, faixa escura no meio, LACRE em Playfair e a frase em Inter, tudo dentro da área segura); marca d'água 150×150 com o selo, em "Todo o vídeo". Arquivos em `media/pt-br-historia/brand/v3/` (`avatar-dourado-02.png`, `capa-mesa.jpg`, `marca-dagua-150.png`). Detalhes e regras de mercado: `lab/brand-sketches-2026-11/README.md`, rodada 5. A tabela abaixo é a versão anterior.
+- **Arquivos da versão anterior** (`media/pt-br-historia/brand/final/`):
   | Arquivo | Uso | Tamanho |
   |---|---|---|
   | `avatar-800.png` | Foto do perfil do canal | 800×800 (mínimo do YouTube: 98×98) |
@@ -33,12 +34,12 @@
 - **Selo nos vídeos:** o componente `WaxSeal` (`studio/remotion/src/lacre/components.tsx`) usa o selo real (`public/brand/selos/selo-7-corpo.png`).
 - **Paleta:** cera real ≈ `#6B2524` (medida na imagem do selo); papel `#E9DFC8`; tinta `#141210`; latão `#B08D57`; apoio frio `#3E5566`. O vermelho antigo `#8E1B1B` dos tokens é mais vivo que a cera real: ajustar os tokens se for preciso casar com o selo.
 - **Tipografia:** Playfair Display (nome e títulos) e Inter (frase e dados), ambas livres (OFL).
-- **Banner:** o nome, o selo e a frase ficam centrados sobre um mapa-múndi escuro bem discreto.
+- **Banner (versão anterior):** o nome, o selo e a frase centrados sobre um mapa-múndi escuro bem discreto. Hoje: mesa de arquivo (acima).
 - **Vinheta de abertura (futuro):** o selo se rompe e revela o mapa (ideia do esboço 12), com este mesmo selo.
 - **Histórico das alternativas:** `lab/brand-sketches-2026-11/README.md`.
 
 ## Playlists iniciais
-1. Grandes temas do mundo
+1. Grandes temas do mundo (criada em 2026-11-23 como **particular**; tornar pública junto com a publicação do Vietnã)
 2. Brasil: tragédias
 3. Brasil: fortunas que sumiram
 4. O Brasil que não te contaram

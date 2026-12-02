@@ -18,3 +18,14 @@ Motivo: as instruções estavam espalhadas, repetidas e com regra velha; o víde
 Entrou (adaptado do fluxo de edição de Lucas Leite, github.com/LeiteZ/fluxo-de-edicao, MIT): mapa de cenas aprovado por imagem antes do render e busca de materiais com licença (`video/etapas/mapa-de-cenas.md`); zoom em foto e ofício de movimento (skill `estilo`); sincronia e camadas de som (skill `audio`); caderno de aprendizados (`learnings.md`); medir a câmera da referência (proposta em `knowledge/referencias/README.md`).
 
 Referências antigas dentro de pastas de vídeos já publicados e do `lab/` foram mantidas como registro do que aconteceu.
+
+## Antes e depois (palavras, `wc -w`)
+| Camada | Antes | Depois |
+|---|---|---|
+| `CLAUDE.md` | 854 | 673 |
+| `ESTADO.md` | 1.442 | 597 |
+| Skills do canal (sem remotion/impeccable) | 14.377 em 22 arquivos | 10.339 em 12 (11 skills + 1 etapa) |
+| Agentes | 1.179 em 8 | 287 em 2 |
+| Aprendizados do canal (learnings + mistakes + style-guide + brand-assets) | 2.108 em 4 | 582 em 1 |
+| Rubricas de roteiro | dentro de 2 skills | `rubrics/roteiro.md` 680, só na revisão |
+O que pesa de fato é o que entra por etapa: mapa de cenas = `CLAUDE.md` + `video` + a etapa ≈ 2,1 mil palavras (antes, a mesma etapa não existia e o render lia CLAUDE + skill do estilo + audio + roteiro ≈ 4,2 mil, sem contar o prompt do estilo, que segue inteiro).

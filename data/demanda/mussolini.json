@@ -1,0 +1,215 @@
+{
+ "slug": "mussolini",
+ "data": "2026-11-24",
+ "dias": 365,
+ "regex": "mussolini|fascis",
+ "consultas": [
+  "mussolini",
+  "mussolini história",
+  "mussolini documentário",
+  "como nasceu o fascismo",
+  "fascismo italiano",
+  "mussolini morte",
+  "benito mussolini",
+  "mussolini história completa",
+  "fascismo história"
+ ],
+ "n_videos": 19,
+ "n_canais": 18,
+ "views_total": 2083625,
+ "mediana": 11081,
+ "outliers": 10,
+ "outliers_pequenos": 9,
+ "videos": [
+  {
+   "id": "ya4wUOKv5Fc",
+   "title": "Como nasceu o FASCISMO: a história completa de Mussolini",
+   "channel": "History In Bold",
+   "subs": 7610,
+   "age": 26,
+   "views": 1115702,
+   "min": 21.7,
+   "mult": 636.1
+  },
+  {
+   "id": "xF9NX40jOiY",
+   "title": "A reação de Hitler à derrota de Mussolini | SEGUNDA GUERRA MUNDIAL COM TOM HANKS | HISTORY",
+   "channel": "Canal History Brasil",
+   "subs": 5460000,
+   "age": 112,
+   "views": 392465,
+   "min": 9.1,
+   "mult": null
+  },
+  {
+   "id": "knZiS5Kg2Uk",
+   "title": "O que é o fascismo, afinal? Como Mussolini chegou ao poder. #fascismo #politica",
+   "channel": "Compasso Histórico",
+   "subs": 2630,
+   "age": 28,
+   "views": 208958,
+   "min": 18.0,
+   "mult": 533.1
+  },
+  {
+   "id": "07iMqkZ848k",
+   "title": "Grupo do PL no WhatsApp publica imagem de Flávio com referência a Mussolini",
+   "channel": "UOL",
+   "subs": 5920000,
+   "age": 45,
+   "views": 203546,
+   "min": 12.9,
+   "mult": null
+  },
+  {
+   "id": "mNYy32C0-sc",
+   "title": "Antonio Gramsci: O Homem Que Mussolini Mais Temia | Documentário",
+   "channel": "História com Rafael Cerqueira",
+   "subs": 2060,
+   "age": 10,
+   "views": 35062,
+   "min": 69.2,
+   "mult": 21.0
+  },
+  {
+   "id": "1jy2dCcstAc",
+   "title": "De líder socialista a ditador fascista: a estranha virada de Mussolini",
+   "channel": "O Porão do Mundo",
+   "subs": 405,
+   "age": 13,
+   "views": 32828,
+   "min": 21.4,
+   "mult": 220.3
+  },
+  {
+   "id": "iV4LQrymk48",
+   "title": "A origem de Benito Mussolini e a ideologia fascista",
+   "channel": "Brasil Paralelo",
+   "subs": 5390000,
+   "age": 9,
+   "views": 23096,
+   "min": 14.7,
+   "mult": null
+  },
+  {
+   "id": "9leyVi7ZPyU",
+   "title": "ITÁLIA FASCISTA: da Marcha sobre Roma ao Último Dia",
+   "channel": "Atlas das Ruínas",
+   "subs": 519,
+   "age": 11,
+   "views": 18276,
+   "min": 43.1,
+   "mult": 16.1
+  },
+  {
+   "id": "QJ-u6GDvUVE",
+   "title": "Como Mussolini consolidou o fascismo após chegar ao poder",
+   "channel": "Brasil Paralelo",
+   "subs": 5390000,
+   "age": 8,
+   "views": 16046,
+   "min": 10.9,
+   "mult": null
+  },
+  {
+   "id": "pQ14Aqsip8s",
+   "title": "O que é Fascismo? Entenda em menos de 10 minutos #enem #historia",
+   "channel": "Toda Matéria",
+   "subs": 1270000,
+   "age": 27,
+   "views": 11081,
+   "min": 8.2,
+   "mult": 3.7
+  },
+  {
+   "id": "qQZ3gAdRJ2Y",
+   "title": "Benito Mussolini - O outro lado da história - PARTE I",
+   "channel": "Cultura e Opinião com André Sturm",
+   "subs": 78900,
+   "age": 299,
+   "views": 10517,
+   "min": 16.5,
+   "mult": 0.8
+  },
+  {
+   "id": "jTFiOw_-WdY",
+   "title": "As Brutais Últimas 24 Horas de Benito Mussolini (DIFÍCIL DE ASSISTIR)",
+   "channel": "Der Legionär Português",
+   "subs": 12600,
+   "age": 238,
+   "views": 5549,
+   "min": 60.3,
+   "mult": 24.3
+  },
+  {
+   "id": "v_PdNG0zGnA",
+   "title": "Como Nasceu o Fascismo?",
+   "channel": "Batalhas Reveladas",
+   "subs": 1630,
+   "age": 38,
+   "views": 3284,
+   "min": 17.4,
+   "mult": 15.7
+  },
+  {
+   "id": "VO2SN5vsKfU",
+   "title": "TODA a SEGUNDA GUERRA MUNDIAL sob a Perspectiva da ITÁLIA FASCISTA (1939–1945) | Documentário",
+   "channel": "Der Kommandant POR",
+   "subs": 54500,
+   "age": 108,
+   "views": 3281,
+   "min": 76.5,
+   "mult": 0.7
+  },
+  {
+   "id": "pwW3TqGZYbs",
+   "title": "A EXECUÇÃO Brutal de Benito Mussolini é DIFÍCIL de Assistir",
+   "channel": "History Grip PT",
+   "subs": 6750,
+   "age": 208,
+   "views": 3048,
+   "min": 15.7,
+   "mult": 92.4
+  },
+  {
+   "id": "DCqc2C6IU-A",
+   "title": "A execução PÚBLICA de Benito Mussolini e Clara Petacci (Imagens Reais)",
+   "channel": "TIME SCAR History PT",
+   "subs": 2560,
+   "age": 247,
+   "views": 573,
+   "min": 28.7,
+   "mult": 42.4
+  },
+  {
+   "id": "hmwS3v4Jy8U",
+   "title": "Como Nasceu o FASCISMO: A História Completa de Mussolini",
+   "channel": "Vida Paralela",
+   "subs": 19,
+   "age": 11,
+   "views": 229,
+   "min": 17.1,
+   "mult": 0.4
+  },
+  {
+   "id": "-sNQPL7DEBs",
+   "title": "COMO SURGIU O FASCISMO? A IDEOLOGIA QUE MUDOU A HISTÓRIA - Doc",
+   "channel": "ARQUIVO PROIBIDO ",
+   "subs": 1340,
+   "age": 55,
+   "views": 80,
+   "min": 26.8,
+   "mult": 0.1
+  },
+  {
+   "id": "OiaWBEwHGVk",
+   "title": "Como nasceu o FASCISMO NO BRASIL (e o fim humilhante de Mussolini)",
+   "channel": "Raízes Ocultas",
+   "subs": 0,
+   "age": 8,
+   "views": 4,
+   "min": 10.8,
+   "mult": null
+  }
+ ]
+}

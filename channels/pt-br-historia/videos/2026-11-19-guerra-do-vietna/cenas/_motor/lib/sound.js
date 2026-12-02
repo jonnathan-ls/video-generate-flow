@@ -406,13 +406,65 @@
     const BEDS = new Set(['waves', 'hull', 'wind', 'birds', 'engine', 'crowd', 'applause']);
     // o.act (lista de tempos dos eventos de ação da cena): som curto que não começa até 0,6 s depois de um evento marcado
     // vai para o fundo. Assim uma série (canhões, caixotes, estalos) não vira tapete na faixa de ação.
-    const isBed = (name, p, t) => (p && p.act ? false : p && p.bed ? true : (name && BEDS.has(name)) || !!(p && (p.dur || 0) >= 3)
-      || (o.act ? !o.act.some((a) => t >= a - 0.08 && t <= a + 0.6) : false));
+    // veículo/máquina longo (helicóptero, avião, tanque, carro) que começa num evento marcado da cena é ação, não fundo:
+    // no fundo ele cedia 16:1 à voz e sumia (nota do usuário, 2026-11-23). Ambiência pura (mar, vento, pássaros, multidão) segue fundo.
+    const AMB = new Set(['waves', 'wind', 'birds', 'crowd', 'applause']);
+    const noEvento = (t) => !!(o.act && o.act.some((a) => t >= a - 0.08 && t <= a + 0.6));
+    const isBed = (name, p, t) => (p && p.act ? false : p && p.bed ? true
+      : (!(name && AMB.has(name)) && noEvento(t)) ? false
+      : (name && BEDS.has(name)) || !!(p && (p.dur || 0) >= 3) || (o.act ? !noEvento(t) : false));
     const keep = (b) => !o.stem || (o.stem === 'bed') === b;
-    return {
+    const now = {
       play: (n, t, p) => { if (keep(isBed(n, p, t))) play(n, t, p); },
       tone: (t, p) => { if (keep(isBed(null, p, t))) tone(t, p); },
       noise: (t, p) => { if (keep(isBed(null, p, t))) noise(t, p); },
+    };
+    // densidade (notas do usuário, 2026-11-23). 1ª versão cortava som a som e matou cadeias (dominós, bombardeio):
+    // "o problema não era a quantidade, eram efeitos além do contexto da cena". Regra atual:
+    // 1. Gesto = sons a < 0,12 s um do outro, mais a CADEIA: o mesmo som repetido até 0,8 s depois do último som do gesto
+    //    (dominós, rajada, série de bombas) fica inteiro.
+    // 2. Impacto (HIGH) fica sempre. Gesto comum só sai se começar a menos de DENS.gap s (1,0) de outro que ficou
+    //    ou dentro de uma cadeia que ainda está tocando (empilhar em cima da ação principal).
+    // 3. Sopro/vento de transição (LOW) só entra onde não há outro gesto a DENS.lowFree s (2,5), e no máximo 1 a cada DENS.gapLow s (8).
+    // Fundo contínuo (BEDS ou dur ≥ 3 s) não entra na conta. Determinístico: as 3 faixas saem iguais.
+    const DENS = Object.assign({ gap: 1.0, lowFree: 2.5, gapLow: 8 }, o.dens === true ? {} : o.dens || {});
+    const HIGH = new Set(['bomb', 'shot', 'boom', 'cannon', 'impact', 'collapse', 'splash', 'explosion', 'thud', 'stomp', 'door', 'bell', 'horn', 'shouts']);
+    const LOW = new Set(['whoosh', 'swish', 'sweep', 'riser', 'shimmer']);
+    const Q = [];
+    const longo = (n, p) => (p && p.bed) || (n && BEDS.has(n)) || !!(p && (p.dur || 0) >= 3);
+    const fila = (f, n, t, p) => { p = Object.assign({}, p, { minor: !!(p && p.minor) || inMinor }); if (longo(n, p)) now[f](...(f === 'play' ? [n, t, p] : [t, p])); else Q.push({ f, n, t, p }); };
+    const flush = () => {
+      Q.sort((a, b) => a.t - b.t);
+      const gs = [];
+      for (const c of Q) {
+        const g = gs[gs.length - 1];
+        const junto = g && (c.t - g.fim < 0.12 || (c.n && g.ns.has(c.n) && c.t - g.fim <= 0.8));
+        if (junto) { g.c.push(c); g.fim = c.t; if (c.n) g.ns.add(c.n); } else gs.push({ t: c.t, fim: c.t, c: [c], ns: new Set(c.n ? [c.n] : []) });
+      }
+      gs.forEach((g) => { const ns = [...g.ns]; g.hi = ns.some((n) => HIGH.has(n)); g.lo = ns.length > 0 && ns.every((n) => LOW.has(n)); });
+      const ok = new Set();
+      let last = -99, fimCadeia = -99;
+      for (const g of gs) {
+        if (g.lo) continue;
+        if (!g.hi && (g.t - last < DENS.gap || g.t < fimCadeia)) continue;
+        ok.add(g); last = g.t; if (g.fim - g.t > 0.3) fimCadeia = Math.max(fimCadeia, g.fim + 0.3);
+      }
+      const firmes = gs.filter((g) => ok.has(g));
+      let lastLow = -99;
+      for (const g of gs) {
+        if (!g.lo || g.t - lastLow < DENS.gapLow) continue;
+        if (firmes.some((h) => h.t < g.t + DENS.lowFree && h.fim > g.t - DENS.lowFree)) continue;
+        ok.add(g); lastLow = g.t;
+      }
+      const kept = [];
+      for (const g of gs) { if (!ok.has(g)) continue; kept.push(g.t); for (const c of g.c) now[c.f](...(c.f === 'play' ? [c.n, c.t, c.p] : [c.t, c.p])); }
+      return { gestos: gs.length, ficaram: kept.length, kept, spans: gs.filter((g) => ok.has(g)).map((g) => [g.t, g.fim]), fora: gs.filter((g) => !ok.has(g)).map((g) => [g.t, g.fim]) };
+    };
+    return {
+      play: (n, t, p) => (o.dens ? fila('play', n, t, p) : now.play(n, t, p)),
+      tone: (t, p) => (o.dens ? fila('tone', null, t, p) : now.tone(t, p)),
+      noise: (t, p) => (o.dens ? fila('noise', null, t, p) : now.noise(t, p)),
+      flush,
       bed, music, withMinor, hz, track, pass, vo: VO, sounds: Object.keys(S),
     };
   };
@@ -429,11 +481,13 @@
   SOUND.renderOffline = async function (fn, duration, sampleRate, kitOpts) {
     const sr = sampleRate || 48000, len = Math.ceil(duration * sr);
     const ctx = new OfflineAudioContext(2, len, sr);
-    fn(SOUND.kit(ctx, kitOpts || {}));
+    const kit = SOUND.kit(ctx, kitOpts || {});
+    fn(kit);
+    const dens = kitOpts && kitOpts.dens ? kit.flush() : null;
     const buf = await ctx.startRendering();
     const L = buf.getChannelData(0), R = buf.getChannelData(1), inter = new Float32Array(len * 2);
     let peak = 0;
     for (let i = 0; i < len; i++) { inter[2 * i] = L[i]; inter[2 * i + 1] = R[i]; peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
-    return { inter, peak, frames: len, sr };
+    return { inter, peak, frames: len, sr, dens };
   };
 })();

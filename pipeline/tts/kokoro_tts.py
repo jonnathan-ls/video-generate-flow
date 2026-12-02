@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -70,7 +71,13 @@ def main() -> int:
     if not paragraphs:
         ap.error("texto vazio")
 
+    # só GPU (regra do repositório): sem CUDA o programa para em vez de cair no processador
+    import onnxruntime as ort
+    ort.preload_dlls()
+    os.environ["ONNX_PROVIDER"] = "CUDAExecutionProvider"
     tts = Kokoro(str(MODEL_DIR / "kokoro-v1.0.onnx"), str(MODEL_DIR / "voices-v1.0.bin"))
+    if "CUDAExecutionProvider" not in tts.sess.get_providers():
+        raise SystemExit("Kokoro sem GPU: confira onnxruntime-gpu e as bibliotecas nvidia-* no .venv")
     if a.voice not in tts.get_voices() or not a.voice.startswith("p"):
         ap.error(f"voz inválida para PT-BR: {a.voice}. Opções: "
                  + ", ".join(v for v in tts.get_voices() if v.startswith("p")))

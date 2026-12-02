@@ -76,6 +76,25 @@ Padrão das referências 2, 4 e 5 (os três de 17,5 a 22 min) com apoio das outr
 - **Ângulo recomendado (decisão do usuário na embalagem, R7):** A) *a guerra em 22 minutos com o fio do Brasil*: cronologia completa e, em cada etapa, o que o Brasil de Castelo Branco e Costa e Silva fez, pediu ou recusou. Alternativas: B) *os textos e os números*: Tonkin, os 58.220 e as faixas de mortos, com cada fonte; C) *por que os EUA perderam*: **não recomendado**, o termo está saturado (9 de 11 títulos).
 - **Perguntas e relatos nos comentários (relato de leitor, não é fato):** apoio soviético e chinês; filmes (Platoon, Rambo) contra a história real; um comentário diz que Ho Chi Minh passou pelo Rio de Janeiro (**não verificado**; se as fontes confirmarem, vira conexão com o Brasil).
 
+## Recorte já feito
+Busca feita **depois** da publicação agendada (2026-11-23), quando a regra ainda não existia. Usou yt-dlp com 4 consultas em PT e EN; as transcrições foram comparadas com o `script_12min.md`.
+
+| Vídeo | Data, views | Narrativa |
+|---|---|---|
+| [Sala de Guerra, "Como o Brasil QUASE lutou na Guerra do Vietnã"](https://www.youtube.com/watch?v=_ZlProHrVD4) | ago. 2025, 67 mil, 29 min | Só a diplomacia Brasil–EUA, de 1964 a 1973: Mais Bandeiras, Tabajara, Juraci, Walters e Geisel, o empréstimo e o pedido de Gordon (17/12/1965, Castelo cita o Congresso em recesso), os destroyers de Pio Corrêa, Nixon e Médici em 1973 |
+| [Top Militar LHB, "As três vezes que os EUA pediram ajuda ao Brasil…"](https://www.youtube.com/watch?v=-UV2yvXWAgs) | 2021, 134 mil | os três pedidos (sem transcrição disponível) |
+| [Aventureiros da História, "Brasil na Guerra do Vietnã"](https://www.youtube.com/watch?v=n_rhCUVn56M) | jul. 2026, 84 views | por que os militares brasileiros não quiseram ir |
+
+- **Já contado:** o pedido de tropas como tema, o empréstimo de US$ 150 milhões, a resposta de Castelo Branco (o Congresso) e a carta depois de Tonkin.
+- **Só nosso:**
+  - a guerra inteira, de 1945 a 1975, com o Brasil como moldura;
+  - o memorando de Bundy lido como resposta final;
+  - a nota do FRUS (café e remédios, nunca tropas);
+  - o estudo da NSA sobre Tonkin, o Gallup de 24% para 53% e Le Duan no mesmo mês;
+  - a maquete low-poly.
+- **Texto:** não há frase copiada. Em sequências de 6 palavras, coincidem 0 com Sala de Guerra e 0 com Aventureiros; em sequências de 4, coincidem 13 de 1.338 com Sala de Guerra, que são expressões comuns.
+- **Conclusão:** o texto e a estrutura são próprios, e os fatos vêm dos documentos. **O gancho e a resposta já tinham sido contados** (Sala de Guerra), e a promessa do título se parece com a deles. Pela regra nova, esse recorte teria de mudar a pergunta.
+
 ## Dossiê de fontes
 Acesso: 2026-11-19. Nenhum vídeo é fonte de fato. "Lido" no `fontes.md` = página aberta e conferida; "só busca" = não lido (não usar no roteiro antes de abrir). Os documentos do Digital Archive (UMD) e as páginas de bombas, recrutamento e custo deram erro e ficaram n/v. 17 das 26 fontes são primárias ou acadêmicas.
 | # | Fonte (URL) | Tipo | O que sustenta | Confiabilidade e controvérsia |

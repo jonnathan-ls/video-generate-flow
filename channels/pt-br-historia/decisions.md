@@ -13,7 +13,7 @@
 ## 2026-11-20: marcação de conteúdo sintético (R14) para as imagens do Flow do piloto S04
 - **Critério (knowledge/policies-ai.md):** ilustração estilizada, claramente não realista, sem pessoa real identificável e sem lugar real retratado de forma falsa.
 - **Decisão:** não marcar "altered or synthetic content" para as 4 imagens do S04, depois de remover a imagem com o mausoléu (anacronismo). Reavaliar a cada nova leva de imagens: se alguma ficar realista, ou mostrar pessoa/lugar real de forma enganosa, marcar.
-- **Pendente:** conferir os termos de uso comercial do plano Plus do Flow (R13) antes de publicar qualquer vídeo com essas imagens.
+- **R13 conferido em 2026-11-23:** os termos do Google não proíbem uso comercial de imagens do Flow e o Google não reivindica a propriedade. Não há concessão explícita. Detalhe e fontes em `knowledge/licenses.md`.
 
 ## 2026-11-20: padrão visual do vídeo inteiro (usuário)
 - **Decisão do usuário:** "Aprovado, produza o vídeo completo, todo o vídeo seguindo essa abordagem e aplicando esse padrão" (piloto S05: fundo do Flow + recortes animados no tempo da fala).
@@ -67,3 +67,10 @@
 ## 2026-11-23: conteúdo sintético no vídeo do Vietnã (Low-Poly)
 - **Decisão:** não marcar "altered or synthetic content". O filme inteiro é maquete low-poly feita por código, claramente estilizada. As thumbnails (Flow) também são low-poly; Johnson e Castelo Branco aparecem como bonecos facetados, não como foto realista.
 - A voz é sintética (Kokoro); isso está escrito na descrição. A regra do YouTube pede marcação só para conteúdo realista.
+
+## 2026-11-24: voz do canal
+- **Decisão do usuário:** a narração segue com a voz atual (Kokoro pm_santa). Ele ouviu a própria voz clonada (Chatterbox, duas versões) e achou a leitura pior: pausas e tom fora de hora.
+- O clone volta a ser testado quando ele gravar 20 a 30 s limpos em lugar silencioso. O que já se sabe e as medições estão em `knowledge/voz-clonagem.md`.
+
+## 2026-11-29: conteúdo sintético no vídeo do Cemitério em Salvador (Low-Poly)
+- **Decisão:** não marcar "altered or synthetic content" (`VIDEO_HAS_ALTERED_CONTENT_NO`). O filme inteiro é maquete low-poly feita por código 3D claramente estilizada, combinada com 8 documentos/gravuras históricas reais em domínio público/CC BY-SA 4.0. As thumbnails também são ilustrações low-poly estilizadas, sem pessoa real identificável nem fotografia realista forjada.
