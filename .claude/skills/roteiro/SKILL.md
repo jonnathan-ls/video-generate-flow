@@ -46,7 +46,18 @@ Fontes: 31 vídeos de Aprilynne Alter sobre ofício do YouTube (`knowledge/refer
 - **Linha paralela (contraste):** uma segunda linha (outro personagem, lugar ou tempo) que volta a cada ciclo; alternar tipos de imagem (cena 3D, mapa, documento, foto de arquivo) e a música por seção (5zu8s38ZwtQ 8:35–9:53; 5wvmDSMH9AM 16:22).
 - **Fim alto:** o clímax responde a pergunta do gancho e liga o caso a uma consequência maior; nada morno entre o clímax e o fim (5zu8s38ZwtQ 11:43–13:21).
 - **Inscrição só depois do clímax:** nunca pedir no começo; um criador perdia ~20% do público ao pedir cedo (iUNQyMGAx8s 8:53).
-- **Fim aponta o próximo vídeo:** a ponte narrativa do CTA casa com uma tela final para esse vídeo (o Vietnã saiu com 0 telas finais).
+- **Fim aponta o próximo vídeo:** a ponte narrativa do CTA casa com uma tela final para esse vídeo (o Vietnã saiu com 0 telas finais). Tela final é padrão em todo longo (F2, skill `publicar`).
+- **Acréscimos Aprilynne (`knowledge/referencias/aprilynne/tecnicas-por-area.md` §4–5, 2026-12-02):**
+  - **Intro confirma a thumb sem ficar nela:** a 1ª imagem mostra o que a thumb prometeu e em seguida a história anda (Th17).
+  - **Fonte e 3D até 0:30:** o documento real e a cena 3D aparecem juntos no cold open, a prova do que só nós fazemos (G7).
+  - **Fio para o mistério central:** antes de cada revelação, uma frase liga o que vem ao mistério do gancho (M3).
+  - **Obstáculos em escalada:** cada ciclo põe um obstáculo maior que o anterior; nenhum se resolve fácil (M5).
+  - **Coisa e instituição viram pessoa:** quando o assunto é um lugar, lei ou órgão, contar por uma pessoa real com fonte que viveu aquilo (M4).
+  - **Mito popular vira ciclo:** se o tema tem versão popular errada, um ciclo mostra o mito e depois o documento; dizer o que se sabe e o que não se sabe (M8).
+  - **Recompensa → nova preparação em 1–2 s:** depois de uma revelação, a próxima pergunta entra logo; respiro longo só em virada grande (M2; casa com §Respiros da skill `audio`).
+  - **Fecho em círculo:** a última imagem volta à primeira, agora entendida (M1).
+  - **Pergunta de comentário específica** no fim (uma escolha ou opinião sobre o caso, nunca "comenta aí") (F3).
+  - **Palavra-chave falada cedo:** o termo que o público digitaria aparece na fala nos primeiros 30 s (C16).
 - **Duração (decisão do usuário, 2026-12-01): longos de 20–30 min.** Origem: estouros de história em PT têm mediana de 28 min (metade entre 20 e 40; 88 de 113 com ≥ 20 min); os nossos tinham ~11. Mais tempo só com mais história (mais ciclos, mais cenas), nunca esticando o mesmo fato. `duracao_alvo_min` no `brief.md` entre 20 e 30.
 
 ## O que prende e o que derruba (medido em 2026-11-24)
@@ -95,7 +106,8 @@ Rubrica `structure-retention` ≥ 80. Cronologia pura → reorganizar em pergunt
 
 ### 3. Revisão independente → `review.md` (agente `reviewer`, contexto limpo)
 1. Fact-check linha a linha: abrir cada fonte; `OK` / `AJUSTAR` (exagera) / `SEM FONTE`. Zero pendências.
-2. Contrato: o gancho entrega o que título + thumb prometem; o payoff entrega tudo. Checar também §Abertura e ciclos: 0–5 s concretos, nenhum adiamento da promessa, 1ª cena da história até 0:45, esforço visível e estaca no cold open, nenhum respiro/cartão > 2,5 s no 1º minuto, ciclos com virada (curtos antes, emoção nos últimos 20%), linha paralela que volta, inscrição só depois do clímax, CTA ligado a um vídeo existente.
+2. Contrato: o gancho entrega o que título + thumb prometem; o payoff entrega tudo. Checar também §Abertura e ciclos: 0–5 s concretos, nenhum adiamento da promessa, 1ª cena da história até 0:45, esforço visível e estaca no cold open, nenhum respiro/cartão > 2,5 s no 1º minuto, ciclos com virada (curtos antes, emoção nos últimos 20%), linha paralela que volta, inscrição só depois do clímax, CTA ligado a um vídeo existente, e os Acréscimos Aprilynne (thumb confirmada, fonte + 3D até 0:30, obstáculos em escalada, fecho em círculo, pergunta de comentário, palavra-chave cedo).
+   **Presente ao espectador (T16):** o que ele leva que não tinha antes? Se a resposta for vaga, o vídeo é para nós, não para ele: reescrever.
    **Passe do tédio:** ler o roteiro como um espectador que não conhece o tema e marcar todo trecho de > 45 s sem virada ou pergunta nova; cada marca vira corte ou reescrita.
 3. Rubrica com o trecho que justifica cada nota; meta é a nota máxima (critério < 5 vira correção, salvo o que depende de algo que ainda não existe, com o motivo escrito).
 4. Política (`knowledge/policies-ai.md`): inautêntico, YMYL, pessoa real, conteúdo sintético.

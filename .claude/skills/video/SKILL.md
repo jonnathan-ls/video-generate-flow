@@ -35,6 +35,8 @@ Esta skill só orienta. Cada etapa tem **uma** referência, lida **na hora** da 
 | 18 | Publicação | skill `publicar` | público ou agendado (longo e Shorts), conferido no Studio |
 | 19 | Fechamento | skill `publicar` §Fechamento + skill `canal` | Shorts da etapa 15 enviados e ligados; só `final/` em `media/`; checkpoints 24 h/72 h/7 d/28 d marcados |
 
+- **Meta de melhoria (Aprilynne C11):** o `brief.md` abre com 1 coisa a melhorar em relação ao vídeo anterior; a reflexão de 48 h (skill `canal`) diz se foi cumprida.
+- **Experimento (Aprilynne C9):** 1 vídeo em cada 6 leva `experimento: sim` no `brief.md`, com a hipótese escrita antes (estilo, formato ou estrutura nova) e lida no 28 d.
 - Duas notas < 7 no mesmo estilo (passos 2 ou 6): trocar de estilo, não insistir.
 - Estilo e 15 s podem vir antes ou depois da pesquisa; o 60 s precisa do roteiro (trecho real).
 - Shorts: etapa 15, nunca pular; o vídeo não fecha sem eles. Mesma régua do longo (fonte, revisão, aprovação, cena nova, gates).

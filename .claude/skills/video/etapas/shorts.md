@@ -25,5 +25,9 @@ Mesma régua do longo: roteiro com estrutura, fonte em toda frase, revisão inde
 9. **Embalagem:** título curto e curioso + capa 1080×1920 (`shorts/embalagem.md`).
 10. **Upload privado** (skill `publicar` §Short): capa própria, sem `.srt`, **vídeo relacionado = o longo**. Agendamento só com aprovação.
 
+## Aprilynne (`tecnicas-por-area.md` §7, 2026-12-02)
+- **Shorts × longos (S1):** a revisão mensal (skill `canal` §5) compara a CTR dos longos com e sem Shorts recentes; se os Shorts derrubarem a CTR, o ritmo de 3 por longo é revisto com o usuário. Hoje 7 dos 9 inscritos vieram de Shorts, então seguem.
+- **Short de reativação (S2):** longo parado no checkpoint de 28 dias ganha 1 Short novo, com o longo como vídeo relacionado (mesma régua desta etapa).
+
 ## Pronto quando
 `shorts/shorts.md` tem os 3 Shorts com: quando sai, gancho, pagamento, pergunta que puxa o longo, cenas (com a nova), fontes, nota da rubrica, link do privado e vídeo relacionado ligado.

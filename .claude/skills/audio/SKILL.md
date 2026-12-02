@@ -43,6 +43,7 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 **Biblioteca (som de arquivo)**
 - Busca por texto (CLAP, GPU; inglês acerta mais): `.venv-ferramentas/bin/python pipeline/tools/sons.py busca <pasta> "metal door slam"`; `sons.py nota <som.wav> "<o que a cena pede>"` confere se combina; `sons.py indexa <pasta>` refaz o índice.
 - Para escolher, o índice precisa do **tempo até o pico** (cabe antes do evento?) e da duração útil (cabe até o próximo evento?). Enquanto o `sons.py indexa` não guarda esses dois campos (melhoria pendente), meça o pico do candidato antes de usar.
+- **Um tipo novo de efeito por vídeo** (som que o canal ainda não usou, ligado ao tema), anotado no fechamento para virar biblioteca (Aprilynne E9).
 - Só pasta de licença livre registrada em `sources.md`. Faltou som bom: deixe sem e anote, não force um ruim.
 - Separar voz e música de som de arquivo: `pipeline/tools/separa_audio.py` (Demucs). Nunca reaproveitar música ou voz de terceiros.
 
@@ -59,7 +60,7 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 ## Música
 - Só faixa com licença comercial em `sources.md` (Biblioteca de áudio do YouTube serve; crédito na descrição se pedir).
 - Baixar sem janela de salvar: no Studio (navegador do app) a chamada `creator_music/get_tracks` traz `downloadAudioUrl`; leia com `read_network_requests` e baixe com `curl` para `media/<canal>/<video>/musica/`. Registre faixa, artista, `trackId` e licença.
-- **Uma faixa (ou trecho bem diferente) por capítulo**, nunca a mesma em capítulos vizinhos. Trecho escolhido por medida: poucos ataques/s e pouca energia entre 300 e 3000 Hz; cruzamento de 2,5 s; ~3 s de silêncio antes da revelação; corte seco no cartão de capítulo.
+- **Uma faixa (ou trecho bem diferente) por capítulo**, nunca a mesma em capítulos vizinhos. Trecho escolhido por medida: poucos ataques/s e pouca energia entre 300 e 3000 Hz; cruzamento de 2,5 s; ~3 s de silêncio antes da revelação; corte seco no cartão de capítulo. O **crescendo** da faixa cai na virada do ciclo, nunca no meio de uma frase (Aprilynne E8).
 
 ## Mixagem
 - Trecho avulso: `bash pipeline/audio/mix.sh <voz.wav> <sfx.wav> <mix.wav> [ganho_sfx=0.15]` (normalização linear em duas passadas, −15,6 LUFS, pico ≤ −1,2 dBTP; loudnorm dinâmico distorce a voz). A voz precisa ter a duração do vídeo (`apad=whole_dur=<s>`).
@@ -73,6 +74,7 @@ description: Voz (Kokoro pm_santa), tempo por palavra, respiros, efeitos sonoros
 ```
 - `events.json` = `{"events": [{"t", "kind", "reason", "note"}]}` (sai do `render.mjs --sfx <saida.wav>` da base do estilo; no motor de blocos, o `bloco.sh` gera e passa ao `mix_auto.py`); `scenes.json` = `{"scenes": [{"id", "start", "end", "kind": "scene"}]}`; `words.json` = `{"words": [...]}`.
 - Voz ≥ 10 dB acima do resto em 95% das janelas de fala (mediana ≥ 16 dB). **F9** fala ≤ 45 s sem respiro ≥ 3,5 s · **F12** respiro começa com evento (−1 a +1,5 s) · **F10** respiro ≥ fala − 18 dB, sem silêncio · **F13** (motor de blocos) toda ação com `ev` soa até 12 dB abaixo da voz: se falhar, suba o ganho ou mova o evento para um vão; som de fundo não leva `ev`.
+- **Alto-falante de celular (pendente, Aprilynne E11):** ouvir o mix com graves cortados (`highpass=f=300`) e conferir se a voz segue clara; enquanto o gate não mede isso, fazer a escuta e anotar no relatório do som.
 - Opcional: `--asr <roteiro.md>` compara a transcrição do mix com a da voz.
 
 ## Pergunta ao usuário

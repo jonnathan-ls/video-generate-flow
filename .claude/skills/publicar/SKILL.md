@@ -20,8 +20,9 @@ argument-hint: "<canal>/videos/<id-do-video>"
 
 ## Antes do upload (tudo pronto, nada clicado)
 1. `final.mp4` passou em `render_check` e `fx_check`, e o usuário deu a nota.
-2. `metadata.json`: título e thumbnail escolhidos pelo usuário (`packaging.md`); descrição na estrutura de `knowledge/descricao.md` (sem frase de aviso de IA), com as fontes de `sources.md`; capítulos (`00:00 Título`, um por bloco, o primeiro em 00:00); tags; legenda `.srt` (skill `legenda`).
+2. `metadata.json`: título e thumbnail escolhidos pelo usuário (`packaging.md`); descrição na estrutura de `knowledge/descricao.md` (sem frase de aviso de IA), com as fontes de `sources.md`; capítulos (`00:00 Título`, um por bloco, o primeiro em 00:00; os nomes usam o termo que o público digitaria, C16); a **1ª linha da descrição** começa com esse termo (C16); tags; legenda `.srt` (skill `legenda`).
 3. Descrição e título passam em `python3 pipeline/validate/slop_check.py <arquivo>` (texto sem "AI slop").
+   **Tela final (padrão, Aprilynne F2):** aponta o vídeo que o CTA do roteiro cita (ou o mais assistido do canal) + inscrição; o usuário vê como ficou antes de aprovar a publicação.
    O vídeo passa em `python3 pipeline/validate/repeticao_check.py <pasta>` (não repete o próprio canal: risco de "conteúdo inautêntico"); `metadata.json` tem a chave `estilo`.
 4. **Conteúdo sintético** (`knowledge/policies-ai.md`): pessoa, lugar ou evento real mostrado de forma realista → marcar *altered or synthetic content*. Maquete low-poly, papel ou massinha claramente estilizada não é realista; registre a decisão em `decisions.md`.
 5. Música que pede atribuição: o crédito vai na descrição.
@@ -40,7 +41,7 @@ Caminho (Studio em PT-BR, 2026-11-23):
 4. **Playlist:** dropdown "Selecionar" → marcar; se não existir, "Criar playlist → Nova playlist" (visibilidade **Particular** até a publicação) → "Concluir".
 5. Rádios por `name`: `VIDEO_MADE_FOR_KIDS_NOT_MFK`, `VIDEO_HAS_ALTERED_CONTENT_NO` (ou `_YES`, item 4 acima), `VIDEO_PAID_PRODUCT_PLACEMENT_NO`.
 6. `#toggle-button` ("Mostrar mais") → `teclar` as tags (separadas por vírgula, com vírgula no fim) em `input#text-input[aria-label="Tags"]`. Idioma e categoria vêm dos padrões do canal; conferir.
-7. `#next-button` → **Elementos:** `#subtitles-button` → "Enviar arquivo" → rádio "Com marcação de tempo" → `anexar '[id=captions-file-loader]' <legenda.srt>` (não clicar em "Continuar": abriria a janela de arquivo) → "Pronto".
+7. `#next-button` → **Elementos:** `#subtitles-button` → "Enviar arquivo" → rádio "Com marcação de tempo" → `anexar '[id=captions-file-loader]' <legenda.srt>` (não clicar em "Continuar": abriria a janela de arquivo) → "Pronto". Depois, **Tela final** → "Adicionar" → modelo com 1 vídeo + inscrição, apontando o vídeo do CTA (F2; o seletor só lista vídeo público: sem nenhum público ainda, anotar no `ESTADO.md` e ligar quando houver).
 8. `#next-button` 2× → rádio `PRIVATE` marcado → `#done-button` ("Salvar").
 9. Ler `ytcp-video-row` na lista de Conteúdo: título, "Privado", verificações.
 
@@ -49,7 +50,7 @@ Uma ação por vez; depois de cada uma, leia a página e confira o resultado.
 1. studio.youtube.com → **Criar → Enviar vídeos** → escolher `final.mp4`.
 2. **Detalhes:** título, descrição, thumbnail, playlist; "Não é conteúdo para crianças".
 3. **Mostrar mais:** marcar conteúdo alterado/sintético se o item 4 pedir; tags; idioma PT-BR; legenda (`.srt`).
-4. **Elementos do vídeo:** tela final e cards só se o usuário pediu.
+4. **Elementos do vídeo:** tela final sempre (vídeo do CTA + inscrição, F2); cards só se o usuário pediu.
 5. **Visibilidade: Privado** → Salvar. Copie o link do vídeo.
 6. Leia a lista de Conteúdo e confirme: vídeo como **Privado**, processamento concluído, verificações de direitos autorais sem problema.
 Se a interface for diferente desta lista, pare, descreva a diferença e só então siga; atualize esta skill com o caminho novo.
@@ -63,6 +64,9 @@ Mande o link do privado + o que foi conferido (gates, nota, marcação sintétic
 3. Confira na lista de Conteúdo e informe o link e o horário.
 4. Marque os checkpoints de métricas (24 h, 72 h, 7 d, 28 d) (skill `canal` §2 e §4).
 5. **Fechamento (contra acúmulo):** antes, confira os 3 Shorts do vídeo (skill `video` etapa 15): enviados, com vídeo relacionado = o longo e agendados ou públicos; faltou algum, o vídeo não fecha. Depois mova a entrega para `media/<canal>/<video>/final/` (filme, Shorts, `.srt`, thumbs, capas); rode `python3 pipeline/limpeza.py video media/<canal>/<video>` (só lista), mostre o total ao usuário e, com o ok, rode de novo com `--apagar`. Cache de render, prévias, revisões e versões superadas saem; o código das cenas fica no git.
+6. **Depois de público (Aprilynne, `tecnicas-por-area.md` §8, 2026-12-02):**
+   - **Aba Comunidade** (quando liberada): 1 post do vídeo (bastidor ou enquete), escrito por Claude e publicado só com o ok do usuário no chat (C6).
+   - **"Hype":** antes de pedir no vídeo ou na descrição, conferir na ajuda oficial do YouTube se o recurso existe no Brasil e para canal do nosso tamanho; sem confirmação, não usar (F4, a verificar).
 
 ## Short (aprendido em 2026-11-23)
 - Capa própria **existe** no upload de Short: `anexar 'ytcp-uploads-dialog #file-loader' <capa.jpg>` (1080×1920 aceita).

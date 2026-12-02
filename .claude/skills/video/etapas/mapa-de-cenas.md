@@ -14,7 +14,8 @@ Parte do roteiro aprovado (`script.md`, marcas `[CENA ...]`) e do prompt inteiro
    - **material:** o que não dá para fazer em código (foto de arquivo, documento, mapa histórico), com o termo de busca.
 3. **Duração:** a cena dura a fala que ilustra; acima de ~12 s, dividir em momentos com troca de lugar ou de plano. Nada parado por mais de ~3 s. No 1º minuto, um evento visual a cada ~1,5–2 s (MrBeast troca a cada 1,4 s na intro). Alternar escala (aberto/médio/close) e tipo de material (cena 3D, mapa, documento, foto de arquivo); em explicação complicada, voltar ao plano aberto para o espectador se localizar. No zoom, manter o ponto de interesse no mesmo lugar do quadro. O 1º quadro repete composição e cores da thumbnail. Fonte: `knowledge/referencias/aprilynne/mrbeast-de-ponta-a-ponta.md` itens 3, 7 e 8.
 4. **Tempo de leitura:** placa ou texto na tela fica **1–1,5 s depois da última palavra** que ele acompanha (salvo corte ou cena seguinte que obrigue).
-5. **Antes de mostrar, releia:** a energia combina com o ponto do vídeo? Estou repetindo a mesma entrada e o mesmo zoom em todas? Há um protagonista por vez?
+5. **Aprilynne (`tecnicas-por-area.md`, 2026-12-02):** a 1ª imagem do vídeo é o que a thumb prometeu (Th17); depois de cada revelação, a cena da próxima pergunta entra em 1–2 s (M2); a última cena volta à primeira (M1).
+6. **Antes de mostrar, releia:** a energia combina com o ponto do vídeo? Estou repetindo a mesma entrada e o mesmo zoom em todas? Há um protagonista por vez?
 
 ### Aprovação do usuário (barata e visual)
 - Para o gancho e as cenas-chave, faça os **quadros parados** do passo de painéis do prompt do estilo (um quadro por momento, já com o visual final). Para o resto, uma frase basta.

@@ -25,10 +25,12 @@ Claude confere lendo o Studio (só leitura). Clique em Salvar e qualquer termo f
 2. Thumbnail: gerar no Flow no estilo do vídeo (3 opções) e testar também o gerador do Studio ("Ask Studio", 2026) se aparecer. Subir 3 no **Testar e comparar**.
 3. Aprovação do usuário → `approval.md` → público ou agendado.
 4. Checkpoints (rodar `analytics.py coleta <id>` antes de cada um; diagnóstico pela seção 4):
-   - **24 h:** impressões, CTR, views. CTR < 60% da mediana do canal com ≥ 1.000 impressões e sem teste rodando → trocar thumb.
+   - **3 h:** CTR e impressões contra o típico do canal; **só observa**, nada muda antes de 24 h (Aprilynne C1, iUNQ 7:30).
+   - **24 h:** impressões, CTR, views. CTR < 60% da mediana do canal com ≥ 1.000 impressões e sem teste rodando → trocar thumb. Troca só se CTR **e** impressões estiverem abaixo do típico, **uma mudança por vez** (título ou thumb), com a data anotada no `metrics.md` (Ti12). Teste A/B: o vencedor é o de **maior participação no tempo de exibição**, não o de maior CTR (Th18).
    - **48–72 h:** retenção aos 30 s, duração média, origem do tráfego; primeira leitura da curva (queda aos 30 s, trechos planos ou íngremes) — Aprilynne lê o gráfico 2 dias depois (iUNQyMGAx8s 8:16).
    - **7 d:** curva de retenção (`pipeline/research/retencao_quedas.py <pasta> --salvar` aponta frase e bloco de cada queda), inscritos por 1.000 views → post-mortem v1.
-   - **28 d:** post-mortem final → `learnings.md`.
+   - **28 d:** post-mortem final → `learnings.md`. Reavaliar a thumb (Th18). Vídeo parado ganha 1 Short derivado com ele como vídeo relacionado (S2). **Nunca apagar vídeo:** o fraco recebe nova thumb ou título e o Short (C4).
+   - **Reflexão de 48 h:** "o que eu faria com mais tempo?" e se a meta de melhoria da ficha (skill `video`) foi cumprida, no `postmortem.md` (C11).
 5. Registrar em `channels/<canal>/videos/<id>/metrics.md`: valor, data e "fonte: Analytics API" ou "fonte: Studio (print)".
 
 ## 3. Coleta de métricas
@@ -55,3 +57,11 @@ python3 pipeline/research/analytics.py mostra <ID>
 ## 5. Revisão semanal (segunda) e mensal
 - **Semanal** → `channels/<canal>/reviews/semana-<AAAA-WW>.md`: vídeos da semana vs. mediana; melhor e pior, com o porquê pela árvore; experimentos (`experiments.md`); caderno de aprendizados pendente; até 3 ajustes, cada um com o número que o justifica.
 - **Mensal:** tendência de 28 dias (inscritos, horas, views, RPM); formatos a dobrar, manter ou cortar; `competitors.md`; progresso para o YPP (`knowledge/benchmarks.md`) e checklist de risco (`knowledge/crescimento/ypp-risco.md`); no máximo 3 mudanças propostas ao usuário.
+  Itens da Aprilynne (`knowledge/referencias/aprilynne/tecnicas-por-area.md` §9, 2026-12-02):
+  - **Demografia e países** do Studio; atualizar a **persona provisória** em `brand.md` (quem assiste, idade, o que já sabe) com o dado real (C5, T12).
+  - **Dublagem automática:** conferir se está disponível para o canal e o que exige; decisão do usuário (C5).
+  - **Parcela da TV** no tempo de exibição: acima de ~20% (provisório, calibrar com nossos dados), o teste de TV da thumb vira eliminatório (Th11).
+  - **Shorts × longos:** comparar a CTR dos longos com e sem Shorts recentes; se cair com Shorts, rever o ritmo de 3 por longo (S1; hoje 7 dos 9 inscritos vieram de Shorts).
+  - **Experimento:** 1 vídeo em cada 6 marcado como experimento (estilo, formato ou estrutura nova), com hipótese escrita antes e lida no 28 d (C9).
+  - **Escada de espectadores:** recorrentes × novos no Studio calibra a proporção amplo/nicho da skill `radar` (C14).
+  - **Aba Comunidade** (quando liberada): 1 post por vídeo (bastidor ou enquete), feito por Claude e **aprovado pelo usuário** antes de sair (C6). Respostas a comentários são do usuário; Claude prepara rascunhos (F3).

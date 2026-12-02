@@ -31,6 +31,16 @@ Filtros antes do top 7 continuam: medida NÍVEL DECISÃO (TRIAGEM entra só para
 Dos 99 estouros históricos em PT de canais < 100 mil (≥ 3× a mediana do canal), 68% são temas amplos (época, guerra, figura famosa) e 32% casos pequenos; os pequenos que estouraram quase sempre têm gatilho extremo (morte, espionagem, número chocante). Fonte: `knowledge/referencias/estouros/diagnostico.md`. Na página, marcar cada tema como **amplo** ou **micro** e, se micro, qual é o gatilho e a âncora conhecida que vai no título. **Proporção (decidida pelo Claude, o usuário delegou em 2026-12-01; provisória):** 2 de cada 3 vídeos em tema amplo, 1 em micro-história com gatilho forte e âncora conhecida no título. Origem: 68% dos estouros são amplos; o canal tem 9 inscritos e ainda precisa que o YouTube entenda o nicho. Recalibrar depois de 6 vídeos publicados, comparando clique e retenção dos dois tipos.
 Antes de propor, o tema se vende a um desconhecido em 1–3 frases e passa na embalagem: sem título forte possível, o tema cai (Aprilynne §1).
 
+## Ficha de cada candidato (Aprilynne, `knowledge/referencias/aprilynne/tecnicas-por-area.md` §1, 2026-12-02)
+Escrita no `.json` do dia (campo `ficha`) e mostrada na página junto do semáforo; não muda a cor, é leitura para o usuário decidir.
+- **Tema + formato + ângulo** em 3 campos separados; o ângulo é o que nos separa da narrativa que já existe (T6).
+- **Regra dos 80%:** quem gostou do último vídeo do canal se interessaria por este? sim / não e por quê. As linhas de assunto do canal (no máximo 3) são decisão do usuário; até ele decidir, vale "o que o público do último vídeo veria" (T3).
+- **Âncora familiar + transformação:** o que todo brasileiro já conhece no tema (filme, expressão, objeto, lugar) e o que muda para quem assiste (T8).
+- **Emoção principal** (espanto ou indignação rendem mais compartilhamento que tristeza) e **a cena que a entrega** (T9).
+- **Prova por outlier:** vídeo ≥ 3× a mediana do próprio canal, canal < 500 mil inscritos, vídeo com mais de 14 dias; dizer por que estourou e qual elemento adaptamos, sem clonar (T4). Cortes da fonte, provisórios.
+- **Busca como complemento:** 98% do nosso tráfego vem de Sugeridos, então o título é de navegação; anotar a pergunta que o público digitaria e, se o Studio mostrar, conferir a aba Inspiração (T11).
+- **Escada de espectadores (provisório):** a cada 3 vídeos amplos, 1 mais de nicho para quem já assiste; calibrar pelos espectadores recorrentes no Studio (C14). Convive com a proporção amplo × micro acima.
+
 ## Depois da escolha
 1. Criar `channels/<canal>/videos/<AAAA-MM-DD-slug>/` a partir de `channels/_template/videos/_video-template/` e preencher `brief.md` (promessa, ângulo, números do `supply.py` e da procura com a fonte, regras do caderno que se aplicam).
 2. Variedade: no máximo 2 vídeos seguidos do mesmo sub-tema, salvo aprendizado que mande dobrar.
