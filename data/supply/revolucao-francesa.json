@@ -1,113 +1,92 @@
 {
  "slug": "revolucao-francesa",
- "date": "2026-11-19",
+ "date": "2026-12-02",
  "queries": [
+  "revolução francesa",
   "revolução francesa história completa",
   "revolução francesa documentário",
-  "revolução francesa",
-  "revolução francesa explicado",
-  "revolução francesa como nasceu",
-  "a história de revolução francesa",
   "revolução francesa resumo",
-  "revolução francesa documentário completo",
-  "revolução francesa o que aconteceu",
-  "revolução francesa 2026",
+  "queda da bastilha",
+  "robespierre",
+  "o terror revolução francesa",
   "revolução francesa animação"
  ],
  "new_per_query": [
   [
+   "revolução francesa",
+   9
+  ],
+  [
    "revolução francesa história completa",
-   22
+   5
   ],
   [
    "revolução francesa documentário",
-   12
-  ],
-  [
-   "revolução francesa",
-   5
-  ],
-  [
-   "revolução francesa explicado",
-   2
-  ],
-  [
-   "revolução francesa como nasceu",
-   5
-  ],
-  [
-   "a história de revolução francesa",
-   2
+   4
   ],
   [
    "revolução francesa resumo",
    0
   ],
   [
-   "revolução francesa documentário completo",
-   2
+   "queda da bastilha",
+   0
   ],
   [
-   "revolução francesa o que aconteceu",
-   1
+   "robespierre",
+   14
   ],
   [
-   "revolução francesa 2026",
-   9
+   "o terror revolução francesa",
+   4
   ],
   [
    "revolução francesa animação",
-   1
+   0
   ]
  ],
- "S_videos": 4,
- "S_channels": 4,
- "leader_views": 48523,
- "median_without_leader": 255,
+ "S_videos": 3,
+ "S_channels": 3,
+ "leader_views": 56016,
+ "median_without_leader": 1218.5,
  "median_without_top2": null,
  "share_below_5k": 1.0,
  "convergence": false,
+ "meta_ok": "23/36",
  "grade": "TRIAGEM (não serve para decidir)",
  "videos": [
   {
    "id": "GX3se3DKzEg",
    "title": "A REVOLUÇÃO FRANCESA explicada: da Bastilha a Napoleão",
    "channel": "Epopeia",
-   "subs": 3290,
+   "subs": 3810,
    "date": "2026-11-09",
-   "age": 10,
-   "views": 48523,
-   "min": 62.6
+   "age": 23,
+   "views": 56016,
+   "min": 62.6,
+   "lang": "pt-PT"
   },
   {
-   "id": "9bzU_HUiDE4",
-   "title": "A Revolução Francesa Completa: Como a França Derrubou a Monarquia e Mudou o Mundo",
-   "channel": "O Passado Completo",
-   "subs": 2990,
-   "date": "2026-10-13",
-   "age": 37,
-   "views": 640,
-   "min": 48.3
+   "id": "gbXlH_2zAIE",
+   "title": "REVOLUÇÃO FRANCESA: a história completa — e o que ela mudou no Brasil",
+   "channel": "ElHistorian",
+   "subs": 3100,
+   "date": "2026-11-20",
+   "age": 12,
+   "views": 1775,
+   "min": 88.2,
+   "lang": "pt-BR"
   },
   {
-   "id": "hI-IendnFts",
-   "title": "ELEIÇÕES 2026, A REVOLUÇÃO FRANCESA E A TRIMEMBRAÇÃO DO ORGANISMO SOCIAL",
-   "channel": "Waldoritos",
-   "subs": 4400,
-   "date": "2026-10-16",
-   "age": 34,
-   "views": 255,
-   "min": 15.5
-  },
-  {
-   "id": "EmodEdg-ZNs",
-   "title": "Como a Revolução Francesa Transformou a Liberdade em Terror",
-   "channel": "Arca da Memória",
-   "subs": 1040,
-   "date": "2026-08-02",
-   "age": 109,
-   "views": 107,
-   "min": 21.6
+   "id": "gKZlxlszLZs",
+   "title": "O Terror na Revolução Francesa (1793-1794): Robespierre e a guilhotina",
+   "channel": "Biografando a História",
+   "subs": 2620,
+   "date": "2026-08-13",
+   "age": 111,
+   "views": 662,
+   "min": 19.6,
+   "lang": "pt-BR"
   }
  ]
 }

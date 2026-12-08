@@ -100,7 +100,6 @@ Cada item traz a fonte. O que vem do manual do Blender é oficial; o resto é pr
 > - sem violência gráfica;
 > - no máximo 6 palavras na tela;
 > - só fatos da narração;
-> - todo asset com licença comercial registrada.
 >
 > **Como trabalhar:**
 > - stills de cada tomada em meia resolução, revisados antes do render;

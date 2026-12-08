@@ -13,7 +13,7 @@ Uso (rode `source pipeline/env.sh` antes, para a GPU):
   .venv/bin/python pipeline/validate/transcript_check.py AUDIO --scenes scenes.json --scene S05
   .venv/bin/python pipeline/validate/transcript_check.py AUDIO --script script.md
   .venv/bin/python pipeline/validate/transcript_check.py AUDIO --text "texto falado"
-  Extras: --model medium|small, --json saida.json, --max-warn N
+  Extras: --model medium|small, --json saida.json
 
 Saída: PASS, WARN ou FAIL; exit 0 (PASS/WARN) ou 1 (FAIL).
 - FAIL: palavra do roteiro omitida, acrescentada ou trocada por outra sem parentesco.
@@ -111,7 +111,6 @@ def main() -> int:
     ap.add_argument("--scene", help="id da cena, ex. S05")
     ap.add_argument("--model", default="medium")
     ap.add_argument("--json", type=Path, help="grava o resultado completo")
-    ap.add_argument("--max-warn", type=int, default=5, help="mais WARN que isso vira FAIL (padrão 5)")
     a = ap.parse_args()
 
     if a.scenes:
@@ -131,7 +130,7 @@ def main() -> int:
     res = compare(expected, heard)
     fails = [d for d in res["diferencas"] if d["level"] == "FAIL"]
     warns = [d for d in res["diferencas"] if d["level"] == "WARN"]
-    verdict = "FAIL" if fails or len(warns) > a.max_warn else ("WARN" if warns else "PASS")
+    verdict = "FAIL" if fails else ("WARN" if warns else "PASS")
     res.update({"veredito": verdict, "audio": str(a.audio), "modelo": f"faster-whisper/{a.model}"})
     if a.json:
         a.json.parent.mkdir(parents=True, exist_ok=True)

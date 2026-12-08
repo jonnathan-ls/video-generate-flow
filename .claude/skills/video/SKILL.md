@@ -2,70 +2,69 @@
 name: video
 description: Skill mestra de um vídeo do canal, do tema à publicação. Diz em que etapa o vídeo está e qual arquivo abrir agora. Use no começo de toda sessão de produção, ao retomar um vídeo ("onde paramos?", "segue o vídeo") e antes de passar para a etapa seguinte.
 ---
-# Vídeo: da ideia à publicação
+# Vídeo: da ideia à publicação (6 etapas)
 
-Esta skill só orienta. Cada etapa tem **uma** referência, lida **na hora** da etapa e não antes (contexto curto = decisão melhor; teste de 2026-11-22: prompt inteiro do estilo + brief curto venceu o protocolo cheio).
+Esta skill só orienta. Cada etapa tem referências, lidas **na hora** da etapa e não antes (contexto curto = decisão melhor; teste de 2026-11-22: prompt inteiro do estilo + brief curto venceu o protocolo cheio). Fluxo reduzido de 19 para 6 etapas em 2026-12-06 (usuário, 2026-12-06: complexidade, tempo e tokens demais). O que antes era etapa própria virou passo dentro da etapa; nenhuma técnica com fonte foi apagada, só reagrupada.
 
 ## 1. Onde estamos
-1. Leia `ESTADO.md` (vídeo ativo e pendências).
-2. Na pasta do vídeo (`channels/<canal>/videos/<AAAA-MM-DD-slug>/`), a primeira etapa cujo **sinal de pronto** falta é a etapa atual. O campo `status:` do `brief.md` não serve de guia (fica atrás); só o `status_gate.py` o muda.
-3. Leia só a referência da etapa atual e trabalhe até o sinal de pronto. Depois, atualize `ESTADO.md` numa linha e siga.
+1. Leia `ESTADO.md` (vídeo ativo) e o `brief.md` do vídeo (`estilo:` e "Direção do vídeo": tom, duração, estrutura, Shorts sim/não).
+2. Na pasta do vídeo (`videos/<AAAA-MM-DD-slug>/`), a primeira etapa cujo **sinal de pronto** falta é a etapa atual. O campo `status:` do `brief.md` não serve de guia; só o `status_gate.py` o muda.
+3. Leia só as referências da etapa atual e trabalhe até o sinal de pronto. Depois atualize `ESTADO.md` numa linha.
 
-## 2. Etapas
+**Princípio entre etapas:** toda etapa lê e honra as decisões anteriores (título, thumb, ângulo, público, roteiro, estilo), garantindo coerência da promessa do clique até a entrega na tela (ref: 5zu8s38ZwtQ 0:47; eRWyf-oDdCI 3:50, 4:32; igk3kvNQRVQ 12:10; usuário, 2026-12-04).
+
+## 2. As 6 etapas
 | # | Etapa | Leia (só agora) | Pronto quando |
 |---|---|---|---|
-| 0 | Tema | skill `radar` | o usuário escolheu na página `pesquisa.html`; pasta do vídeo criada com `brief.md` |
-| 1 | Estilo | `studio/escolha-estilo/README.md` (top 7 com imagem: nossos + Opuscar, escolhido pelo Opus pelo tema) | o usuário escolheu pelo número; se for do Opuscar, prompt nosso + 15 s antes |
-| 2 | 15 s | skill `estilo` | nota do usuário ≥ 7 (`ESTADO.md`) |
-| 3 | Pesquisa | skill `video-research` | `research.md` com `## Recorte já feito` |
-| 4 | Embalagem | skill `package` | `packaging.md` com `ESCOLHA_USUARIO` (só o título agora: é o contrato; thumb só depois do vídeo pronto, imagem no Google Flow, nunca quadro do vídeo) |
-| 5 | Roteiro | skill `roteiro` | `review.md` APROVADO e `approval.md` `APROVADO_ROTEIRO: sim` com citação |
-| 6 | 60 s | skill `estilo` (trecho real do roteiro, lado a lado com a régua) | nota ≥ 7 |
-| 7 | Mapa de cenas | `etapas/mapa-de-cenas.md` (nesta pasta) + `studio/estilos/<estilo>/prompt.md` inteiro (quadros parados) | `mapa.md` aprovado pelo usuário na página |
-| 8 | Materiais | `etapas/mapa-de-cenas.md` §Materiais | todo material do mapa achado (com licença em `sources.md`) ou pedido ao usuário |
-| 9 | Voz | skill `audio` §Voz | `narration.wav` + `words.json` + respiros |
-| 10 | Render por blocos | skill `estilo` + `studio/estilos/<estilo>/prompt.md` **inteiro** | todo bloco renderizado na GPU |
-| 11 | Som | skill `audio` | `fx_check` e gate do `mix_auto` lidos e reportados |
-| 12 | Legenda | skill `legenda` | `.srt` (e queimada só em Short) |
-| 13 | Gates | `render_check.py` no filme montado + `fx_check` do filme (skill `audio` §Gate) | tudo PASS no filme inteiro (a etapa 11 confere por bloco) |
-| 14 | Revisão do usuário | antes, o `reviewer` faz o passe do tédio no filme (marca todo trecho > 5 s sem evento visual ou > 45 s sem virada) e corrige | ele assistiu e marcou ajustes pelo tempo, inclusive **onde pegaria o celular**; ajustes feitos |
-| 15 | Shorts (obrigatório) | `etapas/shorts.md` (nesta pasta) | 3 roteiros aprovados (`APROVADO_SHORTS: sim`), renderizados, gates PASS e enviados privados com vídeo relacionado = o longo |
-| 16 | Upload privado | skill `publicar` | vídeo **privado** no Studio, conferido |
-| 17 | Aprovação | skill `publicar` | `approval.md` `APROVADO_PUBLICACAO: sim` + citação literal |
-| 18 | Publicação | skill `publicar` | público ou agendado (longo e Shorts), conferido no Studio |
-| 19 | Fechamento | skill `publicar` §Fechamento + skill `canal` | Shorts da etapa 15 enviados e ligados; só `final/` em `media/`; checkpoints 24 h/72 h/7 d/28 d marcados |
+| 1 | **Tema + Embalagem** | `videos/_temas.md` e `videos/_modelo/brief.md`; skill `radar` (se o tema não vem do backlog) e skill `package` passos 1–6 | 1 tema dentro da bolha, título e conceito de thumb em texto fechados antes de pesquisar fundo; sem lacuna forte de título + thumb, o tema cai e volta ao backlog (ref: 5wvmDSMH9AM 3:12, 8:44; 0TolBiTrUg4 6:19; omTkOkjWYyQ 2:14); `packaging.md` com `ESCOLHA_USUARIO` (usuário, 2026-12-06) |
+| 2 | **Pesquisa + Roteiro** | skill `video-research`, skill `roteiro` e `rubrics/roteiro.md` | `research.md` com `## Recorte já feito` (usuário, 2026-12-02), `sources.md`, `script.md` na duração e estrutura da "Direção do vídeo" do `brief.md` (usuário, 2026-12-06), **Portão A** aprovado e `approval.md` com `APROVADO_ROTEIRO: sim` e citação literal |
+| 3 | **1ª parte real (~60 s)** | skill `estilo` + `studio/estilos/<estilo>/prompt.md` **inteiro** + `etapas/mapa-de-cenas.md` + skill `audio` §Voz | mapa de cenas, materiais e voz da 1ª parte prontos, render na GPU com todas as técnicas, abrindo pela thumb; **Portão B** e nota do usuário (ref: 5zu8s38ZwtQ 0:47; igk3kvNQRVQ 12:10; usuário, 2026-12-05, 2026-12-06). Estilo escolhido por vídeo e gravado em `estilo:` no `brief.md`; vídeo sem estilo faz a escolha (`studio/escolha-estilo/README.md`) contra as cenas reais (usuário, 2026-12-04, 2026-12-06, 2026-12-07) |
+| 4 | **Resto do vídeo** | skill `estilo`, skill `audio` e skill `legenda` | demais blocos na GPU na régua da 1ª parte aprovada, som e `.srt` feitos, `render_check`, `fx_check` e `movimento_check` PASS no filme inteiro (ref: estilo/SKILL.md:29; usuário, 2026-12-05) |
+| 5 | **Revisão final + thumbs finais** | `reviewer` (Portão B final) e skill `package` passos 7–9 | usuário assistiu e marcou ajustes pelo tempo, inclusive onde pegaria o celular (ref: 5zu8s38ZwtQ 13:37); título relido contra o filme; 3 thumbs finais no Google Flow (usuário, 2026-11-25). Shorts só se o `brand.md` disser `Shorts: sim`, via `etapas/shorts.md` (ref: Izmx3UVjNIc 5:32; usuário, 2026-12-06) |
+| 6 | **Publicação + fechamento** | skill `publicar` e skill `canal` | vídeo privado no Studio conferido; `approval.md` `APROVADO_PUBLICACAO: sim` com citação literal; publicado ou agendado (segurança); 1 melhoria anotada para o próximo vídeo (ref: oC240AOSSRI 8:34, 10:23); só `final/` em `media/`; checkpoints de métricas marcados (ref: iUNQyMGAx8s 7:30) |
 
-- **Meta de melhoria (Aprilynne C11):** o `brief.md` abre com 1 coisa a melhorar em relação ao vídeo anterior; a reflexão de 48 h (skill `canal`) diz se foi cumprida.
-- **Experimento (Aprilynne C9):** 1 vídeo em cada 6 leva `experimento: sim` no `brief.md`, com a hipótese escrita antes (estilo, formato ou estrutura nova) e lida no 28 d.
-- Duas notas < 7 no mesmo estilo (passos 2 ou 6): trocar de estilo, não insistir.
-- Estilo e 15 s podem vir antes ou depois da pesquisa; o 60 s precisa do roteiro (trecho real).
-- Shorts: etapa 15, nunca pular; o vídeo não fecha sem eles. Mesma régua do longo (fonte, revisão, aprovação, cena nova, gates).
+- **Meta de melhoria:** o `brief.md` abre com 1 coisa a melhorar em relação ao vídeo anterior; publicar sem travar no perfeccionismo (ref: n5upxXteYuY 13:13, 13:38, 14:03; oC240AOSSRI 8:34, 10:23).
+- **Experimento:** 1 vídeo em cada 6 leva `experimento: sim` no `brief.md`, com a hipótese escrita antes (ref: 6YiBI17oICI 13:35, 13:41, 14:31).
+- **Antes de todo render completo de bloco** (etapas 3 e 4): mapa de cenas, quadros parados e clipes conferidos, e o usuário vê o bloco animado com a voz na **mesa de prévia** (`python3 pipeline/catalogo/link.py mesa-edicao.html`), ajusta clipes, marca feedback e clica "Liberar render". `render_nimel.mjs --video` roda `pipeline/validate/pre_render_gate.py` sozinho e para se faltar algo (ref: 81Wyc063P3w, dicas 2 e 7; diagnóstico do loop 2026-12-07).
+- **Cena aprovada fica travada:** "Aprovar esta cena" na mesa grava a cena; depois de cada render, `pipeline/validate/trava_cenas_check.py verificar <bloco>` falha se uma cena travada mudou. Só destravar (`liberar … --motivo`) com pedido do usuário citado (ref: 81Wyc063P3w, dica 7).
+- **Marcas no quadro:** na mesa o usuário circula ou toca um elemento e escreve o ajuste; fica em `<bloco>/marcas.json` (cena, segundo, elemento, quadro marcado, status "aberta"). Ler e aplicar **só quando ele pedir**; ao aplicar, marcar `status: "aplicada"` e mostrar de novo na mesa (ref: zB0_5-e5V1Y 7:34–9:37, marcadores com comentário no ponto do vídeo; usuário, 2026-12-07).
+- **Primeiro render é a 1ª parte real do vídeo:** não existe etapa isolada de 15 s nem de 60 s (usuário, 2026-12-05: "tira essa porra dessa etapa de 15 segundos. O ponto é o primeiro render de visualização já é tipo a primeira parte do vídeo em si").
+
+## 2b. Revisão em 2 portões (usuário, 2026-12-02, 2026-12-06)
+O `reviewer` (contexto limpo, cético) só entra em dois momentos, com até 2 rodadas cada (usuário, 2026-12-06: muitas rodadas por etapa gastaram tempo e tokens antes do primeiro render):
+1. **Portão A, embalagem + roteiro** (fim da etapa 2): critérios da skill `package`, da skill `roteiro` e de `rubrics/roteiro.md`; relatório em `review.md`.
+2. **Portão B, 1ª parte e filme final** (etapas 3 e 5): gates de render, som e movimento, passe do tédio (≤ 2 s na intro e ≤ 5 s no corpo; ref: TOHQXdCAo5k 9:22; 5zu8s38ZwtQ 7:17, 7:28), 0–5 s confirmando título e thumb sem som (ref: 5zu8s38ZwtQ 0:47).
+- Nota 0–10 com critérios escritos antes e cada ponto perdido com motivo e correção; alvo 9 (usuário, 2026-12-02). Passou de 2 rodadas sem chegar a 9: entregar ao usuário com a nota e o que faltou, em vez de repetir (usuário, 2026-12-06).
+- Ao usuário: nota final, 2 ou 3 motivos principais e o que mudou. A aprovação continua dele (usuário, 2026-12-02).
+- Calibração: anotar no `knowledge/regras.md` (Caderno) quando a decisão do usuário divergir da nota (usuário, 2026-12-02).
 
 ## 3. Quem faz: conversa enxuta, ajudantes isolados
-Por quê: cada ação relê a conversa inteira. Quadro 1 do cemitério: 216 ações numa conversa de ~143 mil tokens = ~31 milhões lidos (22% da cota). Trabalho pesado fora da conversa principal custa só o contexto do ajudante.
-- **Conversa principal guarda só:** plano, decisões do usuário, direção de arte e resultados curtos. Direção de arte, roteiro e mapa de cenas: o Opus. Modelo menor só executa brief exato.
-- **Vai para ajudante** toda etapa pesada: render de bloco, trecho de 15/60 s, quadros do mapa de cenas, QA de frames, leitura de arquivo grande, pesquisa longa. `producer` faz; `reviewer` revisa (roteiro e QA do vídeo).
-- **Brief do ajudante** (só isto, nada da conversa): caminho de `studio/estilos/<estilo>/prompt.md` (ele lê inteiro), o brief daquela etapa (o que aparece, palavra-gatilho, câmera, som, material, duração), caminhos de entrada e de saída, e a estimativa de tempo se houver render (`knowledge/tempos.md`).
-- **Volta do ajudante:** no máximo ~10 linhas: resultado, caminhos, gates PASS/FAIL, tempo medido, o que ficou fraco. Log, frames e saída longa vão para arquivo na pasta do vídeo (`logs/`), nunca colados na conversa.
-- **Um ajudante por vez** em render (a GPU é uma só; dois renders juntos disputam a placa). Pesquisa ou revisão sem GPU podem ir em paralelo.
-- Para ver um resultado, abra o arquivo que o ajudante apontou, não peça a ele para colar.
+Por quê: cada ação relê a conversa inteira; trabalho pesado fora da conversa principal custa só o contexto do ajudante (medido em 2026-11-22: 216 ações numa conversa de ~143 mil tokens = ~31 milhões lidos).
+- **Conversa principal guarda só:** plano, decisões do usuário, direção de arte e resultados curtos. Direção de arte, roteiro e mapa de cenas ficam com o modelo forte; modelo menor só executa brief exato (usuário, 2026-11-20, 2026-12-03).
+- **Vai para ajudante** toda etapa pesada: render da 1ª parte e demais blocos, quadros do mapa, QA de frames, leitura de arquivo grande, pesquisa longa. `producer` faz; `reviewer` revisa.
+- **Brief do ajudante** (só isto, nada da conversa): `studio/estilos/<estilo>/prompt.md` (ele lê inteiro), o brief daquela etapa (o que aparece, palavra-gatilho, câmera, som, material, duração), `packaging.md` (título e thumb escolhidos; ref: 5zu8s38ZwtQ 0:47; igk3kvNQRVQ 12:10), a 1ª parte aprovada nos demais blocos (usuário, 2026-11-22, 2026-12-05), caminhos de entrada e saída, e a estimativa de tempo se houver render (`knowledge/tempos.md`).
+- **Volta do ajudante:** resultado, caminhos, gates PASS/FAIL, tempo medido, o que ficou fraco; log e frames vão para `logs/` da pasta do vídeo.
+- **Um ajudante por vez** em render (a GPU é uma só). Pesquisa ou revisão sem GPU podem ir em paralelo.
 
-### Divisão por modelo (obrigatória: o Opus não faz trabalho mecânico)
+### Divisão por modelo (usuário, 2026-12-03: trabalho mecânico não vai para o modelo mais caro)
 Ordem de preferência: **script** (0 token) → **Gemini leve** → **Sonnet** → **Gemini forte** → **Opus**. Desça na lista só quando a de cima não dá conta.
 | Trabalho | Quem | Como |
 |---|---|---|
-| Baixar, transcrever (GPU), cortar, medir, rodar gate, métricas | script | `pipeline/…` direto; nunca um modelo lendo o resultado bruto |
-| Resumir/extrair muito texto (transcrições, fontes, comentários), listar, checar formato | Gemini leve (Hydrogen) | `pipeline/agy.sh leve <brief.md> <saida>` |
-| Operar etapa mecânica que exige vários comandos (organizar, subir privado, coletar, conferir) | Sonnet | ajudante `operador` |
-| Síntese longa, segunda opinião de roteiro/fato, análise de concorrente | Gemini forte (Neon) | `pipeline/agy.sh forte <brief.md> <saida>` |
+| Baixar, transcrever (GPU), cortar, medir, rodar gate, métricas | script | `pipeline/…` direto (usuário, 2026-12-03) |
+| Resumir/extrair muito texto (transcrições, fontes, comentários), listar, checar formato | Gemini leve | `pipeline/agy.sh leve <brief.md> <saida>` |
+| Operar etapa mecânica com vários comandos (organizar, subir privado, coletar, conferir) | Sonnet | ajudante `operador` |
+| Síntese longa, segunda opinião de roteiro/fato, análise de concorrente | Gemini forte | `pipeline/agy.sh forte <brief.md> <saida>` |
 | Direção de arte, roteiro, mapa de cenas, código do estilo (render), decisão, revisão final | Opus | conversa principal, `producer`, `reviewer` |
-- Antes de cada etapa, diga a si mesmo qual linha da tabela vale; se o Opus vai fazer algo das três primeiras linhas, pare e delegue.
-- Do que vier de Gemini/Sonnet, o Opus lê só a saída curta e confere uma amostra (fonte, número) antes de usar.
+- Do que vier de Gemini ou Sonnet, ler só a saída curta e conferir uma amostra (fonte, número) antes de usar (usuário, 2026-12-03).
 
-## 4. O que é do usuário
-Escolher tema, estilo, título/thumb; dar nota no 15 s e no 60 s; aprovar mapa de cenas e roteiro; assistir; dizer "publica" ou "agenda". Login, 2FA, CAPTCHA e termos também. Todo o resto (cliques, downloads, decisões técnicas) é do Claude.
-Mostre sempre uma **página do app** (link por `python3 pipeline/catalogo/link.py <pagina>`), nunca tabela longa no chat, nunca códigos internos (B03, mo01): descreva a cena.
+## 4. O que é do usuário (4 decisões por vídeo; usuário, 2026-12-06)
+1. Aprovar tema + título/thumb (fim da etapa 1).
+2. Aprovar o roteiro (fim da etapa 2).
+3. Dar nota na 1ª parte (etapa 3; usuário, 2026-12-05).
+4. Assistir ao filme pronto e dizer "publica" ou "agenda" (etapas 5 e 6; segurança).
+Login, 2FA, CAPTCHA e termos também ficam com ele (segurança). Todo o resto (cliques, downloads, decisões técnicas) é do Claude.
+Mostrar sempre uma **página do app** (link por `python3 pipeline/catalogo/link.py <pagina>`), nunca tabela longa no chat nem códigos internos: descrever a cena (usuário, 2026-11-24). Página de leitura geral: `guia.html`.
 
 ## 5. Caderno de aprendizados
-Toda correção do usuário que vale para **outros** vídeos vira uma linha na seção "Caderno" de `channels/<canal>/learnings.md`: `- [ ] <etapa> · <o que ele pediu> · <data>`. Ajuste só deste vídeo não entra (na dúvida, entra com "(talvez só deste vídeo)").
-Anotar não é mudar a regra. Quando ele pedir "aplica os aprendizados", proponha onde cada linha entra (qual skill ou referência); ele escolhe; grave e marque `[x] → onde entrou` ou `[-]`. Ideia de método: fluxo de edição de Lucas Leite (github.com/LeiteZ/fluxo-de-edicao, MIT).
+Toda correção do usuário que vale para **outros** vídeos vira uma linha na seção "Caderno" de `knowledge/regras.md`: `- [ ] <etapa> · <o que ele pediu> · <AAAA-MM-DD>`. Ajuste só deste vídeo não entra (na dúvida, entra com "(talvez só deste vídeo)").
+Anotar não é mudar a regra. Quando ele pedir "aplica os aprendizados", proponha onde cada linha entra; ele escolhe; grave e marque `[x] → onde entrou` ou `[-]`. Ideia de método: fluxo de edição de Lucas Leite (ref: W7E7Ln0z6aY; github.com/LeiteZ/fluxo-de-edicao, MIT).

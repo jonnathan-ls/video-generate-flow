@@ -11,19 +11,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CAT = REPO / "media" / "catalogo"
 
-GENERATED_PAGES = {
-    "decisao.html",
-    "producao.html",
-    "pre-postagem.html",
-    "pos-producao.html",
-    "embalagem.html",
-    "materiais.html",
-    "gates.html",
-    "roteiro.html",
-    "mapa.html",
-    "narrativa.html",
-    "shorts.html",
-}
+# Páginas que ficam (usuário, 2026-12-07): mesa, central do vídeo, estilos, radar e roteiro.
+GENERATED_PAGES = {"roteiro.html", "mesa-edicao.html", "pesquisa.html"}
 
 NAV_CSS = """
 .topnav-wrap{position:sticky;top:0;z-index:40;background:rgba(18,17,16,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #363229;margin:0 0 18px}
@@ -129,26 +118,16 @@ def garantir_symlink(link_path: Path, target: Path) -> bool:
 
 
 def nav_items(v: Path | None = None, est: str = "") -> list[tuple[str, str]]:
-    pag_blocos = achar_pagina_cat(v, "blocos", est) or "cemiterio-blocos.html"
+    central = next((m.name for s in (slugs_video(v)[:2] if v else []) for m in sorted(CAT.glob(f"*{s}.html"))), "")
     return [
-        ("decisao.html", "1. Simulador"),
-        ("roteiro.html", "2. Roteiro & Voz"),
-        ("materiais.html", "3. Materiais"),
-        ("mapa.html", "4. Mapa Visual"),
-        (pag_blocos, "5. Blocos & Filme"),
-        ("pre-postagem.html", "6. Pré-Postagem"),
-        ("producao.html", "7. Progresso & Gates"),
-        ("shorts.html", "8. Shorts"),
+        (central, "Central do vídeo"),
+        ("roteiro.html", "Roteiro"),
+        ("mesa-edicao.html", "Mesa de edição"),
     ]
 
 
 def nav_aux_items(v: Path | None = None, est: str = "") -> list[tuple[str, str]]:
-    return [
-        ("pos-producao.html", "Pós-Produção"),
-        ("embalagem.html", "Embalagem"),
-        ("gates.html", "Gates"),
-        ("index.html", "Estilos"),
-    ]
+    return [("pesquisa.html", "Radar")]
 
 
 def _render_group(items: list[tuple[str, str]], atual: str) -> str:

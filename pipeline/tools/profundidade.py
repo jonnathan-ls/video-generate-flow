@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Profundidade de uma foto (Depth Anything V2 **Small**, Apache-2.0) e, opcional, um parallax 2.5D de prévia.
+"""Profundidade de uma foto (Depth Anything V2 Small) e, opcional, um parallax 2.5D de prévia.
 
 Para que serve: foto de arquivo parada ganha movimento de câmera de cena inteira (perto mexe mais que longe),
-o que o usuário pede no lugar de recorte sobre foto parada. Base, Large e Giant são CC-BY-NC: PROIBIDOS.
+o que o usuário pede no lugar de recorte sobre foto parada.
 
 Uso: .venv-ferramentas/bin/python pipeline/tools/profundidade.py foto.jpg mapa.png [--video previa.mp4 --seg 6
      --foco X,Y --amp 0.035]

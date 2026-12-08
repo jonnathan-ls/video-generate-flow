@@ -1,0 +1,11 @@
+# Brief — quadro-chave da cena 52 (still)
+- **Estilo:** `studio/estilos/lowpoly/prompt.md` (ler inteiro).
+- **O que aparece:** Um pincel limpa a terra; aparecem um dente e um fragmento de osso, à luz da lanterna. Momento épico. Dente e fragmento pequeno de osso, sem esqueleto e sem nada gráfico; luz quente da lanterna.
+- **Gatilho:** "ossos" (em 10:59 no roteiro v4).
+- **Câmera:** macro, aproximação muito lenta. Still no ápice do movimento.
+- **Som (para o bloco, não renderizar agora):** silêncio, só o pincel.
+- **Material:** código.
+- **Duração do momento no vídeo:** ~10 s.
+- **Entrada:** copiar `studio/estilos/lowpoly/base/` para `videos/2026-11-24-cemiterio-salvador/cenas/quadros/`; linha da cena em `videos/2026-11-24-cemiterio-salvador/mapa.md`; referência visual só para olhar (não copiar código): `lab/cemiterio-15s/lowpoly/lowpoly_15s_t01.jpg`, `_t04`, `_t09`, `_t13`.
+- **Saída:** `media/catalogo/mapa/2026-11-24-cemiterio-salvador/cena-52.jpg` (1920×1080, JPG); logs em `videos/2026-11-24-cemiterio-salvador/logs/`.
+- **Estimativa:** render do still ~2 s a 32 amostras (medido, `knowledge/tempos.md`, 2026-11-25); montar a cena em código é chute (~5–8 min por quadro; a única medida é ~17 min para uma amostra de 60 s do zero).

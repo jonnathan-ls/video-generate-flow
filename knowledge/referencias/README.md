@@ -10,10 +10,10 @@ Sem alvo visível, cada lote vira tentativa e erro (o Vietnã gastou 3 dias assi
 | `externas/<slug>.md` | Ficha de um vídeo de outro canal: números medidos + o que ele faz na tela + o que dá para copiar como técnica |
 
 Onde fica cada coisa:
-- **Catálogo (vídeos nossos por estilo):** `media/catalogo/15s/` e `60s/`, página gerada por `pipeline/catalogo/galeria.py`.
+- **Catálogo (vídeos nossos por estilo):** `media/catalogo/15s/` e `60s/`, comparados por vídeo em `studio/escolha-estilo/escolher.py`.
 - **Referências externas (vídeos de outros canais):** mídia em `media/reference/<slug>/`, ficha em `externas/`.
 - **Lab (experimentos):** `lab/`. Só vira catálogo quando o usuário der o veredito.
-- **Produção:** `channels/<canal>/videos/` e `media/<canal>/`.
+- **Produção:** `videos/` e `media/`.
 
 ## Como analisar um vídeo novo
 1. `python3 pipeline/research/ref_analyze.py <url> <slug> --dense <ini-fim>` (o trecho denso é o que mais interessa; 4 quadros/s).

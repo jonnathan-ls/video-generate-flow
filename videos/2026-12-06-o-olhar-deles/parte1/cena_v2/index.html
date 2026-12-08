@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #F5F3EF; }
+  canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = +(params.get('w') || 1920);
+  const H = +(params.get('h') || 1080);
+  window.DURATION = 79.22;
+
+  const BG = '#F5F3EF';
+  const INK = '#1C1C1E';
+  const MEL = '#C88A4B';
+  const CREAM = '#F5F1E6';
+  const SERIF = '"Liberation Serif", Georgia, serif';
+  const SANS = '"Inter", "Liberation Sans", sans-serif';
+
+  const canvas = document.getElementById('c');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // --- Easing & Kinetic Helpers ---
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const p01 = (t, t0, t1) => clamp((t - t0) / Math.max(0.001, t1 - t0));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeBack = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+  // 12fps tactile step-clock for Vox paper collage feel
+  const step12 = (t) => Math.floor(t * 12) / 12;
+
+  // --- Preload Real Intra-Frame Videos & Approved Editorial Art Plates ---
+  const VID_LIST = {
+    wolf: '../clips_intra/wolf.mp4',
+    dog_close: '../clips_intra/dog_close.mp4',
+    dog_up: '../clips_intra/dog_up.mp4',
+    dog_tail: '../clips_intra/dog_tail.mp4',
+    dog_run: '../clips_intra/dog_run.mp4',
+  };
+  const IMG_LIST = {
+    q2: '../assets_v2/q2.jpg',
+    q4: '../assets_v2/q4.jpg',
+    q5: '../assets_v2/q5.jpg',
+    q6: '../assets_v2/q6.jpg',
+  };
+  const VIDS = {};
+  const IMGS = {};
+
+  function loadVideo(src) {
+    return new Promise((res, rej) => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.src = src;
+      v.onloadeddata = () => res(v);
+      v.onerror = () => rej(new Error('Video load failed: ' + src));
+      v.load();
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => rej(new Error('Image load failed: ' + src));
+      im.src = src;
+    });
+  }
+  async function seekVid(v, targetT) {
+    const dur = Math.max(0.1, v.duration - 0.05);
+    const t = ((targetT % dur) + dur) % dur;
+    if (Math.abs(v.currentTime - t) < 0.008) return;
+    await new Promise((resolve) => {
+      const done = () => { v.removeEventListener('seeked', done); resolve(); };
+      v.addEventListener('seeked', done, { once: true });
+      v.currentTime = t;
+      setTimeout(done, 120);
+    });
+  }
+
+  // Draw cover-fit video or image inside any rect (x,y,w,h) with zoom & pan
+  function drawMedia(media, dx, dy, dw, dh, zoom = 1.0, panX = 0, panY = 0) {
+    const mw = media.videoWidth || media.naturalWidth || 1280;
+    const mh = media.videoHeight || media.naturalHeight || 720;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(dx, dy, dw, dh); ctx.clip();
+    const scale = Math.max(dw / mw, dh / mh) * zoom;
+    const sw = mw * scale, sh = mh * scale;
+    const ox = dx + (dw - sw) / 2 + panX;
+    const oy = dy + (dh - sh) / 2 + panY;
+    ctx.drawImage(media, ox, oy, sw, sh);
+    ctx.restore();
+  }
+
+  // Subtle 35mm warm film grain + tactile paper vignette
+  function drawFilmOverlay(t, dark = false) {
+    ctx.save();
+    const g = ctx.createRadialGradient(W/2, H/2, W*0.28, W/2, H/2, W*0.72);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, dark ? 'rgba(20,16,12,0.28)' : 'rgba(28,24,20,0.09)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Bold hand-drawn highlighter / brush stroke (thick, unmistakable!)
+  function drawBoldBrush(x0, y0, x1, y1, p, color = MEL, width = 14, alpha = 0.88) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(lerp(x0, x1, p), lerp(y0, y1, p));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Bold editorial label stamp (condensed high-contrast, zero PowerPoint!)
+  function drawBoldStamp(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 42;
+    ctx.font = `900 ${fs}px ${SANS}`;
+    const padX = opts.padX ?? 26, padY = opts.padY ?? 14;
+    const tw = ctx.measureText(text).width;
+    const bw = tw + padX * 2, bh = fs + padY * 2;
+    const ax = opts.align === 'center' ? x - bw/2 : (opts.align === 'right' ? x - bw : x);
+    const ay = y - bh/2;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.translate(ax + bw/2, ay + bh/2);
+    if (opts.scale) ctx.scale(opts.scale, opts.scale);
+    if (opts.rot) ctx.rotate(opts.rot);
+    ctx.fillStyle = opts.bg || INK;
+    ctx.fillRect(-bw/2, -bh/2, bw, bh);
+    // Bold caramel accent bar on left if requested
+    if (opts.bar) {
+      ctx.fillStyle = MEL;
+      ctx.fillRect(-bw/2, -bh/2, 9, bh);
+    }
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 2);
+    ctx.restore();
+  }
+
+  // Bold kinetic display text with crisp editorial shadow directly over real video (no box!)
+  function drawKineticText(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 110;
+    const font = opts.serif ? `700 ${fs}px ${SERIF}` : `900 ${fs}px ${SANS}`;
+    ctx.font = font;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.textAlign = opts.align || 'left';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(18, 15, 12, 0.55)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // SCENE 01 (0.00 - 5.10s): REAL DOG VIDEO -> REAL SPLIT WOLF vs DOG
+  // =========================================================================
+  async function renderScene01(t) {
+    if (t < 3.10) {
+      await seekVid(VIDS.dog_close, t * 0.95);
+      const p = p01(t, 0, 3.10);
+      drawMedia(VIDS.dog_close, 0, 0, W, H, lerp(1.04, 1.18, p), lerp(0, -45, p), lerp(0, -20, p));
+      drawFilmOverlay(t, true);
+
+      // Bold kinetic headline slamming in from left
+      const p1 = easeBack(p01(t, 0.12, 0.65));
+      const p2 = easeBack(p01(t, 0.42, 0.95));
+      ctx.save();
+      ctx.translate(lerp(-80, 0, p1), 0);
+      drawKineticText(84, 340, 'UM MÚSCULO', { fontSize: 96, alpha: clamp(p1) });
+      ctx.restore();
+      ctx.save();
+      ctx.translate(lerp(-80, 0, p2), 0);
+      drawKineticText(84, 448, 'ACIMA DO OLHO.', { fontSize: 96, color: MEL, alpha: clamp(p2) });
+      ctx.restore();
+      drawBoldBrush(84, 514, 540, 514, easeOut(p01(t, 0.70, 1.25)), CREAM, 8, 0.95);
+
+      // At 1.40s: BOLD 8px caramel anatomical eyebrow curve + thick pointer!
+      const pArc = easeOut(p01(t, 1.38, 1.98));
+      if (pArc > 0) {
+        ctx.save();
+        ctx.strokeStyle = MEL;
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(1180, 290, 95, Math.PI * 1.15, lerp(Math.PI * 1.15, Math.PI * 1.85, pArc));
+        ctx.stroke();
+        // Thick pointer line
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 5;
+        drawBoldBrush(1105, 222, 830, 192, easeOut(p01(t, 1.55, 2.05)), CREAM, 5, 0.95);
+        drawBoldStamp(820, 192, 'MÚSCULO AU101', {
+          align: 'right', fontSize: 30, bg: INK, color: MEL, scale: easeBack(p01(t, 1.70, 2.15)), bar: true
+        });
+        ctx.restore();
+      }
+    } else {
+      // 3.10 - 5.10s: REAL SPLIT-SCREEN VIDEO — Wolf left + Dog right!
+      await Promise.all([
+        seekVid(VIDS.wolf, (t - 3.10) * 1.0 + 1.0),
+        seekVid(VIDS.dog_close, t * 0.95),
+      ]);
+      const pWipe = easeOut(p01(t, 3.10, 3.45));
+      const splitX = lerp(0, W / 2, pWipe);
+      drawMedia(VIDS.dog_close, 0, 0, W, H, lerp(1.02, 1.10, p01(t, 3.10, 5.10)), 280, 145);
+      drawMedia(VIDS.wolf, 0, 0, splitX, H, lerp(1.06, 1.18, p01(t, 3.10, 5.10)), 30, 0);
+      drawFilmOverlay(t, true);
+
+      // Bold off-white split bar (10px thick!)
+      ctx.fillStyle = CREAM;
+      ctx.fillRect(splitX - 5, 0, 10, H);
+
+      // Bold stamps slamming in at 3.30s
+      const pSt = easeBack(p01(t, 3.25, 3.72));
+      drawBoldStamp(W * 0.25, 130, 'LOBOS NÃO TÊM', {
+        align: 'center', fontSize: 54, bg: INK, color: CREAM, scale: pSt, padX: 34, padY: 18
+      });
+      drawBoldStamp(W * 0.75, 130, 'CÃES TÊM · AU101', {
+        align: 'center', fontSize: 44, bg: MEL, color: '#FFFFFF', scale: pSt, padX: 30, padY: 16
+      });
+    }
+  }
+
+  // =========================================================================
+  // SCENE 02 (5.10 - 23.60s): VOX ANATOMY PLATE -> REAL VIDEO + KINETIC TEXT
+  // =========================================================================
+  async function renderScene02(t) {
+    if (t < 11.15) {
+      // 5.10 - 11.15s: Vox Mixed-Media Anatomy Plate (q2) with dynamic camera & BOLD animated strokes!
+      const p = p01(t, 5.10, 11.15);
+      const tStep = step12(t);
+      const zoom = lerp(1.00, 1.10, easeInOut(p));
+      const panX = lerp(0, -18, easeInOut(p));
+      const panY = lerp(0, -10, easeInOut(p));
+      drawMedia(IMGS.q2, 0, 0, W, H, zoom, panX, panY);
+
+      // Bold translucent caramel highlighter sweeping across the eyebrow muscle at 8.26s!
+      const pHi = easeOut(p01(t, 7.60, 8.90));
+      if (pHi > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.strokeStyle = 'rgba(200, 138, 75, 0.52)';
+        ctx.lineWidth = 42;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(1060, 460);
+        ctx.quadraticCurveTo(1310, 320, lerp(1060, 1550, pHi), lerp(460, 470, pHi));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Bold animated upward tension arrow on right (7px thick!)
+      const pArr = easeOut(p01(t, 6.66, 7.45));
+      const bounce = Math.sin(tStep * 8) * 10;
+      if (pArr > 0) {
+        const ax = 1785, ay0 = 620, ay1 = lerp(620, 260, pArr) + bounce;
+        ctx.save();
+        ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ax, ay0); ctx.lineTo(ax, ay1);
+        ctx.moveTo(ax - 24, ay1 + 28); ctx.lineTo(ax, ay1); ctx.lineTo(ax + 24, ay1 + 28);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Bold bottom-left kinetic underline
+      drawBoldBrush(158, 700, 680, 700, easeOut(p01(t, 5.45, 6.10)), MEL, 10, 0.95);
+      drawFilmOverlay(t, false);
+    } else {
+      // 11.15 - 23.60s: REAL MOVING GOLDEN DOG VIDEO + BOLD KINETIC TYPOGRAPHY (zero boxes!)
+      await seekVid(VIDS.dog_up, (t - 11.15) * 0.95);
+      const p = p01(t, 11.15, 23.60);
+      drawMedia(VIDS.dog_up, 0, 0, W, H, lerp(1.04, 1.22, p), lerp(-30, 50, p), lerp(10, -25, p));
+      drawFilmOverlay(t, true);
+
+      // 14.74s: "3 SEMANAS" slams in boldly on left
+      if (t >= 14.65 && t < 21.80) {
+        const p3 = easeBack(p01(t, 14.68, 15.20));
+        ctx.save();
+        ctx.translate(0, lerp(50, 0, p3));
+        drawKineticText(96, 410, '3 SEMANAS', { fontSize: 132, color: CREAM, alpha: clamp(p3) });
+        ctx.restore();
+
+        // 18.64s: THICK 18px caramel brush rips across "3 SEMANAS"!
+        const pSlash = easeOut(p01(t, 18.58, 19.05));
+        drawBoldBrush(76, 435, 860, 380, pSlash, MEL, 18, 0.96);
+
+        // 20.06s: "5 MINUTOS" stamps in boldly below + thick curved arrow!
+        const p5 = easeBack(p01(t, 19.95, 20.45));
+        if (p5 > 0) {
+          ctx.save();
+          ctx.translate(0, lerp(40, 0, p5));
+          drawKineticText(96, 565, '5 MINUTOS', { fontSize: 132, color: MEL, alpha: clamp(p5) });
+          ctx.restore();
+          // Thick hand-drawn curved arrow pointing toward the dog
+          const pAr = easeOut(p01(t, 20.15, 20.85));
+          ctx.save();
+          ctx.strokeStyle = CREAM; ctx.lineWidth = 8; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(460, 650);
+          ctx.quadraticCurveTo(720, 790, lerp(460, 1020, pAr), lerp(650, 680, pAr));
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 21.85 - 23.60s ("ela tem engenharia por trás"): BOLD drafting brackets + stamp!
+      if (t >= 21.85) {
+        const pe = easeBack(p01(t, 21.85, 22.45));
+        ctx.save();
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 6;
+        ctx.setLineDash([14, 10]);
+        ctx.beginPath();
+        ctx.moveTo(0, 360); ctx.lineTo(W * pe, 360);
+        ctx.moveTo(1140, 0); ctx.lineTo(1140, H * pe);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawBoldStamp(96, 150, 'ENGENHARIA EVOLUTIVA', {
+          fontSize: 42, bg: INK, color: MEL, scale: pe, bar: true
+        });
+        ctx.restore();
+      }
+    }
+  }
+
+  // =========================================================================
+  // SCENE 03 (23.60 - 29.95s): REAL DOG VIDEO SPLIT + BOLD BRUSH SLASH
+  // =========================================================================
+  async function renderScene03(t) {
+    await seekVid(VIDS.dog_close, (t - 23.60) * 1.0 + 4.0);
+    const p = p01(t, 23.60, 29.95);
+    // Paper background on right
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    // Bold subtle grid on right
+    ctx.strokeStyle = 'rgba(28,28,30,0.06)'; ctx.lineWidth = 1.5;
+    for (let x = 1080; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(1080, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // Left 57%: REAL MOVING DOG VIDEO with thick editorial border!
+    drawMedia(VIDS.dog_close, 64, 72, 1000, H - 144, lerp(1.06, 1.20, p), lerp(-20, 20, p), 0);
+    ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    ctx.strokeRect(64, 72, 1000, H - 144);
+
+    // Kinetic camera jolt on slash at 29.05s!
+    const slashP = easeOut(p01(t, 29.00, 29.45));
+    const jolt = slashP > 0 && slashP < 1 ? Math.sin(slashP * Math.PI * 6) * 8 : 0;
+
+    ctx.save();
+    ctx.translate(jolt, 0);
+    const rx = 1130;
+    drawBoldStamp(rx, 240, 'O ERRO COMUM', {
+      fontSize: 28, bg: MEL, color: '#FFFFFF', scale: easeBack(p01(t, 23.85, 24.35))
+    });
+
+    const lines = [
+      { txt: '“É só', t0: 25.4, y: 390 },
+      { txt: 'chantagem', t0: 26.6, y: 495 },
+      { txt: 'barata por', t0: 27.6, y: 600 },
+      { txt: 'petisco?”', t0: 28.4, y: 705 },
+    ];
+    lines.forEach(l => {
+      const pl = easeBack(p01(t, l.t0, l.t0 + 0.42));
+      if (pl <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = clamp(pl);
+      ctx.fillStyle = INK;
+      ctx.font = `700 84px ${SERIF}`;
+      ctx.fillText(l.txt, rx + lerp(40, 0, pl), l.y);
+      ctx.restore();
+    });
+
+    // MASSIVE 18px bold caramel brush slash ripping across the misconception!
+    if (slashP > 0) {
+      drawBoldBrush(rx - 28, 690, rx + 700, 390, slashP, MEL, 18, 0.96);
+    }
+    ctx.restore();
+    drawFilmOverlay(t, false);
+  }
+
+  // =========================================================================
+  // SCENE 04 (29.95 - 54.65s): VOX COLLAGE + ANATOMY + OXYTOCIN + fMRI
+  // =========================================================================
+  async function renderScene04(t) {
+    if (t < 35.85) {
+      // 29.95 - 35.85s: 4 REAL ARCHIVAL CLIPPINGS SLAPPING ONTO THE DESK (q4 layered!)
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      // Draw left side of q4 ("04 estudos em revistas de peso") with dynamic entrance
+      const pLeft = easeBack(p01(t, 29.98, 30.55));
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W * 0.42, H); ctx.clip();
+      drawMedia(IMGS.q4, lerp(-60, 0, pLeft), 0, W, H, lerp(1.0, 1.05, p01(t, 29.95, 35.85)), 0, 0);
+      ctx.restore();
+
+      // 4 separate paper clippings sliced from q4 slapping down one-by-one at 12fps bounce!
+      const quads = [
+        { t0: 30.32, rx: 0.41, ry: 0.05, rw: 0.28, rh: 0.46, rot: -0.025 }, // PNAS 2019
+        { t0: 31.26, rx: 0.67, ry: 0.08, rw: 0.30, rh: 0.44, rot: 0.020 },  // Current Biology 2003
+        { t0: 32.20, rx: 0.41, ry: 0.48, rw: 0.28, rh: 0.46, rot: 0.018 },  // Science 2015
+        { t0: 33.00, rx: 0.67, ry: 0.49, rw: 0.30, rh: 0.46, rot: -0.022 }, // Behavioural Processes 2015
+      ];
+      const tStep = step12(t);
+      quads.forEach((q) => {
+        const pq = easeBack(p01(tStep, q.t0, q.t0 + 0.35));
+        if (pq <= 0) return;
+        const sx = q.rx * IMGS.q4.naturalWidth, sy = q.ry * IMGS.q4.naturalHeight;
+        const sw = q.rw * IMGS.q4.naturalWidth, sh = q.rh * IMGS.q4.naturalHeight;
+        const dx = q.rx * W, dy = q.ry * H, dw = q.rw * W, dh = q.rh * H;
+        ctx.save();
+        ctx.translate(dx + dw/2, dy + dh/2 + lerp(-90, 0, pq));
+        ctx.rotate(lerp(q.rot * 3, 0, pq));
+        ctx.scale(lerp(1.18, 1.0, pq), lerp(1.18, 1.0, pq));
+        ctx.shadowColor = 'rgba(28,28,30,0.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
+        ctx.drawImage(IMGS.q4, sx, sy, sw, sh, -dw/2, -dh/2, dw, dh);
+        ctx.restore();
+      });
+
+      // Bold 14px highlighter sweep at 33.30s
+      drawBoldBrush(820, 290, 1280, 290, easeOut(p01(t, 33.25, 34.00)), 'rgba(200,138,75,0.45)', 22, 1.0);
+      drawFilmOverlay(t, false);
+    } else if (t < 39.35) {
+      // 35.85 - 39.35s: Dynamic Whip-Zoom into Anatomical Eye Plate + BOLD Headline
+      const p = p01(t, 35.85, 39.35);
+      drawMedia(IMGS.q2, 0, 0, W, H, lerp(1.18, 1.42, easeInOut(p)), lerp(-160, -290, p), lerp(-20, -60, p));
+      drawBoldStamp(96, 150, 'MUDARAM O PRÓPRIO ROSTO', {
+        fontSize: 46, bg: INK, color: CREAM, scale: easeBack(p01(t, 36.10, 36.60)), bar: true
+      });
+      // Thick pulsing caramel arc right over brow
+      const pulse = 0.5 + 0.5 * Math.sin(t * 9);
+      ctx.save();
+      ctx.strokeStyle = MEL; ctx.lineWidth = 10 + pulse * 4; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(1240, 485, 130, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+      ctx.restore();
+      drawFilmOverlay(t, false);
+    } else if (t < 44.35) {
+      // 39.35 - 44.35s: Museum-Grade Graphite & Caramel Oxytocin Loop (q5) + Racing Energy Pulses!
+      const p = p01(t, 39.35, 44.35);
+      drawMedia(IMGS.q5, 0, 0, W, H, lerp(1.02, 1.14, easeInOut(p)), lerp(30, -30, p), 0);
+
+      // Bold glowing energy pulses racing along the figure-eight infinity loop!
+      for (let i = 0; i < 3; i++) {
+        const a = (t * 2.2 + i * (Math.PI * 2 / 3));
+        const lx = W/2 + Math.sin(a) * 430;
+        const ly = H/2 + 40 + Math.sin(a * 2) * 185;
+        ctx.save();
+        ctx.fillStyle = 'rgba(200, 138, 75, 0.35)';
+        ctx.beginPath(); ctx.arc(lx, ly, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = MEL;
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(lx, ly, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+      // Bold corner brackets
+      ctx.strokeStyle = INK; ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(56, 108); ctx.lineTo(56, 56); ctx.lineTo(108, 56);
+      ctx.moveTo(W-108, H-56); ctx.lineTo(W-56, H-56); ctx.lineTo(W-56, H-108);
+      ctx.stroke();
+      drawFilmOverlay(t, false);
+    } else if (t < 53.20) {
+      // 44.35 - 53.20s: fMRI Blueprint (q6) — Continuous Pan + Rotating Magnetic Rings -> Zoom on Glowing Caudate!
+      const pCont = p01(t, 44.35, 53.20);
+      const pZoom = easeInOut(p01(t, 48.60, 51.00));
+      const zoom = lerp(1.04, 1.24, p01(t, 44.35, 48.60)) + lerp(0, 0.62, pZoom);
+      const panX = lerp(220, 40, p01(t, 44.35, 48.60)) + lerp(0, -520, pZoom);
+      const panY = lerp(25, -10, pCont) - pZoom * 20;
+      drawMedia(IMGS.q6, 0, 0, W, H, zoom, panX, panY);
+
+      // Continuous rotating dashed magnetic field ring over the scanner (44.35 - 49.8s)
+      if (t < 50.2) {
+        const sAlpha = 1 - p01(t, 49.0, 50.2);
+        ctx.save();
+        ctx.globalAlpha = sAlpha * 0.75;
+        ctx.strokeStyle = MEL; ctx.lineWidth = 6; ctx.setLineDash([18, 14]);
+        const sx = lerp(650, 480, p01(t, 44.35, 48.60)) - pZoom * 420;
+        ctx.beginPath(); ctx.arc(sx, 560, 240 + Math.sin(t * 4) * 14, t * 1.4, t * 1.4 + Math.PI * 1.5); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // Bold glowing amber telemetry rings expanding from the Caudate Nucleus at 50.10s!
+      const pGlow = easeOut(p01(t, 50.00, 51.20));
+      if (pGlow > 0) {
+        const cx = lerp(1360, 1120, pZoom), cy = 540;
+        const wave = ((t - 50.0) * 1.6) % 1;
+        ctx.save();
+        ctx.strokeStyle = `rgba(200, 138, 75, ${(1 - wave) * 0.9 * pGlow})`;
+        ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.arc(cx, cy, 55 + wave * 185, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = `rgba(28, 28, 30, ${0.45 * pGlow})`;
+        ctx.lineWidth = 4;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.arc(cx, cy, 135, t * 0.8, t * 0.8 + Math.PI * 1.4); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        drawBoldStamp(W/2, H - 96, 'NÚCLEO CAUDADO · ATIVADO', {
+          align: 'center', fontSize: 38, bg: INK, color: MEL, scale: easeBack(p01(t, 50.25, 50.85)), bar: true
+        });
+      }
+      drawFilmOverlay(t, false);
+    } else {
+      // 53.20 - 54.65s: RESPIRO — REAL MOVING DOG VIDEO!
+      await seekVid(VIDS.dog_up, (t - 53.20) + 5.0);
+      drawMedia(VIDS.dog_up, 0, 0, W, H, lerp(1.06, 1.13, p01(t, 53.20, 54.65)), 0, 0);
+      drawFilmOverlay(t, true);
+    }
+  }
+
+  // =========================================================================
+  // SCENE 05 (54.65 - 79.22s): REAL VIDEOS (Arrival -> Wagging Tail -> Joyful Run)
+  // =========================================================================
+  async function renderScene05(t) {
+    if (t < 64.95) {
+      await seekVid(VIDS.dog_up, (t - 54.65) * 0.95 + 2.0);
+      const p = p01(t, 54.65, 64.95);
+      drawMedia(VIDS.dog_up, 0, 0, W, H, lerp(1.05, 1.18, p), lerp(-25, 35, p), 0);
+      drawFilmOverlay(t, true);
+
+      // Bold chapter stamp (54.9 - 60.0s)
+      if (t >= 54.90 && t <= 60.20) {
+        const pIn = easeBack(p01(t, 54.90, 55.45));
+        const pOut = 1 - easeOut(p01(t, 59.60, 60.20));
+        drawBoldStamp(84, 128, '01 / 02 · A CHEGADA', {
+          fontSize: 40, bg: INK, color: CREAM, scale: pIn, alpha: pOut, bar: true
+        });
+      }
+
+      // 61.30 - 64.95s: Bold animated rotating key icon!
+      if (t >= 61.30) {
+        const pk = easeBack(p01(t, 61.30, 61.85));
+        const turn = easeInOut(p01(t, 63.10, 64.00)) * (Math.PI * 0.55);
+        ctx.save();
+        ctx.globalAlpha = clamp(pk);
+        drawBoldStamp(W - 84, H - 120, 'ANTES DE GIRAR A CHAVE', {
+          align: 'right', fontSize: 34, bg: INK, color: MEL, scale: pk, bar: true
+        });
+        // Bold key drawing turning!
+        ctx.translate(W - 640, H - 120);
+        ctx.rotate(turn);
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(-18, 0, 20, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(48, 0); ctx.moveTo(30, 0); ctx.lineTo(30, 14); ctx.moveTo(44, 0); ctx.lineTo(44, 14); ctx.stroke();
+        ctx.restore();
+      }
+    } else if (t < 72.60) {
+      // 64.95 - 72.60s: REAL CARAMEL DOG INDOORS WAGGING TAIL LIKE CRAZY!
+      await seekVid(VIDS.dog_tail, (t - 64.95) * 1.0);
+      const p = p01(t, 64.95, 72.60);
+      drawMedia(VIDS.dog_tail, 0, 0, W, H, lerp(1.04, 1.18, p), lerp(20, -30, p), 0);
+      drawFilmOverlay(t, true);
+
+      // 69.55s: BOLD 10px oscillating caramel windshield-wiper arc right over the wagging tail!
+      if (t >= 69.50) {
+        const pw = easeBack(p01(t, 69.50, 69.95));
+        const osc = Math.sin((t - 69.50) * 16.0) * 0.95;
+        ctx.save();
+        ctx.globalAlpha = clamp(pw);
+        const wx = 460, wy = 225;
+        // Thick dashed sweep arc
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 6; ctx.setLineDash([12, 10]);
+        ctx.beginPath(); ctx.arc(wx, wy, 155, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+        ctx.setLineDash([]);
+        // Bold oscillating wiper blade!
+        ctx.strokeStyle = MEL; ctx.lineWidth = 11; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.sin(osc) * 155, wy - Math.cos(osc) * 155); ctx.stroke();
+        drawBoldStamp(96, H - 120, 'MODO PARA-BRISA: MÁXIMO', {
+          fontSize: 40, bg: INK, color: MEL, scale: pw, bar: true
+        });
+        ctx.restore();
+      }
+    } else {
+      // 72.60 - 79.22s: REAL JOYFUL DOG RUNNING + BOLD "10 MINUTOS FORA"!
+      await seekVid(VIDS.dog_run, (t - 72.60) * 0.90);
+      const p = p01(t, 72.60, 79.22);
+      drawMedia(VIDS.dog_run, 0, 0, W, H, lerp(1.04, 1.22, p), lerp(-35, 35, p), 0);
+      drawFilmOverlay(t, true);
+
+      if (t >= 76.20) {
+        const p10 = easeBack(p01(t, 76.20, 76.80));
+        drawBoldStamp(W - 88, 132, '10 MINUTOS FORA', {
+          align: 'right', fontSize: 48, bg: INK, color: CREAM, scale: p10, bar: true
+        });
+      }
+    }
+  }
+
+  window.seek = async (t) => {
+    ctx.clearRect(0, 0, W, H);
+    if (t < 5.10) await renderScene01(t);
+    else if (t < 23.60) await renderScene02(t);
+    else if (t < 29.95) await renderScene03(t);
+    else if (t < 54.65) await renderScene04(t);
+    else await renderScene05(t);
+  };
+
+  Promise.all([
+    ...Object.entries(VID_LIST).map(async ([k, u]) => { VIDS[k] = await loadVideo(u); }),
+    ...Object.entries(IMG_LIST).map(async ([k, u]) => { IMGS[k] = await loadImage(u); }),
+  ]).then(async () => {
+    await window.seek(0);
+    window.__ready = true;
+  }).catch((e) => {
+    window.__error = String(e);
+  });
+})();
+</script>
+</body>
+</html>

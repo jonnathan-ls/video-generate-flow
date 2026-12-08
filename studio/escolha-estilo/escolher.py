@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Escolha de estilo de um vídeo: os nossos estilos aprovados + os 99 do Lemo-Opuscar, numa página com imagem.
 
-Quem escolhe o top é o Opus (direção de arte, regra 8), lendo tema, narrativa e contexto do vídeo. Este script só:
+Quem escolhe o top é o Opus (direção de arte, usuário 2026-12-03), lendo tema, narrativa e contexto do vídeo. Este script só:
   1) lista o catálogo inteiro em texto curto para o Opus ler:    escolher.py lista
   2) monta a página com imagem a partir do ranking que o Opus escreveu:
                                                                escolher.py pagina <pasta-do-video>/estilo-ranking.json
@@ -11,8 +11,7 @@ Ranking (JSON escrito pelo Opus, ver README.md):
   {"video": "2026-11-24-gestapo", "tema": "...", "contexto": "...",
    "top": [{"id": "nosso:shadowbox" | "opuscar:newsreel", "porque": "...", "cuidado": "..."}]}
 
-Imagens: media/catalogo/nossos/<id>.jpg (quadro do 15 s aprovado) e media/catalogo/opuscar/<slug>.jpg (galeria deles,
-CC BY 4.0, crédito na página). Texto de estilo do Opuscar é CC BY-NC 4.0: não entra na produção (knowledge/licenses.md).
+Imagens: media/catalogo/nossos/<id>.jpg (quadro do 15 s aprovado) e media/catalogo/opuscar/<slug>.jpg (galeria deles).
 """
 from __future__ import annotations
 
@@ -35,7 +34,9 @@ NOSSOS = {
     "pencil":    ("Pencil Sketch", "lápis desenhando na folha, borracha apaga", "investigação, hipótese, reconstrução de memória", "15s/titanic_pencil.mp4"),
     "voxel":     ("Voxel", "maquete de cubos que se monta coluna por coluna", "construção, destruição, mapa, escala", "15s/titanic_voxel.mp4"),
     "spotlight": ("Spotlight Stage", "teatrinho de papel com refletor, peças descem nas varas", "drama, julgamento, personagem em cena", "15s/titanic_spot.mp4"),
+    "cartum":    ("Cartum sobre mapa", "mapa antigo em aquarela na mesa; bonecos de papel e feltro carimbam e brigam", "disputa política, diplomacia, viagem, rota, fronteira", "15s/cartum_berlim.mp4"),
     "fotorreal": ("Fotorreal", "Blender com luz real, texturas escaneadas, câmera de drone; sem pessoas", "lugar real, natureza, escala, desastre", "15s/blender_fotorreal.mp4"),
+    "fotorreal-codigo": ("Fotorreal em código", "three.js na GPU com GI, texturas PBR CC0, bokeh óptico e silhuetas humanas; sem pelo fio a fio", "comportamento animal, interiores atmosféricos, laboratório, macro sensorial", "15s/fotorreal_codigo_cao.mp4"),
 }
 
 
@@ -87,10 +88,11 @@ def pagina(rank_f: Path) -> None:
             raise SystemExit(f"id fora do catálogo: {e['id']} (ver: escolher.py lista)")
         if not (CAT / v["img"]).exists():
             raise SystemExit(f"falta a imagem {v['img']}")
+        v = {**v, "nome": e.get("nome", v["nome"])}  # nome em português, se o ranking der
         nosso = v["origem"] == "nosso"
-        tag = "Aprovado aqui" if nosso else "Referência Opuscar"
+        tag = "Pronto aqui" if nosso else "Novo: valida nos 15 s do gancho"
         custo = ("Pronto para produzir." if nosso else
-                 "Novo para nós: antes do vídeo, um teste de 15 s com prompt nosso escrito a partir do filme deles.")
+                 "Novo para nós: validado nos primeiros 15 s reais do gancho depois do roteiro aprovado, antes do resto do vídeo.")
         ver = (f'<a href="{html.escape(v["video"])}">ver o 15 s aprovado</a>' if nosso else
                f'<a href="{html.escape(v["link"])}" target="_blank" rel="noopener">ver o filme deles</a>')
         cuidado = f'<p class="cuidado"><b>Cuidado:</b> {html.escape(e["cuidado"])}</p>' if e.get("cuidado") else ""
@@ -106,7 +108,7 @@ def pagina(rank_f: Path) -> None:
 <h1>Estilo para: {html.escape(r.get('tema', video))}</h1>
 <p class="sub">{html.escape(r.get('contexto', ''))}</p>
 <div class="how">Os {len(cards)} melhores de {len(cat)} estilos ({len(NOSSOS)} aprovados aqui + {len(cat) - len(NOSSOS)} do Lemo-Opuscar), em ordem.
-<b>Responda no chat com o número</b> (ou "nenhum"). Verde = pronto; azul = precisa de um teste de 15 s antes.</div>
+<b>Responda no chat com o número</b> (ou "nenhum"). Verde = pronto; azul = estilo novo, validado nos primeiros 15 s reais do gancho depois do roteiro.</div>
 <div class="grid">{''.join(cards)}</div>
 <footer>Imagens azuis: Lemo-Opuscar, LemoLab, CC BY 4.0 (github.com/lemomo-ai/lemo-opuscar). Verdes: quadros dos nossos testes aprovados.</footer>
 </main></body></html>"""

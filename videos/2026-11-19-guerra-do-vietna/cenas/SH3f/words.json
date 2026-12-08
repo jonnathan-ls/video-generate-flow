@@ -1,0 +1,720 @@
+{
+ "engine": "faster-whisper/medium",
+ "werApprox": 0.0333,
+ "words": [
+  {
+   "i": 0,
+   "word": "Em",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "i": 1,
+   "word": "1965,",
+   "start": 0.24,
+   "end": 1.9
+  },
+  {
+   "i": 2,
+   "word": "só",
+   "start": 2.32,
+   "end": 2.46
+  },
+  {
+   "i": 3,
+   "word": "24%",
+   "start": 2.46,
+   "end": 3.0
+  },
+  {
+   "i": 4,
+   "word": "dos",
+   "start": 3.64,
+   "end": 3.9
+  },
+  {
+   "i": 5,
+   "word": "americanos",
+   "start": 3.9,
+   "end": 4.56
+  },
+  {
+   "i": 6,
+   "word": "diziam",
+   "start": 4.56,
+   "end": 5.06
+  },
+  {
+   "i": 7,
+   "word": "que",
+   "start": 5.06,
+   "end": 5.26
+  },
+  {
+   "i": 8,
+   "word": "mandar",
+   "start": 5.26,
+   "end": 5.6
+  },
+  {
+   "i": 9,
+   "word": "tropas",
+   "start": 5.6,
+   "end": 6.06
+  },
+  {
+   "i": 10,
+   "word": "ao",
+   "start": 6.06,
+   "end": 6.18
+  },
+  {
+   "i": 11,
+   "word": "Vietnã",
+   "start": 6.18,
+   "end": 6.68
+  },
+  {
+   "i": 12,
+   "word": "foi",
+   "start": 6.68,
+   "end": 6.86
+  },
+  {
+   "i": 13,
+   "word": "um",
+   "start": 6.86,
+   "end": 7.2
+  },
+  {
+   "i": 14,
+   "word": "erro.",
+   "start": 7.2,
+   "end": 7.52
+  },
+  {
+   "i": 15,
+   "word": "Três",
+   "start": 7.82,
+   "end": 8.06
+  },
+  {
+   "i": 16,
+   "word": "anos",
+   "start": 8.06,
+   "end": 8.34
+  },
+  {
+   "i": 17,
+   "word": "depois,",
+   "start": 8.34,
+   "end": 9.04
+  },
+  {
+   "i": 18,
+   "word": "eram",
+   "start": 9.26,
+   "end": 9.34
+  },
+  {
+   "i": 19,
+   "word": "53%.",
+   "start": 9.34,
+   "end": 11.4
+  },
+  {
+   "i": 20,
+   "word": "O",
+   "start": 11.4,
+   "end": 11.62
+  },
+  {
+   "i": 21,
+   "word": "que",
+   "start": 11.62,
+   "end": 11.84
+  },
+  {
+   "i": 22,
+   "word": "mudou?",
+   "start": 11.84,
+   "end": 12.24
+  },
+  {
+   "i": 23,
+   "word": "Janeiro",
+   "start": 12.38,
+   "end": 12.74
+  },
+  {
+   "i": 24,
+   "word": "de",
+   "start": 12.74,
+   "end": 12.92
+  },
+  {
+   "i": 25,
+   "word": "1968,",
+   "start": 12.92,
+   "end": 14.36
+  },
+  {
+   "i": 26,
+   "word": "ano-novo",
+   "start": 14.62,
+   "end": 15.16
+  },
+  {
+   "i": 27,
+   "word": "lunar.",
+   "start": 15.16,
+   "end": 15.6
+  },
+  {
+   "i": 28,
+   "word": "Cerca",
+   "start": 16.0,
+   "end": 16.36
+  },
+  {
+   "i": 29,
+   "word": "de",
+   "start": 16.36,
+   "end": 16.56
+  },
+  {
+   "i": 30,
+   "word": "70",
+   "start": 16.56,
+   "end": 16.84
+  },
+  {
+   "i": 31,
+   "word": "mil",
+   "start": 16.84,
+   "end": 17.08
+  },
+  {
+   "i": 32,
+   "word": "soldados",
+   "start": 17.08,
+   "end": 17.64
+  },
+  {
+   "i": 33,
+   "word": "comunistas",
+   "start": 17.64,
+   "end": 18.36
+  },
+  {
+   "i": 34,
+   "word": "atacam",
+   "start": 18.36,
+   "end": 18.84
+  },
+  {
+   "i": 35,
+   "word": "mais",
+   "start": 18.84,
+   "end": 19.2
+  },
+  {
+   "i": 36,
+   "word": "de",
+   "start": 19.2,
+   "end": 19.48
+  },
+  {
+   "i": 37,
+   "word": "cem",
+   "start": 19.48,
+   "end": 19.66
+  },
+  {
+   "i": 38,
+   "word": "cidades",
+   "start": 19.66,
+   "end": 20.3
+  },
+  {
+   "i": 39,
+   "word": "e",
+   "start": 20.3,
+   "end": 20.54
+  },
+  {
+   "i": 40,
+   "word": "vilas",
+   "start": 20.54,
+   "end": 20.9
+  },
+  {
+   "i": 41,
+   "word": "do",
+   "start": 20.9,
+   "end": 21.1
+  },
+  {
+   "i": 42,
+   "word": "Sul",
+   "start": 21.1,
+   "end": 21.26
+  },
+  {
+   "i": 43,
+   "word": "ao",
+   "start": 21.26,
+   "end": 21.44
+  },
+  {
+   "i": 44,
+   "word": "mesmo",
+   "start": 21.44,
+   "end": 21.8
+  },
+  {
+   "i": 45,
+   "word": "tempo.",
+   "start": 21.8,
+   "end": 22.22
+  },
+  {
+   "i": 46,
+   "word": "Os",
+   "start": 22.58,
+   "end": 22.9
+  },
+  {
+   "i": 47,
+   "word": "combates",
+   "start": 22.9,
+   "end": 23.36
+  },
+  {
+   "i": 48,
+   "word": "chegam",
+   "start": 23.36,
+   "end": 23.74
+  },
+  {
+   "i": 49,
+   "word": "a",
+   "start": 23.74,
+   "end": 23.9
+  },
+  {
+   "i": 50,
+   "word": "Saigon.",
+   "start": 23.9,
+   "end": 24.3
+  },
+  {
+   "i": 51,
+   "word": "A",
+   "start": 24.98,
+   "end": 25.12
+  },
+  {
+   "i": 52,
+   "word": "guerra",
+   "start": 25.12,
+   "end": 25.46
+  },
+  {
+   "i": 53,
+   "word": "que",
+   "start": 25.46,
+   "end": 25.7
+  },
+  {
+   "i": 54,
+   "word": "parecia",
+   "start": 25.7,
+   "end": 26.04
+  },
+  {
+   "i": 55,
+   "word": "sob",
+   "start": 26.04,
+   "end": 26.34
+  },
+  {
+   "i": 56,
+   "word": "controle",
+   "start": 26.34,
+   "end": 26.86
+  },
+  {
+   "i": 57,
+   "word": "aparece",
+   "start": 26.86,
+   "end": 27.4
+  },
+  {
+   "i": 58,
+   "word": "de",
+   "start": 27.4,
+   "end": 27.66
+  },
+  {
+   "i": 59,
+   "word": "repente",
+   "start": 27.66,
+   "end": 28.12
+  },
+  {
+   "i": 60,
+   "word": "na",
+   "start": 28.12,
+   "end": 28.36
+  },
+  {
+   "i": 61,
+   "word": "televisão.",
+   "start": 28.36,
+   "end": 29.1
+  },
+  {
+   "i": 62,
+   "word": "Em",
+   "start": 29.1,
+   "end": 29.66
+  },
+  {
+   "i": 63,
+   "word": "fevereiro,",
+   "start": 29.66,
+   "end": 30.38
+  },
+  {
+   "i": 64,
+   "word": "o",
+   "start": 30.56,
+   "end": 30.7
+  },
+  {
+   "i": 65,
+   "word": "jornalista",
+   "start": 30.7,
+   "end": 31.24
+  },
+  {
+   "i": 66,
+   "word": "Walter",
+   "start": 31.24,
+   "end": 31.68
+  },
+  {
+   "i": 67,
+   "word": "Cronkite",
+   "start": 31.68,
+   "end": 32.34
+  },
+  {
+   "i": 68,
+   "word": "diz",
+   "start": 32.34,
+   "end": 32.66
+  },
+  {
+   "i": 69,
+   "word": "no",
+   "start": 32.66,
+   "end": 32.86
+  },
+  {
+   "i": 70,
+   "word": "ar",
+   "start": 32.86,
+   "end": 33.06
+  },
+  {
+   "i": 71,
+   "word": "que",
+   "start": 33.06,
+   "end": 33.24
+  },
+  {
+   "i": 72,
+   "word": "ela",
+   "start": 33.24,
+   "end": 33.48
+  },
+  {
+   "i": 73,
+   "word": "está",
+   "start": 33.48,
+   "end": 33.68
+  },
+  {
+   "i": 74,
+   "word": "atolada",
+   "start": 33.68,
+   "end": 34.14
+  },
+  {
+   "i": 75,
+   "word": "num",
+   "start": 34.14,
+   "end": 34.34
+  },
+  {
+   "i": 76,
+   "word": "impasse.",
+   "start": 34.34,
+   "end": 35.3
+  },
+  {
+   "i": 77,
+   "word": "Em",
+   "start": 35.56,
+   "end": 35.82
+  },
+  {
+   "i": 78,
+   "word": "março,",
+   "start": 35.82,
+   "end": 36.26
+  },
+  {
+   "i": 79,
+   "word": "o",
+   "start": 36.4,
+   "end": 36.56
+  },
+  {
+   "i": 80,
+   "word": "presidente",
+   "start": 36.56,
+   "end": 36.96
+  },
+  {
+   "i": 81,
+   "word": "Johnson",
+   "start": 36.96,
+   "end": 37.44
+  },
+  {
+   "i": 82,
+   "word": "anuncia",
+   "start": 37.44,
+   "end": 38.06
+  },
+  {
+   "i": 83,
+   "word": "que",
+   "start": 38.06,
+   "end": 38.46
+  },
+  {
+   "i": 84,
+   "word": "não",
+   "start": 38.46,
+   "end": 38.64
+  },
+  {
+   "i": 85,
+   "word": "vai",
+   "start": 38.64,
+   "end": 38.9
+  },
+  {
+   "i": 86,
+   "word": "tentar",
+   "start": 38.9,
+   "end": 39.34
+  },
+  {
+   "i": 87,
+   "word": "a",
+   "start": 39.34,
+   "end": 39.58
+  },
+  {
+   "i": 88,
+   "word": "reeleição.",
+   "start": 39.58,
+   "end": 40.22
+  },
+  {
+   "i": 89,
+   "word": "E",
+   "start": 40.88,
+   "end": 41.1
+  },
+  {
+   "i": 90,
+   "word": "três",
+   "start": 41.1,
+   "end": 41.32
+  },
+  {
+   "i": 91,
+   "word": "anos",
+   "start": 41.32,
+   "end": 41.64
+  },
+  {
+   "i": 92,
+   "word": "antes,",
+   "start": 41.64,
+   "end": 42.06
+  },
+  {
+   "i": 93,
+   "word": "quando",
+   "start": 42.38,
+   "end": 42.48
+  },
+  {
+   "i": 94,
+   "word": "só",
+   "start": 42.48,
+   "end": 42.62
+  },
+  {
+   "i": 95,
+   "word": "um",
+   "start": 42.62,
+   "end": 42.74
+  },
+  {
+   "i": 96,
+   "word": "em",
+   "start": 42.74,
+   "end": 42.96
+  },
+  {
+   "i": 97,
+   "word": "cada",
+   "start": 42.96,
+   "end": 43.24
+  },
+  {
+   "i": 98,
+   "word": "quatro",
+   "start": 43.24,
+   "end": 43.56
+  },
+  {
+   "i": 99,
+   "word": "via",
+   "start": 43.56,
+   "end": 43.76
+  },
+  {
+   "i": 100,
+   "word": "erro,",
+   "start": 43.76,
+   "end": 44.34
+  },
+  {
+   "i": 101,
+   "word": "os",
+   "start": 44.66,
+   "end": 44.8
+  },
+  {
+   "i": 102,
+   "word": "Estados",
+   "start": 44.8,
+   "end": 45.16
+  },
+  {
+   "i": 103,
+   "word": "Unidos",
+   "start": 45.16,
+   "end": 45.58
+  },
+  {
+   "i": 104,
+   "word": "tinham",
+   "start": 45.58,
+   "end": 45.86
+  },
+  {
+   "i": 105,
+   "word": "pedido",
+   "start": 45.86,
+   "end": 46.44
+  },
+  {
+   "i": 106,
+   "word": "soldados",
+   "start": 46.44,
+   "end": 47.08
+  },
+  {
+   "i": 107,
+   "word": "também",
+   "start": 47.08,
+   "end": 47.52
+  },
+  {
+   "i": 108,
+   "word": "ao",
+   "start": 47.52,
+   "end": 47.7
+  },
+  {
+   "i": 109,
+   "word": "Brasil.",
+   "start": 47.7,
+   "end": 48.22
+  },
+  {
+   "i": 110,
+   "word": "O",
+   "start": 48.86,
+   "end": 49.04
+  },
+  {
+   "i": 111,
+   "word": "que",
+   "start": 49.04,
+   "end": 49.16
+  },
+  {
+   "i": 112,
+   "word": "o",
+   "start": 49.16,
+   "end": 49.36
+  },
+  {
+   "i": 113,
+   "word": "Brasil",
+   "start": 49.36,
+   "end": 49.64
+  },
+  {
+   "i": 114,
+   "word": "respondeu",
+   "start": 49.64,
+   "end": 50.5
+  },
+  {
+   "i": 115,
+   "word": "está",
+   "start": 50.5,
+   "end": 50.76
+  },
+  {
+   "i": 116,
+   "word": "no",
+   "start": 50.76,
+   "end": 50.94
+  },
+  {
+   "i": 117,
+   "word": "vídeo",
+   "start": 50.94,
+   "end": 51.3
+  },
+  {
+   "i": 118,
+   "word": "completo.",
+   "start": 51.3,
+   "end": 51.92
+  }
+ ]
+}

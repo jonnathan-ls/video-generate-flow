@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nimel Cap 1 Hybrid — Pencil + Real Video</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('base/vendor/anton.ttf') format('truetype'); font-weight: 400 700; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #141311; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const DURATION = 84.18;
+
+// 24 shots: 18 completely unique real videos (70.2%) + 6 authentic 3D Pencil Sketch bursts (29.8%)
+const SHOTS = [
+  { t0: 0.00,  t1: 2.80,  type: 'pencil', src: 'pencil_intra.mp4', off: 0.00 },
+  { t0: 2.80,  t1: 6.46,  type: 'video',  src: 'clips_intra/b02_lab_1.mp4',       zoom: [1.02, 1.09], pan: [0, -14], tag: '2019 · JULIANE KAMINSKI', sub: 'ESTUDO DE ANATOMIA' },
+  { t0: 6.46,  t1: 10.20, type: 'video',  src: 'clips_intra/b02_dog_face_1.mp4',  zoom: [1.03, 1.10], pan: [-12, 8], tag: 'PNAS · 2019', sub: 'ANATOMIA COMPARADA' },
+  { t0: 10.20, t1: 13.00, type: 'video',  src: 'clips_intra/b02_dog_a.mp4',       zoom: [1.00, 1.08], pan: [10, 0] },
+  { t0: 13.00, t1: 16.70, type: 'video',  src: 'clips_intra/b02_dog_outro.mp4',   zoom: [1.02, 1.10], pan: [0, -10], big: '6 CÃES DOMÉSTICOS' },
+  { t0: 16.70, t1: 19.14, type: 'video',  src: 'clips_intra/b02_wolf_new.mp4',    zoom: [1.04, 1.11], pan: [12, -8], big: '4 LOBOS CINZENTOS' },
+  { t0: 19.14, t1: 22.10, type: 'video',  src: 'clips_intra/b02_dog_face_2.mp4',  zoom: [1.02, 1.10], pan: [-14, -6], bracket: true },
+  { t0: 22.10, t1: 25.00, type: 'video',  src: 'clips_intra/b02_dog_close_b.mp4', zoom: [1.01, 1.08], pan: [14, 0], tag: 'DIFERENÇA ANATÔMICA' },
+  { t0: 25.00, t1: 28.34, type: 'video',  src: 'clips_intra/b02_dog_c.mp4',       zoom: [1.02, 1.10], pan: [0, -12] },
+  { t0: 28.34, t1: 31.80, type: 'video',  src: 'clips_intra/b02_dog_close_a.mp4', zoom: [1.00, 1.09], pan: [-10, 0], tag: 'CANTO INTERNO DO OLHO' },
+  { t0: 31.80, t1: 36.60, type: 'pencil', src: 'pencil_intra.mp4', off: 3.00 },
+  { t0: 36.60, t1: 41.40, type: 'pencil', src: 'pencil_intra.mp4', off: 8.00 },
+  { t0: 41.40, t1: 44.94, type: 'video',  src: 'clips_intra/b02_wolf_2.mp4',      zoom: [1.04, 1.12], pan: [14, -8], big: 'AUSENTE EM LOBOS' },
+  { t0: 44.94, t1: 48.80, type: 'pencil', src: 'pencil_intra.mp4', off: 13.00 },
+  { t0: 48.80, t1: 52.58, type: 'video',  src: 'clips_intra/b02_dog_b.mp4',       zoom: [1.02, 1.11], pan: [0, -10], arc: true },
+  { t0: 52.58, t1: 55.20, type: 'video',  src: 'clips_intra/b02_dog_face_3.mp4',  zoom: [1.03, 1.10], pan: [-12, 6], big: '2 TRUQUES' },
+  { t0: 55.20, t1: 58.60, type: 'video',  src: 'clips_intra/b02_baby.mp4',        zoom: [1.02, 1.09], pan: [0, -8], tag: '01 · EFEITO BEBÊ', sub: 'OLHOS PARECEM MAIORES' },
+  { t0: 58.60, t1: 62.60, type: 'pencil', src: 'pencil_intra.mp4', off: 17.50 },
+  { t0: 62.60, t1: 66.08, type: 'video',  src: 'clips_intra/b02_human_dog_1.mp4', zoom: [1.00, 1.08], pan: [12, 0], tag: 'RESPOSTA IMEDIATA' },
+  { t0: 66.08, t1: 69.10, type: 'video',  src: 'clips_intra/b02_shelter_1.mp4',   zoom: [1.02, 1.09], pan: [-10, -6] },
+  { t0: 69.10, t1: 72.58, type: 'video',  src: 'clips_intra/b02_dog_d.mp4',       zoom: [1.00, 1.08], pan: [14, 0], big: '27 CÃES · 9 LOBOS' },
+  { t0: 72.58, t1: 75.40, type: 'video',  src: 'clips_intra/b02_human_dog_2.mp4', zoom: [1.02, 1.09], pan: [-10, 0], timer: true },
+  { t0: 75.40, t1: 80.20, type: 'pencil', src: 'pencil_intra.mp4', off: 22.00 },
+  { t0: 80.20, t1: 84.18, type: 'video',  src: 'clips_intra/b02_dog_close_c.mp4', zoom: [1.00, 1.07], pan: [0, -8] },
+];
+
+const videos = {};
+async function loadVideo(src) {
+  if (videos[src]) return videos[src];
+  const v = document.createElement('video');
+  v.src = src;
+  v.muted = true;
+  v.preload = 'auto';
+  v.playsInline = true;
+  await new Promise((res, rej) => {
+    v.onloadeddata = () => res();
+    v.onerror = (e) => rej(new Error('Failed to load ' + src));
+  });
+  videos[src] = v;
+  return v;
+}
+
+async function seekVideo(v, t) {
+  const target = Math.max(0, Math.min(t, Math.max(0.01, (v.duration || 8) - 0.05)));
+  if (Math.abs(v.currentTime - target) < 0.008) return;
+  await new Promise((res) => {
+    const done = () => { v.removeEventListener('seeked', done); res(); };
+    v.addEventListener('seeked', done, { once: true });
+    v.currentTime = target;
+  });
+}
+
+function easeOutCubic(x) { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); }
+function easeInOut(x) { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); }
+
+// Editorial hand-drawn-feel terracotta accent line (robust 7px stroke, zero PowerPoint box!)
+function drawEditorialTag(tag, sub, localT, dur) {
+  const p = easeOutCubic((localT - 0.12) / 0.42);
+  const out = 1 - easeOutCubic((localT - (dur - 0.35)) / 0.32);
+  const a = p * out;
+  if (a <= 0.01) return;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+  // Subtle bottom-left editorial gradient scrim for 100% legibility (no harsh box!)
+  const grd = ctx.createLinearGradient(0, H - 300, 0, H);
+  grd.addColorStop(0, 'rgba(18,16,14,0)');
+  grd.addColorStop(1, 'rgba(18,16,14,0.72)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, H - 300, W, 300);
+
+  const x = 96, y = H - 122;
+  // Thick 7px terracotta accent bar drawing itself left-to-right
+  ctx.strokeStyle = '#C8563C';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y + 20);
+  ctx.lineTo(x + 360 * p, y + 20);
+  ctx.stroke();
+
+  // Crisp editorial typography
+  ctx.font = '600 44px Anton, sans-serif';
+  ctx.fillStyle = '#F2EDE0';
+  ctx.shadowColor = 'rgba(0,0,0,0.65)';
+  ctx.shadowBlur = 14;
+  ctx.fillText(tag, x, y + 2 - (1 - p) * 14);
+
+  if (sub) {
+    ctx.font = '600 22px system-ui, sans-serif';
+    ctx.fillStyle = '#E6B89C';
+    ctx.fillText(sub, x, y + 54 - (1 - p) * 10);
+  }
+  ctx.restore();
+}
+
+function drawBigKinetic(text, localT, dur) {
+  const p = easeOutCubic((localT - 0.1) / 0.38);
+  const out = 1 - easeOutCubic((localT - (dur - 0.32)) / 0.28);
+  const a = p * out;
+  if (a <= 0.01) return;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+  const grd = ctx.createLinearGradient(0, H - 340, 0, H);
+  grd.addColorStop(0, 'rgba(16,14,12,0)');
+  grd.addColorStop(1, 'rgba(16,14,12,0.78)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, H - 340, W, 340);
+
+  ctx.font = '700 84px Anton, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F2EDE0';
+  ctx.shadowColor = 'rgba(0,0,0,0.72)';
+  ctx.shadowBlur = 22;
+  const y = H - 110 + (1 - p) * 24;
+  ctx.fillText(text, W / 2, y);
+
+  // Robust 8px terracotta underline sweep
+  const tw = ctx.measureText(text).width;
+  ctx.strokeStyle = '#C8563C';
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - tw * 0.5, y + 22);
+  ctx.lineTo(W / 2 - tw * 0.5 + tw * p, y + 22);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawBracket(localT) {
+  const p = easeOutCubic((localT - 0.25) / 0.55);
+  if (p <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = p * 0.85;
+  ctx.strokeStyle = '#F2EDE0';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  const cx = W * 0.52, cy = H * 0.40, rx = 210, ry = 120, arm = 44;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + sx * rx, cy + sy * (ry - arm));
+    ctx.lineTo(cx + sx * rx, cy + sy * ry);
+    ctx.lineTo(cx + sx * (rx - arm), cy + sy * ry);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBrowArc(localT) {
+  const p = easeOutCubic((localT - 0.35) / 0.75);
+  if (p <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = p * 0.9;
+  ctx.strokeStyle = '#E69C78';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(W * 0.5, H * 0.44, 150, Math.PI * 1.18, Math.PI * (1.18 + 0.64 * p));
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawTimer(localT) {
+  const p = easeOutCubic((localT - 0.15) / 0.35);
+  if (p <= 0.01) return;
+  const secs = Math.min(120, Math.floor(localT * 48));
+  const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+  const ss = String(secs % 60).padStart(2, '0');
+  ctx.save();
+  ctx.globalAlpha = p;
+  ctx.font = '700 68px Anton, sans-serif';
+  ctx.fillStyle = '#F2EDE0';
+  ctx.shadowColor = 'rgba(0,0,0,0.75)';
+  ctx.shadowBlur = 18;
+  ctx.fillText(`${mm}:${ss}`, 104, 134);
+  ctx.strokeStyle = '#C8563C';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(104, 152);
+  ctx.lineTo(104 + 172 * p, 152);
+  ctx.stroke();
+  ctx.restore();
+}
+
+async function renderFrame(t) {
+  let idx = SHOTS.findIndex((s) => t >= s.t0 && t < s.t1);
+  if (idx < 0) idx = SHOTS.length - 1;
+  const s = SHOTS[idx];
+  const dur = s.t1 - s.t0;
+  const localT = Math.max(0, t - s.t0);
+  const u = Math.max(0, Math.min(1, localT / Math.max(0.01, dur)));
+
+  ctx.fillStyle = '#141311';
+  ctx.fillRect(0, 0, W, H);
+
+  const v = videos[s.src];
+  if (s.type === 'pencil') {
+    await seekVideo(v, s.off + localT);
+    ctx.drawImage(v, 0, 0, W, H);
+  } else {
+    await seekVideo(v, localT);
+    const z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * easeInOut(u);
+    const px = s.pan[0] * easeInOut(u), py = s.pan[1] * easeInOut(u);
+    ctx.save();
+    ctx.translate(W / 2 + px, H / 2 + py);
+    ctx.scale(z, z);
+    ctx.drawImage(v, -W / 2, -H / 2, W, H);
+    ctx.restore();
+
+    // Subtle editorial warm film vignette
+    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.36, W / 2, H / 2, W * 0.68);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(14,11,9,0.42)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Balanced, impactful Vox motion accents (zero PowerPoint!)
+    if (s.tag) drawEditorialTag(s.tag, s.sub, localT, dur);
+    if (s.big) drawBigKinetic(s.big, localT, dur);
+    if (s.bracket) drawBracket(localT);
+    if (s.arc) drawBrowArc(localT);
+    if (s.timer) drawTimer(localT);
+  }
+
+  // Soft 0.16s warm cream cross-blend when transitioning between real video and Pencil Sketch
+  if (idx > 0 && SHOTS[idx - 1].type !== s.type && localT < 0.16) {
+    const k = 1 - localT / 0.16;
+    ctx.fillStyle = `rgba(242,237,224,${(k * 0.45).toFixed(3)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+(async () => {
+  const uniqueSrcs = [...new Set(SHOTS.map((s) => s.src))];
+  for (const src of uniqueSrcs) await loadVideo(src);
+  window.DURATION = DURATION;
+  window.renderFrame = renderFrame;
+  window.__ready = true;
+})().catch((e) => { window.__error = String(e && e.stack || e); });
+</script>
+</body>
+</html>

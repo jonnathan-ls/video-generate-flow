@@ -1,0 +1,27 @@
+{
+ "arquivo": "/home/jonnathan/projects/ai-youtube-channel/videos/2026-12-04-cachorro-protecao/parte1/parte1.mp4",
+ "duracao_s": 65.0,
+ "resultado": "PASS",
+ "checks": {
+  "loudness": {
+   "ok": true,
+   "valor": "-15.8 LUFS (alvo -14 ±2)"
+  },
+  "true_peak": {
+   "ok": true,
+   "valor": "-1.3 dBTP (máx. -1,0)"
+  },
+  "tela_preta": {
+   "ok": true,
+   "valor": []
+  },
+  "congelado": {
+   "ok": true,
+   "valor": []
+  },
+  "silencio": {
+   "ok": true,
+   "valor": []
+  }
+ }
+}

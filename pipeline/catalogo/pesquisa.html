@@ -94,7 +94,7 @@ h2{font-size:15px;font-weight:600;margin:32px 0 4px}
 }
 </style></head><body>
 <header><div class="top"><h1>Pesquisa de tema <span id="quando"></span></h1><span class="sp"></span>
- <a href="producao.html">Produção</a><a href="index.html">Catálogo de estilos</a></div></header>
+ <a href="mesa-edicao.html">Mesa de edição</a></div></header>
 <main>
 <div class="funil" id="funil"></div>
 
@@ -129,7 +129,7 @@ document.getElementById('sem').insertAdjacentHTML('beforeend',D.temas.map((t,i)=
  const n=t.narrativa,p=t.prova;
  return `<details class="tm" id="t-${t.slug}"><summary><span class="pos num">${i+1}</span><span class="nome">${esc(t.nome)}<small>${esc(t.curto)}</small></span>${t.sem.map(cel).join('')}<span class="chev">›</span></summary>
  <div class="card">
-  <div class="full"><h3>O que é</h3><p>${esc(t.o_que_e)} <a href="${t.fonte}" target="_blank" rel="noopener">fonte</a></p></div>
+  <div class="full"><h3>O que é</h3><p>${esc(t.o_que_e)} ${String(t.fonte||"").split(" · ").map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">fonte${i?" "+(i+1):""}</a>`).join(" ")}</p></div>
   <div class="full"><h3>Narrativa que eu levaria</h3><p class="narr">${esc(n.texto)}</p><p class="risco">${esc(n.nota||'')}</p>
    ${(n.ja_feita||[]).length?`<h3 style="margin-top:12px">Quem já contou assim</h3><div class="vids">${n.ja_feita.map(vid).join('')}</div>`:''}</div>
   <div><h3>Números</h3><div class="nums">
@@ -158,7 +158,7 @@ document.getElementById('regua').innerHTML=[
  `Quantos já fizeram: verde até ${R.canais[0]} canais; amarelo de ${R.canais[0]+1} a ${R.canais[1]-1}; vermelho com ${R.canais[1]}+. Origem: terços dos 31 temas já medidos (o terço menos disputado tem até ${R.canais[0]}; o mais disputado, ${R.canais[1]} ou mais). <b>Provisório:</b> na calibração, o número de concorrentes sozinho não previu resultado; vai ser recalibrado com os resultados dos nossos vídeos.`,
  `Narrativa: vermelho se alguém já contou o mesmo ângulo e passou de ${fmt(R.viral)} views (o público já viu); amarelo se contou sem viralizar; verde se ninguém contou; cinza se o ângulo novo ainda não foi buscado. Origem: ${fmt(R.viral)} é o mesmo corte que o radar usa para dizer que um vídeo estourou. <b>Provisório.</b>`,
  `Prova de público: verde se canal pequeno (menos de 50 mil inscritos) passou de 100 mil views no Brasil; amarelo se só fora do Brasil. Nunca é vermelho: ninguém ter feito em português é espaço livre. Origem: a mesma definição de canal pequeno que estourou usada no radar.`,
- `Dados: ${esc(D.fonte)} + data/supply/ (oferta medida em ${esc(D.data)}). ${esc(D.metodo)}`
+ `Dados medidos em ${esc(D.data)}. ${esc(D.metodo)}`
 ].map(x=>`<li>${x}</li>`).join('');
 if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.open=true}
 </script></body></html>

@@ -1,0 +1,10230 @@
+{
+ "engine": "faster-whisper/medium",
+ "werApprox": 0.0271,
+ "words": [
+  {
+   "i": 0,
+   "word": "Existe",
+   "start": 0.0,
+   "end": 0.5
+  },
+  {
+   "i": 1,
+   "word": "um",
+   "start": 0.5,
+   "end": 0.68
+  },
+  {
+   "i": 2,
+   "word": "músculo",
+   "start": 0.68,
+   "end": 1.06
+  },
+  {
+   "i": 3,
+   "word": "bem",
+   "start": 1.06,
+   "end": 1.34
+  },
+  {
+   "i": 4,
+   "word": "acima",
+   "start": 1.34,
+   "end": 1.8
+  },
+  {
+   "i": 5,
+   "word": "do",
+   "start": 1.8,
+   "end": 2.02
+  },
+  {
+   "i": 6,
+   "word": "olho",
+   "start": 2.02,
+   "end": 2.22
+  },
+  {
+   "i": 7,
+   "word": "do",
+   "start": 2.22,
+   "end": 2.42
+  },
+  {
+   "i": 8,
+   "word": "seu",
+   "start": 2.42,
+   "end": 2.62
+  },
+  {
+   "i": 9,
+   "word": "cachorro",
+   "start": 2.62,
+   "end": 3.22
+  },
+  {
+   "i": 10,
+   "word": "que",
+   "start": 3.22,
+   "end": 3.54
+  },
+  {
+   "i": 11,
+   "word": "os",
+   "start": 3.54,
+   "end": 3.78
+  },
+  {
+   "i": 12,
+   "word": "lobos",
+   "start": 3.78,
+   "end": 4.08
+  },
+  {
+   "i": 13,
+   "word": "simplesmente",
+   "start": 4.08,
+   "end": 4.84
+  },
+  {
+   "i": 14,
+   "word": "não",
+   "start": 4.84,
+   "end": 5.22
+  },
+  {
+   "i": 15,
+   "word": "têm.",
+   "start": 5.22,
+   "end": 5.48
+  },
+  {
+   "i": 16,
+   "word": "Ele",
+   "start": 6.12,
+   "end": 6.32
+  },
+  {
+   "i": 17,
+   "word": "serve",
+   "start": 6.32,
+   "end": 6.64
+  },
+  {
+   "i": 18,
+   "word": "para",
+   "start": 6.64,
+   "end": 6.86
+  },
+  {
+   "i": 19,
+   "word": "uma",
+   "start": 6.86,
+   "end": 7.06
+  },
+  {
+   "i": 20,
+   "word": "coisa",
+   "start": 7.06,
+   "end": 7.38
+  },
+  {
+   "i": 21,
+   "word": "só:",
+   "start": 7.38,
+   "end": 7.68
+  },
+  {
+   "i": 22,
+   "word": "puxar",
+   "start": 8.0,
+   "end": 8.28
+  },
+  {
+   "i": 23,
+   "word": "o",
+   "start": 8.28,
+   "end": 8.4
+  },
+  {
+   "i": 24,
+   "word": "canto",
+   "start": 8.4,
+   "end": 8.62
+  },
+  {
+   "i": 25,
+   "word": "de",
+   "start": 8.62,
+   "end": 8.84
+  },
+  {
+   "i": 26,
+   "word": "dentro",
+   "start": 8.84,
+   "end": 9.06
+  },
+  {
+   "i": 27,
+   "word": "da",
+   "start": 9.06,
+   "end": 9.26
+  },
+  {
+   "i": 28,
+   "word": "sobrancelha",
+   "start": 9.26,
+   "end": 9.86
+  },
+  {
+   "i": 29,
+   "word": "para",
+   "start": 9.86,
+   "end": 10.14
+  },
+  {
+   "i": 30,
+   "word": "cima",
+   "start": 10.14,
+   "end": 10.36
+  },
+  {
+   "i": 31,
+   "word": "e",
+   "start": 10.36,
+   "end": 10.52
+  },
+  {
+   "i": 32,
+   "word": "montar",
+   "start": 10.52,
+   "end": 11.02
+  },
+  {
+   "i": 33,
+   "word": "aquela",
+   "start": 11.02,
+   "end": 11.28
+  },
+  {
+   "i": 34,
+   "word": "carinha",
+   "start": 11.28,
+   "end": 11.74
+  },
+  {
+   "i": 35,
+   "word": "que",
+   "start": 11.74,
+   "end": 11.94
+  },
+  {
+   "i": 36,
+   "word": "mistura",
+   "start": 11.94,
+   "end": 12.34
+  },
+  {
+   "i": 37,
+   "word": "ternura",
+   "start": 12.34,
+   "end": 12.8
+  },
+  {
+   "i": 38,
+   "word": "com",
+   "start": 12.8,
+   "end": 13.02
+  },
+  {
+   "i": 39,
+   "word": "um",
+   "start": 13.02,
+   "end": 13.24
+  },
+  {
+   "i": 40,
+   "word": "pedido",
+   "start": 13.24,
+   "end": 13.6
+  },
+  {
+   "i": 41,
+   "word": "mudo",
+   "start": 13.6,
+   "end": 13.82
+  },
+  {
+   "i": 42,
+   "word": "impossível",
+   "start": 13.82,
+   "end": 14.42
+  },
+  {
+   "i": 43,
+   "word": "de",
+   "start": 14.42,
+   "end": 14.74
+  },
+  {
+   "i": 44,
+   "word": "ignorar.",
+   "start": 14.74,
+   "end": 15.38
+  },
+  {
+   "i": 45,
+   "word": "Sabe",
+   "start": 15.6,
+   "end": 15.8
+  },
+  {
+   "i": 46,
+   "word": "aquela",
+   "start": 15.8,
+   "end": 16.06
+  },
+  {
+   "i": 47,
+   "word": "expressão",
+   "start": 16.06,
+   "end": 16.62
+  },
+  {
+   "i": 48,
+   "word": "de",
+   "start": 16.62,
+   "end": 16.78
+  },
+  {
+   "i": 49,
+   "word": "\"eu",
+   "start": 16.78,
+   "end": 16.92
+  },
+  {
+   "i": 50,
+   "word": "não",
+   "start": 16.92,
+   "end": 17.1
+  },
+  {
+   "i": 51,
+   "word": "como",
+   "start": 17.1,
+   "end": 17.24
+  },
+  {
+   "i": 52,
+   "word": "há",
+   "start": 17.24,
+   "end": 17.44
+  },
+  {
+   "i": 53,
+   "word": "três",
+   "start": 17.44,
+   "end": 17.62
+  },
+  {
+   "i": 54,
+   "word": "semanas\",",
+   "start": 17.62,
+   "end": 18.08
+  },
+  {
+   "i": 55,
+   "word": "mesmo",
+   "start": 18.34,
+   "end": 18.62
+  },
+  {
+   "i": 56,
+   "word": "que",
+   "start": 18.62,
+   "end": 18.78
+  },
+  {
+   "i": 57,
+   "word": "o",
+   "start": 18.78,
+   "end": 18.94
+  },
+  {
+   "i": 58,
+   "word": "pote",
+   "start": 18.94,
+   "end": 19.22
+  },
+  {
+   "i": 59,
+   "word": "tenha",
+   "start": 19.22,
+   "end": 19.48
+  },
+  {
+   "i": 60,
+   "word": "ficado",
+   "start": 19.48,
+   "end": 19.96
+  },
+  {
+   "i": 61,
+   "word": "vazio",
+   "start": 19.96,
+   "end": 20.32
+  },
+  {
+   "i": 62,
+   "word": "faz",
+   "start": 20.32,
+   "end": 20.52
+  },
+  {
+   "i": 63,
+   "word": "cinco",
+   "start": 20.52,
+   "end": 20.84
+  },
+  {
+   "i": 64,
+   "word": "minutos?",
+   "start": 20.84,
+   "end": 21.42
+  },
+  {
+   "i": 65,
+   "word": "Pois",
+   "start": 21.8,
+   "end": 22.1
+  },
+  {
+   "i": 66,
+   "word": "é,",
+   "start": 22.1,
+   "end": 22.1
+  },
+  {
+   "i": 67,
+   "word": "ela",
+   "start": 22.1,
+   "end": 22.42
+  },
+  {
+   "i": 68,
+   "word": "tem",
+   "start": 22.42,
+   "end": 22.7
+  },
+  {
+   "i": 69,
+   "word": "engenharia",
+   "start": 22.7,
+   "end": 23.28
+  },
+  {
+   "i": 70,
+   "word": "por",
+   "start": 23.28,
+   "end": 23.58
+  },
+  {
+   "i": 71,
+   "word": "trás.",
+   "start": 23.58,
+   "end": 23.92
+  },
+  {
+   "i": 72,
+   "word": "O",
+   "start": 24.58,
+   "end": 24.8
+  },
+  {
+   "i": 73,
+   "word": "erro",
+   "start": 24.8,
+   "end": 25.0
+  },
+  {
+   "i": 74,
+   "word": "que",
+   "start": 25.0,
+   "end": 25.2
+  },
+  {
+   "i": 75,
+   "word": "quase",
+   "start": 25.2,
+   "end": 25.54
+  },
+  {
+   "i": 76,
+   "word": "todo",
+   "start": 25.54,
+   "end": 25.8
+  },
+  {
+   "i": 77,
+   "word": "mundo",
+   "start": 25.8,
+   "end": 26.08
+  },
+  {
+   "i": 78,
+   "word": "comete",
+   "start": 26.08,
+   "end": 26.72
+  },
+  {
+   "i": 79,
+   "word": "é",
+   "start": 26.72,
+   "end": 26.96
+  },
+  {
+   "i": 80,
+   "word": "olhar",
+   "start": 26.96,
+   "end": 27.28
+  },
+  {
+   "i": 81,
+   "word": "para",
+   "start": 27.28,
+   "end": 27.58
+  },
+  {
+   "i": 82,
+   "word": "essa",
+   "start": 27.58,
+   "end": 27.8
+  },
+  {
+   "i": 83,
+   "word": "cena",
+   "start": 27.8,
+   "end": 28.06
+  },
+  {
+   "i": 84,
+   "word": "e",
+   "start": 28.06,
+   "end": 28.38
+  },
+  {
+   "i": 85,
+   "word": "achar",
+   "start": 28.38,
+   "end": 28.76
+  },
+  {
+   "i": 86,
+   "word": "que",
+   "start": 28.76,
+   "end": 29.04
+  },
+  {
+   "i": 87,
+   "word": "é",
+   "start": 29.04,
+   "end": 29.16
+  },
+  {
+   "i": 88,
+   "word": "só",
+   "start": 29.16,
+   "end": 29.26
+  },
+  {
+   "i": 89,
+   "word": "chantagem",
+   "start": 29.26,
+   "end": 29.9
+  },
+  {
+   "i": 90,
+   "word": "barata",
+   "start": 29.9,
+   "end": 30.36
+  },
+  {
+   "i": 91,
+   "word": "por",
+   "start": 30.36,
+   "end": 30.56
+  },
+  {
+   "i": 92,
+   "word": "petisco.",
+   "start": 30.56,
+   "end": 31.3
+  },
+  {
+   "i": 93,
+   "word": "Só",
+   "start": 31.9,
+   "end": 32.08
+  },
+  {
+   "i": 94,
+   "word": "que",
+   "start": 32.08,
+   "end": 32.24
+  },
+  {
+   "i": 95,
+   "word": "quatro",
+   "start": 32.24,
+   "end": 32.52
+  },
+  {
+   "i": 96,
+   "word": "estudos",
+   "start": 32.52,
+   "end": 32.88
+  },
+  {
+   "i": 97,
+   "word": "publicados",
+   "start": 32.88,
+   "end": 33.68
+  },
+  {
+   "i": 98,
+   "word": "em",
+   "start": 33.68,
+   "end": 33.94
+  },
+  {
+   "i": 99,
+   "word": "revistas",
+   "start": 33.94,
+   "end": 34.36
+  },
+  {
+   "i": 100,
+   "word": "pesadas",
+   "start": 34.36,
+   "end": 34.92
+  },
+  {
+   "i": 101,
+   "word": "como",
+   "start": 34.92,
+   "end": 35.14
+  },
+  {
+   "i": 102,
+   "word": "a",
+   "start": 35.14,
+   "end": 35.42
+  },
+  {
+   "i": 103,
+   "word": "Pê",
+   "start": 35.42,
+   "end": 35.58
+  },
+  {
+   "i": 104,
+   "word": "Ene",
+   "start": 35.58,
+   "end": 35.74
+  },
+  {
+   "i": 105,
+   "word": "Á",
+   "start": 35.74,
+   "end": 35.9
+  },
+  {
+   "i": 106,
+   "word": "Esse",
+   "start": 35.9,
+   "end": 36.06
+  },
+  {
+   "i": 107,
+   "word": "e",
+   "start": 36.06,
+   "end": 36.26
+  },
+  {
+   "i": 108,
+   "word": "a",
+   "start": 36.26,
+   "end": 36.54
+  },
+  {
+   "i": 109,
+   "word": "Sáiens",
+   "start": 36.54,
+   "end": 36.94
+  },
+  {
+   "i": 110,
+   "word": "mostraram",
+   "start": 36.94,
+   "end": 37.62
+  },
+  {
+   "i": 111,
+   "word": "algo",
+   "start": 37.62,
+   "end": 37.92
+  },
+  {
+   "i": 112,
+   "word": "muito",
+   "start": 37.92,
+   "end": 38.3
+  },
+  {
+   "i": 113,
+   "word": "mais",
+   "start": 38.3,
+   "end": 38.76
+  },
+  {
+   "i": 114,
+   "word": "interessante.",
+   "start": 38.76,
+   "end": 39.4
+  },
+  {
+   "i": 115,
+   "word": "Para",
+   "start": 39.82,
+   "end": 40.04
+  },
+  {
+   "i": 116,
+   "word": "conseguir",
+   "start": 40.04,
+   "end": 40.52
+  },
+  {
+   "i": 117,
+   "word": "falar",
+   "start": 40.52,
+   "end": 40.88
+  },
+  {
+   "i": 118,
+   "word": "com",
+   "start": 40.88,
+   "end": 41.18
+  },
+  {
+   "i": 119,
+   "word": "a",
+   "start": 41.18,
+   "end": 41.32
+  },
+  {
+   "i": 120,
+   "word": "gente,",
+   "start": 41.32,
+   "end": 41.72
+  },
+  {
+   "i": 121,
+   "word": "os",
+   "start": 42.12,
+   "end": 42.28
+  },
+  {
+   "i": 122,
+   "word": "cães",
+   "start": 42.28,
+   "end": 42.5
+  },
+  {
+   "i": 123,
+   "word": "mudaram",
+   "start": 42.5,
+   "end": 42.88
+  },
+  {
+   "i": 124,
+   "word": "o",
+   "start": 42.88,
+   "end": 43.08
+  },
+  {
+   "i": 125,
+   "word": "próprio",
+   "start": 43.08,
+   "end": 43.38
+  },
+  {
+   "i": 126,
+   "word": "rosto",
+   "start": 43.38,
+   "end": 43.94
+  },
+  {
+   "i": 127,
+   "word": "e",
+   "start": 43.94,
+   "end": 44.22
+  },
+  {
+   "i": 128,
+   "word": "abriram",
+   "start": 44.22,
+   "end": 44.54
+  },
+  {
+   "i": 129,
+   "word": "um",
+   "start": 44.54,
+   "end": 44.76
+  },
+  {
+   "i": 130,
+   "word": "circuito",
+   "start": 44.76,
+   "end": 45.26
+  },
+  {
+   "i": 131,
+   "word": "químico",
+   "start": 45.26,
+   "end": 45.64
+  },
+  {
+   "i": 132,
+   "word": "dentro",
+   "start": 45.64,
+   "end": 46.0
+  },
+  {
+   "i": 133,
+   "word": "do",
+   "start": 46.0,
+   "end": 46.24
+  },
+  {
+   "i": 134,
+   "word": "nosso",
+   "start": 46.24,
+   "end": 46.44
+  },
+  {
+   "i": 135,
+   "word": "corpo.",
+   "start": 46.44,
+   "end": 46.86
+  },
+  {
+   "i": 136,
+   "word": "E",
+   "start": 47.22,
+   "end": 47.4
+  },
+  {
+   "i": 137,
+   "word": "no",
+   "start": 47.4,
+   "end": 47.52
+  },
+  {
+   "i": 138,
+   "word": "último",
+   "start": 47.52,
+   "end": 47.92
+  },
+  {
+   "i": 139,
+   "word": "desses",
+   "start": 47.92,
+   "end": 48.28
+  },
+  {
+   "i": 140,
+   "word": "estudos,",
+   "start": 48.28,
+   "end": 49.22
+  },
+  {
+   "i": 141,
+   "word": "cientistas",
+   "start": 49.42,
+   "end": 50.12
+  },
+  {
+   "i": 142,
+   "word": "treinaram",
+   "start": 50.12,
+   "end": 50.76
+  },
+  {
+   "i": 143,
+   "word": "cães",
+   "start": 50.76,
+   "end": 51.16
+  },
+  {
+   "i": 144,
+   "word": "acordados",
+   "start": 51.16,
+   "end": 51.82
+  },
+  {
+   "i": 145,
+   "word": "para",
+   "start": 51.82,
+   "end": 52.08
+  },
+  {
+   "i": 146,
+   "word": "entrar",
+   "start": 52.08,
+   "end": 52.38
+  },
+  {
+   "i": 147,
+   "word": "numa",
+   "start": 52.38,
+   "end": 52.66
+  },
+  {
+   "i": 148,
+   "word": "máquina",
+   "start": 52.66,
+   "end": 53.12
+  },
+  {
+   "i": 149,
+   "word": "de",
+   "start": 53.12,
+   "end": 53.46
+  },
+  {
+   "i": 150,
+   "word": "ressonância",
+   "start": 53.46,
+   "end": 54.26
+  },
+  {
+   "i": 151,
+   "word": "magnética",
+   "start": 54.26,
+   "end": 54.94
+  },
+  {
+   "i": 152,
+   "word": "só",
+   "start": 54.94,
+   "end": 55.22
+  },
+  {
+   "i": 153,
+   "word": "para",
+   "start": 55.22,
+   "end": 55.58
+  },
+  {
+   "i": 154,
+   "word": "descobrir",
+   "start": 55.58,
+   "end": 56.02
+  },
+  {
+   "i": 155,
+   "word": "o",
+   "start": 56.02,
+   "end": 56.2
+  },
+  {
+   "i": 156,
+   "word": "que",
+   "start": 56.2,
+   "end": 56.4
+  },
+  {
+   "i": 157,
+   "word": "acende",
+   "start": 56.4,
+   "end": 56.78
+  },
+  {
+   "i": 158,
+   "word": "na",
+   "start": 56.78,
+   "end": 57.0
+  },
+  {
+   "i": 159,
+   "word": "cabeça",
+   "start": 57.0,
+   "end": 57.46
+  },
+  {
+   "i": 160,
+   "word": "deles",
+   "start": 57.46,
+   "end": 57.8
+  },
+  {
+   "i": 161,
+   "word": "quando",
+   "start": 57.8,
+   "end": 58.1
+  },
+  {
+   "i": 162,
+   "word": "pensam",
+   "start": 58.1,
+   "end": 58.6
+  },
+  {
+   "i": 163,
+   "word": "em",
+   "start": 58.6,
+   "end": 58.84
+  },
+  {
+   "i": 164,
+   "word": "nós.",
+   "start": 58.84,
+   "end": 59.38
+  },
+  {
+   "i": 165,
+   "word": "Antes",
+   "start": 61.88,
+   "end": 62.18
+  },
+  {
+   "i": 166,
+   "word": "de",
+   "start": 62.18,
+   "end": 62.42
+  },
+  {
+   "i": 167,
+   "word": "ir",
+   "start": 62.42,
+   "end": 62.56
+  },
+  {
+   "i": 168,
+   "word": "para",
+   "start": 62.56,
+   "end": 62.74
+  },
+  {
+   "i": 169,
+   "word": "os",
+   "start": 62.74,
+   "end": 62.94
+  },
+  {
+   "i": 170,
+   "word": "laboratórios,",
+   "start": 62.94,
+   "end": 63.7
+  },
+  {
+   "i": 171,
+   "word": "repara",
+   "start": 63.96,
+   "end": 64.1
+  },
+  {
+   "i": 172,
+   "word": "em",
+   "start": 64.1,
+   "end": 64.24
+  },
+  {
+   "i": 173,
+   "word": "duas",
+   "start": 64.24,
+   "end": 64.52
+  },
+  {
+   "i": 174,
+   "word": "cenas",
+   "start": 64.52,
+   "end": 64.82
+  },
+  {
+   "i": 175,
+   "word": "que",
+   "start": 64.82,
+   "end": 65.12
+  },
+  {
+   "i": 176,
+   "word": "todo",
+   "start": 65.12,
+   "end": 65.32
+  },
+  {
+   "i": 177,
+   "word": "mundo",
+   "start": 65.32,
+   "end": 65.62
+  },
+  {
+   "i": 178,
+   "word": "que",
+   "start": 65.62,
+   "end": 65.8
+  },
+  {
+   "i": 179,
+   "word": "tem",
+   "start": 65.8,
+   "end": 65.98
+  },
+  {
+   "i": 180,
+   "word": "cachorro",
+   "start": 65.98,
+   "end": 66.5
+  },
+  {
+   "i": 181,
+   "word": "conhece",
+   "start": 66.5,
+   "end": 66.92
+  },
+  {
+   "i": 182,
+   "word": "de",
+   "start": 66.92,
+   "end": 67.24
+  },
+  {
+   "i": 183,
+   "word": "cor.",
+   "start": 67.24,
+   "end": 67.46
+  },
+  {
+   "i": 184,
+   "word": "A",
+   "start": 67.82,
+   "end": 68.02
+  },
+  {
+   "i": 185,
+   "word": "primeira",
+   "start": 68.02,
+   "end": 68.24
+  },
+  {
+   "i": 186,
+   "word": "começa",
+   "start": 68.24,
+   "end": 68.68
+  },
+  {
+   "i": 187,
+   "word": "antes",
+   "start": 68.68,
+   "end": 69.1
+  },
+  {
+   "i": 188,
+   "word": "mesmo",
+   "start": 69.1,
+   "end": 69.4
+  },
+  {
+   "i": 189,
+   "word": "de",
+   "start": 69.4,
+   "end": 69.6
+  },
+  {
+   "i": 190,
+   "word": "você",
+   "start": 69.6,
+   "end": 69.8
+  },
+  {
+   "i": 191,
+   "word": "girar",
+   "start": 69.8,
+   "end": 70.16
+  },
+  {
+   "i": 192,
+   "word": "a",
+   "start": 70.16,
+   "end": 70.38
+  },
+  {
+   "i": 193,
+   "word": "chave.",
+   "start": 70.38,
+   "end": 70.74
+  },
+  {
+   "i": 194,
+   "word": "Ele",
+   "start": 71.0,
+   "end": 71.24
+  },
+  {
+   "i": 195,
+   "word": "já",
+   "start": 71.24,
+   "end": 71.44
+  },
+  {
+   "i": 196,
+   "word": "está",
+   "start": 71.44,
+   "end": 71.52
+  },
+  {
+   "i": 197,
+   "word": "lá",
+   "start": 71.52,
+   "end": 71.86
+  },
+  {
+   "i": 198,
+   "word": "pendurado",
+   "start": 71.86,
+   "end": 72.2
+  },
+  {
+   "i": 199,
+   "word": "na",
+   "start": 72.2,
+   "end": 72.36
+  },
+  {
+   "i": 200,
+   "word": "janela,",
+   "start": 72.36,
+   "end": 72.86
+  },
+  {
+   "i": 201,
+   "word": "quase",
+   "start": 72.98,
+   "end": 73.2
+  },
+  {
+   "i": 202,
+   "word": "sorrindo,",
+   "start": 73.2,
+   "end": 73.68
+  },
+  {
+   "i": 203,
+   "word": "com",
+   "start": 73.78,
+   "end": 73.92
+  },
+  {
+   "i": 204,
+   "word": "o",
+   "start": 73.92,
+   "end": 74.08
+  },
+  {
+   "i": 205,
+   "word": "rabo",
+   "start": 74.08,
+   "end": 74.28
+  },
+  {
+   "i": 206,
+   "word": "parecendo",
+   "start": 74.28,
+   "end": 74.74
+  },
+  {
+   "i": 207,
+   "word": "um",
+   "start": 74.74,
+   "end": 74.92
+  },
+  {
+   "i": 208,
+   "word": "limpador",
+   "start": 74.92,
+   "end": 75.34
+  },
+  {
+   "i": 209,
+   "word": "de",
+   "start": 75.34,
+   "end": 75.56
+  },
+  {
+   "i": 210,
+   "word": "para-brisa",
+   "start": 75.56,
+   "end": 75.98
+  },
+  {
+   "i": 211,
+   "word": "no",
+   "start": 75.98,
+   "end": 76.18
+  },
+  {
+   "i": 212,
+   "word": "máximo.",
+   "start": 76.18,
+   "end": 76.62
+  },
+  {
+   "i": 213,
+   "word": "A",
+   "start": 77.04,
+   "end": 77.22
+  },
+  {
+   "i": 214,
+   "word": "porta",
+   "start": 77.22,
+   "end": 77.46
+  },
+  {
+   "i": 215,
+   "word": "abre",
+   "start": 77.46,
+   "end": 77.7
+  },
+  {
+   "i": 216,
+   "word": "e",
+   "start": 77.7,
+   "end": 77.84
+  },
+  {
+   "i": 217,
+   "word": "vira",
+   "start": 77.84,
+   "end": 77.96
+  },
+  {
+   "i": 218,
+   "word": "uma",
+   "start": 77.96,
+   "end": 78.18
+  },
+  {
+   "i": 219,
+   "word": "festa",
+   "start": 78.18,
+   "end": 78.46
+  },
+  {
+   "i": 220,
+   "word": "sem",
+   "start": 78.46,
+   "end": 78.74
+  },
+  {
+   "i": 221,
+   "word": "tamanho",
+   "start": 78.74,
+   "end": 79.06
+  },
+  {
+   "i": 222,
+   "word": "pela",
+   "start": 79.06,
+   "end": 79.32
+  },
+  {
+   "i": 223,
+   "word": "sala,",
+   "start": 79.32,
+   "end": 79.72
+  },
+  {
+   "i": 224,
+   "word": "mesmo",
+   "start": 80.02,
+   "end": 80.36
+  },
+  {
+   "i": 225,
+   "word": "quando",
+   "start": 80.36,
+   "end": 80.66
+  },
+  {
+   "i": 226,
+   "word": "você",
+   "start": 80.66,
+   "end": 80.96
+  },
+  {
+   "i": 227,
+   "word": "só",
+   "start": 80.96,
+   "end": 81.24
+  },
+  {
+   "i": 228,
+   "word": "saiu",
+   "start": 81.24,
+   "end": 81.48
+  },
+  {
+   "i": 229,
+   "word": "dez",
+   "start": 81.48,
+   "end": 81.7
+  },
+  {
+   "i": 230,
+   "word": "minutos",
+   "start": 81.7,
+   "end": 82.18
+  },
+  {
+   "i": 231,
+   "word": "para",
+   "start": 82.18,
+   "end": 82.46
+  },
+  {
+   "i": 232,
+   "word": "comprar",
+   "start": 82.46,
+   "end": 82.84
+  },
+  {
+   "i": 233,
+   "word": "pão.",
+   "start": 82.84,
+   "end": 83.14
+  },
+  {
+   "i": 234,
+   "word": "A",
+   "start": 83.14,
+   "end": 83.84
+  },
+  {
+   "i": 235,
+   "word": "segunda",
+   "start": 83.84,
+   "end": 84.3
+  },
+  {
+   "i": 236,
+   "word": "cena",
+   "start": 84.3,
+   "end": 84.64
+  },
+  {
+   "i": 237,
+   "word": "é",
+   "start": 84.64,
+   "end": 84.8
+  },
+  {
+   "i": 238,
+   "word": "o",
+   "start": 84.8,
+   "end": 85.08
+  },
+  {
+   "i": 239,
+   "word": "completo",
+   "start": 85.08,
+   "end": 85.3
+  },
+  {
+   "i": 240,
+   "word": "oposto.",
+   "start": 85.3,
+   "end": 86.08
+  },
+  {
+   "i": 241,
+   "word": "A",
+   "start": 86.26,
+   "end": 86.34
+  },
+  {
+   "i": 242,
+   "word": "casa",
+   "start": 86.34,
+   "end": 86.64
+  },
+  {
+   "i": 243,
+   "word": "fica",
+   "start": 86.64,
+   "end": 86.98
+  },
+  {
+   "i": 244,
+   "word": "quieta.",
+   "start": 86.98,
+   "end": 87.74
+  },
+  {
+   "i": 245,
+   "word": "Você",
+   "start": 87.88,
+   "end": 88.1
+  },
+  {
+   "i": 246,
+   "word": "está",
+   "start": 88.1,
+   "end": 88.32
+  },
+  {
+   "i": 247,
+   "word": "lá",
+   "start": 88.32,
+   "end": 88.54
+  },
+  {
+   "i": 248,
+   "word": "parado",
+   "start": 88.54,
+   "end": 88.88
+  },
+  {
+   "i": 249,
+   "word": "sem",
+   "start": 88.88,
+   "end": 89.08
+  },
+  {
+   "i": 250,
+   "word": "fazer",
+   "start": 89.08,
+   "end": 89.44
+  },
+  {
+   "i": 251,
+   "word": "nada,",
+   "start": 89.44,
+   "end": 89.82
+  },
+  {
+   "i": 252,
+   "word": "sem",
+   "start": 90.02,
+   "end": 90.08
+  },
+  {
+   "i": 253,
+   "word": "petisco",
+   "start": 90.08,
+   "end": 90.62
+  },
+  {
+   "i": 254,
+   "word": "na",
+   "start": 90.62,
+   "end": 90.84
+  },
+  {
+   "i": 255,
+   "word": "mão,",
+   "start": 90.84,
+   "end": 91.04
+  },
+  {
+   "i": 256,
+   "word": "sem",
+   "start": 91.12,
+   "end": 91.34
+  },
+  {
+   "i": 257,
+   "word": "chamar",
+   "start": 91.34,
+   "end": 91.84
+  },
+  {
+   "i": 258,
+   "word": "pelo",
+   "start": 91.84,
+   "end": 92.1
+  },
+  {
+   "i": 259,
+   "word": "nome.",
+   "start": 92.1,
+   "end": 92.52
+  },
+  {
+   "i": 260,
+   "word": "Quando",
+   "start": 92.88,
+   "end": 93.08
+  },
+  {
+   "i": 261,
+   "word": "olha",
+   "start": 93.08,
+   "end": 93.36
+  },
+  {
+   "i": 262,
+   "word": "para",
+   "start": 93.36,
+   "end": 93.56
+  },
+  {
+   "i": 263,
+   "word": "o",
+   "start": 93.56,
+   "end": 93.74
+  },
+  {
+   "i": 264,
+   "word": "chão,",
+   "start": 93.74,
+   "end": 93.98
+  },
+  {
+   "i": 265,
+   "word": "percebe",
+   "start": 94.14,
+   "end": 94.44
+  },
+  {
+   "i": 266,
+   "word": "que",
+   "start": 94.44,
+   "end": 94.58
+  },
+  {
+   "i": 267,
+   "word": "ele",
+   "start": 94.58,
+   "end": 94.8
+  },
+  {
+   "i": 268,
+   "word": "está",
+   "start": 94.8,
+   "end": 94.92
+  },
+  {
+   "i": 269,
+   "word": "deitado",
+   "start": 94.92,
+   "end": 95.38
+  },
+  {
+   "i": 270,
+   "word": "em",
+   "start": 95.38,
+   "end": 95.62
+  },
+  {
+   "i": 271,
+   "word": "silêncio,",
+   "start": 95.62,
+   "end": 96.16
+  },
+  {
+   "i": 272,
+   "word": "te",
+   "start": 96.32,
+   "end": 96.48
+  },
+  {
+   "i": 273,
+   "word": "encarando",
+   "start": 96.48,
+   "end": 96.9
+  },
+  {
+   "i": 274,
+   "word": "fixamente.",
+   "start": 96.9,
+   "end": 97.7
+  },
+  {
+   "i": 275,
+   "word": "Quem",
+   "start": 98.1,
+   "end": 98.34
+  },
+  {
+   "i": 276,
+   "word": "já",
+   "start": 98.34,
+   "end": 98.6
+  },
+  {
+   "i": 277,
+   "word": "conviveu",
+   "start": 98.6,
+   "end": 99.06
+  },
+  {
+   "i": 278,
+   "word": "com",
+   "start": 99.06,
+   "end": 99.28
+  },
+  {
+   "i": 279,
+   "word": "mais",
+   "start": 99.28,
+   "end": 99.52
+  },
+  {
+   "i": 280,
+   "word": "de",
+   "start": 99.52,
+   "end": 99.66
+  },
+  {
+   "i": 281,
+   "word": "um",
+   "start": 99.66,
+   "end": 99.84
+  },
+  {
+   "i": 282,
+   "word": "cachorro",
+   "start": 99.84,
+   "end": 100.24
+  },
+  {
+   "i": 283,
+   "word": "sabe",
+   "start": 100.24,
+   "end": 100.52
+  },
+  {
+   "i": 284,
+   "word": "que",
+   "start": 100.52,
+   "end": 100.78
+  },
+  {
+   "i": 285,
+   "word": "cada",
+   "start": 100.78,
+   "end": 100.98
+  },
+  {
+   "i": 286,
+   "word": "um",
+   "start": 100.98,
+   "end": 101.18
+  },
+  {
+   "i": 287,
+   "word": "faz",
+   "start": 101.18,
+   "end": 101.32
+  },
+  {
+   "i": 288,
+   "word": "isso",
+   "start": 101.32,
+   "end": 101.6
+  },
+  {
+   "i": 289,
+   "word": "de",
+   "start": 101.6,
+   "end": 101.74
+  },
+  {
+   "i": 290,
+   "word": "um",
+   "start": 101.74,
+   "end": 101.92
+  },
+  {
+   "i": 291,
+   "word": "jeito:",
+   "start": 101.92,
+   "end": 102.3
+  },
+  {
+   "i": 292,
+   "word": "tem",
+   "start": 102.66,
+   "end": 102.82
+  },
+  {
+   "i": 293,
+   "word": "o",
+   "start": 102.82,
+   "end": 102.98
+  },
+  {
+   "i": 294,
+   "word": "cão",
+   "start": 102.98,
+   "end": 103.12
+  },
+  {
+   "i": 295,
+   "word": "derretido,",
+   "start": 103.12,
+   "end": 103.82
+  },
+  {
+   "i": 296,
+   "word": "que",
+   "start": 103.82,
+   "end": 104.06
+  },
+  {
+   "i": 297,
+   "word": "parece",
+   "start": 104.06,
+   "end": 104.36
+  },
+  {
+   "i": 298,
+   "word": "entregar",
+   "start": 104.36,
+   "end": 104.82
+  },
+  {
+   "i": 299,
+   "word": "o",
+   "start": 104.82,
+   "end": 105.0
+  },
+  {
+   "i": 300,
+   "word": "coração",
+   "start": 105.0,
+   "end": 105.3
+  },
+  {
+   "i": 301,
+   "word": "inteiro",
+   "start": 105.3,
+   "end": 105.74
+  },
+  {
+   "i": 302,
+   "word": "só",
+   "start": 105.74,
+   "end": 106.02
+  },
+  {
+   "i": 303,
+   "word": "no",
+   "start": 106.02,
+   "end": 106.16
+  },
+  {
+   "i": 304,
+   "word": "olhar,",
+   "start": 106.16,
+   "end": 106.56
+  },
+  {
+   "i": 305,
+   "word": "e",
+   "start": 106.56,
+   "end": 107.04
+  },
+  {
+   "i": 306,
+   "word": "tem",
+   "start": 107.04,
+   "end": 107.26
+  },
+  {
+   "i": 307,
+   "word": "aquele",
+   "start": 107.26,
+   "end": 107.6
+  },
+  {
+   "i": 308,
+   "word": "mais",
+   "start": 107.6,
+   "end": 108.0
+  },
+  {
+   "i": 309,
+   "word": "independente,",
+   "start": 108.0,
+   "end": 109.02
+  },
+  {
+   "i": 310,
+   "word": "quase",
+   "start": 109.02,
+   "end": 109.34
+  },
+  {
+   "i": 311,
+   "word": "uma",
+   "start": 109.34,
+   "end": 109.58
+  },
+  {
+   "i": 312,
+   "word": "pequena",
+   "start": 109.58,
+   "end": 109.96
+  },
+  {
+   "i": 313,
+   "word": "realeza,",
+   "start": 109.96,
+   "end": 110.6
+  },
+  {
+   "i": 314,
+   "word": "que",
+   "start": 110.6,
+   "end": 110.84
+  },
+  {
+   "i": 315,
+   "word": "só",
+   "start": 110.84,
+   "end": 111.1
+  },
+  {
+   "i": 316,
+   "word": "aceita",
+   "start": 111.1,
+   "end": 111.44
+  },
+  {
+   "i": 317,
+   "word": "carinho",
+   "start": 111.44,
+   "end": 111.82
+  },
+  {
+   "i": 318,
+   "word": "no",
+   "start": 111.82,
+   "end": 112.02
+  },
+  {
+   "i": 319,
+   "word": "horário",
+   "start": 112.02,
+   "end": 112.34
+  },
+  {
+   "i": 320,
+   "word": "dele",
+   "start": 112.34,
+   "end": 112.62
+  },
+  {
+   "i": 321,
+   "word": "e",
+   "start": 112.62,
+   "end": 112.88
+  },
+  {
+   "i": 322,
+   "word": "usa",
+   "start": 112.88,
+   "end": 113.12
+  },
+  {
+   "i": 323,
+   "word": "o",
+   "start": 113.12,
+   "end": 113.34
+  },
+  {
+   "i": 324,
+   "word": "olhar",
+   "start": 113.34,
+   "end": 113.52
+  },
+  {
+   "i": 325,
+   "word": "direto",
+   "start": 113.52,
+   "end": 114.06
+  },
+  {
+   "i": 326,
+   "word": "para",
+   "start": 114.06,
+   "end": 114.26
+  },
+  {
+   "i": 327,
+   "word": "cobrar",
+   "start": 114.26,
+   "end": 114.6
+  },
+  {
+   "i": 328,
+   "word": "comida",
+   "start": 114.6,
+   "end": 115.06
+  },
+  {
+   "i": 329,
+   "word": "ou",
+   "start": 115.06,
+   "end": 115.3
+  },
+  {
+   "i": 330,
+   "word": "passeio.",
+   "start": 115.3,
+   "end": 116.42
+  },
+  {
+   "i": 331,
+   "word": "Na",
+   "start": 118.44,
+   "end": 118.6
+  },
+  {
+   "i": 332,
+   "word": "correria",
+   "start": 118.6,
+   "end": 119.0
+  },
+  {
+   "i": 333,
+   "word": "do",
+   "start": 119.0,
+   "end": 119.24
+  },
+  {
+   "i": 334,
+   "word": "dia,",
+   "start": 119.24,
+   "end": 119.5
+  },
+  {
+   "i": 335,
+   "word": "a",
+   "start": 119.8,
+   "end": 119.9
+  },
+  {
+   "i": 336,
+   "word": "gente",
+   "start": 119.9,
+   "end": 120.16
+  },
+  {
+   "i": 337,
+   "word": "deixa",
+   "start": 120.16,
+   "end": 120.5
+  },
+  {
+   "i": 338,
+   "word": "esse",
+   "start": 120.5,
+   "end": 120.68
+  },
+  {
+   "i": 339,
+   "word": "olhar",
+   "start": 120.68,
+   "end": 120.94
+  },
+  {
+   "i": 340,
+   "word": "passar",
+   "start": 120.94,
+   "end": 121.34
+  },
+  {
+   "i": 341,
+   "word": "batido",
+   "start": 121.34,
+   "end": 121.82
+  },
+  {
+   "i": 342,
+   "word": "dezenas",
+   "start": 121.82,
+   "end": 122.32
+  },
+  {
+   "i": 343,
+   "word": "de",
+   "start": 122.32,
+   "end": 122.52
+  },
+  {
+   "i": 344,
+   "word": "vezes",
+   "start": 122.52,
+   "end": 122.88
+  },
+  {
+   "i": 345,
+   "word": "e",
+   "start": 122.88,
+   "end": 123.08
+  },
+  {
+   "i": 346,
+   "word": "só",
+   "start": 123.08,
+   "end": 123.28
+  },
+  {
+   "i": 347,
+   "word": "se",
+   "start": 123.28,
+   "end": 123.52
+  },
+  {
+   "i": 348,
+   "word": "pergunta",
+   "start": 123.52,
+   "end": 123.78
+  },
+  {
+   "i": 349,
+   "word": "depois",
+   "start": 123.78,
+   "end": 124.28
+  },
+  {
+   "i": 350,
+   "word": "o",
+   "start": 124.28,
+   "end": 124.42
+  },
+  {
+   "i": 351,
+   "word": "que",
+   "start": 124.42,
+   "end": 124.62
+  },
+  {
+   "i": 352,
+   "word": "diabos",
+   "start": 124.62,
+   "end": 124.96
+  },
+  {
+   "i": 353,
+   "word": "passa",
+   "start": 124.96,
+   "end": 125.2
+  },
+  {
+   "i": 354,
+   "word": "na",
+   "start": 125.2,
+   "end": 125.36
+  },
+  {
+   "i": 355,
+   "word": "cabeça",
+   "start": 125.36,
+   "end": 125.7
+  },
+  {
+   "i": 356,
+   "word": "dele",
+   "start": 125.7,
+   "end": 125.86
+  },
+  {
+   "i": 357,
+   "word": "naquela",
+   "start": 125.86,
+   "end": 126.3
+  },
+  {
+   "i": 358,
+   "word": "hora.",
+   "start": 126.3,
+   "end": 126.6
+  },
+  {
+   "i": 359,
+   "word": "Porque",
+   "start": 126.8,
+   "end": 127.1
+  },
+  {
+   "i": 360,
+   "word": "na",
+   "start": 127.1,
+   "end": 127.28
+  },
+  {
+   "i": 361,
+   "word": "natureza,",
+   "start": 127.28,
+   "end": 127.86
+  },
+  {
+   "i": 362,
+   "word": "encarar",
+   "start": 128.0,
+   "end": 128.32
+  },
+  {
+   "i": 363,
+   "word": "outro",
+   "start": 128.32,
+   "end": 128.62
+  },
+  {
+   "i": 364,
+   "word": "bicho",
+   "start": 128.62,
+   "end": 128.94
+  },
+  {
+   "i": 365,
+   "word": "nos",
+   "start": 128.94,
+   "end": 129.1
+  },
+  {
+   "i": 366,
+   "word": "olhos",
+   "start": 129.1,
+   "end": 129.34
+  },
+  {
+   "i": 367,
+   "word": "costuma",
+   "start": 129.34,
+   "end": 129.72
+  },
+  {
+   "i": 368,
+   "word": "dar",
+   "start": 129.72,
+   "end": 130.0
+  },
+  {
+   "i": 369,
+   "word": "briga.",
+   "start": 130.0,
+   "end": 130.42
+  },
+  {
+   "i": 370,
+   "word": "Entre",
+   "start": 130.62,
+   "end": 130.88
+  },
+  {
+   "i": 371,
+   "word": "lobos,",
+   "start": 130.88,
+   "end": 131.3
+  },
+  {
+   "i": 372,
+   "word": "olhar",
+   "start": 131.44,
+   "end": 131.72
+  },
+  {
+   "i": 373,
+   "word": "fixo",
+   "start": 131.72,
+   "end": 132.04
+  },
+  {
+   "i": 374,
+   "word": "é",
+   "start": 132.04,
+   "end": 132.22
+  },
+  {
+   "i": 375,
+   "word": "desafio.",
+   "start": 132.22,
+   "end": 132.84
+  },
+  {
+   "i": 376,
+   "word": "Então",
+   "start": 133.18,
+   "end": 133.56
+  },
+  {
+   "i": 377,
+   "word": "como",
+   "start": 133.56,
+   "end": 133.76
+  },
+  {
+   "i": 378,
+   "word": "é",
+   "start": 133.76,
+   "end": 133.84
+  },
+  {
+   "i": 379,
+   "word": "que",
+   "start": 133.84,
+   "end": 133.92
+  },
+  {
+   "i": 380,
+   "word": "um",
+   "start": 133.92,
+   "end": 134.12
+  },
+  {
+   "i": 381,
+   "word": "parente",
+   "start": 134.12,
+   "end": 134.6
+  },
+  {
+   "i": 382,
+   "word": "direto",
+   "start": 134.6,
+   "end": 134.84
+  },
+  {
+   "i": 383,
+   "word": "dos",
+   "start": 134.84,
+   "end": 135.1
+  },
+  {
+   "i": 384,
+   "word": "lobos",
+   "start": 135.1,
+   "end": 135.46
+  },
+  {
+   "i": 385,
+   "word": "não",
+   "start": 135.46,
+   "end": 135.68
+  },
+  {
+   "i": 386,
+   "word": "só",
+   "start": 135.68,
+   "end": 135.92
+  },
+  {
+   "i": 387,
+   "word": "perdeu",
+   "start": 135.92,
+   "end": 136.28
+  },
+  {
+   "i": 388,
+   "word": "o",
+   "start": 136.28,
+   "end": 136.38
+  },
+  {
+   "i": 389,
+   "word": "medo",
+   "start": 136.38,
+   "end": 136.56
+  },
+  {
+   "i": 390,
+   "word": "de",
+   "start": 136.56,
+   "end": 136.76
+  },
+  {
+   "i": 391,
+   "word": "nos",
+   "start": 136.76,
+   "end": 136.94
+  },
+  {
+   "i": 392,
+   "word": "encarar,",
+   "start": 136.94,
+   "end": 137.62
+  },
+  {
+   "i": 393,
+   "word": "como",
+   "start": 137.62,
+   "end": 137.86
+  },
+  {
+   "i": 394,
+   "word": "ganhou",
+   "start": 137.86,
+   "end": 138.22
+  },
+  {
+   "i": 395,
+   "word": "uma",
+   "start": 138.22,
+   "end": 138.44
+  },
+  {
+   "i": 396,
+   "word": "peça",
+   "start": 138.44,
+   "end": 138.76
+  },
+  {
+   "i": 397,
+   "word": "nova",
+   "start": 138.76,
+   "end": 139.02
+  },
+  {
+   "i": 398,
+   "word": "no",
+   "start": 139.02,
+   "end": 139.22
+  },
+  {
+   "i": 399,
+   "word": "rosto",
+   "start": 139.22,
+   "end": 139.6
+  },
+  {
+   "i": 400,
+   "word": "só",
+   "start": 139.6,
+   "end": 139.88
+  },
+  {
+   "i": 401,
+   "word": "para",
+   "start": 139.88,
+   "end": 140.06
+  },
+  {
+   "i": 402,
+   "word": "fazer",
+   "start": 140.06,
+   "end": 140.36
+  },
+  {
+   "i": 403,
+   "word": "isso",
+   "start": 140.36,
+   "end": 140.68
+  },
+  {
+   "i": 404,
+   "word": "melhor?",
+   "start": 140.68,
+   "end": 141.18
+  },
+  {
+   "i": 405,
+   "word": "Em",
+   "start": 143.98,
+   "end": 144.62
+  },
+  {
+   "i": 406,
+   "word": "2019,",
+   "start": 144.62,
+   "end": 145.26
+  },
+  {
+   "i": 407,
+   "word": "uma",
+   "start": 145.66,
+   "end": 145.8
+  },
+  {
+   "i": 408,
+   "word": "equipe",
+   "start": 145.8,
+   "end": 146.14
+  },
+  {
+   "i": 409,
+   "word": "liderada",
+   "start": 146.14,
+   "end": 146.7
+  },
+  {
+   "i": 410,
+   "word": "pela",
+   "start": 146.7,
+   "end": 146.94
+  },
+  {
+   "i": 411,
+   "word": "pesquisadora",
+   "start": 146.94,
+   "end": 147.64
+  },
+  {
+   "i": 412,
+   "word": "Juliane",
+   "start": 147.64,
+   "end": 148.08
+  },
+  {
+   "i": 413,
+   "word": "Camínsqui",
+   "start": 148.08,
+   "end": 148.74
+  },
+  {
+   "i": 414,
+   "word": "publicou",
+   "start": 148.74,
+   "end": 149.4
+  },
+  {
+   "i": 415,
+   "word": "na",
+   "start": 149.4,
+   "end": 149.58
+  },
+  {
+   "i": 416,
+   "word": "revista",
+   "start": 149.58,
+   "end": 150.04
+  },
+  {
+   "i": 417,
+   "word": "Pê",
+   "start": 150.04,
+   "end": 150.27
+  },
+  {
+   "i": 418,
+   "word": "Ene",
+   "start": 150.27,
+   "end": 150.5
+  },
+  {
+   "i": 419,
+   "word": "Á",
+   "start": 150.5,
+   "end": 150.62
+  },
+  {
+   "i": 420,
+   "word": "Esse",
+   "start": 150.62,
+   "end": 150.76
+  },
+  {
+   "i": 421,
+   "word": "um",
+   "start": 150.76,
+   "end": 151.04
+  },
+  {
+   "i": 422,
+   "word": "estudo",
+   "start": 151.04,
+   "end": 151.3
+  },
+  {
+   "i": 423,
+   "word": "bem",
+   "start": 151.3,
+   "end": 151.6
+  },
+  {
+   "i": 424,
+   "word": "direto",
+   "start": 151.6,
+   "end": 152.12
+  },
+  {
+   "i": 425,
+   "word": "de",
+   "start": 152.12,
+   "end": 152.26
+  },
+  {
+   "i": 426,
+   "word": "anatomia",
+   "start": 152.26,
+   "end": 152.86
+  },
+  {
+   "i": 427,
+   "word": "comparada.",
+   "start": 152.86,
+   "end": 153.54
+  },
+  {
+   "i": 428,
+   "word": "Eles",
+   "start": 154.0,
+   "end": 154.28
+  },
+  {
+   "i": 429,
+   "word": "examinaram",
+   "start": 154.28,
+   "end": 154.82
+  },
+  {
+   "i": 430,
+   "word": "os",
+   "start": 154.82,
+   "end": 155.06
+  },
+  {
+   "i": 431,
+   "word": "músculos",
+   "start": 155.06,
+   "end": 155.42
+  },
+  {
+   "i": 432,
+   "word": "do",
+   "start": 155.42,
+   "end": 155.66
+  },
+  {
+   "i": 433,
+   "word": "rosto",
+   "start": 155.66,
+   "end": 156.08
+  },
+  {
+   "i": 434,
+   "word": "de",
+   "start": 156.08,
+   "end": 156.46
+  },
+  {
+   "i": 435,
+   "word": "seis",
+   "start": 156.46,
+   "end": 156.74
+  },
+  {
+   "i": 436,
+   "word": "cães",
+   "start": 156.74,
+   "end": 157.14
+  },
+  {
+   "i": 437,
+   "word": "domésticos",
+   "start": 157.14,
+   "end": 157.88
+  },
+  {
+   "i": 438,
+   "word": "e",
+   "start": 157.88,
+   "end": 158.18
+  },
+  {
+   "i": 439,
+   "word": "quatro",
+   "start": 158.18,
+   "end": 158.52
+  },
+  {
+   "i": 440,
+   "word": "lobos",
+   "start": 158.52,
+   "end": 158.88
+  },
+  {
+   "i": 441,
+   "word": "cinzentos.",
+   "start": 158.88,
+   "end": 160.06
+  },
+  {
+   "i": 442,
+   "word": "Na",
+   "start": 160.32,
+   "end": 160.5
+  },
+  {
+   "i": 443,
+   "word": "hora",
+   "start": 160.5,
+   "end": 160.72
+  },
+  {
+   "i": 444,
+   "word": "de",
+   "start": 160.72,
+   "end": 161.06
+  },
+  {
+   "i": 445,
+   "word": "comparar",
+   "start": 161.06,
+   "end": 161.48
+  },
+  {
+   "i": 446,
+   "word": "fibra",
+   "start": 161.48,
+   "end": 161.78
+  },
+  {
+   "i": 447,
+   "word": "por",
+   "start": 161.78,
+   "end": 162.06
+  },
+  {
+   "i": 448,
+   "word": "fibra",
+   "start": 162.06,
+   "end": 162.34
+  },
+  {
+   "i": 449,
+   "word": "ao",
+   "start": 162.34,
+   "end": 162.48
+  },
+  {
+   "i": 450,
+   "word": "redor",
+   "start": 162.48,
+   "end": 162.76
+  },
+  {
+   "i": 451,
+   "word": "dos",
+   "start": 162.76,
+   "end": 163.06
+  },
+  {
+   "i": 452,
+   "word": "olhos,",
+   "start": 163.06,
+   "end": 163.46
+  },
+  {
+   "i": 453,
+   "word": "saltou",
+   "start": 163.46,
+   "end": 164.16
+  },
+  {
+   "i": 454,
+   "word": "uma",
+   "start": 164.16,
+   "end": 164.4
+  },
+  {
+   "i": 455,
+   "word": "diferença",
+   "start": 164.4,
+   "end": 165.0
+  },
+  {
+   "i": 456,
+   "word": "enorme.",
+   "start": 165.0,
+   "end": 165.58
+  },
+  {
+   "i": 457,
+   "word": "Todos",
+   "start": 166.18,
+   "end": 166.4
+  },
+  {
+   "i": 458,
+   "word": "os",
+   "start": 166.4,
+   "end": 166.66
+  },
+  {
+   "i": 459,
+   "word": "cães",
+   "start": 166.66,
+   "end": 166.98
+  },
+  {
+   "i": 460,
+   "word": "tinham",
+   "start": 166.98,
+   "end": 167.28
+  },
+  {
+   "i": 461,
+   "word": "um",
+   "start": 167.28,
+   "end": 167.48
+  },
+  {
+   "i": 462,
+   "word": "músculo",
+   "start": 167.48,
+   "end": 167.82
+  },
+  {
+   "i": 463,
+   "word": "bem",
+   "start": 167.82,
+   "end": 168.16
+  },
+  {
+   "i": 464,
+   "word": "formado",
+   "start": 168.16,
+   "end": 168.74
+  },
+  {
+   "i": 465,
+   "word": "logo",
+   "start": 168.74,
+   "end": 169.1
+  },
+  {
+   "i": 466,
+   "word": "acima",
+   "start": 169.1,
+   "end": 169.52
+  },
+  {
+   "i": 467,
+   "word": "do",
+   "start": 169.52,
+   "end": 169.66
+  },
+  {
+   "i": 468,
+   "word": "canto",
+   "start": 169.66,
+   "end": 170.0
+  },
+  {
+   "i": 469,
+   "word": "interno",
+   "start": 170.0,
+   "end": 170.42
+  },
+  {
+   "i": 470,
+   "word": "do",
+   "start": 170.42,
+   "end": 170.64
+  },
+  {
+   "i": 471,
+   "word": "olho.",
+   "start": 170.64,
+   "end": 170.98
+  },
+  {
+   "i": 472,
+   "word": "O",
+   "start": 171.36,
+   "end": 171.44
+  },
+  {
+   "i": 473,
+   "word": "nome",
+   "start": 171.44,
+   "end": 171.64
+  },
+  {
+   "i": 474,
+   "word": "oficial",
+   "start": 171.64,
+   "end": 172.14
+  },
+  {
+   "i": 475,
+   "word": "é",
+   "start": 172.36,
+   "end": 172.645
+  },
+  {
+   "i": 476,
+   "word": "levator",
+   "start": 172.645,
+   "end": 172.93
+  },
+  {
+   "i": 477,
+   "word": "ânguli",
+   "start": 172.93,
+   "end": 173.215
+  },
+  {
+   "i": 478,
+   "word": "óculi",
+   "start": 173.215,
+   "end": 173.5
+  },
+  {
+   "i": 479,
+   "word": "mediális,",
+   "start": 173.5,
+   "end": 174.3
+  },
+  {
+   "i": 480,
+   "word": "que",
+   "start": 174.4,
+   "end": 174.56
+  },
+  {
+   "i": 481,
+   "word": "parece",
+   "start": 174.56,
+   "end": 174.78
+  },
+  {
+   "i": 482,
+   "word": "feitiço",
+   "start": 174.78,
+   "end": 175.36
+  },
+  {
+   "i": 483,
+   "word": "de",
+   "start": 175.36,
+   "end": 175.64
+  },
+  {
+   "i": 484,
+   "word": "filme,",
+   "start": 175.64,
+   "end": 175.9
+  },
+  {
+   "i": 485,
+   "word": "então",
+   "start": 176.16,
+   "end": 176.48
+  },
+  {
+   "i": 486,
+   "word": "vamos",
+   "start": 176.48,
+   "end": 176.74
+  },
+  {
+   "i": 487,
+   "word": "simplificar:",
+   "start": 176.74,
+   "end": 177.72
+  },
+  {
+   "i": 488,
+   "word": "pensa",
+   "start": 178.0,
+   "end": 178.36
+  },
+  {
+   "i": 489,
+   "word": "nele",
+   "start": 178.36,
+   "end": 178.6
+  },
+  {
+   "i": 490,
+   "word": "como",
+   "start": 178.6,
+   "end": 178.8
+  },
+  {
+   "i": 491,
+   "word": "um",
+   "start": 178.8,
+   "end": 179.04
+  },
+  {
+   "i": 492,
+   "word": "cabinho",
+   "start": 179.04,
+   "end": 179.34
+  },
+  {
+   "i": 493,
+   "word": "puxador",
+   "start": 179.34,
+   "end": 179.92
+  },
+  {
+   "i": 494,
+   "word": "preso",
+   "start": 179.92,
+   "end": 180.28
+  },
+  {
+   "i": 495,
+   "word": "na",
+   "start": 180.28,
+   "end": 180.44
+  },
+  {
+   "i": 496,
+   "word": "ponta",
+   "start": 180.44,
+   "end": 180.8
+  },
+  {
+   "i": 497,
+   "word": "de",
+   "start": 180.8,
+   "end": 180.98
+  },
+  {
+   "i": 498,
+   "word": "dentro",
+   "start": 180.98,
+   "end": 181.22
+  },
+  {
+   "i": 499,
+   "word": "da",
+   "start": 181.22,
+   "end": 181.44
+  },
+  {
+   "i": 500,
+   "word": "sobrancelha.",
+   "start": 181.44,
+   "end": 182.32
+  },
+  {
+   "i": 501,
+   "word": "Nos",
+   "start": 182.62,
+   "end": 182.82
+  },
+  {
+   "i": 502,
+   "word": "lobos",
+   "start": 182.82,
+   "end": 183.18
+  },
+  {
+   "i": 503,
+   "word": "cinzentos,",
+   "start": 183.18,
+   "end": 183.82
+  },
+  {
+   "i": 504,
+   "word": "esse",
+   "start": 183.92,
+   "end": 184.08
+  },
+  {
+   "i": 505,
+   "word": "cabo",
+   "start": 184.08,
+   "end": 184.34
+  },
+  {
+   "i": 506,
+   "word": "simplesmente",
+   "start": 184.34,
+   "end": 185.14
+  },
+  {
+   "i": 507,
+   "word": "não",
+   "start": 185.14,
+   "end": 185.48
+  },
+  {
+   "i": 508,
+   "word": "existia,",
+   "start": 185.48,
+   "end": 186.12
+  },
+  {
+   "i": 509,
+   "word": "ou",
+   "start": 186.12,
+   "end": 186.56
+  },
+  {
+   "i": 510,
+   "word": "aparecia",
+   "start": 186.56,
+   "end": 187.14
+  },
+  {
+   "i": 511,
+   "word": "só",
+   "start": 187.14,
+   "end": 187.38
+  },
+  {
+   "i": 512,
+   "word": "como",
+   "start": 187.38,
+   "end": 187.6
+  },
+  {
+   "i": 513,
+   "word": "umas",
+   "start": 187.6,
+   "end": 187.8
+  },
+  {
+   "i": 514,
+   "word": "fibras",
+   "start": 187.8,
+   "end": 188.16
+  },
+  {
+   "i": 515,
+   "word": "soltas",
+   "start": 188.16,
+   "end": 188.64
+  },
+  {
+   "i": 516,
+   "word": "sem",
+   "start": 188.64,
+   "end": 188.78
+  },
+  {
+   "i": 517,
+   "word": "força.",
+   "start": 188.78,
+   "end": 189.32
+  },
+  {
+   "i": 518,
+   "word": "Quando",
+   "start": 189.98,
+   "end": 190.18
+  },
+  {
+   "i": 519,
+   "word": "esse",
+   "start": 190.18,
+   "end": 190.36
+  },
+  {
+   "i": 520,
+   "word": "músculo",
+   "start": 190.36,
+   "end": 190.82
+  },
+  {
+   "i": 521,
+   "word": "puxa,",
+   "start": 190.82,
+   "end": 191.22
+  },
+  {
+   "i": 522,
+   "word": "a",
+   "start": 191.22,
+   "end": 191.38
+  },
+  {
+   "i": 523,
+   "word": "sobrancelha",
+   "start": 191.38,
+   "end": 192.02
+  },
+  {
+   "i": 524,
+   "word": "sobe",
+   "start": 192.02,
+   "end": 192.36
+  },
+  {
+   "i": 525,
+   "word": "num",
+   "start": 192.36,
+   "end": 192.56
+  },
+  {
+   "i": 526,
+   "word": "arco",
+   "start": 192.56,
+   "end": 192.92
+  },
+  {
+   "i": 527,
+   "word": "suave.",
+   "start": 192.92,
+   "end": 193.64
+  },
+  {
+   "i": 528,
+   "word": "Isso",
+   "start": 193.76,
+   "end": 194.04
+  },
+  {
+   "i": 529,
+   "word": "dispara",
+   "start": 194.04,
+   "end": 194.52
+  },
+  {
+   "i": 530,
+   "word": "dois",
+   "start": 194.52,
+   "end": 194.78
+  },
+  {
+   "i": 531,
+   "word": "truques",
+   "start": 194.78,
+   "end": 195.12
+  },
+  {
+   "i": 532,
+   "word": "de",
+   "start": 195.12,
+   "end": 195.3
+  },
+  {
+   "i": 533,
+   "word": "uma",
+   "start": 195.3,
+   "end": 195.5
+  },
+  {
+   "i": 534,
+   "word": "vez:",
+   "start": 195.5,
+   "end": 195.84
+  },
+  {
+   "i": 535,
+   "word": "faz",
+   "start": 196.1,
+   "end": 196.16
+  },
+  {
+   "i": 536,
+   "word": "os",
+   "start": 196.16,
+   "end": 196.4
+  },
+  {
+   "i": 537,
+   "word": "olhos",
+   "start": 196.4,
+   "end": 196.64
+  },
+  {
+   "i": 538,
+   "word": "parecerem",
+   "start": 196.64,
+   "end": 197.28
+  },
+  {
+   "i": 539,
+   "word": "maiores,",
+   "start": 197.28,
+   "end": 197.92
+  },
+  {
+   "i": 540,
+   "word": "igual",
+   "start": 197.92,
+   "end": 198.26
+  },
+  {
+   "i": 541,
+   "word": "ao",
+   "start": 198.26,
+   "end": 198.46
+  },
+  {
+   "i": 542,
+   "word": "rosto",
+   "start": 198.46,
+   "end": 198.78
+  },
+  {
+   "i": 543,
+   "word": "de",
+   "start": 198.78,
+   "end": 198.94
+  },
+  {
+   "i": 544,
+   "word": "um",
+   "start": 198.94,
+   "end": 199.06
+  },
+  {
+   "i": 545,
+   "word": "bebê",
+   "start": 199.06,
+   "end": 199.32
+  },
+  {
+   "i": 546,
+   "word": "humano,",
+   "start": 199.32,
+   "end": 199.64
+  },
+  {
+   "i": 547,
+   "word": "e",
+   "start": 199.64,
+   "end": 200.06
+  },
+  {
+   "i": 548,
+   "word": "imita",
+   "start": 200.06,
+   "end": 200.34
+  },
+  {
+   "i": 549,
+   "word": "exatamente",
+   "start": 200.34,
+   "end": 200.98
+  },
+  {
+   "i": 550,
+   "word": "a",
+   "start": 200.98,
+   "end": 201.16
+  },
+  {
+   "i": 551,
+   "word": "sobrancelha",
+   "start": 201.16,
+   "end": 201.8
+  },
+  {
+   "i": 552,
+   "word": "que",
+   "start": 201.8,
+   "end": 201.98
+  },
+  {
+   "i": 553,
+   "word": "a",
+   "start": 201.98,
+   "end": 202.12
+  },
+  {
+   "i": 554,
+   "word": "gente",
+   "start": 202.12,
+   "end": 202.42
+  },
+  {
+   "i": 555,
+   "word": "faz",
+   "start": 202.42,
+   "end": 202.66
+  },
+  {
+   "i": 556,
+   "word": "quando",
+   "start": 202.66,
+   "end": 202.9
+  },
+  {
+   "i": 557,
+   "word": "está",
+   "start": 202.9,
+   "end": 203.16
+  },
+  {
+   "i": 558,
+   "word": "triste.",
+   "start": 203.16,
+   "end": 203.72
+  },
+  {
+   "i": 559,
+   "word": "Resultado:",
+   "start": 204.1,
+   "end": 204.68
+  },
+  {
+   "i": 560,
+   "word": "o",
+   "start": 205.02,
+   "end": 205.1
+  },
+  {
+   "i": 561,
+   "word": "cérebro",
+   "start": 205.1,
+   "end": 205.48
+  },
+  {
+   "i": 562,
+   "word": "humano",
+   "start": 205.48,
+   "end": 205.8
+  },
+  {
+   "i": 563,
+   "word": "derrete",
+   "start": 205.8,
+   "end": 206.26
+  },
+  {
+   "i": 564,
+   "word": "na",
+   "start": 206.26,
+   "end": 206.52
+  },
+  {
+   "i": 565,
+   "word": "hora.",
+   "start": 206.52,
+   "end": 206.82
+  },
+  {
+   "i": 566,
+   "word": "E",
+   "start": 207.26,
+   "end": 207.54
+  },
+  {
+   "i": 567,
+   "word": "não",
+   "start": 207.54,
+   "end": 207.72
+  },
+  {
+   "i": 568,
+   "word": "ficou",
+   "start": 207.72,
+   "end": 208.0
+  },
+  {
+   "i": 569,
+   "word": "só",
+   "start": 208.0,
+   "end": 208.32
+  },
+  {
+   "i": 570,
+   "word": "no",
+   "start": 208.32,
+   "end": 208.5
+  },
+  {
+   "i": 571,
+   "word": "laboratório",
+   "start": 208.5,
+   "end": 209.06
+  },
+  {
+   "i": 572,
+   "word": "de",
+   "start": 209.06,
+   "end": 209.26
+  },
+  {
+   "i": 573,
+   "word": "anatomia.",
+   "start": 209.26,
+   "end": 210.04
+  },
+  {
+   "i": 574,
+   "word": "A",
+   "start": 210.28,
+   "end": 210.44
+  },
+  {
+   "i": 575,
+   "word": "equipe",
+   "start": 210.44,
+   "end": 210.76
+  },
+  {
+   "i": 576,
+   "word": "filmou",
+   "start": 210.76,
+   "end": 211.18
+  },
+  {
+   "i": 577,
+   "word": "vinte",
+   "start": 211.18,
+   "end": 211.62
+  },
+  {
+   "i": 578,
+   "word": "e",
+   "start": 211.62,
+   "end": 211.72
+  },
+  {
+   "i": 579,
+   "word": "sete",
+   "start": 211.72,
+   "end": 212.08
+  },
+  {
+   "i": 580,
+   "word": "cães",
+   "start": 212.08,
+   "end": 212.32
+  },
+  {
+   "i": 581,
+   "word": "de",
+   "start": 212.32,
+   "end": 212.56
+  },
+  {
+   "i": 582,
+   "word": "abrigo",
+   "start": 212.56,
+   "end": 212.9
+  },
+  {
+   "i": 583,
+   "word": "e",
+   "start": 212.9,
+   "end": 213.04
+  },
+  {
+   "i": 584,
+   "word": "nove",
+   "start": 213.04,
+   "end": 213.26
+  },
+  {
+   "i": 585,
+   "word": "lobos",
+   "start": 213.26,
+   "end": 213.76
+  },
+  {
+   "i": 586,
+   "word": "por",
+   "start": 213.76,
+   "end": 214.02
+  },
+  {
+   "i": 587,
+   "word": "dois",
+   "start": 214.02,
+   "end": 214.26
+  },
+  {
+   "i": 588,
+   "word": "minutos",
+   "start": 214.26,
+   "end": 214.74
+  },
+  {
+   "i": 589,
+   "word": "na",
+   "start": 214.74,
+   "end": 215.06
+  },
+  {
+   "i": 590,
+   "word": "frente",
+   "start": 215.06,
+   "end": 215.32
+  },
+  {
+   "i": 591,
+   "word": "de",
+   "start": 215.32,
+   "end": 215.54
+  },
+  {
+   "i": 592,
+   "word": "uma",
+   "start": 215.54,
+   "end": 215.7
+  },
+  {
+   "i": 593,
+   "word": "pessoa.",
+   "start": 215.7,
+   "end": 216.16
+  },
+  {
+   "i": 594,
+   "word": "Os",
+   "start": 216.58,
+   "end": 216.86
+  },
+  {
+   "i": 595,
+   "word": "cães",
+   "start": 216.86,
+   "end": 217.22
+  },
+  {
+   "i": 596,
+   "word": "levantaram",
+   "start": 217.22,
+   "end": 217.76
+  },
+  {
+   "i": 597,
+   "word": "a",
+   "start": 217.76,
+   "end": 217.92
+  },
+  {
+   "i": 598,
+   "word": "sobrancelha",
+   "start": 217.92,
+   "end": 218.54
+  },
+  {
+   "i": 599,
+   "word": "interna",
+   "start": 218.54,
+   "end": 218.96
+  },
+  {
+   "i": 600,
+   "word": "muito",
+   "start": 218.96,
+   "end": 219.34
+  },
+  {
+   "i": 601,
+   "word": "mais",
+   "start": 219.34,
+   "end": 219.62
+  },
+  {
+   "i": 602,
+   "word": "vezes",
+   "start": 219.62,
+   "end": 220.1
+  },
+  {
+   "i": 603,
+   "word": "e",
+   "start": 220.1,
+   "end": 220.46
+  },
+  {
+   "i": 604,
+   "word": "com",
+   "start": 220.46,
+   "end": 220.72
+  },
+  {
+   "i": 605,
+   "word": "muito",
+   "start": 220.72,
+   "end": 221.0
+  },
+  {
+   "i": 606,
+   "word": "mais",
+   "start": 221.0,
+   "end": 221.3
+  },
+  {
+   "i": 607,
+   "word": "força",
+   "start": 221.3,
+   "end": 221.68
+  },
+  {
+   "i": 608,
+   "word": "do",
+   "start": 221.68,
+   "end": 221.86
+  },
+  {
+   "i": 609,
+   "word": "que",
+   "start": 221.86,
+   "end": 221.92
+  },
+  {
+   "i": 610,
+   "word": "os",
+   "start": 221.92,
+   "end": 222.18
+  },
+  {
+   "i": 611,
+   "word": "lobos.",
+   "start": 222.18,
+   "end": 223.34
+  },
+  {
+   "i": 612,
+   "word": "Ao",
+   "start": 225.36,
+   "end": 225.42
+  },
+  {
+   "i": 613,
+   "word": "longo",
+   "start": 225.42,
+   "end": 225.7
+  },
+  {
+   "i": 614,
+   "word": "de",
+   "start": 225.7,
+   "end": 225.94
+  },
+  {
+   "i": 615,
+   "word": "milhares",
+   "start": 225.94,
+   "end": 226.34
+  },
+  {
+   "i": 616,
+   "word": "de",
+   "start": 226.34,
+   "end": 226.56
+  },
+  {
+   "i": 617,
+   "word": "anos",
+   "start": 226.56,
+   "end": 226.78
+  },
+  {
+   "i": 618,
+   "word": "convivendo",
+   "start": 226.78,
+   "end": 227.34
+  },
+  {
+   "i": 619,
+   "word": "com",
+   "start": 227.34,
+   "end": 227.58
+  },
+  {
+   "i": 620,
+   "word": "humanos,",
+   "start": 227.58,
+   "end": 227.98
+  },
+  {
+   "i": 621,
+   "word": "os",
+   "start": 228.42,
+   "end": 228.58
+  },
+  {
+   "i": 622,
+   "word": "cães",
+   "start": 228.58,
+   "end": 228.8
+  },
+  {
+   "i": 623,
+   "word": "que",
+   "start": 228.8,
+   "end": 229.08
+  },
+  {
+   "i": 624,
+   "word": "conseguiam",
+   "start": 229.08,
+   "end": 229.5
+  },
+  {
+   "i": 625,
+   "word": "fazer",
+   "start": 229.5,
+   "end": 229.82
+  },
+  {
+   "i": 626,
+   "word": "essa",
+   "start": 229.82,
+   "end": 230.1
+  },
+  {
+   "i": 627,
+   "word": "cara",
+   "start": 230.1,
+   "end": 230.38
+  },
+  {
+   "i": 628,
+   "word": "ativavam",
+   "start": 230.38,
+   "end": 230.9
+  },
+  {
+   "i": 629,
+   "word": "um",
+   "start": 230.9,
+   "end": 231.22
+  },
+  {
+   "i": 630,
+   "word": "reflexo",
+   "start": 231.22,
+   "end": 231.7
+  },
+  {
+   "i": 631,
+   "word": "automático",
+   "start": 231.7,
+   "end": 232.26
+  },
+  {
+   "i": 632,
+   "word": "de",
+   "start": 232.26,
+   "end": 232.48
+  },
+  {
+   "i": 633,
+   "word": "cuidado",
+   "start": 232.48,
+   "end": 232.84
+  },
+  {
+   "i": 634,
+   "word": "na",
+   "start": 232.84,
+   "end": 233.06
+  },
+  {
+   "i": 635,
+   "word": "gente.",
+   "start": 233.06,
+   "end": 233.52
+  },
+  {
+   "i": 636,
+   "word": "Sem",
+   "start": 233.9,
+   "end": 234.1
+  },
+  {
+   "i": 637,
+   "word": "ninguém",
+   "start": 234.1,
+   "end": 234.54
+  },
+  {
+   "i": 638,
+   "word": "combinar",
+   "start": 234.54,
+   "end": 235.02
+  },
+  {
+   "i": 639,
+   "word": "nada,",
+   "start": 235.02,
+   "end": 235.4
+  },
+  {
+   "i": 640,
+   "word": "a",
+   "start": 235.72,
+   "end": 235.84
+  },
+  {
+   "i": 641,
+   "word": "gente",
+   "start": 235.84,
+   "end": 236.12
+  },
+  {
+   "i": 642,
+   "word": "protegeu",
+   "start": 236.12,
+   "end": 236.64
+  },
+  {
+   "i": 643,
+   "word": "mais",
+   "start": 236.64,
+   "end": 236.96
+  },
+  {
+   "i": 644,
+   "word": "quem",
+   "start": 236.96,
+   "end": 237.18
+  },
+  {
+   "i": 645,
+   "word": "olhava",
+   "start": 237.18,
+   "end": 237.6
+  },
+  {
+   "i": 646,
+   "word": "assim.",
+   "start": 237.6,
+   "end": 238.1
+  },
+  {
+   "i": 647,
+   "word": "Geração",
+   "start": 238.58,
+   "end": 239.0
+  },
+  {
+   "i": 648,
+   "word": "após",
+   "start": 239.0,
+   "end": 239.32
+  },
+  {
+   "i": 649,
+   "word": "geração,",
+   "start": 239.32,
+   "end": 239.94
+  },
+  {
+   "i": 650,
+   "word": "a",
+   "start": 240.14,
+   "end": 240.2
+  },
+  {
+   "i": 651,
+   "word": "nossa",
+   "start": 240.2,
+   "end": 240.44
+  },
+  {
+   "i": 652,
+   "word": "própria",
+   "start": 240.44,
+   "end": 240.74
+  },
+  {
+   "i": 653,
+   "word": "empatia",
+   "start": 240.74,
+   "end": 241.4
+  },
+  {
+   "i": 654,
+   "word": "foi",
+   "start": 241.4,
+   "end": 241.6
+  },
+  {
+   "i": 655,
+   "word": "moldando",
+   "start": 241.6,
+   "end": 242.08
+  },
+  {
+   "i": 656,
+   "word": "o",
+   "start": 242.08,
+   "end": 242.22
+  },
+  {
+   "i": 657,
+   "word": "rosto",
+   "start": 242.22,
+   "end": 242.52
+  },
+  {
+   "i": 658,
+   "word": "deles.",
+   "start": 242.52,
+   "end": 243.0
+  },
+  {
+   "i": 659,
+   "word": "Você",
+   "start": 243.68,
+   "end": 243.96
+  },
+  {
+   "i": 660,
+   "word": "vê",
+   "start": 243.96,
+   "end": 244.12
+  },
+  {
+   "i": 661,
+   "word": "isso",
+   "start": 244.12,
+   "end": 244.36
+  },
+  {
+   "i": 662,
+   "word": "funcionando",
+   "start": 244.36,
+   "end": 245.04
+  },
+  {
+   "i": 663,
+   "word": "todo",
+   "start": 245.04,
+   "end": 245.38
+  },
+  {
+   "i": 664,
+   "word": "dia",
+   "start": 245.38,
+   "end": 245.62
+  },
+  {
+   "i": 665,
+   "word": "em",
+   "start": 245.62,
+   "end": 245.86
+  },
+  {
+   "i": 666,
+   "word": "casa:",
+   "start": 245.86,
+   "end": 246.22
+  },
+  {
+   "i": 667,
+   "word": "basta",
+   "start": 246.54,
+   "end": 246.84
+  },
+  {
+   "i": 668,
+   "word": "soltar",
+   "start": 246.84,
+   "end": 247.22
+  },
+  {
+   "i": 669,
+   "word": "a",
+   "start": 247.22,
+   "end": 247.32
+  },
+  {
+   "i": 670,
+   "word": "palavra",
+   "start": 247.32,
+   "end": 247.66
+  },
+  {
+   "i": 671,
+   "word": "rua",
+   "start": 247.66,
+   "end": 247.92
+  },
+  {
+   "i": 672,
+   "word": "no",
+   "start": 247.92,
+   "end": 248.12
+  },
+  {
+   "i": 673,
+   "word": "meio",
+   "start": 248.12,
+   "end": 248.28
+  },
+  {
+   "i": 674,
+   "word": "de",
+   "start": 248.28,
+   "end": 248.46
+  },
+  {
+   "i": 675,
+   "word": "uma",
+   "start": 248.46,
+   "end": 248.68
+  },
+  {
+   "i": 676,
+   "word": "frase",
+   "start": 248.68,
+   "end": 248.94
+  },
+  {
+   "i": 677,
+   "word": "para",
+   "start": 248.94,
+   "end": 249.18
+  },
+  {
+   "i": 678,
+   "word": "a",
+   "start": 249.18,
+   "end": 249.26
+  },
+  {
+   "i": 679,
+   "word": "orelha",
+   "start": 249.26,
+   "end": 249.48
+  },
+  {
+   "i": 680,
+   "word": "levantar",
+   "start": 249.48,
+   "end": 249.98
+  },
+  {
+   "i": 681,
+   "word": "em",
+   "start": 249.98,
+   "end": 250.16
+  },
+  {
+   "i": 682,
+   "word": "alerta",
+   "start": 250.16,
+   "end": 250.56
+  },
+  {
+   "i": 683,
+   "word": "máximo,",
+   "start": 250.56,
+   "end": 251.04
+  },
+  {
+   "i": 684,
+   "word": "o",
+   "start": 251.34,
+   "end": 251.46
+  },
+  {
+   "i": 685,
+   "word": "rabo",
+   "start": 251.46,
+   "end": 251.62
+  },
+  {
+   "i": 686,
+   "word": "ligar",
+   "start": 251.62,
+   "end": 251.92
+  },
+  {
+   "i": 687,
+   "word": "no",
+   "start": 251.92,
+   "end": 252.14
+  },
+  {
+   "i": 688,
+   "word": "automático",
+   "start": 252.14,
+   "end": 252.7
+  },
+  {
+   "i": 689,
+   "word": "e",
+   "start": 252.7,
+   "end": 252.88
+  },
+  {
+   "i": 690,
+   "word": "o",
+   "start": 252.88,
+   "end": 252.94
+  },
+  {
+   "i": 691,
+   "word": "olhar",
+   "start": 252.94,
+   "end": 253.14
+  },
+  {
+   "i": 692,
+   "word": "ficar",
+   "start": 253.14,
+   "end": 253.52
+  },
+  {
+   "i": 693,
+   "word": "indo",
+   "start": 253.52,
+   "end": 253.82
+  },
+  {
+   "i": 694,
+   "word": "e",
+   "start": 253.82,
+   "end": 254.02
+  },
+  {
+   "i": 695,
+   "word": "voltando",
+   "start": 254.02,
+   "end": 254.42
+  },
+  {
+   "i": 696,
+   "word": "entre",
+   "start": 254.42,
+   "end": 254.62
+  },
+  {
+   "i": 697,
+   "word": "a",
+   "start": 254.62,
+   "end": 254.82
+  },
+  {
+   "i": 698,
+   "word": "porta",
+   "start": 254.82,
+   "end": 255.0
+  },
+  {
+   "i": 699,
+   "word": "e",
+   "start": 255.0,
+   "end": 255.16
+  },
+  {
+   "i": 700,
+   "word": "o",
+   "start": 255.16,
+   "end": 255.32
+  },
+  {
+   "i": 701,
+   "word": "seu",
+   "start": 255.32,
+   "end": 255.44
+  },
+  {
+   "i": 702,
+   "word": "rosto.",
+   "start": 255.44,
+   "end": 256.04
+  },
+  {
+   "i": 703,
+   "word": "Mas",
+   "start": 256.16,
+   "end": 256.34
+  },
+  {
+   "i": 704,
+   "word": "ter",
+   "start": 256.34,
+   "end": 256.52
+  },
+  {
+   "i": 705,
+   "word": "o",
+   "start": 256.52,
+   "end": 256.66
+  },
+  {
+   "i": 706,
+   "word": "músculo",
+   "start": 256.66,
+   "end": 256.98
+  },
+  {
+   "i": 707,
+   "word": "explica",
+   "start": 256.98,
+   "end": 257.42
+  },
+  {
+   "i": 708,
+   "word": "só",
+   "start": 257.42,
+   "end": 257.66
+  },
+  {
+   "i": 709,
+   "word": "como",
+   "start": 257.66,
+   "end": 257.86
+  },
+  {
+   "i": 710,
+   "word": "eles",
+   "start": 257.86,
+   "end": 258.14
+  },
+  {
+   "i": 711,
+   "word": "fazem",
+   "start": 258.14,
+   "end": 258.34
+  },
+  {
+   "i": 712,
+   "word": "a",
+   "start": 258.34,
+   "end": 258.64
+  },
+  {
+   "i": 713,
+   "word": "cara.",
+   "start": 258.64,
+   "end": 258.9
+  },
+  {
+   "i": 714,
+   "word": "Ainda",
+   "start": 259.3,
+   "end": 259.56
+  },
+  {
+   "i": 715,
+   "word": "falta",
+   "start": 259.56,
+   "end": 259.84
+  },
+  {
+   "i": 716,
+   "word": "entender",
+   "start": 259.84,
+   "end": 260.36
+  },
+  {
+   "i": 717,
+   "word": "por",
+   "start": 260.36,
+   "end": 260.5
+  },
+  {
+   "i": 718,
+   "word": "que",
+   "start": 260.5,
+   "end": 260.64
+  },
+  {
+   "i": 719,
+   "word": "um",
+   "start": 260.64,
+   "end": 260.84
+  },
+  {
+   "i": 720,
+   "word": "cachorro",
+   "start": 260.84,
+   "end": 261.3
+  },
+  {
+   "i": 721,
+   "word": "decide",
+   "start": 261.3,
+   "end": 261.68
+  },
+  {
+   "i": 722,
+   "word": "pedir",
+   "start": 261.68,
+   "end": 262.16
+  },
+  {
+   "i": 723,
+   "word": "ajuda",
+   "start": 262.16,
+   "end": 262.58
+  },
+  {
+   "i": 724,
+   "word": "para",
+   "start": 262.58,
+   "end": 262.82
+  },
+  {
+   "i": 725,
+   "word": "você",
+   "start": 262.82,
+   "end": 263.06
+  },
+  {
+   "i": 726,
+   "word": "olhando",
+   "start": 263.06,
+   "end": 263.36
+  },
+  {
+   "i": 727,
+   "word": "nos",
+   "start": 263.36,
+   "end": 263.6
+  },
+  {
+   "i": 728,
+   "word": "olhos,",
+   "start": 263.6,
+   "end": 264.06
+  },
+  {
+   "i": 729,
+   "word": "em",
+   "start": 264.36,
+   "end": 264.58
+  },
+  {
+   "i": 730,
+   "word": "vez",
+   "start": 264.58,
+   "end": 264.72
+  },
+  {
+   "i": 731,
+   "word": "de",
+   "start": 264.72,
+   "end": 265.14
+  },
+  {
+   "i": 732,
+   "word": "tentar",
+   "start": 265.14,
+   "end": 265.36
+  },
+  {
+   "i": 733,
+   "word": "resolver",
+   "start": 265.36,
+   "end": 265.94
+  },
+  {
+   "i": 734,
+   "word": "o",
+   "start": 265.94,
+   "end": 266.2
+  },
+  {
+   "i": 735,
+   "word": "problema",
+   "start": 266.2,
+   "end": 266.48
+  },
+  {
+   "i": 736,
+   "word": "sozinho.",
+   "start": 266.48,
+   "end": 267.08
+  },
+  {
+   "i": 737,
+   "word": "Em",
+   "start": 269.6,
+   "end": 269.84
+  },
+  {
+   "i": 738,
+   "word": "2003,",
+   "start": 269.84,
+   "end": 270.92
+  },
+  {
+   "i": 739,
+   "word": "pesquisadores",
+   "start": 271.2,
+   "end": 271.78
+  },
+  {
+   "i": 740,
+   "word": "liderados",
+   "start": 271.78,
+   "end": 272.38
+  },
+  {
+   "i": 741,
+   "word": "por",
+   "start": 272.38,
+   "end": 272.62
+  },
+  {
+   "i": 742,
+   "word": "Ádam",
+   "start": 272.62,
+   "end": 272.86
+  },
+  {
+   "i": 743,
+   "word": "Miclósi",
+   "start": 272.86,
+   "end": 273.46
+  },
+  {
+   "i": 744,
+   "word": "publicaram",
+   "start": 273.46,
+   "end": 273.96
+  },
+  {
+   "i": 745,
+   "word": "na",
+   "start": 273.96,
+   "end": 274.18
+  },
+  {
+   "i": 746,
+   "word": "Cârrent",
+   "start": 274.18,
+   "end": 274.58
+  },
+  {
+   "i": 747,
+   "word": "Baióloji",
+   "start": 274.58,
+   "end": 275.1
+  },
+  {
+   "i": 748,
+   "word": "um",
+   "start": 275.1,
+   "end": 275.3
+  },
+  {
+   "i": 749,
+   "word": "teste",
+   "start": 275.3,
+   "end": 275.78
+  },
+  {
+   "i": 750,
+   "word": "que",
+   "start": 275.78,
+   "end": 276.06
+  },
+  {
+   "i": 751,
+   "word": "ganhou",
+   "start": 276.06,
+   "end": 276.42
+  },
+  {
+   "i": 752,
+   "word": "o",
+   "start": 276.42,
+   "end": 276.54
+  },
+  {
+   "i": 753,
+   "word": "apelido",
+   "start": 276.54,
+   "end": 276.92
+  },
+  {
+   "i": 754,
+   "word": "perfeito:",
+   "start": 276.92,
+   "end": 277.58
+  },
+  {
+   "i": 755,
+   "word": "a",
+   "start": 277.8,
+   "end": 277.96
+  },
+  {
+   "i": 756,
+   "word": "tarefa",
+   "start": 277.96,
+   "end": 278.3
+  },
+  {
+   "i": 757,
+   "word": "impossível.",
+   "start": 278.3,
+   "end": 279.12
+  },
+  {
+   "i": 758,
+   "word": "Eles",
+   "start": 279.44,
+   "end": 279.68
+  },
+  {
+   "i": 759,
+   "word": "juntaram",
+   "start": 279.68,
+   "end": 280.12
+  },
+  {
+   "i": 760,
+   "word": "dois",
+   "start": 280.12,
+   "end": 280.42
+  },
+  {
+   "i": 761,
+   "word": "grupos",
+   "start": 280.42,
+   "end": 280.84
+  },
+  {
+   "i": 762,
+   "word": "criados",
+   "start": 280.84,
+   "end": 281.32
+  },
+  {
+   "i": 763,
+   "word": "perto",
+   "start": 281.32,
+   "end": 281.64
+  },
+  {
+   "i": 764,
+   "word": "de",
+   "start": 281.64,
+   "end": 281.94
+  },
+  {
+   "i": 765,
+   "word": "pessoas:",
+   "start": 281.94,
+   "end": 282.46
+  },
+  {
+   "i": 766,
+   "word": "cães",
+   "start": 282.82,
+   "end": 283.08
+  },
+  {
+   "i": 767,
+   "word": "socializados",
+   "start": 283.08,
+   "end": 283.96
+  },
+  {
+   "i": 768,
+   "word": "e",
+   "start": 283.96,
+   "end": 284.14
+  },
+  {
+   "i": 769,
+   "word": "lobos",
+   "start": 284.14,
+   "end": 284.5
+  },
+  {
+   "i": 770,
+   "word": "criados",
+   "start": 284.5,
+   "end": 285.0
+  },
+  {
+   "i": 771,
+   "word": "à",
+   "start": 285.0,
+   "end": 285.18
+  },
+  {
+   "i": 772,
+   "word": "mão",
+   "start": 285.18,
+   "end": 285.3
+  },
+  {
+   "i": 773,
+   "word": "por",
+   "start": 285.3,
+   "end": 285.58
+  },
+  {
+   "i": 774,
+   "word": "humanos.",
+   "start": 285.58,
+   "end": 285.98
+  },
+  {
+   "i": 775,
+   "word": "Na",
+   "start": 286.72,
+   "end": 286.9
+  },
+  {
+   "i": 776,
+   "word": "primeira",
+   "start": 286.9,
+   "end": 287.3
+  },
+  {
+   "i": 777,
+   "word": "rodada,",
+   "start": 287.3,
+   "end": 287.92
+  },
+  {
+   "i": 778,
+   "word": "todo",
+   "start": 288.18,
+   "end": 288.28
+  },
+  {
+   "i": 779,
+   "word": "mundo",
+   "start": 288.28,
+   "end": 288.52
+  },
+  {
+   "i": 780,
+   "word": "aprendeu",
+   "start": 288.52,
+   "end": 289.06
+  },
+  {
+   "i": 781,
+   "word": "a",
+   "start": 289.06,
+   "end": 289.28
+  },
+  {
+   "i": 782,
+   "word": "abrir",
+   "start": 289.28,
+   "end": 289.38
+  },
+  {
+   "i": 783,
+   "word": "um",
+   "start": 289.38,
+   "end": 289.66
+  },
+  {
+   "i": 784,
+   "word": "recipiente",
+   "start": 289.66,
+   "end": 290.22
+  },
+  {
+   "i": 785,
+   "word": "fácil",
+   "start": 290.22,
+   "end": 290.66
+  },
+  {
+   "i": 786,
+   "word": "para",
+   "start": 290.66,
+   "end": 290.88
+  },
+  {
+   "i": 787,
+   "word": "pegar",
+   "start": 290.88,
+   "end": 291.2
+  },
+  {
+   "i": 788,
+   "word": "comida.",
+   "start": 291.2,
+   "end": 291.72
+  },
+  {
+   "i": 789,
+   "word": "Cães",
+   "start": 292.16,
+   "end": 292.5
+  },
+  {
+   "i": 790,
+   "word": "e",
+   "start": 292.5,
+   "end": 292.62
+  },
+  {
+   "i": 791,
+   "word": "lobos",
+   "start": 292.62,
+   "end": 292.98
+  },
+  {
+   "i": 792,
+   "word": "tiraram",
+   "start": 292.98,
+   "end": 293.38
+  },
+  {
+   "i": 793,
+   "word": "de",
+   "start": 293.38,
+   "end": 293.64
+  },
+  {
+   "i": 794,
+   "word": "letra.",
+   "start": 293.64,
+   "end": 293.98
+  },
+  {
+   "i": 795,
+   "word": "Aí",
+   "start": 294.3,
+   "end": 294.5
+  },
+  {
+   "i": 796,
+   "word": "veio",
+   "start": 294.5,
+   "end": 294.72
+  },
+  {
+   "i": 797,
+   "word": "a",
+   "start": 294.72,
+   "end": 294.9
+  },
+  {
+   "i": 798,
+   "word": "pegadinha:",
+   "start": 294.9,
+   "end": 295.54
+  },
+  {
+   "i": 799,
+   "word": "os",
+   "start": 295.82,
+   "end": 296.04
+  },
+  {
+   "i": 800,
+   "word": "cientistas",
+   "start": 296.04,
+   "end": 296.66
+  },
+  {
+   "i": 801,
+   "word": "travaram",
+   "start": 296.66,
+   "end": 297.16
+  },
+  {
+   "i": 802,
+   "word": "o",
+   "start": 297.16,
+   "end": 297.32
+  },
+  {
+   "i": 803,
+   "word": "pote",
+   "start": 297.32,
+   "end": 297.58
+  },
+  {
+   "i": 804,
+   "word": "de",
+   "start": 297.58,
+   "end": 297.84
+  },
+  {
+   "i": 805,
+   "word": "vez.",
+   "start": 297.84,
+   "end": 298.14
+  },
+  {
+   "i": 806,
+   "word": "Não",
+   "start": 298.48,
+   "end": 298.7
+  },
+  {
+   "i": 807,
+   "word": "importava",
+   "start": 298.7,
+   "end": 299.26
+  },
+  {
+   "i": 808,
+   "word": "quanta",
+   "start": 299.26,
+   "end": 299.64
+  },
+  {
+   "i": 809,
+   "word": "força",
+   "start": 299.64,
+   "end": 299.9
+  },
+  {
+   "i": 810,
+   "word": "o",
+   "start": 299.9,
+   "end": 300.1
+  },
+  {
+   "i": 811,
+   "word": "bicho",
+   "start": 300.1,
+   "end": 300.32
+  },
+  {
+   "i": 812,
+   "word": "fizesse,",
+   "start": 300.32,
+   "end": 300.94
+  },
+  {
+   "i": 813,
+   "word": "a",
+   "start": 301.08,
+   "end": 301.26
+  },
+  {
+   "i": 814,
+   "word": "tampa",
+   "start": 301.26,
+   "end": 301.52
+  },
+  {
+   "i": 815,
+   "word": "não",
+   "start": 301.52,
+   "end": 301.74
+  },
+  {
+   "i": 816,
+   "word": "ia",
+   "start": 301.74,
+   "end": 301.88
+  },
+  {
+   "i": 817,
+   "word": "mexer",
+   "start": 301.88,
+   "end": 302.24
+  },
+  {
+   "i": 818,
+   "word": "um",
+   "start": 302.24,
+   "end": 302.44
+  },
+  {
+   "i": 819,
+   "word": "milímetro.",
+   "start": 302.44,
+   "end": 302.94
+  },
+  {
+   "i": 820,
+   "word": "O",
+   "start": 302.94,
+   "end": 303.68
+  },
+  {
+   "i": 821,
+   "word": "erro",
+   "start": 303.68,
+   "end": 303.92
+  },
+  {
+   "i": 822,
+   "word": "que",
+   "start": 303.92,
+   "end": 304.12
+  },
+  {
+   "i": 823,
+   "word": "muita",
+   "start": 304.12,
+   "end": 304.34
+  },
+  {
+   "i": 824,
+   "word": "gente",
+   "start": 304.34,
+   "end": 304.78
+  },
+  {
+   "i": 825,
+   "word": "comete",
+   "start": 304.78,
+   "end": 305.12
+  },
+  {
+   "i": 826,
+   "word": "ao",
+   "start": 305.12,
+   "end": 305.3
+  },
+  {
+   "i": 827,
+   "word": "imaginar",
+   "start": 305.3,
+   "end": 305.7
+  },
+  {
+   "i": 828,
+   "word": "essa",
+   "start": 305.7,
+   "end": 306.02
+  },
+  {
+   "i": 829,
+   "word": "cena",
+   "start": 306.02,
+   "end": 306.26
+  },
+  {
+   "i": 830,
+   "word": "é",
+   "start": 306.26,
+   "end": 306.4
+  },
+  {
+   "i": 831,
+   "word": "achar",
+   "start": 306.4,
+   "end": 306.76
+  },
+  {
+   "i": 832,
+   "word": "que",
+   "start": 306.76,
+   "end": 306.88
+  },
+  {
+   "i": 833,
+   "word": "um",
+   "start": 306.88,
+   "end": 307.02
+  },
+  {
+   "i": 834,
+   "word": "lobo",
+   "start": 307.02,
+   "end": 307.22
+  },
+  {
+   "i": 835,
+   "word": "criado",
+   "start": 307.22,
+   "end": 307.6
+  },
+  {
+   "i": 836,
+   "word": "no",
+   "start": 307.6,
+   "end": 307.8
+  },
+  {
+   "i": 837,
+   "word": "colo",
+   "start": 307.8,
+   "end": 308.06
+  },
+  {
+   "i": 838,
+   "word": "desde",
+   "start": 308.06,
+   "end": 308.36
+  },
+  {
+   "i": 839,
+   "word": "filhote",
+   "start": 308.36,
+   "end": 308.9
+  },
+  {
+   "i": 840,
+   "word": "reagiria",
+   "start": 308.9,
+   "end": 309.52
+  },
+  {
+   "i": 841,
+   "word": "igual",
+   "start": 309.52,
+   "end": 309.72
+  },
+  {
+   "i": 842,
+   "word": "a",
+   "start": 309.72,
+   "end": 309.86
+  },
+  {
+   "i": 843,
+   "word": "um",
+   "start": 309.86,
+   "end": 309.98
+  },
+  {
+   "i": 844,
+   "word": "cachorro.",
+   "start": 309.98,
+   "end": 310.56
+  },
+  {
+   "i": 845,
+   "word": "Nada",
+   "start": 310.7,
+   "end": 310.88
+  },
+  {
+   "i": 846,
+   "word": "disso.",
+   "start": 310.88,
+   "end": 311.4
+  },
+  {
+   "i": 847,
+   "word": "Os",
+   "start": 311.72,
+   "end": 311.92
+  },
+  {
+   "i": 848,
+   "word": "lobos",
+   "start": 311.92,
+   "end": 312.18
+  },
+  {
+   "i": 849,
+   "word": "ficaram",
+   "start": 312.18,
+   "end": 312.6
+  },
+  {
+   "i": 850,
+   "word": "ali",
+   "start": 312.6,
+   "end": 312.82
+  },
+  {
+   "i": 851,
+   "word": "teimando",
+   "start": 312.82,
+   "end": 313.22
+  },
+  {
+   "i": 852,
+   "word": "com",
+   "start": 313.22,
+   "end": 313.38
+  },
+  {
+   "i": 853,
+   "word": "a",
+   "start": 313.38,
+   "end": 313.52
+  },
+  {
+   "i": 854,
+   "word": "caixa",
+   "start": 313.52,
+   "end": 313.8
+  },
+  {
+   "i": 855,
+   "word": "travada,",
+   "start": 313.8,
+   "end": 314.28
+  },
+  {
+   "i": 856,
+   "word": "na",
+   "start": 314.28,
+   "end": 314.44
+  },
+  {
+   "i": 857,
+   "word": "base",
+   "start": 314.44,
+   "end": 314.64
+  },
+  {
+   "i": 858,
+   "word": "da",
+   "start": 314.64,
+   "end": 314.84
+  },
+  {
+   "i": 859,
+   "word": "força",
+   "start": 314.84,
+   "end": 315.18
+  },
+  {
+   "i": 860,
+   "word": "bruta,",
+   "start": 315.18,
+   "end": 315.52
+  },
+  {
+   "i": 861,
+   "word": "como",
+   "start": 315.64,
+   "end": 315.76
+  },
+  {
+   "i": 862,
+   "word": "se",
+   "start": 315.76,
+   "end": 315.94
+  },
+  {
+   "i": 863,
+   "word": "o",
+   "start": 315.94,
+   "end": 316.06
+  },
+  {
+   "i": 864,
+   "word": "humano",
+   "start": 316.06,
+   "end": 316.2
+  },
+  {
+   "i": 865,
+   "word": "na",
+   "start": 316.2,
+   "end": 316.44
+  },
+  {
+   "i": 866,
+   "word": "sala",
+   "start": 316.44,
+   "end": 316.64
+  },
+  {
+   "i": 867,
+   "word": "nem",
+   "start": 316.64,
+   "end": 317.0
+  },
+  {
+   "i": 868,
+   "word": "existisse.",
+   "start": 317.0,
+   "end": 317.68
+  },
+  {
+   "i": 869,
+   "word": "Já",
+   "start": 317.98,
+   "end": 318.18
+  },
+  {
+   "i": 870,
+   "word": "os",
+   "start": 318.18,
+   "end": 318.38
+  },
+  {
+   "i": 871,
+   "word": "cães",
+   "start": 318.38,
+   "end": 318.62
+  },
+  {
+   "i": 872,
+   "word": "tentaram",
+   "start": 318.62,
+   "end": 319.06
+  },
+  {
+   "i": 873,
+   "word": "um",
+   "start": 319.06,
+   "end": 319.32
+  },
+  {
+   "i": 874,
+   "word": "pouco,",
+   "start": 319.32,
+   "end": 319.62
+  },
+  {
+   "i": 875,
+   "word": "viram",
+   "start": 319.96,
+   "end": 320.12
+  },
+  {
+   "i": 876,
+   "word": "que",
+   "start": 320.12,
+   "end": 320.26
+  },
+  {
+   "i": 877,
+   "word": "não",
+   "start": 320.26,
+   "end": 320.42
+  },
+  {
+   "i": 878,
+   "word": "ia",
+   "start": 320.42,
+   "end": 320.56
+  },
+  {
+   "i": 879,
+   "word": "abrir",
+   "start": 320.56,
+   "end": 320.76
+  },
+  {
+   "i": 880,
+   "word": "e",
+   "start": 320.76,
+   "end": 321.06
+  },
+  {
+   "i": 881,
+   "word": "simplesmente",
+   "start": 321.06,
+   "end": 321.68
+  },
+  {
+   "i": 882,
+   "word": "viraram",
+   "start": 321.68,
+   "end": 322.02
+  },
+  {
+   "i": 883,
+   "word": "o",
+   "start": 322.02,
+   "end": 322.22
+  },
+  {
+   "i": 884,
+   "word": "rosto",
+   "start": 322.22,
+   "end": 322.5
+  },
+  {
+   "i": 885,
+   "word": "para",
+   "start": 322.5,
+   "end": 322.76
+  },
+  {
+   "i": 886,
+   "word": "encarar",
+   "start": 322.76,
+   "end": 323.12
+  },
+  {
+   "i": 887,
+   "word": "o",
+   "start": 323.12,
+   "end": 323.32
+  },
+  {
+   "i": 888,
+   "word": "pesquisador.",
+   "start": 323.32,
+   "end": 323.98
+  },
+  {
+   "i": 889,
+   "word": "Tipo:",
+   "start": 324.32,
+   "end": 324.72
+  },
+  {
+   "i": 890,
+   "word": "\"tá",
+   "start": 324.88,
+   "end": 325.1
+  },
+  {
+   "i": 891,
+   "word": "bom,",
+   "start": 325.1,
+   "end": 325.36
+  },
+  {
+   "i": 892,
+   "word": "essa",
+   "start": 325.4,
+   "end": 325.66
+  },
+  {
+   "i": 893,
+   "word": "aqui",
+   "start": 325.66,
+   "end": 325.82
+  },
+  {
+   "i": 894,
+   "word": "é",
+   "start": 325.82,
+   "end": 325.98
+  },
+  {
+   "i": 895,
+   "word": "com",
+   "start": 325.98,
+   "end": 326.16
+  },
+  {
+   "i": 896,
+   "word": "você\".",
+   "start": 326.16,
+   "end": 326.54
+  },
+  {
+   "i": 897,
+   "word": "É",
+   "start": 328.76,
+   "end": 329.28
+  },
+  {
+   "i": 898,
+   "word": "outra",
+   "start": 329.28,
+   "end": 329.58
+  },
+  {
+   "i": 899,
+   "word": "cabeça",
+   "start": 329.58,
+   "end": 330.06
+  },
+  {
+   "i": 900,
+   "word": "completamente",
+   "start": 330.06,
+   "end": 330.86
+  },
+  {
+   "i": 901,
+   "word": "diferente.",
+   "start": 330.86,
+   "end": 331.64
+  },
+  {
+   "i": 902,
+   "word": "Para",
+   "start": 331.86,
+   "end": 331.98
+  },
+  {
+   "i": 903,
+   "word": "o",
+   "start": 331.98,
+   "end": 332.16
+  },
+  {
+   "i": 904,
+   "word": "lobo,",
+   "start": 332.16,
+   "end": 332.38
+  },
+  {
+   "i": 905,
+   "word": "o",
+   "start": 332.5,
+   "end": 332.68
+  },
+  {
+   "i": 906,
+   "word": "problema",
+   "start": 332.68,
+   "end": 332.9
+  },
+  {
+   "i": 907,
+   "word": "é",
+   "start": 332.9,
+   "end": 333.08
+  },
+  {
+   "i": 908,
+   "word": "a",
+   "start": 333.08,
+   "end": 333.22
+  },
+  {
+   "i": 909,
+   "word": "caixa.",
+   "start": 333.22,
+   "end": 333.58
+  },
+  {
+   "i": 910,
+   "word": "Para",
+   "start": 333.8,
+   "end": 333.92
+  },
+  {
+   "i": 911,
+   "word": "o",
+   "start": 333.92,
+   "end": 334.1
+  },
+  {
+   "i": 912,
+   "word": "cão,",
+   "start": 334.1,
+   "end": 334.22
+  },
+  {
+   "i": 913,
+   "word": "o",
+   "start": 334.32,
+   "end": 334.42
+  },
+  {
+   "i": 914,
+   "word": "seu",
+   "start": 334.42,
+   "end": 334.54
+  },
+  {
+   "i": 915,
+   "word": "rosto",
+   "start": 334.54,
+   "end": 334.8
+  },
+  {
+   "i": 916,
+   "word": "faz",
+   "start": 334.8,
+   "end": 335.04
+  },
+  {
+   "i": 917,
+   "word": "parte",
+   "start": 335.04,
+   "end": 335.34
+  },
+  {
+   "i": 918,
+   "word": "da",
+   "start": 335.34,
+   "end": 335.58
+  },
+  {
+   "i": 919,
+   "word": "ferramenta.",
+   "start": 335.58,
+   "end": 336.16
+  },
+  {
+   "i": 920,
+   "word": "Como",
+   "start": 336.46,
+   "end": 336.6
+  },
+  {
+   "i": 921,
+   "word": "eles",
+   "start": 336.6,
+   "end": 336.82
+  },
+  {
+   "i": 922,
+   "word": "não",
+   "start": 336.82,
+   "end": 337.12
+  },
+  {
+   "i": 923,
+   "word": "falam,",
+   "start": 337.12,
+   "end": 337.42
+  },
+  {
+   "i": 924,
+   "word": "aprenderam",
+   "start": 337.58,
+   "end": 338.06
+  },
+  {
+   "i": 925,
+   "word": "a",
+   "start": 338.06,
+   "end": 338.18
+  },
+  {
+   "i": 926,
+   "word": "usar",
+   "start": 338.18,
+   "end": 338.4
+  },
+  {
+   "i": 927,
+   "word": "o",
+   "start": 338.4,
+   "end": 338.56
+  },
+  {
+   "i": 928,
+   "word": "olhar",
+   "start": 338.56,
+   "end": 338.78
+  },
+  {
+   "i": 929,
+   "word": "para",
+   "start": 338.78,
+   "end": 339.04
+  },
+  {
+   "i": 930,
+   "word": "apontar",
+   "start": 339.04,
+   "end": 339.52
+  },
+  {
+   "i": 931,
+   "word": "fome,",
+   "start": 339.52,
+   "end": 339.84
+  },
+  {
+   "i": 932,
+   "word": "sede",
+   "start": 340.04,
+   "end": 340.34
+  },
+  {
+   "i": 933,
+   "word": "ou",
+   "start": 340.34,
+   "end": 340.48
+  },
+  {
+   "i": 934,
+   "word": "vontade",
+   "start": 340.48,
+   "end": 340.92
+  },
+  {
+   "i": 935,
+   "word": "de",
+   "start": 340.92,
+   "end": 341.2
+  },
+  {
+   "i": 936,
+   "word": "sair.",
+   "start": 341.2,
+   "end": 341.62
+  },
+  {
+   "i": 937,
+   "word": "Só",
+   "start": 341.96,
+   "end": 342.16
+  },
+  {
+   "i": 938,
+   "word": "que",
+   "start": 342.16,
+   "end": 342.32
+  },
+  {
+   "i": 939,
+   "word": "doze",
+   "start": 342.32,
+   "end": 342.58
+  },
+  {
+   "i": 940,
+   "word": "anos",
+   "start": 342.58,
+   "end": 342.8
+  },
+  {
+   "i": 941,
+   "word": "depois,",
+   "start": 342.8,
+   "end": 343.36
+  },
+  {
+   "i": 942,
+   "word": "outro",
+   "start": 343.62,
+   "end": 343.76
+  },
+  {
+   "i": 943,
+   "word": "estudo",
+   "start": 343.76,
+   "end": 344.1
+  },
+  {
+   "i": 944,
+   "word": "mostrou",
+   "start": 344.1,
+   "end": 344.6
+  },
+  {
+   "i": 945,
+   "word": "que",
+   "start": 344.6,
+   "end": 344.76
+  },
+  {
+   "i": 946,
+   "word": "quando",
+   "start": 344.76,
+   "end": 345.0
+  },
+  {
+   "i": 947,
+   "word": "você",
+   "start": 345.0,
+   "end": 345.32
+  },
+  {
+   "i": 948,
+   "word": "devolve",
+   "start": 345.32,
+   "end": 345.64
+  },
+  {
+   "i": 949,
+   "word": "esse",
+   "start": 345.64,
+   "end": 345.88
+  },
+  {
+   "i": 950,
+   "word": "olhar,",
+   "start": 345.88,
+   "end": 346.28
+  },
+  {
+   "i": 951,
+   "word": "acontece",
+   "start": 346.78,
+   "end": 347.0
+  },
+  {
+   "i": 952,
+   "word": "uma",
+   "start": 347.0,
+   "end": 347.22
+  },
+  {
+   "i": 953,
+   "word": "reação",
+   "start": 347.22,
+   "end": 347.64
+  },
+  {
+   "i": 954,
+   "word": "química",
+   "start": 347.64,
+   "end": 348.08
+  },
+  {
+   "i": 955,
+   "word": "escondida",
+   "start": 348.08,
+   "end": 348.78
+  },
+  {
+   "i": 956,
+   "word": "dentro",
+   "start": 348.78,
+   "end": 349.14
+  },
+  {
+   "i": 957,
+   "word": "do",
+   "start": 349.14,
+   "end": 349.44
+  },
+  {
+   "i": 958,
+   "word": "seu",
+   "start": 349.44,
+   "end": 349.58
+  },
+  {
+   "i": 959,
+   "word": "próprio",
+   "start": 349.58,
+   "end": 349.84
+  },
+  {
+   "i": 960,
+   "word": "corpo.",
+   "start": 349.84,
+   "end": 350.3
+  },
+  {
+   "i": 961,
+   "word": "Em",
+   "start": 353.04,
+   "end": 353.56
+  },
+  {
+   "i": 962,
+   "word": "2015,",
+   "start": 353.56,
+   "end": 354.08
+  },
+  {
+   "i": 963,
+   "word": "o",
+   "start": 354.38,
+   "end": 354.52
+  },
+  {
+   "i": 964,
+   "word": "pesquisador",
+   "start": 354.52,
+   "end": 355.04
+  },
+  {
+   "i": 965,
+   "word": "Mirro",
+   "start": 355.04,
+   "end": 355.34
+  },
+  {
+   "i": 966,
+   "word": "Nagassaua",
+   "start": 355.34,
+   "end": 355.9
+  },
+  {
+   "i": 967,
+   "word": "e",
+   "start": 355.9,
+   "end": 356.02
+  },
+  {
+   "i": 968,
+   "word": "sua",
+   "start": 356.02,
+   "end": 356.16
+  },
+  {
+   "i": 969,
+   "word": "equipe",
+   "start": 356.16,
+   "end": 356.44
+  },
+  {
+   "i": 970,
+   "word": "no",
+   "start": 356.44,
+   "end": 356.6
+  },
+  {
+   "i": 971,
+   "word": "Japão",
+   "start": 356.6,
+   "end": 357.02
+  },
+  {
+   "i": 972,
+   "word": "publicaram",
+   "start": 357.02,
+   "end": 357.58
+  },
+  {
+   "i": 973,
+   "word": "na",
+   "start": 357.58,
+   "end": 357.74
+  },
+  {
+   "i": 974,
+   "word": "revista",
+   "start": 357.74,
+   "end": 358.16
+  },
+  {
+   "i": 975,
+   "word": "Sáiens",
+   "start": 358.16,
+   "end": 358.56
+  },
+  {
+   "i": 976,
+   "word": "um",
+   "start": 358.56,
+   "end": 358.78
+  },
+  {
+   "i": 977,
+   "word": "experimento",
+   "start": 358.78,
+   "end": 359.34
+  },
+  {
+   "i": 978,
+   "word": "com",
+   "start": 359.34,
+   "end": 359.58
+  },
+  {
+   "i": 979,
+   "word": "trinta",
+   "start": 359.58,
+   "end": 359.86
+  },
+  {
+   "i": 980,
+   "word": "duplas",
+   "start": 359.86,
+   "end": 360.26
+  },
+  {
+   "i": 981,
+   "word": "de",
+   "start": 360.26,
+   "end": 360.54
+  },
+  {
+   "i": 982,
+   "word": "cães",
+   "start": 360.54,
+   "end": 360.8
+  },
+  {
+   "i": 983,
+   "word": "e",
+   "start": 360.8,
+   "end": 360.96
+  },
+  {
+   "i": 984,
+   "word": "tutores.",
+   "start": 360.96,
+   "end": 361.54
+  },
+  {
+   "i": 985,
+   "word": "Cada",
+   "start": 361.88,
+   "end": 362.1
+  },
+  {
+   "i": 986,
+   "word": "dupla",
+   "start": 362.1,
+   "end": 362.4
+  },
+  {
+   "i": 987,
+   "word": "ficou",
+   "start": 362.4,
+   "end": 362.72
+  },
+  {
+   "i": 988,
+   "word": "junta",
+   "start": 362.72,
+   "end": 363.04
+  },
+  {
+   "i": 989,
+   "word": "numa",
+   "start": 363.04,
+   "end": 363.22
+  },
+  {
+   "i": 990,
+   "word": "sala",
+   "start": 363.22,
+   "end": 363.54
+  },
+  {
+   "i": 991,
+   "word": "por",
+   "start": 363.54,
+   "end": 363.8
+  },
+  {
+   "i": 992,
+   "word": "trinta",
+   "start": 363.8,
+   "end": 364.06
+  },
+  {
+   "i": 993,
+   "word": "minutos,",
+   "start": 364.06,
+   "end": 364.48
+  },
+  {
+   "i": 994,
+   "word": "interagindo",
+   "start": 364.7,
+   "end": 365.2
+  },
+  {
+   "i": 995,
+   "word": "livremente.",
+   "start": 365.2,
+   "end": 365.96
+  },
+  {
+   "i": 996,
+   "word": "Para",
+   "start": 366.2,
+   "end": 366.4
+  },
+  {
+   "i": 997,
+   "word": "comparar,",
+   "start": 366.4,
+   "end": 366.98
+  },
+  {
+   "i": 998,
+   "word": "fizeram",
+   "start": 367.16,
+   "end": 367.42
+  },
+  {
+   "i": 999,
+   "word": "o",
+   "start": 367.42,
+   "end": 367.5
+  },
+  {
+   "i": 1000,
+   "word": "mesmo",
+   "start": 367.5,
+   "end": 367.76
+  },
+  {
+   "i": 1001,
+   "word": "teste",
+   "start": 367.76,
+   "end": 368.1
+  },
+  {
+   "i": 1002,
+   "word": "com",
+   "start": 368.1,
+   "end": 368.32
+  },
+  {
+   "i": 1003,
+   "word": "onze",
+   "start": 368.32,
+   "end": 368.58
+  },
+  {
+   "i": 1004,
+   "word": "lobos",
+   "start": 368.58,
+   "end": 368.92
+  },
+  {
+   "i": 1005,
+   "word": "criados",
+   "start": 368.92,
+   "end": 369.36
+  },
+  {
+   "i": 1006,
+   "word": "por",
+   "start": 369.36,
+   "end": 369.62
+  },
+  {
+   "i": 1007,
+   "word": "humanos",
+   "start": 369.62,
+   "end": 369.9
+  },
+  {
+   "i": 1008,
+   "word": "e",
+   "start": 369.9,
+   "end": 370.1
+  },
+  {
+   "i": 1009,
+   "word": "seus",
+   "start": 370.1,
+   "end": 370.32
+  },
+  {
+   "i": 1010,
+   "word": "cuidadores.",
+   "start": 370.32,
+   "end": 371.18
+  },
+  {
+   "i": 1011,
+   "word": "Antes",
+   "start": 371.52,
+   "end": 371.86
+  },
+  {
+   "i": 1012,
+   "word": "e",
+   "start": 371.86,
+   "end": 372.06
+  },
+  {
+   "i": 1013,
+   "word": "depois",
+   "start": 372.06,
+   "end": 372.44
+  },
+  {
+   "i": 1014,
+   "word": "dessa",
+   "start": 372.44,
+   "end": 372.74
+  },
+  {
+   "i": 1015,
+   "word": "meia",
+   "start": 372.74,
+   "end": 373.14
+  },
+  {
+   "i": 1016,
+   "word": "hora,",
+   "start": 373.14,
+   "end": 373.52
+  },
+  {
+   "i": 1017,
+   "word": "mediram",
+   "start": 373.84,
+   "end": 374.12
+  },
+  {
+   "i": 1018,
+   "word": "a",
+   "start": 374.12,
+   "end": 374.26
+  },
+  {
+   "i": 1019,
+   "word": "ocitocina",
+   "start": 374.26,
+   "end": 374.86
+  },
+  {
+   "i": 1020,
+   "word": "na",
+   "start": 374.86,
+   "end": 375.06
+  },
+  {
+   "i": 1021,
+   "word": "urina",
+   "start": 375.06,
+   "end": 375.3
+  },
+  {
+   "i": 1022,
+   "word": "de",
+   "start": 375.3,
+   "end": 375.64
+  },
+  {
+   "i": 1023,
+   "word": "todo",
+   "start": 375.64,
+   "end": 375.84
+  },
+  {
+   "i": 1024,
+   "word": "mundo.",
+   "start": 375.84,
+   "end": 376.14
+  },
+  {
+   "i": 1025,
+   "word": "Tá,",
+   "start": 376.7,
+   "end": 376.9
+  },
+  {
+   "i": 1026,
+   "word": "mas",
+   "start": 377.04,
+   "end": 377.08
+  },
+  {
+   "i": 1027,
+   "word": "aí",
+   "start": 377.08,
+   "end": 377.32
+  },
+  {
+   "i": 1028,
+   "word": "você",
+   "start": 377.32,
+   "end": 377.62
+  },
+  {
+   "i": 1029,
+   "word": "está",
+   "start": 377.62,
+   "end": 377.76
+  },
+  {
+   "i": 1030,
+   "word": "me",
+   "start": 377.76,
+   "end": 378.02
+  },
+  {
+   "i": 1031,
+   "word": "perguntando:",
+   "start": 378.02,
+   "end": 378.66
+  },
+  {
+   "i": 1032,
+   "word": "o",
+   "start": 378.66,
+   "end": 378.9
+  },
+  {
+   "i": 1033,
+   "word": "que",
+   "start": 378.9,
+   "end": 379.1
+  },
+  {
+   "i": 1034,
+   "word": "raios",
+   "start": 379.1,
+   "end": 379.44
+  },
+  {
+   "i": 1035,
+   "word": "é",
+   "start": 379.44,
+   "end": 379.54
+  },
+  {
+   "i": 1036,
+   "word": "ocitocina?",
+   "start": 379.54,
+   "end": 380.28
+  },
+  {
+   "i": 1037,
+   "word": "Pensa",
+   "start": 380.5,
+   "end": 380.86
+  },
+  {
+   "i": 1038,
+   "word": "nela",
+   "start": 380.86,
+   "end": 381.12
+  },
+  {
+   "i": 1039,
+   "word": "como",
+   "start": 381.12,
+   "end": 381.34
+  },
+  {
+   "i": 1040,
+   "word": "a",
+   "start": 381.34,
+   "end": 381.48
+  },
+  {
+   "i": 1041,
+   "word": "cola",
+   "start": 381.48,
+   "end": 381.66
+  },
+  {
+   "i": 1042,
+   "word": "social",
+   "start": 381.66,
+   "end": 382.04
+  },
+  {
+   "i": 1043,
+   "word": "do",
+   "start": 382.04,
+   "end": 382.24
+  },
+  {
+   "i": 1044,
+   "word": "corpo.",
+   "start": 382.24,
+   "end": 382.64
+  },
+  {
+   "i": 1045,
+   "word": "É",
+   "start": 382.64,
+   "end": 383.04
+  },
+  {
+   "i": 1046,
+   "word": "o",
+   "start": 383.04,
+   "end": 383.14
+  },
+  {
+   "i": 1047,
+   "word": "mesmo",
+   "start": 383.14,
+   "end": 383.36
+  },
+  {
+   "i": 1048,
+   "word": "hormônio",
+   "start": 383.36,
+   "end": 383.76
+  },
+  {
+   "i": 1049,
+   "word": "que",
+   "start": 383.76,
+   "end": 384.0
+  },
+  {
+   "i": 1050,
+   "word": "dispara",
+   "start": 384.0,
+   "end": 384.46
+  },
+  {
+   "i": 1051,
+   "word": "quando",
+   "start": 384.46,
+   "end": 384.66
+  },
+  {
+   "i": 1052,
+   "word": "uma",
+   "start": 384.66,
+   "end": 384.9
+  },
+  {
+   "i": 1053,
+   "word": "mãe",
+   "start": 384.9,
+   "end": 385.08
+  },
+  {
+   "i": 1054,
+   "word": "olha",
+   "start": 385.08,
+   "end": 385.36
+  },
+  {
+   "i": 1055,
+   "word": "nos",
+   "start": 385.36,
+   "end": 385.56
+  },
+  {
+   "i": 1056,
+   "word": "olhos",
+   "start": 385.56,
+   "end": 385.88
+  },
+  {
+   "i": 1057,
+   "word": "do",
+   "start": 385.88,
+   "end": 386.12
+  },
+  {
+   "i": 1058,
+   "word": "próprio",
+   "start": 386.12,
+   "end": 386.42
+  },
+  {
+   "i": 1059,
+   "word": "bebê:",
+   "start": 386.42,
+   "end": 386.92
+  },
+  {
+   "i": 1060,
+   "word": "dá",
+   "start": 386.96,
+   "end": 387.08
+  },
+  {
+   "i": 1061,
+   "word": "vontade",
+   "start": 387.08,
+   "end": 387.5
+  },
+  {
+   "i": 1062,
+   "word": "de",
+   "start": 387.5,
+   "end": 387.8
+  },
+  {
+   "i": 1063,
+   "word": "ficar",
+   "start": 387.8,
+   "end": 388.0
+  },
+  {
+   "i": 1064,
+   "word": "mais",
+   "start": 388.0,
+   "end": 388.3
+  },
+  {
+   "i": 1065,
+   "word": "perto,",
+   "start": 388.3,
+   "end": 388.72
+  },
+  {
+   "i": 1066,
+   "word": "o",
+   "start": 388.98,
+   "end": 389.02
+  },
+  {
+   "i": 1067,
+   "word": "bebê",
+   "start": 389.02,
+   "end": 389.34
+  },
+  {
+   "i": 1068,
+   "word": "devolve",
+   "start": 389.34,
+   "end": 389.74
+  },
+  {
+   "i": 1069,
+   "word": "o",
+   "start": 389.74,
+   "end": 389.92
+  },
+  {
+   "i": 1070,
+   "word": "olhar",
+   "start": 389.92,
+   "end": 390.24
+  },
+  {
+   "i": 1071,
+   "word": "e",
+   "start": 390.24,
+   "end": 390.4
+  },
+  {
+   "i": 1072,
+   "word": "o",
+   "start": 390.4,
+   "end": 390.6
+  },
+  {
+   "i": 1073,
+   "word": "hormônio",
+   "start": 390.6,
+   "end": 390.96
+  },
+  {
+   "i": 1074,
+   "word": "sobe",
+   "start": 390.96,
+   "end": 391.3
+  },
+  {
+   "i": 1075,
+   "word": "nos",
+   "start": 391.3,
+   "end": 391.58
+  },
+  {
+   "i": 1076,
+   "word": "dois",
+   "start": 391.58,
+   "end": 391.8
+  },
+  {
+   "i": 1077,
+   "word": "ao",
+   "start": 391.8,
+   "end": 392.02
+  },
+  {
+   "i": 1078,
+   "word": "mesmo",
+   "start": 392.02,
+   "end": 392.42
+  },
+  {
+   "i": 1079,
+   "word": "tempo.",
+   "start": 392.42,
+   "end": 392.8
+  },
+  {
+   "i": 1080,
+   "word": "Um",
+   "start": 393.16,
+   "end": 393.34
+  },
+  {
+   "i": 1081,
+   "word": "espelho",
+   "start": 393.34,
+   "end": 393.78
+  },
+  {
+   "i": 1082,
+   "word": "químico",
+   "start": 393.78,
+   "end": 394.2
+  },
+  {
+   "i": 1083,
+   "word": "que",
+   "start": 394.2,
+   "end": 394.36
+  },
+  {
+   "i": 1084,
+   "word": "se",
+   "start": 394.36,
+   "end": 394.54
+  },
+  {
+   "i": 1085,
+   "word": "alimenta",
+   "start": 394.54,
+   "end": 394.98
+  },
+  {
+   "i": 1086,
+   "word": "sozinho.",
+   "start": 394.98,
+   "end": 395.52
+  },
+  {
+   "i": 1087,
+   "word": "O",
+   "start": 396.16,
+   "end": 396.4
+  },
+  {
+   "i": 1088,
+   "word": "resultado",
+   "start": 396.4,
+   "end": 396.74
+  },
+  {
+   "i": 1089,
+   "word": "na",
+   "start": 396.74,
+   "end": 396.98
+  },
+  {
+   "i": 1090,
+   "word": "sala",
+   "start": 396.98,
+   "end": 397.2
+  },
+  {
+   "i": 1091,
+   "word": "foi",
+   "start": 397.2,
+   "end": 397.44
+  },
+  {
+   "i": 1092,
+   "word": "direto",
+   "start": 397.44,
+   "end": 397.86
+  },
+  {
+   "i": 1093,
+   "word": "ao",
+   "start": 397.86,
+   "end": 398.02
+  },
+  {
+   "i": 1094,
+   "word": "ponto.",
+   "start": 398.02,
+   "end": 398.38
+  },
+  {
+   "i": 1095,
+   "word": "Nas",
+   "start": 398.74,
+   "end": 398.9
+  },
+  {
+   "i": 1096,
+   "word": "duplas",
+   "start": 398.9,
+   "end": 399.3
+  },
+  {
+   "i": 1097,
+   "word": "em",
+   "start": 399.3,
+   "end": 399.46
+  },
+  {
+   "i": 1098,
+   "word": "que",
+   "start": 399.46,
+   "end": 399.54
+  },
+  {
+   "i": 1099,
+   "word": "o",
+   "start": 399.54,
+   "end": 399.72
+  },
+  {
+   "i": 1100,
+   "word": "cachorro",
+   "start": 399.72,
+   "end": 400.06
+  },
+  {
+   "i": 1101,
+   "word": "ficou",
+   "start": 400.06,
+   "end": 400.32
+  },
+  {
+   "i": 1102,
+   "word": "olhando",
+   "start": 400.32,
+   "end": 400.7
+  },
+  {
+   "i": 1103,
+   "word": "por",
+   "start": 400.7,
+   "end": 400.96
+  },
+  {
+   "i": 1104,
+   "word": "mais",
+   "start": 400.96,
+   "end": 401.22
+  },
+  {
+   "i": 1105,
+   "word": "tempo",
+   "start": 401.22,
+   "end": 401.46
+  },
+  {
+   "i": 1106,
+   "word": "para",
+   "start": 401.46,
+   "end": 401.66
+  },
+  {
+   "i": 1107,
+   "word": "o",
+   "start": 401.66,
+   "end": 401.82
+  },
+  {
+   "i": 1108,
+   "word": "dono,",
+   "start": 401.82,
+   "end": 402.14
+  },
+  {
+   "i": 1109,
+   "word": "a",
+   "start": 402.26,
+   "end": 402.34
+  },
+  {
+   "i": 1110,
+   "word": "ocitocina",
+   "start": 402.34,
+   "end": 402.88
+  },
+  {
+   "i": 1111,
+   "word": "subiu",
+   "start": 402.88,
+   "end": 403.24
+  },
+  {
+   "i": 1112,
+   "word": "de",
+   "start": 403.24,
+   "end": 403.46
+  },
+  {
+   "i": 1113,
+   "word": "forma",
+   "start": 403.46,
+   "end": 403.76
+  },
+  {
+   "i": 1114,
+   "word": "clara",
+   "start": 403.76,
+   "end": 404.04
+  },
+  {
+   "i": 1115,
+   "word": "nos",
+   "start": 404.04,
+   "end": 404.26
+  },
+  {
+   "i": 1116,
+   "word": "humanos.",
+   "start": 404.26,
+   "end": 404.64
+  },
+  {
+   "i": 1117,
+   "word": "Com",
+   "start": 405.04,
+   "end": 405.2
+  },
+  {
+   "i": 1118,
+   "word": "isso,",
+   "start": 405.2,
+   "end": 405.5
+  },
+  {
+   "i": 1119,
+   "word": "os",
+   "start": 405.62,
+   "end": 405.76
+  },
+  {
+   "i": 1120,
+   "word": "donos",
+   "start": 405.76,
+   "end": 405.94
+  },
+  {
+   "i": 1121,
+   "word": "deram",
+   "start": 405.94,
+   "end": 406.22
+  },
+  {
+   "i": 1122,
+   "word": "mais",
+   "start": 406.22,
+   "end": 406.48
+  },
+  {
+   "i": 1123,
+   "word": "atenção",
+   "start": 406.48,
+   "end": 406.94
+  },
+  {
+   "i": 1124,
+   "word": "e",
+   "start": 406.94,
+   "end": 407.16
+  },
+  {
+   "i": 1125,
+   "word": "carinho,",
+   "start": 407.16,
+   "end": 407.52
+  },
+  {
+   "i": 1126,
+   "word": "o",
+   "start": 407.74,
+   "end": 407.88
+  },
+  {
+   "i": 1127,
+   "word": "que",
+   "start": 407.88,
+   "end": 408.02
+  },
+  {
+   "i": 1128,
+   "word": "fez",
+   "start": 408.02,
+   "end": 408.2
+  },
+  {
+   "i": 1129,
+   "word": "a",
+   "start": 408.2,
+   "end": 408.38
+  },
+  {
+   "i": 1130,
+   "word": "ocitocina",
+   "start": 408.38,
+   "end": 408.92
+  },
+  {
+   "i": 1131,
+   "word": "subir",
+   "start": 408.92,
+   "end": 409.26
+  },
+  {
+   "i": 1132,
+   "word": "também",
+   "start": 409.26,
+   "end": 409.68
+  },
+  {
+   "i": 1133,
+   "word": "nos",
+   "start": 409.68,
+   "end": 409.96
+  },
+  {
+   "i": 1134,
+   "word": "cães.",
+   "start": 409.96,
+   "end": 410.6
+  },
+  {
+   "i": 1135,
+   "word": "Já",
+   "start": 410.6,
+   "end": 410.92
+  },
+  {
+   "i": 1136,
+   "word": "entre",
+   "start": 410.92,
+   "end": 411.18
+  },
+  {
+   "i": 1137,
+   "word": "os",
+   "start": 411.18,
+   "end": 411.44
+  },
+  {
+   "i": 1138,
+   "word": "lobos",
+   "start": 411.44,
+   "end": 411.68
+  },
+  {
+   "i": 1139,
+   "word": "e",
+   "start": 411.68,
+   "end": 411.84
+  },
+  {
+   "i": 1140,
+   "word": "seus",
+   "start": 411.84,
+   "end": 412.04
+  },
+  {
+   "i": 1141,
+   "word": "cuidadores,",
+   "start": 412.04,
+   "end": 412.72
+  },
+  {
+   "i": 1142,
+   "word": "esse",
+   "start": 412.86,
+   "end": 412.98
+  },
+  {
+   "i": 1143,
+   "word": "olhar",
+   "start": 412.98,
+   "end": 413.28
+  },
+  {
+   "i": 1144,
+   "word": "longo",
+   "start": 413.28,
+   "end": 413.56
+  },
+  {
+   "i": 1145,
+   "word": "não",
+   "start": 413.56,
+   "end": 413.82
+  },
+  {
+   "i": 1146,
+   "word": "rolou,",
+   "start": 413.82,
+   "end": 414.4
+  },
+  {
+   "i": 1147,
+   "word": "e",
+   "start": 414.4,
+   "end": 414.6
+  },
+  {
+   "i": 1148,
+   "word": "o",
+   "start": 414.6,
+   "end": 414.82
+  },
+  {
+   "i": 1149,
+   "word": "hormônio",
+   "start": 414.82,
+   "end": 415.12
+  },
+  {
+   "i": 1150,
+   "word": "ficou",
+   "start": 415.12,
+   "end": 415.42
+  },
+  {
+   "i": 1151,
+   "word": "parado",
+   "start": 415.42,
+   "end": 415.94
+  },
+  {
+   "i": 1152,
+   "word": "no",
+   "start": 415.94,
+   "end": 416.12
+  },
+  {
+   "i": 1153,
+   "word": "zero",
+   "start": 416.12,
+   "end": 416.38
+  },
+  {
+   "i": 1154,
+   "word": "nos",
+   "start": 416.38,
+   "end": 416.62
+  },
+  {
+   "i": 1155,
+   "word": "dois",
+   "start": 416.62,
+   "end": 416.98
+  },
+  {
+   "i": 1156,
+   "word": "lados.",
+   "start": 416.98,
+   "end": 417.42
+  },
+  {
+   "i": 1157,
+   "word": "E",
+   "start": 418.06,
+   "end": 418.26
+  },
+  {
+   "i": 1158,
+   "word": "para",
+   "start": 418.26,
+   "end": 418.44
+  },
+  {
+   "i": 1159,
+   "word": "provar",
+   "start": 418.44,
+   "end": 418.82
+  },
+  {
+   "i": 1160,
+   "word": "que",
+   "start": 418.82,
+   "end": 418.94
+  },
+  {
+   "i": 1161,
+   "word": "não",
+   "start": 418.94,
+   "end": 419.1
+  },
+  {
+   "i": 1162,
+   "word": "era",
+   "start": 419.1,
+   "end": 419.28
+  },
+  {
+   "i": 1163,
+   "word": "coincidência,",
+   "start": 419.28,
+   "end": 420.1
+  },
+  {
+   "i": 1164,
+   "word": "eles",
+   "start": 420.28,
+   "end": 420.58
+  },
+  {
+   "i": 1165,
+   "word": "fizeram",
+   "start": 420.58,
+   "end": 420.9
+  },
+  {
+   "i": 1166,
+   "word": "uma",
+   "start": 420.9,
+   "end": 421.1
+  },
+  {
+   "i": 1167,
+   "word": "segunda",
+   "start": 421.1,
+   "end": 421.5
+  },
+  {
+   "i": 1168,
+   "word": "rodada",
+   "start": 421.5,
+   "end": 421.96
+  },
+  {
+   "i": 1169,
+   "word": "ainda",
+   "start": 421.96,
+   "end": 422.2
+  },
+  {
+   "i": 1170,
+   "word": "mais",
+   "start": 422.2,
+   "end": 422.54
+  },
+  {
+   "i": 1171,
+   "word": "curiosa.",
+   "start": 422.54,
+   "end": 423.36
+  },
+  {
+   "i": 1172,
+   "word": "Passaram",
+   "start": 423.52,
+   "end": 423.86
+  },
+  {
+   "i": 1173,
+   "word": "um",
+   "start": 423.86,
+   "end": 424.1
+  },
+  {
+   "i": 1174,
+   "word": "spray",
+   "start": 424.1,
+   "end": 424.28
+  },
+  {
+   "i": 1175,
+   "word": "nasal",
+   "start": 424.28,
+   "end": 424.56
+  },
+  {
+   "i": 1176,
+   "word": "de",
+   "start": 424.56,
+   "end": 424.74
+  },
+  {
+   "i": 1177,
+   "word": "ocitocina",
+   "start": 424.74,
+   "end": 425.32
+  },
+  {
+   "i": 1178,
+   "word": "só",
+   "start": 425.32,
+   "end": 425.52
+  },
+  {
+   "i": 1179,
+   "word": "nos",
+   "start": 425.52,
+   "end": 425.76
+  },
+  {
+   "i": 1180,
+   "word": "cães,",
+   "start": 425.76,
+   "end": 426.12
+  },
+  {
+   "i": 1181,
+   "word": "sem",
+   "start": 426.22,
+   "end": 426.36
+  },
+  {
+   "i": 1182,
+   "word": "encostar",
+   "start": 426.36,
+   "end": 426.94
+  },
+  {
+   "i": 1183,
+   "word": "nos",
+   "start": 426.94,
+   "end": 427.08
+  },
+  {
+   "i": 1184,
+   "word": "humanos.",
+   "start": 427.08,
+   "end": 427.5
+  },
+  {
+   "i": 1185,
+   "word": "Nas",
+   "start": 427.88,
+   "end": 428.12
+  },
+  {
+   "i": 1186,
+   "word": "fêmeas,",
+   "start": 428.12,
+   "end": 428.6
+  },
+  {
+   "i": 1187,
+   "word": "o",
+   "start": 428.7,
+   "end": 428.86
+  },
+  {
+   "i": 1188,
+   "word": "spray",
+   "start": 428.86,
+   "end": 429.04
+  },
+  {
+   "i": 1189,
+   "word": "fez",
+   "start": 429.04,
+   "end": 429.32
+  },
+  {
+   "i": 1190,
+   "word": "elas",
+   "start": 429.32,
+   "end": 429.62
+  },
+  {
+   "i": 1191,
+   "word": "olharem",
+   "start": 429.62,
+   "end": 430.06
+  },
+  {
+   "i": 1192,
+   "word": "por",
+   "start": 430.06,
+   "end": 430.32
+  },
+  {
+   "i": 1193,
+   "word": "mais",
+   "start": 430.32,
+   "end": 430.62
+  },
+  {
+   "i": 1194,
+   "word": "tempo",
+   "start": 430.62,
+   "end": 430.88
+  },
+  {
+   "i": 1195,
+   "word": "para",
+   "start": 430.88,
+   "end": 431.08
+  },
+  {
+   "i": 1196,
+   "word": "os",
+   "start": 431.08,
+   "end": 431.24
+  },
+  {
+   "i": 1197,
+   "word": "tutores.",
+   "start": 431.24,
+   "end": 431.72
+  },
+  {
+   "i": 1198,
+   "word": "E",
+   "start": 432.04,
+   "end": 432.24
+  },
+  {
+   "i": 1199,
+   "word": "só",
+   "start": 432.24,
+   "end": 432.4
+  },
+  {
+   "i": 1200,
+   "word": "por",
+   "start": 432.4,
+   "end": 432.74
+  },
+  {
+   "i": 1201,
+   "word": "receberem",
+   "start": 432.74,
+   "end": 433.18
+  },
+  {
+   "i": 1202,
+   "word": "aquele",
+   "start": 433.18,
+   "end": 433.48
+  },
+  {
+   "i": 1203,
+   "word": "olhar",
+   "start": 433.48,
+   "end": 433.8
+  },
+  {
+   "i": 1204,
+   "word": "demorado,",
+   "start": 433.8,
+   "end": 434.62
+  },
+  {
+   "i": 1205,
+   "word": "os",
+   "start": 434.78,
+   "end": 434.92
+  },
+  {
+   "i": 1206,
+   "word": "humanos",
+   "start": 434.92,
+   "end": 435.18
+  },
+  {
+   "i": 1207,
+   "word": "tiveram",
+   "start": 435.18,
+   "end": 435.64
+  },
+  {
+   "i": 1208,
+   "word": "uma",
+   "start": 435.64,
+   "end": 435.86
+  },
+  {
+   "i": 1209,
+   "word": "subida",
+   "start": 435.86,
+   "end": 436.22
+  },
+  {
+   "i": 1210,
+   "word": "real",
+   "start": 436.22,
+   "end": 436.52
+  },
+  {
+   "i": 1211,
+   "word": "de",
+   "start": 436.52,
+   "end": 436.68
+  },
+  {
+   "i": 1212,
+   "word": "ocitocina",
+   "start": 436.68,
+   "end": 437.32
+  },
+  {
+   "i": 1213,
+   "word": "no",
+   "start": 437.32,
+   "end": 437.56
+  },
+  {
+   "i": 1214,
+   "word": "próprio",
+   "start": 437.56,
+   "end": 437.88
+  },
+  {
+   "i": 1215,
+   "word": "corpo,",
+   "start": 437.88,
+   "end": 438.3
+  },
+  {
+   "i": 1216,
+   "word": "sem",
+   "start": 438.3,
+   "end": 438.76
+  },
+  {
+   "i": 1217,
+   "word": "nunca",
+   "start": 438.76,
+   "end": 439.12
+  },
+  {
+   "i": 1218,
+   "word": "terem",
+   "start": 439.12,
+   "end": 439.48
+  },
+  {
+   "i": 1219,
+   "word": "chegado",
+   "start": 439.48,
+   "end": 439.94
+  },
+  {
+   "i": 1220,
+   "word": "perto",
+   "start": 439.94,
+   "end": 440.26
+  },
+  {
+   "i": 1221,
+   "word": "do",
+   "start": 440.26,
+   "end": 440.54
+  },
+  {
+   "i": 1222,
+   "word": "spray.",
+   "start": 440.54,
+   "end": 441.26
+  },
+  {
+   "i": 1223,
+   "word": "Isso",
+   "start": 443.44,
+   "end": 443.68
+  },
+  {
+   "i": 1224,
+   "word": "explica",
+   "start": 443.68,
+   "end": 444.14
+  },
+  {
+   "i": 1225,
+   "word": "muito",
+   "start": 444.14,
+   "end": 444.5
+  },
+  {
+   "i": 1226,
+   "word": "por",
+   "start": 444.5,
+   "end": 444.74
+  },
+  {
+   "i": 1227,
+   "word": "que",
+   "start": 444.74,
+   "end": 444.86
+  },
+  {
+   "i": 1228,
+   "word": "estar",
+   "start": 444.86,
+   "end": 445.08
+  },
+  {
+   "i": 1229,
+   "word": "perto",
+   "start": 445.08,
+   "end": 445.48
+  },
+  {
+   "i": 1230,
+   "word": "de",
+   "start": 445.48,
+   "end": 445.68
+  },
+  {
+   "i": 1231,
+   "word": "um",
+   "start": 445.68,
+   "end": 445.86
+  },
+  {
+   "i": 1232,
+   "word": "cachorro",
+   "start": 445.86,
+   "end": 446.22
+  },
+  {
+   "i": 1233,
+   "word": "costuma",
+   "start": 446.22,
+   "end": 446.54
+  },
+  {
+   "i": 1234,
+   "word": "ser",
+   "start": 446.84,
+   "end": 447.16
+  },
+  {
+   "i": 1235,
+   "word": "mais",
+   "start": 447.16,
+   "end": 447.54
+  },
+  {
+   "i": 1236,
+   "word": "leve",
+   "start": 447.54,
+   "end": 447.84
+  },
+  {
+   "i": 1237,
+   "word": "do",
+   "start": 447.84,
+   "end": 448.04
+  },
+  {
+   "i": 1238,
+   "word": "que",
+   "start": 448.04,
+   "end": 448.14
+  },
+  {
+   "i": 1239,
+   "word": "lidar",
+   "start": 448.14,
+   "end": 448.5
+  },
+  {
+   "i": 1240,
+   "word": "com",
+   "start": 448.5,
+   "end": 448.86
+  },
+  {
+   "i": 1241,
+   "word": "certas",
+   "start": 448.86,
+   "end": 449.28
+  },
+  {
+   "i": 1242,
+   "word": "personalidades",
+   "start": 449.28,
+   "end": 450.14
+  },
+  {
+   "i": 1243,
+   "word": "difíceis",
+   "start": 450.14,
+   "end": 450.46
+  },
+  {
+   "i": 1244,
+   "word": "entre",
+   "start": 450.88,
+   "end": 451.16
+  },
+  {
+   "i": 1245,
+   "word": "pessoas.",
+   "start": 451.16,
+   "end": 451.88
+  },
+  {
+   "i": 1246,
+   "word": "Mesmo",
+   "start": 452.32,
+   "end": 452.76
+  },
+  {
+   "i": 1247,
+   "word": "quando",
+   "start": 452.76,
+   "end": 453.02
+  },
+  {
+   "i": 1248,
+   "word": "o",
+   "start": 453.02,
+   "end": 453.02
+  },
+  {
+   "i": 1249,
+   "word": "seu",
+   "start": 453.02,
+   "end": 453.26
+  },
+  {
+   "i": 1250,
+   "word": "dia",
+   "start": 453.26,
+   "end": 453.54
+  },
+  {
+   "i": 1251,
+   "word": "foi",
+   "start": 453.54,
+   "end": 453.76
+  },
+  {
+   "i": 1252,
+   "word": "pesado",
+   "start": 453.76,
+   "end": 454.36
+  },
+  {
+   "i": 1253,
+   "word": "e",
+   "start": 454.36,
+   "end": 454.58
+  },
+  {
+   "i": 1254,
+   "word": "você",
+   "start": 454.58,
+   "end": 454.86
+  },
+  {
+   "i": 1255,
+   "word": "chega",
+   "start": 454.86,
+   "end": 455.16
+  },
+  {
+   "i": 1256,
+   "word": "em",
+   "start": 455.16,
+   "end": 455.44
+  },
+  {
+   "i": 1257,
+   "word": "casa",
+   "start": 455.44,
+   "end": 455.7
+  },
+  {
+   "i": 1258,
+   "word": "quieto",
+   "start": 455.7,
+   "end": 456.16
+  },
+  {
+   "i": 1259,
+   "word": "demais,",
+   "start": 456.16,
+   "end": 456.6
+  },
+  {
+   "i": 1260,
+   "word": "ali",
+   "start": 457.0,
+   "end": 457.14
+  },
+  {
+   "i": 1261,
+   "word": "não",
+   "start": 457.14,
+   "end": 457.42
+  },
+  {
+   "i": 1262,
+   "word": "tem",
+   "start": 457.42,
+   "end": 457.56
+  },
+  {
+   "i": 1263,
+   "word": "cobrança",
+   "start": 457.56,
+   "end": 458.1
+  },
+  {
+   "i": 1264,
+   "word": "nem",
+   "start": 458.1,
+   "end": 458.38
+  },
+  {
+   "i": 1265,
+   "word": "discurso.",
+   "start": 458.38,
+   "end": 459.22
+  },
+  {
+   "i": 1266,
+   "word": "Só",
+   "start": 459.4,
+   "end": 459.6
+  },
+  {
+   "i": 1267,
+   "word": "que",
+   "start": 459.6,
+   "end": 459.76
+  },
+  {
+   "i": 1268,
+   "word": "ainda",
+   "start": 459.76,
+   "end": 460.06
+  },
+  {
+   "i": 1269,
+   "word": "sobra",
+   "start": 460.06,
+   "end": 460.32
+  },
+  {
+   "i": 1270,
+   "word": "a",
+   "start": 460.32,
+   "end": 460.62
+  },
+  {
+   "i": 1271,
+   "word": "pergunta",
+   "start": 460.62,
+   "end": 460.84
+  },
+  {
+   "i": 1272,
+   "word": "mais",
+   "start": 460.84,
+   "end": 461.24
+  },
+  {
+   "i": 1273,
+   "word": "honesta",
+   "start": 461.24,
+   "end": 461.66
+  },
+  {
+   "i": 1274,
+   "word": "de",
+   "start": 461.66,
+   "end": 461.98
+  },
+  {
+   "i": 1275,
+   "word": "todas:",
+   "start": 461.98,
+   "end": 462.38
+  },
+  {
+   "i": 1276,
+   "word": "o",
+   "start": 462.72,
+   "end": 462.86
+  },
+  {
+   "i": 1277,
+   "word": "que",
+   "start": 462.86,
+   "end": 463.02
+  },
+  {
+   "i": 1278,
+   "word": "acontece",
+   "start": 463.02,
+   "end": 463.5
+  },
+  {
+   "i": 1279,
+   "word": "dentro",
+   "start": 463.5,
+   "end": 463.86
+  },
+  {
+   "i": 1280,
+   "word": "da",
+   "start": 463.86,
+   "end": 464.12
+  },
+  {
+   "i": 1281,
+   "word": "cabeça",
+   "start": 464.12,
+   "end": 464.52
+  },
+  {
+   "i": 1282,
+   "word": "dele?",
+   "start": 464.52,
+   "end": 464.9
+  },
+  {
+   "i": 1283,
+   "word": "Será",
+   "start": 465.34,
+   "end": 465.5
+  },
+  {
+   "i": 1284,
+   "word": "que",
+   "start": 465.5,
+   "end": 465.66
+  },
+  {
+   "i": 1285,
+   "word": "ele",
+   "start": 465.66,
+   "end": 465.92
+  },
+  {
+   "i": 1286,
+   "word": "realmente",
+   "start": 465.92,
+   "end": 466.54
+  },
+  {
+   "i": 1287,
+   "word": "valoriza",
+   "start": 466.54,
+   "end": 467.12
+  },
+  {
+   "i": 1288,
+   "word": "a",
+   "start": 467.12,
+   "end": 467.3
+  },
+  {
+   "i": 1289,
+   "word": "sua",
+   "start": 467.3,
+   "end": 467.44
+  },
+  {
+   "i": 1290,
+   "word": "presença,",
+   "start": 467.44,
+   "end": 468.06
+  },
+  {
+   "i": 1291,
+   "word": "ou",
+   "start": 468.06,
+   "end": 468.4
+  },
+  {
+   "i": 1292,
+   "word": "no",
+   "start": 468.52,
+   "end": 468.62
+  },
+  {
+   "i": 1293,
+   "word": "fundo",
+   "start": 468.62,
+   "end": 468.86
+  },
+  {
+   "i": 1294,
+   "word": "a",
+   "start": 469.02,
+   "end": 469.12
+  },
+  {
+   "i": 1295,
+   "word": "gente",
+   "start": 469.12,
+   "end": 469.46
+  },
+  {
+   "i": 1296,
+   "word": "é",
+   "start": 469.66,
+   "end": 469.7
+  },
+  {
+   "i": 1297,
+   "word": "só",
+   "start": 469.7,
+   "end": 469.9
+  },
+  {
+   "i": 1298,
+   "word": "o",
+   "start": 469.9,
+   "end": 470.08
+  },
+  {
+   "i": 1299,
+   "word": "funcionário",
+   "start": 470.08,
+   "end": 470.56
+  },
+  {
+   "i": 1300,
+   "word": "oficial",
+   "start": 470.56,
+   "end": 471.18
+  },
+  {
+   "i": 1301,
+   "word": "de",
+   "start": 471.18,
+   "end": 471.52
+  },
+  {
+   "i": 1302,
+   "word": "abrir",
+   "start": 471.52,
+   "end": 471.7
+  },
+  {
+   "i": 1303,
+   "word": "o",
+   "start": 471.7,
+   "end": 471.98
+  },
+  {
+   "i": 1304,
+   "word": "saco",
+   "start": 471.98,
+   "end": 472.26
+  },
+  {
+   "i": 1305,
+   "word": "de",
+   "start": 472.26,
+   "end": 472.44
+  },
+  {
+   "i": 1306,
+   "word": "ração?",
+   "start": 472.44,
+   "end": 472.98
+  },
+  {
+   "i": 1307,
+   "word": "Por",
+   "start": 475.44,
+   "end": 475.62
+  },
+  {
+   "i": 1308,
+   "word": "muito",
+   "start": 475.62,
+   "end": 475.96
+  },
+  {
+   "i": 1309,
+   "word": "tempo",
+   "start": 475.96,
+   "end": 476.26
+  },
+  {
+   "i": 1310,
+   "word": "ninguém",
+   "start": 476.4,
+   "end": 476.68
+  },
+  {
+   "i": 1311,
+   "word": "conseguia",
+   "start": 476.68,
+   "end": 477.22
+  },
+  {
+   "i": 1312,
+   "word": "ver",
+   "start": 477.22,
+   "end": 477.42
+  },
+  {
+   "i": 1313,
+   "word": "o",
+   "start": 477.42,
+   "end": 477.7
+  },
+  {
+   "i": 1314,
+   "word": "cérebro",
+   "start": 477.7,
+   "end": 477.98
+  },
+  {
+   "i": 1315,
+   "word": "de",
+   "start": 477.98,
+   "end": 478.1
+  },
+  {
+   "i": 1316,
+   "word": "um",
+   "start": 478.1,
+   "end": 478.22
+  },
+  {
+   "i": 1317,
+   "word": "cachorro",
+   "start": 478.22,
+   "end": 478.6
+  },
+  {
+   "i": 1318,
+   "word": "acordado",
+   "start": 478.6,
+   "end": 479.1
+  },
+  {
+   "i": 1319,
+   "word": "funcionando,",
+   "start": 479.1,
+   "end": 480.06
+  },
+  {
+   "i": 1320,
+   "word": "porque",
+   "start": 480.18,
+   "end": 480.38
+  },
+  {
+   "i": 1321,
+   "word": "uma",
+   "start": 480.38,
+   "end": 480.66
+  },
+  {
+   "i": 1322,
+   "word": "máquina",
+   "start": 480.66,
+   "end": 480.96
+  },
+  {
+   "i": 1323,
+   "word": "de",
+   "start": 480.96,
+   "end": 481.2
+  },
+  {
+   "i": 1324,
+   "word": "ressonância",
+   "start": 481.2,
+   "end": 481.64
+  },
+  {
+   "i": 1325,
+   "word": "magnética",
+   "start": 481.64,
+   "end": 482.32
+  },
+  {
+   "i": 1326,
+   "word": "faz",
+   "start": 482.32,
+   "end": 482.52
+  },
+  {
+   "i": 1327,
+   "word": "um",
+   "start": 482.52,
+   "end": 482.74
+  },
+  {
+   "i": 1328,
+   "word": "barulhão",
+   "start": 482.74,
+   "end": 483.06
+  },
+  {
+   "i": 1329,
+   "word": "que",
+   "start": 483.06,
+   "end": 483.28
+  },
+  {
+   "i": 1330,
+   "word": "assusta",
+   "start": 483.28,
+   "end": 483.66
+  },
+  {
+   "i": 1331,
+   "word": "até",
+   "start": 483.66,
+   "end": 483.9
+  },
+  {
+   "i": 1332,
+   "word": "gente",
+   "start": 483.9,
+   "end": 484.26
+  },
+  {
+   "i": 1333,
+   "word": "grande,",
+   "start": 484.26,
+   "end": 484.68
+  },
+  {
+   "i": 1334,
+   "word": "imagina",
+   "start": 484.9,
+   "end": 485.28
+  },
+  {
+   "i": 1335,
+   "word": "um",
+   "start": 485.28,
+   "end": 485.42
+  },
+  {
+   "i": 1336,
+   "word": "cachorro.",
+   "start": 485.42,
+   "end": 486.06
+  },
+  {
+   "i": 1337,
+   "word": "O",
+   "start": 486.48,
+   "end": 486.66
+  },
+  {
+   "i": 1338,
+   "word": "neurocientista",
+   "start": 486.66,
+   "end": 487.44
+  },
+  {
+   "i": 1339,
+   "word": "Grégori",
+   "start": 487.44,
+   "end": 487.9
+  },
+  {
+   "i": 1340,
+   "word": "Bêrns,",
+   "start": 487.9,
+   "end": 488.3
+  },
+  {
+   "i": 1341,
+   "word": "nos",
+   "start": 488.36,
+   "end": 488.52
+  },
+  {
+   "i": 1342,
+   "word": "Estados",
+   "start": 488.52,
+   "end": 488.92
+  },
+  {
+   "i": 1343,
+   "word": "Unidos,",
+   "start": 488.92,
+   "end": 489.34
+  },
+  {
+   "i": 1344,
+   "word": "teve",
+   "start": 489.66,
+   "end": 489.76
+  },
+  {
+   "i": 1345,
+   "word": "paciência",
+   "start": 489.76,
+   "end": 490.3
+  },
+  {
+   "i": 1346,
+   "word": "de",
+   "start": 490.3,
+   "end": 490.58
+  },
+  {
+   "i": 1347,
+   "word": "Jó",
+   "start": 490.58,
+   "end": 490.82
+  },
+  {
+   "i": 1348,
+   "word": "e",
+   "start": 490.82,
+   "end": 490.94
+  },
+  {
+   "i": 1349,
+   "word": "treinou",
+   "start": 490.94,
+   "end": 491.28
+  },
+  {
+   "i": 1350,
+   "word": "cães",
+   "start": 491.28,
+   "end": 491.6
+  },
+  {
+   "i": 1351,
+   "word": "de",
+   "start": 491.6,
+   "end": 491.84
+  },
+  {
+   "i": 1352,
+   "word": "família",
+   "start": 491.84,
+   "end": 492.14
+  },
+  {
+   "i": 1353,
+   "word": "para",
+   "start": 492.14,
+   "end": 492.46
+  },
+  {
+   "i": 1354,
+   "word": "entrarem",
+   "start": 492.46,
+   "end": 492.9
+  },
+  {
+   "i": 1355,
+   "word": "acordados,",
+   "start": 492.9,
+   "end": 493.56
+  },
+  {
+   "i": 1356,
+   "word": "por",
+   "start": 493.66,
+   "end": 493.82
+  },
+  {
+   "i": 1357,
+   "word": "conta",
+   "start": 493.82,
+   "end": 494.16
+  },
+  {
+   "i": 1358,
+   "word": "própria,",
+   "start": 494.16,
+   "end": 494.56
+  },
+  {
+   "i": 1359,
+   "word": "dentro",
+   "start": 494.56,
+   "end": 495.1
+  },
+  {
+   "i": 1360,
+   "word": "do",
+   "start": 495.1,
+   "end": 495.38
+  },
+  {
+   "i": 1361,
+   "word": "tubo",
+   "start": 495.38,
+   "end": 495.68
+  },
+  {
+   "i": 1362,
+   "word": "e",
+   "start": 495.68,
+   "end": 495.9
+  },
+  {
+   "i": 1363,
+   "word": "ficarem",
+   "start": 495.9,
+   "end": 496.24
+  },
+  {
+   "i": 1364,
+   "word": "quietinhos",
+   "start": 496.24,
+   "end": 497.0
+  },
+  {
+   "i": 1365,
+   "word": "enquanto",
+   "start": 497.0,
+   "end": 497.44
+  },
+  {
+   "i": 1366,
+   "word": "o",
+   "start": 497.44,
+   "end": 497.66
+  },
+  {
+   "i": 1367,
+   "word": "aparelho",
+   "start": 497.66,
+   "end": 498.0
+  },
+  {
+   "i": 1368,
+   "word": "rodava.",
+   "start": 498.0,
+   "end": 498.58
+  },
+  {
+   "i": 1369,
+   "word": "Num",
+   "start": 499.2,
+   "end": 499.3
+  },
+  {
+   "i": 1370,
+   "word": "estudo",
+   "start": 499.3,
+   "end": 499.66
+  },
+  {
+   "i": 1371,
+   "word": "publicado",
+   "start": 499.66,
+   "end": 500.24
+  },
+  {
+   "i": 1372,
+   "word": "em",
+   "start": 500.24,
+   "end": 500.44
+  },
+  {
+   "i": 1373,
+   "word": "2015",
+   "start": 500.44,
+   "end": 501.24
+  },
+  {
+   "i": 1374,
+   "word": "na",
+   "start": 501.24,
+   "end": 501.42
+  },
+  {
+   "i": 1375,
+   "word": "revista",
+   "start": 501.42,
+   "end": 501.82
+  },
+  {
+   "i": 1376,
+   "word": "Birrêivioral",
+   "start": 501.82,
+   "end": 502.58
+  },
+  {
+   "i": 1377,
+   "word": "Prócesses,",
+   "start": 502.58,
+   "end": 503.32
+  },
+  {
+   "i": 1378,
+   "word": "a",
+   "start": 503.46,
+   "end": 503.56
+  },
+  {
+   "i": 1379,
+   "word": "equipe",
+   "start": 503.56,
+   "end": 503.84
+  },
+  {
+   "i": 1380,
+   "word": "passou",
+   "start": 503.84,
+   "end": 504.1
+  },
+  {
+   "i": 1381,
+   "word": "cinco",
+   "start": 504.1,
+   "end": 504.54
+  },
+  {
+   "i": 1382,
+   "word": "cheiros",
+   "start": 504.54,
+   "end": 504.96
+  },
+  {
+   "i": 1383,
+   "word": "diferentes",
+   "start": 504.96,
+   "end": 505.66
+  },
+  {
+   "i": 1384,
+   "word": "em",
+   "start": 505.66,
+   "end": 505.9
+  },
+  {
+   "i": 1385,
+   "word": "gazes",
+   "start": 505.9,
+   "end": 506.2
+  },
+  {
+   "i": 1386,
+   "word": "perto",
+   "start": 506.2,
+   "end": 506.56
+  },
+  {
+   "i": 1387,
+   "word": "do",
+   "start": 506.56,
+   "end": 506.76
+  },
+  {
+   "i": 1388,
+   "word": "focinho",
+   "start": 506.76,
+   "end": 507.12
+  },
+  {
+   "i": 1389,
+   "word": "desses",
+   "start": 507.12,
+   "end": 507.44
+  },
+  {
+   "i": 1390,
+   "word": "cães",
+   "start": 507.44,
+   "end": 507.78
+  },
+  {
+   "i": 1391,
+   "word": "acordados.",
+   "start": 507.78,
+   "end": 508.54
+  },
+  {
+   "i": 1392,
+   "word": "O",
+   "start": 508.92,
+   "end": 509.12
+  },
+  {
+   "i": 1393,
+   "word": "cheiro",
+   "start": 509.12,
+   "end": 509.38
+  },
+  {
+   "i": 1394,
+   "word": "do",
+   "start": 509.38,
+   "end": 509.62
+  },
+  {
+   "i": 1395,
+   "word": "próprio",
+   "start": 509.62,
+   "end": 509.9
+  },
+  {
+   "i": 1396,
+   "word": "cão,",
+   "start": 509.9,
+   "end": 510.18
+  },
+  {
+   "i": 1397,
+   "word": "o",
+   "start": 510.32,
+   "end": 510.5
+  },
+  {
+   "i": 1398,
+   "word": "de",
+   "start": 510.5,
+   "end": 510.62
+  },
+  {
+   "i": 1399,
+   "word": "outro",
+   "start": 510.62,
+   "end": 510.86
+  },
+  {
+   "i": 1400,
+   "word": "cachorro",
+   "start": 510.86,
+   "end": 511.38
+  },
+  {
+   "i": 1401,
+   "word": "que",
+   "start": 511.38,
+   "end": 511.6
+  },
+  {
+   "i": 1402,
+   "word": "morava",
+   "start": 511.6,
+   "end": 511.92
+  },
+  {
+   "i": 1403,
+   "word": "na",
+   "start": 511.92,
+   "end": 512.1
+  },
+  {
+   "i": 1404,
+   "word": "mesma",
+   "start": 512.1,
+   "end": 512.36
+  },
+  {
+   "i": 1405,
+   "word": "casa,",
+   "start": 512.36,
+   "end": 512.76
+  },
+  {
+   "i": 1406,
+   "word": "o",
+   "start": 512.96,
+   "end": 513.08
+  },
+  {
+   "i": 1407,
+   "word": "de",
+   "start": 513.08,
+   "end": 513.18
+  },
+  {
+   "i": 1408,
+   "word": "um",
+   "start": 513.18,
+   "end": 513.28
+  },
+  {
+   "i": 1409,
+   "word": "cachorro",
+   "start": 513.28,
+   "end": 513.7
+  },
+  {
+   "i": 1410,
+   "word": "estranho,",
+   "start": 513.7,
+   "end": 514.22
+  },
+  {
+   "i": 1411,
+   "word": "o",
+   "start": 514.3,
+   "end": 514.44
+  },
+  {
+   "i": 1412,
+   "word": "de",
+   "start": 514.44,
+   "end": 514.56
+  },
+  {
+   "i": 1413,
+   "word": "um",
+   "start": 514.56,
+   "end": 514.7
+  },
+  {
+   "i": 1414,
+   "word": "humano",
+   "start": 514.7,
+   "end": 514.88
+  },
+  {
+   "i": 1415,
+   "word": "desconhecido",
+   "start": 514.88,
+   "end": 515.72
+  },
+  {
+   "i": 1416,
+   "word": "e",
+   "start": 515.72,
+   "end": 516.0
+  },
+  {
+   "i": 1417,
+   "word": "o",
+   "start": 516.0,
+   "end": 516.14
+  },
+  {
+   "i": 1418,
+   "word": "de",
+   "start": 516.14,
+   "end": 516.24
+  },
+  {
+   "i": 1419,
+   "word": "uma",
+   "start": 516.24,
+   "end": 516.38
+  },
+  {
+   "i": 1420,
+   "word": "pessoa",
+   "start": 516.38,
+   "end": 516.74
+  },
+  {
+   "i": 1421,
+   "word": "da",
+   "start": 516.74,
+   "end": 516.94
+  },
+  {
+   "i": 1422,
+   "word": "família",
+   "start": 516.94,
+   "end": 517.34
+  },
+  {
+   "i": 1423,
+   "word": "que",
+   "start": 517.34,
+   "end": 517.56
+  },
+  {
+   "i": 1424,
+   "word": "nem",
+   "start": 517.56,
+   "end": 517.86
+  },
+  {
+   "i": 1425,
+   "word": "estava",
+   "start": 517.86,
+   "end": 518.14
+  },
+  {
+   "i": 1426,
+   "word": "na",
+   "start": 518.14,
+   "end": 518.38
+  },
+  {
+   "i": 1427,
+   "word": "sala",
+   "start": 518.38,
+   "end": 518.54
+  },
+  {
+   "i": 1428,
+   "word": "naquela",
+   "start": 518.54,
+   "end": 519.0
+  },
+  {
+   "i": 1429,
+   "word": "hora.",
+   "start": 519.0,
+   "end": 519.32
+  },
+  {
+   "i": 1430,
+   "word": "Enquanto",
+   "start": 520.02,
+   "end": 520.36
+  },
+  {
+   "i": 1431,
+   "word": "cada",
+   "start": 520.36,
+   "end": 520.7
+  },
+  {
+   "i": 1432,
+   "word": "cheiro",
+   "start": 520.7,
+   "end": 521.06
+  },
+  {
+   "i": 1433,
+   "word": "passava,",
+   "start": 521.06,
+   "end": 521.78
+  },
+  {
+   "i": 1434,
+   "word": "eles",
+   "start": 521.88,
+   "end": 522.14
+  },
+  {
+   "i": 1435,
+   "word": "monitoraram",
+   "start": 522.14,
+   "end": 522.7
+  },
+  {
+   "i": 1436,
+   "word": "uma",
+   "start": 522.7,
+   "end": 522.88
+  },
+  {
+   "i": 1437,
+   "word": "área",
+   "start": 522.88,
+   "end": 523.26
+  },
+  {
+   "i": 1438,
+   "word": "profunda",
+   "start": 523.26,
+   "end": 523.76
+  },
+  {
+   "i": 1439,
+   "word": "chamada",
+   "start": 523.76,
+   "end": 524.2
+  },
+  {
+   "i": 1440,
+   "word": "núcleo",
+   "start": 524.2,
+   "end": 524.64
+  },
+  {
+   "i": 1441,
+   "word": "caudado.",
+   "start": 524.64,
+   "end": 525.38
+  },
+  {
+   "i": 1442,
+   "word": "Para",
+   "start": 525.64,
+   "end": 525.68
+  },
+  {
+   "i": 1443,
+   "word": "ficar",
+   "start": 525.68,
+   "end": 526.04
+  },
+  {
+   "i": 1444,
+   "word": "fácil",
+   "start": 526.04,
+   "end": 526.46
+  },
+  {
+   "i": 1445,
+   "word": "de",
+   "start": 526.46,
+   "end": 526.7
+  },
+  {
+   "i": 1446,
+   "word": "visualizar,",
+   "start": 526.7,
+   "end": 527.42
+  },
+  {
+   "i": 1447,
+   "word": "pensa",
+   "start": 527.76,
+   "end": 527.92
+  },
+  {
+   "i": 1448,
+   "word": "no",
+   "start": 527.92,
+   "end": 528.06
+  },
+  {
+   "i": 1449,
+   "word": "núcleo",
+   "start": 528.06,
+   "end": 528.44
+  },
+  {
+   "i": 1450,
+   "word": "caudado",
+   "start": 528.44,
+   "end": 528.92
+  },
+  {
+   "i": 1451,
+   "word": "como",
+   "start": 528.92,
+   "end": 529.2
+  },
+  {
+   "i": 1452,
+   "word": "o",
+   "start": 529.2,
+   "end": 529.28
+  },
+  {
+   "i": 1453,
+   "word": "painel",
+   "start": 529.28,
+   "end": 529.64
+  },
+  {
+   "i": 1454,
+   "word": "de",
+   "start": 529.64,
+   "end": 529.88
+  },
+  {
+   "i": 1455,
+   "word": "coisa",
+   "start": 529.88,
+   "end": 530.18
+  },
+  {
+   "i": 1456,
+   "word": "boa",
+   "start": 530.18,
+   "end": 530.44
+  },
+  {
+   "i": 1457,
+   "word": "chegando",
+   "start": 530.44,
+   "end": 530.92
+  },
+  {
+   "i": 1458,
+   "word": "no",
+   "start": 530.92,
+   "end": 531.12
+  },
+  {
+   "i": 1459,
+   "word": "cérebro.",
+   "start": 531.12,
+   "end": 531.76
+  },
+  {
+   "i": 1460,
+   "word": "É",
+   "start": 532.08,
+   "end": 532.18
+  },
+  {
+   "i": 1461,
+   "word": "a",
+   "start": 532.18,
+   "end": 532.44
+  },
+  {
+   "i": 1462,
+   "word": "região",
+   "start": 532.44,
+   "end": 532.6
+  },
+  {
+   "i": 1463,
+   "word": "que",
+   "start": 532.6,
+   "end": 532.9
+  },
+  {
+   "i": 1464,
+   "word": "acende",
+   "start": 532.9,
+   "end": 533.26
+  },
+  {
+   "i": 1465,
+   "word": "quando",
+   "start": 533.26,
+   "end": 533.52
+  },
+  {
+   "i": 1466,
+   "word": "você",
+   "start": 533.52,
+   "end": 533.9
+  },
+  {
+   "i": 1467,
+   "word": "pressente",
+   "start": 533.9,
+   "end": 534.3
+  },
+  {
+   "i": 1468,
+   "word": "algo",
+   "start": 534.3,
+   "end": 534.68
+  },
+  {
+   "i": 1469,
+   "word": "que",
+   "start": 534.68,
+   "end": 534.88
+  },
+  {
+   "i": 1470,
+   "word": "te",
+   "start": 534.88,
+   "end": 535.06
+  },
+  {
+   "i": 1471,
+   "word": "faz",
+   "start": 535.06,
+   "end": 535.28
+  },
+  {
+   "i": 1472,
+   "word": "muito",
+   "start": 535.28,
+   "end": 535.7
+  },
+  {
+   "i": 1473,
+   "word": "bem,",
+   "start": 535.7,
+   "end": 536.02
+  },
+  {
+   "i": 1474,
+   "word": "como",
+   "start": 536.28,
+   "end": 536.46
+  },
+  {
+   "i": 1475,
+   "word": "encontrar",
+   "start": 536.46,
+   "end": 536.94
+  },
+  {
+   "i": 1476,
+   "word": "alguém",
+   "start": 536.94,
+   "end": 537.32
+  },
+  {
+   "i": 1477,
+   "word": "que",
+   "start": 537.32,
+   "end": 537.64
+  },
+  {
+   "i": 1478,
+   "word": "você",
+   "start": 537.64,
+   "end": 537.96
+  },
+  {
+   "i": 1479,
+   "word": "ama.",
+   "start": 537.96,
+   "end": 538.2
+  },
+  {
+   "i": 1480,
+   "word": "Entre",
+   "start": 538.86,
+   "end": 539.1
+  },
+  {
+   "i": 1481,
+   "word": "todos",
+   "start": 539.1,
+   "end": 539.42
+  },
+  {
+   "i": 1482,
+   "word": "os",
+   "start": 539.42,
+   "end": 539.58
+  },
+  {
+   "i": 1483,
+   "word": "cinco",
+   "start": 539.58,
+   "end": 539.84
+  },
+  {
+   "i": 1484,
+   "word": "cheiros",
+   "start": 539.84,
+   "end": 540.26
+  },
+  {
+   "i": 1485,
+   "word": "testados,",
+   "start": 540.26,
+   "end": 540.98
+  },
+  {
+   "i": 1486,
+   "word": "o",
+   "start": 541.26,
+   "end": 541.4
+  },
+  {
+   "i": 1487,
+   "word": "núcleo",
+   "start": 541.4,
+   "end": 541.7
+  },
+  {
+   "i": 1488,
+   "word": "caudado",
+   "start": 541.7,
+   "end": 542.14
+  },
+  {
+   "i": 1489,
+   "word": "dos",
+   "start": 542.14,
+   "end": 542.36
+  },
+  {
+   "i": 1490,
+   "word": "cães",
+   "start": 542.36,
+   "end": 542.68
+  },
+  {
+   "i": 1491,
+   "word": "acendeu",
+   "start": 542.68,
+   "end": 543.12
+  },
+  {
+   "i": 1492,
+   "word": "com",
+   "start": 543.12,
+   "end": 543.46
+  },
+  {
+   "i": 1493,
+   "word": "mais",
+   "start": 543.46,
+   "end": 543.76
+  },
+  {
+   "i": 1494,
+   "word": "força",
+   "start": 543.76,
+   "end": 544.04
+  },
+  {
+   "i": 1495,
+   "word": "para",
+   "start": 544.04,
+   "end": 544.26
+  },
+  {
+   "i": 1496,
+   "word": "o",
+   "start": 544.26,
+   "end": 544.44
+  },
+  {
+   "i": 1497,
+   "word": "cheiro",
+   "start": 544.44,
+   "end": 544.68
+  },
+  {
+   "i": 1498,
+   "word": "do",
+   "start": 544.68,
+   "end": 544.86
+  },
+  {
+   "i": 1499,
+   "word": "humano",
+   "start": 544.86,
+   "end": 545.02
+  },
+  {
+   "i": 1500,
+   "word": "da",
+   "start": 545.02,
+   "end": 545.28
+  },
+  {
+   "i": 1501,
+   "word": "própria",
+   "start": 545.28,
+   "end": 545.6
+  },
+  {
+   "i": 1502,
+   "word": "casa,",
+   "start": 545.6,
+   "end": 545.96
+  },
+  {
+   "i": 1503,
+   "word": "ganhando",
+   "start": 546.36,
+   "end": 546.62
+  },
+  {
+   "i": 1504,
+   "word": "até",
+   "start": 546.62,
+   "end": 546.8
+  },
+  {
+   "i": 1505,
+   "word": "do",
+   "start": 546.8,
+   "end": 547.0
+  },
+  {
+   "i": 1506,
+   "word": "cheiro",
+   "start": 547.0,
+   "end": 547.3
+  },
+  {
+   "i": 1507,
+   "word": "de",
+   "start": 547.3,
+   "end": 547.46
+  },
+  {
+   "i": 1508,
+   "word": "outro",
+   "start": 547.46,
+   "end": 547.64
+  },
+  {
+   "i": 1509,
+   "word": "cachorro",
+   "start": 547.64,
+   "end": 548.14
+  },
+  {
+   "i": 1510,
+   "word": "com",
+   "start": 548.14,
+   "end": 548.4
+  },
+  {
+   "i": 1511,
+   "word": "quem",
+   "start": 548.4,
+   "end": 548.64
+  },
+  {
+   "i": 1512,
+   "word": "eles",
+   "start": 548.64,
+   "end": 548.94
+  },
+  {
+   "i": 1513,
+   "word": "conviviam",
+   "start": 548.94,
+   "end": 549.38
+  },
+  {
+   "i": 1514,
+   "word": "todo",
+   "start": 549.38,
+   "end": 549.8
+  },
+  {
+   "i": 1515,
+   "word": "dia.",
+   "start": 549.8,
+   "end": 550.08
+  },
+  {
+   "i": 1516,
+   "word": "E",
+   "start": 550.08,
+   "end": 550.58
+  },
+  {
+   "i": 1517,
+   "word": "repara",
+   "start": 550.58,
+   "end": 550.9
+  },
+  {
+   "i": 1518,
+   "word": "no",
+   "start": 550.9,
+   "end": 551.04
+  },
+  {
+   "i": 1519,
+   "word": "detalhe",
+   "start": 551.04,
+   "end": 551.4
+  },
+  {
+   "i": 1520,
+   "word": "mais",
+   "start": 551.4,
+   "end": 551.7
+  },
+  {
+   "i": 1521,
+   "word": "bonito",
+   "start": 551.7,
+   "end": 552.02
+  },
+  {
+   "i": 1522,
+   "word": "da",
+   "start": 552.02,
+   "end": 552.28
+  },
+  {
+   "i": 1523,
+   "word": "história:",
+   "start": 552.28,
+   "end": 552.68
+  },
+  {
+   "i": 1524,
+   "word": "a",
+   "start": 552.98,
+   "end": 553.08
+  },
+  {
+   "i": 1525,
+   "word": "pessoa",
+   "start": 553.08,
+   "end": 553.38
+  },
+  {
+   "i": 1526,
+   "word": "não",
+   "start": 553.38,
+   "end": 553.68
+  },
+  {
+   "i": 1527,
+   "word": "estava",
+   "start": 553.68,
+   "end": 553.9
+  },
+  {
+   "i": 1528,
+   "word": "ali",
+   "start": 553.9,
+   "end": 554.16
+  },
+  {
+   "i": 1529,
+   "word": "segurando",
+   "start": 554.16,
+   "end": 554.56
+  },
+  {
+   "i": 1530,
+   "word": "petisco",
+   "start": 554.56,
+   "end": 555.12
+  },
+  {
+   "i": 1531,
+   "word": "nem",
+   "start": 555.12,
+   "end": 555.42
+  },
+  {
+   "i": 1532,
+   "word": "fazendo",
+   "start": 555.42,
+   "end": 555.88
+  },
+  {
+   "i": 1533,
+   "word": "carinho.",
+   "start": 555.88,
+   "end": 556.74
+  },
+  {
+   "i": 1534,
+   "word": "Bastou",
+   "start": 556.9,
+   "end": 557.32
+  },
+  {
+   "i": 1535,
+   "word": "o",
+   "start": 557.32,
+   "end": 557.58
+  },
+  {
+   "i": 1536,
+   "word": "cheiro",
+   "start": 557.58,
+   "end": 557.88
+  },
+  {
+   "i": 1537,
+   "word": "dela",
+   "start": 557.88,
+   "end": 558.1
+  },
+  {
+   "i": 1538,
+   "word": "para",
+   "start": 558.1,
+   "end": 558.32
+  },
+  {
+   "i": 1539,
+   "word": "o",
+   "start": 558.32,
+   "end": 558.52
+  },
+  {
+   "i": 1540,
+   "word": "cérebro",
+   "start": 558.52,
+   "end": 558.8
+  },
+  {
+   "i": 1541,
+   "word": "do",
+   "start": 558.8,
+   "end": 558.96
+  },
+  {
+   "i": 1542,
+   "word": "cão",
+   "start": 558.96,
+   "end": 559.12
+  },
+  {
+   "i": 1543,
+   "word": "acender",
+   "start": 559.12,
+   "end": 559.62
+  },
+  {
+   "i": 1544,
+   "word": "na",
+   "start": 559.62,
+   "end": 559.86
+  },
+  {
+   "i": 1545,
+   "word": "área",
+   "start": 559.86,
+   "end": 560.1
+  },
+  {
+   "i": 1546,
+   "word": "do",
+   "start": 560.1,
+   "end": 560.3
+  },
+  {
+   "i": 1547,
+   "word": "que",
+   "start": 560.3,
+   "end": 560.5
+  },
+  {
+   "i": 1548,
+   "word": "realmente",
+   "start": 560.5,
+   "end": 561.0
+  },
+  {
+   "i": 1549,
+   "word": "importa.",
+   "start": 561.0,
+   "end": 561.64
+  },
+  {
+   "i": 1550,
+   "word": "Quando",
+   "start": 565.2,
+   "end": 565.4
+  },
+  {
+   "i": 1551,
+   "word": "você",
+   "start": 565.4,
+   "end": 565.76
+  },
+  {
+   "i": 1552,
+   "word": "junta",
+   "start": 565.76,
+   "end": 566.04
+  },
+  {
+   "i": 1553,
+   "word": "essas",
+   "start": 566.04,
+   "end": 566.32
+  },
+  {
+   "i": 1554,
+   "word": "quatro",
+   "start": 566.32,
+   "end": 566.7
+  },
+  {
+   "i": 1555,
+   "word": "descobertas,",
+   "start": 566.7,
+   "end": 567.64
+  },
+  {
+   "i": 1556,
+   "word": "aquele",
+   "start": 567.92,
+   "end": 568.08
+  },
+  {
+   "i": 1557,
+   "word": "olhar",
+   "start": 568.08,
+   "end": 568.42
+  },
+  {
+   "i": 1558,
+   "word": "silencioso",
+   "start": 568.42,
+   "end": 569.28
+  },
+  {
+   "i": 1559,
+   "word": "no",
+   "start": 569.28,
+   "end": 569.48
+  },
+  {
+   "i": 1560,
+   "word": "meio",
+   "start": 569.48,
+   "end": 569.68
+  },
+  {
+   "i": 1561,
+   "word": "da",
+   "start": 569.68,
+   "end": 569.88
+  },
+  {
+   "i": 1562,
+   "word": "sala",
+   "start": 569.88,
+   "end": 570.1
+  },
+  {
+   "i": 1563,
+   "word": "ganha",
+   "start": 570.1,
+   "end": 570.44
+  },
+  {
+   "i": 1564,
+   "word": "outro",
+   "start": 570.44,
+   "end": 570.84
+  },
+  {
+   "i": 1565,
+   "word": "peso.",
+   "start": 570.84,
+   "end": 571.26
+  },
+  {
+   "i": 1566,
+   "word": "A",
+   "start": 571.76,
+   "end": 571.94
+  },
+  {
+   "i": 1567,
+   "word": "correria",
+   "start": 571.94,
+   "end": 572.28
+  },
+  {
+   "i": 1568,
+   "word": "engole",
+   "start": 572.28,
+   "end": 572.64
+  },
+  {
+   "i": 1569,
+   "word": "os",
+   "start": 572.64,
+   "end": 572.88
+  },
+  {
+   "i": 1570,
+   "word": "dias",
+   "start": 572.88,
+   "end": 573.12
+  },
+  {
+   "i": 1571,
+   "word": "e",
+   "start": 573.12,
+   "end": 573.34
+  },
+  {
+   "i": 1572,
+   "word": "muitas",
+   "start": 573.34,
+   "end": 573.7
+  },
+  {
+   "i": 1573,
+   "word": "vezes",
+   "start": 573.7,
+   "end": 574.16
+  },
+  {
+   "i": 1574,
+   "word": "a",
+   "start": 574.16,
+   "end": 574.42
+  },
+  {
+   "i": 1575,
+   "word": "gente",
+   "start": 574.42,
+   "end": 574.74
+  },
+  {
+   "i": 1576,
+   "word": "deixa",
+   "start": 574.74,
+   "end": 575.06
+  },
+  {
+   "i": 1577,
+   "word": "esses",
+   "start": 575.06,
+   "end": 575.36
+  },
+  {
+   "i": 1578,
+   "word": "pequenos",
+   "start": 575.36,
+   "end": 575.82
+  },
+  {
+   "i": 1579,
+   "word": "sinais",
+   "start": 575.82,
+   "end": 576.54
+  },
+  {
+   "i": 1580,
+   "word": "passarem",
+   "start": 576.54,
+   "end": 577.14
+  },
+  {
+   "i": 1581,
+   "word": "sem",
+   "start": 577.14,
+   "end": 577.34
+  },
+  {
+   "i": 1582,
+   "word": "notar",
+   "start": 577.34,
+   "end": 577.86
+  },
+  {
+   "i": 1583,
+   "word": "o",
+   "start": 577.86,
+   "end": 578.0
+  },
+  {
+   "i": 1584,
+   "word": "quanto",
+   "start": 578.0,
+   "end": 578.14
+  },
+  {
+   "i": 1585,
+   "word": "esse",
+   "start": 578.14,
+   "end": 578.38
+  },
+  {
+   "i": 1586,
+   "word": "tempo",
+   "start": 578.38,
+   "end": 578.72
+  },
+  {
+   "i": 1587,
+   "word": "junto",
+   "start": 578.72,
+   "end": 579.02
+  },
+  {
+   "i": 1588,
+   "word": "é",
+   "start": 579.02,
+   "end": 579.22
+  },
+  {
+   "i": 1589,
+   "word": "curto",
+   "start": 579.22,
+   "end": 579.6
+  },
+  {
+   "i": 1590,
+   "word": "e",
+   "start": 579.6,
+   "end": 579.78
+  },
+  {
+   "i": 1591,
+   "word": "precioso.",
+   "start": 579.78,
+   "end": 580.7
+  },
+  {
+   "i": 1592,
+   "word": "Da",
+   "start": 580.88,
+   "end": 581.14
+  },
+  {
+   "i": 1593,
+   "word": "próxima",
+   "start": 581.14,
+   "end": 581.54
+  },
+  {
+   "i": 1594,
+   "word": "vez",
+   "start": 581.54,
+   "end": 581.84
+  },
+  {
+   "i": 1595,
+   "word": "que",
+   "start": 581.84,
+   "end": 582.0
+  },
+  {
+   "i": 1596,
+   "word": "ele",
+   "start": 582.0,
+   "end": 582.16
+  },
+  {
+   "i": 1597,
+   "word": "aparecer",
+   "start": 582.16,
+   "end": 582.54
+  },
+  {
+   "i": 1598,
+   "word": "na",
+   "start": 582.54,
+   "end": 582.76
+  },
+  {
+   "i": 1599,
+   "word": "janela",
+   "start": 582.76,
+   "end": 583.2
+  },
+  {
+   "i": 1600,
+   "word": "quando",
+   "start": 583.2,
+   "end": 583.44
+  },
+  {
+   "i": 1601,
+   "word": "você",
+   "start": 583.44,
+   "end": 583.8
+  },
+  {
+   "i": 1602,
+   "word": "chegar,",
+   "start": 583.8,
+   "end": 584.32
+  },
+  {
+   "i": 1603,
+   "word": "levantar",
+   "start": 584.82,
+   "end": 585.2
+  },
+  {
+   "i": 1604,
+   "word": "a",
+   "start": 585.2,
+   "end": 585.34
+  },
+  {
+   "i": 1605,
+   "word": "sobrancelha",
+   "start": 585.34,
+   "end": 585.9
+  },
+  {
+   "i": 1606,
+   "word": "no",
+   "start": 585.9,
+   "end": 586.06
+  },
+  {
+   "i": 1607,
+   "word": "meio",
+   "start": 586.06,
+   "end": 586.2
+  },
+  {
+   "i": 1608,
+   "word": "da",
+   "start": 586.2,
+   "end": 586.52
+  },
+  {
+   "i": 1609,
+   "word": "sala",
+   "start": 586.52,
+   "end": 586.76
+  },
+  {
+   "i": 1610,
+   "word": "ou",
+   "start": 586.76,
+   "end": 586.96
+  },
+  {
+   "i": 1611,
+   "word": "ficar",
+   "start": 586.96,
+   "end": 587.3
+  },
+  {
+   "i": 1612,
+   "word": "quieto",
+   "start": 587.3,
+   "end": 587.86
+  },
+  {
+   "i": 1613,
+   "word": "te",
+   "start": 587.86,
+   "end": 588.08
+  },
+  {
+   "i": 1614,
+   "word": "acompanhando",
+   "start": 588.08,
+   "end": 588.62
+  },
+  {
+   "i": 1615,
+   "word": "com",
+   "start": 588.62,
+   "end": 588.88
+  },
+  {
+   "i": 1616,
+   "word": "os",
+   "start": 588.88,
+   "end": 589.06
+  },
+  {
+   "i": 1617,
+   "word": "olhos,",
+   "start": 589.06,
+   "end": 589.48
+  },
+  {
+   "i": 1618,
+   "word": "vale",
+   "start": 589.86,
+   "end": 590.04
+  },
+  {
+   "i": 1619,
+   "word": "parar",
+   "start": 590.04,
+   "end": 590.4
+  },
+  {
+   "i": 1620,
+   "word": "dois",
+   "start": 590.4,
+   "end": 590.68
+  },
+  {
+   "i": 1621,
+   "word": "segundos,",
+   "start": 590.68,
+   "end": 591.28
+  },
+  {
+   "i": 1622,
+   "word": "olhar",
+   "start": 591.56,
+   "end": 591.82
+  },
+  {
+   "i": 1623,
+   "word": "de",
+   "start": 591.82,
+   "end": 592.14
+  },
+  {
+   "i": 1624,
+   "word": "volta",
+   "start": 592.14,
+   "end": 592.44
+  },
+  {
+   "i": 1625,
+   "word": "e",
+   "start": 592.44,
+   "end": 592.62
+  },
+  {
+   "i": 1626,
+   "word": "prestar",
+   "start": 592.62,
+   "end": 593.06
+  },
+  {
+   "i": 1627,
+   "word": "atenção",
+   "start": 593.06,
+   "end": 593.68
+  },
+  {
+   "i": 1628,
+   "word": "no",
+   "start": 593.68,
+   "end": 593.88
+  },
+  {
+   "i": 1629,
+   "word": "que",
+   "start": 593.88,
+   "end": 594.0
+  },
+  {
+   "i": 1630,
+   "word": "ele",
+   "start": 594.0,
+   "end": 594.18
+  },
+  {
+   "i": 1631,
+   "word": "está",
+   "start": 594.18,
+   "end": 594.38
+  },
+  {
+   "i": 1632,
+   "word": "tentando",
+   "start": 594.38,
+   "end": 594.9
+  },
+  {
+   "i": 1633,
+   "word": "mostrar.",
+   "start": 594.9,
+   "end": 595.46
+  },
+  {
+   "i": 1634,
+   "word": "Um",
+   "start": 595.86,
+   "end": 596.0
+  },
+  {
+   "i": 1635,
+   "word": "músculo",
+   "start": 596.0,
+   "end": 596.42
+  },
+  {
+   "i": 1636,
+   "word": "que",
+   "start": 596.42,
+   "end": 596.6
+  },
+  {
+   "i": 1637,
+   "word": "nenhum",
+   "start": 596.6,
+   "end": 596.92
+  },
+  {
+   "i": 1638,
+   "word": "lobo",
+   "start": 596.92,
+   "end": 597.28
+  },
+  {
+   "i": 1639,
+   "word": "tem,",
+   "start": 597.28,
+   "end": 597.6
+  },
+  {
+   "i": 1640,
+   "word": "um",
+   "start": 597.96,
+   "end": 598.14
+  },
+  {
+   "i": 1641,
+   "word": "hormônio",
+   "start": 598.14,
+   "end": 598.46
+  },
+  {
+   "i": 1642,
+   "word": "que",
+   "start": 598.46,
+   "end": 598.76
+  },
+  {
+   "i": 1643,
+   "word": "sobe",
+   "start": 598.76,
+   "end": 598.94
+  },
+  {
+   "i": 1644,
+   "word": "nos",
+   "start": 598.94,
+   "end": 599.22
+  },
+  {
+   "i": 1645,
+   "word": "dois",
+   "start": 599.22,
+   "end": 599.58
+  },
+  {
+   "i": 1646,
+   "word": "e",
+   "start": 599.58,
+   "end": 599.92
+  },
+  {
+   "i": 1647,
+   "word": "um",
+   "start": 599.92,
+   "end": 600.16
+  },
+  {
+   "i": 1648,
+   "word": "cérebro",
+   "start": 600.16,
+   "end": 600.48
+  },
+  {
+   "i": 1649,
+   "word": "que",
+   "start": 600.48,
+   "end": 600.74
+  },
+  {
+   "i": 1650,
+   "word": "guarda",
+   "start": 600.74,
+   "end": 601.04
+  },
+  {
+   "i": 1651,
+   "word": "o",
+   "start": 601.04,
+   "end": 601.12
+  },
+  {
+   "i": 1652,
+   "word": "seu",
+   "start": 601.12,
+   "end": 601.4
+  },
+  {
+   "i": 1653,
+   "word": "cheiro",
+   "start": 601.4,
+   "end": 601.72
+  },
+  {
+   "i": 1654,
+   "word": "no",
+   "start": 601.72,
+   "end": 601.92
+  },
+  {
+   "i": 1655,
+   "word": "lugar",
+   "start": 601.92,
+   "end": 602.16
+  },
+  {
+   "i": 1656,
+   "word": "das",
+   "start": 602.16,
+   "end": 602.4
+  },
+  {
+   "i": 1657,
+   "word": "coisas",
+   "start": 602.4,
+   "end": 602.82
+  },
+  {
+   "i": 1658,
+   "word": "mais",
+   "start": 602.82,
+   "end": 603.26
+  },
+  {
+   "i": 1659,
+   "word": "importantes.",
+   "start": 603.26,
+   "end": 603.98
+  },
+  {
+   "i": 1660,
+   "word": "Poucas",
+   "start": 603.98,
+   "end": 604.8
+  },
+  {
+   "i": 1661,
+   "word": "relações",
+   "start": 604.8,
+   "end": 605.38
+  },
+  {
+   "i": 1662,
+   "word": "na",
+   "start": 605.38,
+   "end": 605.54
+  },
+  {
+   "i": 1663,
+   "word": "vida",
+   "start": 605.54,
+   "end": 605.82
+  },
+  {
+   "i": 1664,
+   "word": "chegam",
+   "start": 605.82,
+   "end": 606.26
+  },
+  {
+   "i": 1665,
+   "word": "tão",
+   "start": 606.26,
+   "end": 606.48
+  },
+  {
+   "i": 1666,
+   "word": "longe",
+   "start": 606.48,
+   "end": 606.86
+  },
+  {
+   "i": 1667,
+   "word": "sem",
+   "start": 606.86,
+   "end": 607.26
+  },
+  {
+   "i": 1668,
+   "word": "precisar",
+   "start": 607.26,
+   "end": 607.9
+  },
+  {
+   "i": 1669,
+   "word": "de",
+   "start": 607.9,
+   "end": 608.02
+  },
+  {
+   "i": 1670,
+   "word": "uma",
+   "start": 608.02,
+   "end": 608.24
+  },
+  {
+   "i": 1671,
+   "word": "única",
+   "start": 608.24,
+   "end": 608.52
+  },
+  {
+   "i": 1672,
+   "word": "palavra.",
+   "start": 608.52,
+   "end": 609.06
+  },
+  {
+   "i": 1673,
+   "word": "E",
+   "start": 611.72,
+   "end": 611.84
+  },
+  {
+   "i": 1674,
+   "word": "o",
+   "start": 611.84,
+   "end": 611.98
+  },
+  {
+   "i": 1675,
+   "word": "seu",
+   "start": 611.98,
+   "end": 612.16
+  },
+  {
+   "i": 1676,
+   "word": "cachorro,",
+   "start": 612.16,
+   "end": 612.78
+  },
+  {
+   "i": 1677,
+   "word": "qual",
+   "start": 612.98,
+   "end": 613.06
+  },
+  {
+   "i": 1678,
+   "word": "é",
+   "start": 613.06,
+   "end": 613.2
+  },
+  {
+   "i": 1679,
+   "word": "o",
+   "start": 613.2,
+   "end": 613.3
+  },
+  {
+   "i": 1680,
+   "word": "jeitão",
+   "start": 613.3,
+   "end": 613.62
+  },
+  {
+   "i": 1681,
+   "word": "dele",
+   "start": 613.62,
+   "end": 613.82
+  },
+  {
+   "i": 1682,
+   "word": "quando",
+   "start": 613.82,
+   "end": 614.1
+  },
+  {
+   "i": 1683,
+   "word": "quer",
+   "start": 614.1,
+   "end": 614.36
+  },
+  {
+   "i": 1684,
+   "word": "chamar",
+   "start": 614.36,
+   "end": 614.86
+  },
+  {
+   "i": 1685,
+   "word": "a",
+   "start": 614.86,
+   "end": 614.94
+  },
+  {
+   "i": 1686,
+   "word": "sua",
+   "start": 614.94,
+   "end": 615.1
+  },
+  {
+   "i": 1687,
+   "word": "atenção?",
+   "start": 615.1,
+   "end": 615.64
+  },
+  {
+   "i": 1688,
+   "word": "Mais",
+   "start": 616.18,
+   "end": 616.4
+  },
+  {
+   "i": 1689,
+   "word": "carinhoso",
+   "start": 616.4,
+   "end": 617.04
+  },
+  {
+   "i": 1690,
+   "word": "que",
+   "start": 617.04,
+   "end": 617.22
+  },
+  {
+   "i": 1691,
+   "word": "derrete",
+   "start": 617.22,
+   "end": 617.7
+  },
+  {
+   "i": 1692,
+   "word": "só",
+   "start": 617.7,
+   "end": 617.94
+  },
+  {
+   "i": 1693,
+   "word": "no",
+   "start": 617.94,
+   "end": 618.08
+  },
+  {
+   "i": 1694,
+   "word": "olhar",
+   "start": 618.08,
+   "end": 618.4
+  },
+  {
+   "i": 1695,
+   "word": "ou",
+   "start": 618.4,
+   "end": 618.74
+  },
+  {
+   "i": 1696,
+   "word": "cheio",
+   "start": 618.74,
+   "end": 619.12
+  },
+  {
+   "i": 1697,
+   "word": "de",
+   "start": 619.12,
+   "end": 619.46
+  },
+  {
+   "i": 1698,
+   "word": "personalidade",
+   "start": 619.46,
+   "end": 620.14
+  },
+  {
+   "i": 1699,
+   "word": "própria?",
+   "start": 620.14,
+   "end": 620.52
+  },
+  {
+   "i": 1700,
+   "word": "Conta",
+   "start": 620.92,
+   "end": 621.18
+  },
+  {
+   "i": 1701,
+   "word": "aqui",
+   "start": 621.18,
+   "end": 621.4
+  },
+  {
+   "i": 1702,
+   "word": "nos",
+   "start": 621.4,
+   "end": 621.68
+  },
+  {
+   "i": 1703,
+   "word": "comentários.",
+   "start": 621.68,
+   "end": 622.36
+  }
+ ]
+}

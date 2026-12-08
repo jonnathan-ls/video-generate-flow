@@ -1,0 +1,11 @@
+# Brief — quadro-chave da cena 43 (still)
+- **Estilo:** `studio/estilos/lowpoly/prompt.md` (ler inteiro).
+- **O que aparece:** Zoom lento num canto do mapa até a marca: uma cruz e, ao lado, a letra Y. Cruz e Y desenhados em código sobre planta sépia estilizada; não reproduzir a imagem do Iphan.
+- **Gatilho:** "cruz", "Y" (em 9:00 no roteiro v4).
+- **Câmera:** zoom contínuo. Still no ápice do movimento.
+- **Som (para o bloco, não renderizar agora):** silêncio; toque leve em "Y".
+- **Material:** código (cruz e Y desenhados).
+- **Duração do momento no vídeo:** ~13 s.
+- **Entrada:** copiar `studio/estilos/lowpoly/base/` para `videos/2026-11-24-cemiterio-salvador/cenas/quadros/`; linha da cena em `videos/2026-11-24-cemiterio-salvador/mapa.md`; referência visual só para olhar (não copiar código): `lab/cemiterio-15s/lowpoly/lowpoly_15s_t01.jpg`, `_t04`, `_t09`, `_t13`.
+- **Saída:** `media/catalogo/mapa/2026-11-24-cemiterio-salvador/cena-43.jpg` (1920×1080, JPG); logs em `videos/2026-11-24-cemiterio-salvador/logs/`.
+- **Estimativa:** render do still ~2 s a 32 amostras (medido, `knowledge/tempos.md`, 2026-11-25); montar a cena em código é chute (~5–8 min por quadro; a única medida é ~17 min para uma amostra de 60 s do zero).

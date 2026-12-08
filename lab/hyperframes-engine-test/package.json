@@ -1,7 +1,0 @@
-{
-  "name": "lacre-hyperframes",
-  "private": true,
-  "dependencies": {
-    "hyperframes": "^0.9.69"
-  }
-}

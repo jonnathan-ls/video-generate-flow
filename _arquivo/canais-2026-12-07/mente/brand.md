@@ -1,0 +1,15 @@
+# Marca — <nome do canal>
+- **Handle:** @
+- **Idioma/mercado:**
+- **Nicho:**
+- **Promessa (1 frase):** "Aqui você <ganho> sobre <tema> em <formato>."
+- **Para quem (persona primária):**
+- **O que NÃO fazemos:**
+- **Tom de voz (3 adjetivos):**
+- **Voz de narração:** (modelo, voz/clone, velocidade)
+- **Identidade visual e assinatura de embalagem:** paleta (hex), fontes, estilo de thumbnail, avatar, banner, estilo fixo de maiúsculas e assinatura reconhecível de título + thumb no feed sem sacrificar clareza (ref: 1S0mNJ9Mskc 8:14, 25:51)
+- **Arquétipo (vibe / papel / valor):** (ref: 1S0mNJ9Mskc 1:08)
+- **Fórmula característica (público / valor / formato / clima / diferencial — 2 de 3 trunfos + ≥ 1 elemento difícil de copiar):** (ref: n5upxXteYuY 4:29; BSx1r5kj_OE 10:32; 659t-D3e0Z0 6:37, 10:42; SXN9SMLWLzw 19:48)
+- **Plataforma única inicial:** YouTube (ref: EBMhiweVN2E 12:49; iUNQyMGAx8s 10:50)
+- **Lançamento do canal (opção do usuário):** considerar lançar com ~4 vídeos para gerar sessão inicial (ref: EBMhiweVN2E 7:52)
+- **Playlists:**

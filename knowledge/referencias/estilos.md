@@ -1,6 +1,6 @@
 # Catálogo de estilos
 
-O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página: `python3 pipeline/catalogo/galeria.py`, servida pela configuração `catalogo` do navegador do app, porta 8780).
+O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (comparação por vídeo: `studio/escolha-estilo/escolher.py`; o catálogo antigo foi arquivado em 2026-12-07).
 
 **Trechos de teste (bancadas).** Estilo só se compara no mesmo trecho: mesma voz, mesmo texto, mesma duração. Comparar trechos diferentes mistura assunto com estilo.
 - **Vietnã 15 s:** queda de Saigon (`lab/bakeoff-saigon/BRIEF.md`). Primeira bancada.
@@ -33,6 +33,7 @@ O veredito é sempre do usuário. Vídeos em `media/catalogo/<frente>/` (página
 | Voxel | three.js, maquete de cubos (`studio/estilos/voxel/`) | `titanic_voxel` | aprovado; candidato do vídeo do Titanic, mas precisa preencher o quadro inteiro (sobra fundo vazio) |
 | Voxel · quadro cheio | igual ao Voxel, sem pedestal: mar de cubos até a borda do quadro e frente em corte (`lab/titanic-lab/voxel2/`) | `titanic_voxel2` | em teste |
 | Pencil Sketch | desenho a lápis animado (`studio/estilos/pencil/`) | `titanic_pencil` | aprovado |
+| Nimel Híbrido | caderno naturalista vivo em código (nanquim + aquarela) + vídeos reais 16:9 com camadas, recorte e 2.5D (`studio/estilos/nimel-hibrido/`) | `nimel-parte1-v8-motor` | aprovado como estilo fixo do canal Nimel (usuário, 2026-12-06, 2026-12-07) |
 | Pin Wall | three.js, parede de pinos em relevo (`lab/titanic-lab/pin/`) | `titanic_pin` | reprovado |
 | Museum Gallery | three.js, sala de museu com quadros (`lab/titanic-lab/museum/`) | `titanic_museum` | reprovado |
 | 3D do projeto antigo | render 3D v5 antigo, sem prompt de estilo | `titanic_3d_atual` | reprovado; fica como norte do que já existia |
@@ -42,4 +43,4 @@ Nenhum aprovado passou pelo protocolo completo de produção. Os de 15 s saíram
 
 ## Como usar
 - Vídeo novo: escolha um estilo **aprovado**, faça a âncora de 60 s (ver `README.md`) e só então produza.
-- Estilo novo ou rodada de "retestar": use a mesma narração de 15 s para comparar, coloque o vídeo em `media/catalogo/15s/`, acrescente a linha em `pipeline/catalogo/galeria.py` e o veredito aqui.
+- Estilo novo ou rodada de "retestar": use a mesma narração de 15 s para comparar, coloque o vídeo em `media/catalogo/15s/`, e o veredito aqui (a página de escolha lê a pasta sozinha).

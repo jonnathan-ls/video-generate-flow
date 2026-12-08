@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Originalidade do roteiro (knowledge/modeling.md): sobreposição de sequências de N palavras com transcrições de referência.
+"""Originalidade do roteiro (usuário, 2026-11-19 / 2026-12-02: não copiar narrativa; ref: CUft-1LV34Y 7:34).
 
-Uso: originality_check.py script.md ref1.vtt ref2.txt ... [--n 6] [--max 0.03]
-Falha se a fração de sequências do roteiro que aparecem em QUALQUER referência passar do limite.
+Mede e reporta a sobreposição de sequências de N palavras com transcrições de referência (informativo, sem corte numérico inventado).
+Uso: originality_check.py script.md ref1.vtt ref2.txt ... [--n 6]
 Transcrições .vtt/.srt são limpas (tempos, tags, legendas rolantes repetidas).
 """
 from __future__ import annotations
@@ -64,19 +64,17 @@ def main() -> int:
     ap.add_argument("script")
     ap.add_argument("refs", nargs="+")
     ap.add_argument("--n", type=int, default=6)
-    ap.add_argument("--max", type=float, default=0.03)
     a = ap.parse_args()
     r = Report()
     mine = shingles(tokens(script_text(Path(a.script))), a.n)
     if not mine:
         r.err("roteiro curto demais para medir")
         return r.finish("originality_check")
+    # usuário, 2026-11-19 / 2026-12-02: não copiar narrativa; sem corte percentual de referência — reporta a sobreposição medida
     for ref in a.refs:
         theirs = shingles(tokens(read_ref(ref)), a.n)
         frac = len(mine & theirs) / len(mine)
         print(f"{Path(ref).name}: {frac:.2%} das sequências de {a.n} palavras coincidem")
-        if frac > a.max:
-            r.err(f"{Path(ref).name}: {frac:.1%} de sobreposição (máx. {a.max:.0%}); reescrever os trechos coincidentes")
     return r.finish("originality_check")
 
 

@@ -1,10 +1,10 @@
 # Ferramentas de análise e pesquisa (2026-11-23)
 
-Regra: grátis ou do plano do usuário (CLAUDE.md, regra 4). Dado de ferramenta externa é estimativa; métrica do canal só do Analytics.
+Regra: grátis ou do plano do usuário (usuário, 2026-11-20). Dado de ferramenta externa é estimativa; métrica do canal só do Analytics (ref: -G34rwQFWcI 8:37).
 
 | Ferramenta | Custo | O que entrega aqui | Como usamos |
 |---|---|---|---|
-| **YouTube Analytics API** (`pipeline/research/analytics.py`) | grátis | views, duração média, inscritos, curva de retenção por 1% | checkpoints 24h/72h/7d/28d; `retencao_quedas.py` |
+| **YouTube Analytics API** (`pipeline/research/analytics.py`) | grátis | views, duração média, inscritos, curva de retenção por 1% | checkpoints 3h/24h/72h/7d/28d (ref: iUNQyMGAx8s 7:30); `retencao_quedas.py` |
 | **YouTube Data API** (`ytapi.py`, `trend_radar.py`, `snapshot.py`) | grátis (cota diária) | vídeos e canais públicos, views | radar de outliers (skill `radar`) |
 | **Studio > Análises > Pesquisa / Tendências** | grátis | buscas do seu público, **lacunas de conteúdo** (busca sem bom resultado) | ideias; ler pelo navegador. [Ajuda](https://support.google.com/youtube/answer/11962757) |
 | **Studio > Inspiração** | grátis | ideias geradas por IA + vídeos que vão bem em canais parecidos | só como pista; validar com o radar |

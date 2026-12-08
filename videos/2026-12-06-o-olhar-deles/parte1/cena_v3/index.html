@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #F5F3EF; }
+  canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = +(params.get('w') || 1920);
+  const H = +(params.get('h') || 1080);
+  window.DURATION = 80.50;
+
+  const BG = '#F5F3EF';
+  const INK = '#1C1C1E';
+  const MEL = '#C88A4B';
+  const CREAM = '#F5F1E6';
+  const SERIF = '"Liberation Serif", Georgia, serif';
+  const SANS = '"Inter", "Liberation Sans", sans-serif';
+
+  const canvas = document.getElementById('c');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const p01 = (t, t0, t1) => clamp((t - t0) / Math.max(0.001, t1 - t0));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeBack = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+  const step12 = (t) => Math.floor(t * 12) / 12;
+
+  // 10 COMPLETELY UNIQUE VIDEO CLIPS + 5 UNIQUE EDITORIAL ART PLATES (ZERO REUSE!)
+  const VID_LIST = {
+    v_c01a: '../clips_intra/extra_1.mp4',    // 0.0-3.7s: frontal expressive dog looking at camera
+    v_wolf: '../clips_intra/wolf.mp4',       // 3.7-6.1s: real grey wolf left
+    v_c01b: '../clips_intra/dog_close.mp4',  // 3.7-6.1s: real dog right
+    v_c02b: '../clips_intra/extra_2.mp4',    // 12.2-15.5s: tender eye-contact dog & human
+    v_bowl: '../clips_intra/extra_3.mp4',    // 15.5-24.4s: real puppies around food bowl!
+    v_c03:  '../clips_intra/dog_up.mp4',     // 24.4-31.8s: golden dog looking up expectantly
+    v_c05a: '../clips_intra/extra_4.mp4',    // 55.1-64.0s: cozy golden retriever at home (respiro + arrival)
+    v_c05b: '../clips_intra/extra_5.mp4',    // 64.0-67.4s: playful indoor dog ready for action
+    v_tail: '../clips_intra/dog_tail.mp4',   // 67.4-74.4s: real caramel dog wagging tail like wiper!
+    v_run:  '../clips_intra/dog_run.mp4',    // 74.4-80.5s: real joyful dog running!
+  };
+  const IMG_LIST = {
+    q2:      '../assets_v2/q2.jpg',          // 6.1-12.2s: halftone eye anatomy
+    q4:      '../assets_v2/q4.jpg',          // 31.8-37.3s: 4 archival journal clippings
+    q_skull: '../assets_v2/q_skull.jpg',     // 37.3-41.1s: brand-new Wolf vs Dog Skull blueprint!
+    q5:      '../assets_v2/q5.jpg',          // 41.1-45.9s: graphite oxytocin loop
+    q6:      '../assets_v2/q6.jpg',          // 45.9-55.1s: fMRI scanner -> Caudate Nucleus
+  };
+  const VIDS = {};
+  const IMGS = {};
+
+  function loadVideo(src) {
+    return new Promise((res, rej) => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.src = src;
+      v.onloadeddata = () => res(v);
+      v.onerror = () => rej(new Error('Video load failed: ' + src));
+      v.load();
+    });
+  }
+  function loadImage(src) {
+    return new Promise((res, rej) => {
+      const im = new Image();
+      im.onload = () => res(im);
+      im.onerror = () => rej(new Error('Image load failed: ' + src));
+      im.src = src;
+    });
+  }
+  async function seekVid(v, targetT) {
+    const dur = Math.max(0.1, v.duration - 0.05);
+    const t = ((targetT % dur) + dur) % dur;
+    if (Math.abs(v.currentTime - t) < 0.008) return;
+    await new Promise((resolve) => {
+      const done = () => { v.removeEventListener('seeked', done); resolve(); };
+      v.addEventListener('seeked', done, { once: true });
+      v.currentTime = t;
+      setTimeout(done, 120);
+    });
+  }
+
+  function drawMedia(media, dx, dy, dw, dh, zoom = 1.0, panX = 0, panY = 0) {
+    const mw = media.videoWidth || media.naturalWidth || 1280;
+    const mh = media.videoHeight || media.naturalHeight || 720;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(dx, dy, dw, dh); ctx.clip();
+    const scale = Math.max(dw / mw, dh / mh) * zoom;
+    const sw = mw * scale, sh = mh * scale;
+    ctx.drawImage(media, dx + (dw - sw) / 2 + panX, dy + (dh - sh) / 2 + panY, sw, sh);
+    ctx.restore();
+  }
+
+  function drawFilmOverlay(dark = false) {
+    ctx.save();
+    const g = ctx.createRadialGradient(W/2, H/2, W*0.28, W/2, H/2, W*0.72);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, dark ? 'rgba(20,16,12,0.28)' : 'rgba(28,24,20,0.09)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawBoldBrush(x0, y0, x1, y1, p, color = MEL, width = 14, alpha = 0.92) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBoldStamp(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 42;
+    ctx.font = `900 ${fs}px ${SANS}`;
+    const padX = opts.padX ?? 26, padY = opts.padY ?? 14;
+    const tw = ctx.measureText(text).width;
+    const bw = tw + padX * 2, bh = fs + padY * 2;
+    const ax = opts.align === 'center' ? x - bw/2 : (opts.align === 'right' ? x - bw : x);
+    const ay = y - bh/2;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.translate(ax + bw/2, ay + bh/2);
+    if (opts.scale) ctx.scale(opts.scale, opts.scale);
+    ctx.fillStyle = opts.bg || INK;
+    ctx.fillRect(-bw/2, -bh/2, bw, bh);
+    if (opts.bar) { ctx.fillStyle = MEL; ctx.fillRect(-bw/2, -bh/2, 9, bh); }
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 2);
+    ctx.restore();
+  }
+
+  function drawKineticText(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 110;
+    ctx.font = opts.serif ? `700 ${fs}px ${SERIF}` : `900 ${fs}px ${SANS}`;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.textAlign = opts.align || 'left'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(18, 15, 12, 0.60)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // C01 (0.00 - 6.10s): Unique Dog Face (0-3.7s) -> Split Wolf vs Dog (3.7-6.1s)
+  // =========================================================================
+  async function renderC01(t) {
+    if (t < 3.70) {
+      await seekVid(VIDS.v_c01a, t * 1.0);
+      const p = p01(t, 0, 3.70);
+      drawMedia(VIDS.v_c01a, 0, 0, W, H, lerp(1.04, 1.24, p), lerp(-30, 40, p), lerp(10, -20, p));
+      drawFilmOverlay(true);
+
+      const p1 = easeBack(p01(t, 0.08, 0.58));
+      const p2 = easeBack(p01(t, 0.45, 0.95));
+      drawKineticText(84 + lerp(-70, 0, p1), 350, 'UM MÚSCULO', { fontSize: 96, alpha: clamp(p1) });
+      drawKineticText(84 + lerp(-70, 0, p2), 458, 'ACIMA DO OLHO.', { fontSize: 96, color: MEL, alpha: clamp(p2) });
+      drawBoldBrush(84, 524, 540, 524, easeOut(p01(t, 0.72, 1.25)), CREAM, 8, 0.95);
+
+      // 1.34s ("acima"): bold caramel arc & stamp
+      const pArc = easeOut(p01(t, 1.32, 1.95));
+      if (pArc > 0) {
+        drawBoldStamp(W - 84, 130, 'MÚSCULO AU101', {
+          align: 'right', fontSize: 34, bg: INK, color: MEL, scale: easeBack(p01(t, 1.40, 1.90)), bar: true
+        });
+      }
+    } else {
+      await Promise.all([
+        seekVid(VIDS.v_wolf, (t - 3.70) + 1.0),
+        seekVid(VIDS.v_c01b, (t - 3.70) + 0.5),
+      ]);
+      const pWipe = easeOut(p01(t, 3.70, 4.08));
+      const splitX = lerp(0, W / 2, pWipe);
+      drawMedia(VIDS.v_c01b, 0, 0, W, H, lerp(1.04, 1.16, p01(t, 3.70, 6.10)), 280, 150);
+      drawMedia(VIDS.v_wolf, 0, 0, splitX, H, lerp(1.06, 1.22, p01(t, 3.70, 6.10)), 30, 0);
+      drawFilmOverlay(true);
+      ctx.fillStyle = CREAM; ctx.fillRect(splitX - 5, 0, 10, H);
+
+      const pSt = easeBack(p01(t, 3.82, 4.30));
+      drawBoldStamp(W * 0.25, 130, 'LOBOS NÃO TÊM', { align: 'center', fontSize: 54, bg: INK, color: CREAM, scale: pSt, padX: 34, padY: 18 });
+      drawBoldStamp(W * 0.75, 130, 'CÃES TÊM · AU101', { align: 'center', fontSize: 44, bg: MEL, color: '#FFFFFF', scale: pSt, padX: 30, padY: 16 });
+    }
+  }
+
+  // =========================================================================
+  // C02 (6.10 - 24.40s): Anatomy (q2) -> Tender Video (extra_2) -> Bowl Video (extra_3)
+  // =========================================================================
+  async function renderC02(t) {
+    if (t < 12.25) {
+      // 6.10 - 12.25s: Halftone Anatomy Plate (q2) with continuous zoom & bold highlighter!
+      const p = p01(t, 6.10, 12.25);
+      const tStep = step12(t);
+      drawMedia(IMGS.q2, 0, 0, W, H, lerp(1.00, 1.14, p), lerp(10, -24, p), lerp(8, -14, p));
+
+      const pHi = easeOut(p01(t, 8.95, 10.10));
+      if (pHi > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.strokeStyle = 'rgba(200, 138, 75, 0.55)'; ctx.lineWidth = 44; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(1060, 460); ctx.quadraticCurveTo(1310, 320, lerp(1060, 1550, pHi), lerp(460, 470, pHi)); ctx.stroke();
+        ctx.restore();
+      }
+      const pArr = easeOut(p01(t, 7.80, 8.60));
+      if (pArr > 0) {
+        const ax = 1785, ay0 = 620, ay1 = lerp(620, 260, pArr) + Math.sin(tStep * 9) * 12;
+        ctx.save();
+        ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ax, ay0); ctx.lineTo(ax, ay1);
+        ctx.moveTo(ax - 24, ay1 + 28); ctx.lineTo(ax, ay1); ctx.lineTo(ax + 24, ay1 + 28); ctx.stroke();
+        ctx.restore();
+      }
+      drawBoldBrush(158, 700, 680, 700, easeOut(p01(t, 6.35, 7.05)), MEL, 11, 0.95);
+      drawFilmOverlay(false);
+    } else if (t < 15.50) {
+      // 12.25 - 15.50s: UNIQUE Tender Eye-Contact Video (extra_2)!
+      await seekVid(VIDS.v_c02b, (t - 12.25) * 1.0 + 0.5);
+      const p = p01(t, 12.25, 15.50);
+      drawMedia(VIDS.v_c02b, 0, 0, W, H, lerp(1.04, 1.20, p), lerp(-25, 25, p), 0);
+      drawFilmOverlay(true);
+      drawBoldStamp(84, H - 124, 'TERNURA + PEDIDO MUDO', {
+        fontSize: 38, bg: INK, color: CREAM, scale: easeBack(p01(t, 12.35, 12.85)), bar: true
+      });
+    } else {
+      // 15.50 - 24.40s: UNIQUE REAL FOOD BOWL VIDEO (extra_3) + BOLD KINETIC TEXT!
+      await seekVid(VIDS.v_bowl, (t - 15.50) * 1.0);
+      const p = p01(t, 15.50, 24.40);
+      drawMedia(VIDS.v_bowl, 0, 0, W, H, lerp(1.04, 1.24, p), lerp(20, -40, p), lerp(-10, 20, p));
+      drawFilmOverlay(true);
+
+      if (t >= 15.60 && t < 22.40) {
+        const p3 = easeBack(p01(t, 15.60, 16.10));
+        drawKineticText(96, 360 + lerp(45, 0, p3), '3 SEMANAS', { fontSize: 132, color: CREAM, alpha: clamp(p3) });
+
+        // 18.94s ("pote"): THICK 18px caramel brush rips across "3 SEMANAS"!
+        drawBoldBrush(76, 385, 860, 330, easeOut(p01(t, 18.88, 19.35)), MEL, 18, 0.96);
+
+        // 20.52s ("cinco"): "5 MINUTOS" stamps in boldly!
+        const p5 = easeBack(p01(t, 20.42, 20.92));
+        if (p5 > 0) {
+          drawKineticText(96, 515 + lerp(40, 0, p5), '5 MINUTOS', { fontSize: 132, color: MEL, alpha: clamp(p5) });
+          const pAr = easeOut(p01(t, 20.60, 21.30));
+          ctx.save();
+          ctx.strokeStyle = CREAM; ctx.lineWidth = 9; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(460, 595); ctx.quadraticCurveTo(720, 740, lerp(460, 1020, pAr), lerp(595, 650, pAr)); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 22.50 - 24.40s ("engenharia"): BOLD drafting brackets + stamp!
+      if (t >= 22.50) {
+        const pe = easeBack(p01(t, 22.50, 23.05));
+        ctx.save();
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 6; ctx.setLineDash([14, 10]);
+        ctx.beginPath(); ctx.moveTo(0, 360); ctx.lineTo(W * pe, 360); ctx.moveTo(1140, 0); ctx.lineTo(1140, H * pe); ctx.stroke();
+        ctx.setLineDash([]);
+        drawBoldStamp(96, 150, 'ENGENHARIA EVOLUTIVA', { fontSize: 42, bg: INK, color: MEL, scale: pe, bar: true });
+        ctx.restore();
+      }
+    }
+  }
+
+  // =========================================================================
+  // C03 (24.40 - 31.80s): UNIQUE Golden Dog Looking Up (dog_up) + BOLD SLASH
+  // =========================================================================
+  async function renderC03(t) {
+    await seekVid(VIDS.v_c03, (t - 24.40) * 1.0 + 1.0);
+    const p = p01(t, 24.40, 31.80);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(28,28,30,0.06)'; ctx.lineWidth = 1.5;
+    for (let x = 1080; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(1080, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    drawMedia(VIDS.v_c03, 64, 72, 1000, H - 144, lerp(1.06, 1.24, p), lerp(-25, 25, p), 0);
+    ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(64, 72, 1000, H - 144);
+
+    const slashP = easeOut(p01(t, 30.50, 30.98));
+    const jolt = slashP > 0 && slashP < 1 ? Math.sin(slashP * Math.PI * 6) * 9 : 0;
+    ctx.save();
+    ctx.translate(jolt, 0);
+    const rx = 1130;
+    drawBoldStamp(rx, 240, 'O ERRO COMUM', { fontSize: 28, bg: MEL, color: '#FFFFFF', scale: easeBack(p01(t, 24.65, 25.15)) });
+
+    [
+      { txt: '“É só', t0: 27.6, y: 390 },
+      { txt: 'chantagem', t0: 29.1, y: 495 },
+      { txt: 'barata por', t0: 29.8, y: 600 },
+      { txt: 'petisco?”', t0: 30.3, y: 705 },
+    ].forEach(l => {
+      const pl = easeBack(p01(t, l.t0, l.t0 + 0.38));
+      if (pl <= 0) return;
+      ctx.save(); ctx.globalAlpha = clamp(pl); ctx.fillStyle = INK; ctx.font = `700 84px ${SERIF}`;
+      ctx.fillText(l.txt, rx + lerp(40, 0, pl), l.y); ctx.restore();
+    });
+
+    if (slashP > 0) drawBoldBrush(rx - 28, 690, rx + 700, 390, slashP, MEL, 18, 0.96);
+    ctx.restore();
+    drawFilmOverlay(false);
+  }
+
+  // =========================================================================
+  // C04 (31.80 - 57.30s): 4 Studies (q4) -> NEW Wolf/Dog Skull (q_skull) -> Oxytocin (q5) -> fMRI (q6) -> Respiro (extra_4)
+  // =========================================================================
+  async function renderC04(t) {
+    if (t < 37.30) {
+      // 31.80 - 37.30s: 4 Archival Clippings Slapping Down!
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      const pLeft = easeBack(p01(t, 31.85, 32.35));
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W * 0.42, H); ctx.clip();
+      drawMedia(IMGS.q4, lerp(-60, 0, pLeft), 0, W, H, lerp(1.00, 1.09, p01(t, 31.80, 37.30)), 0, 0);
+      ctx.restore();
+
+      const quads = [
+        { t0: 32.15, rx: 0.41, ry: 0.05, rw: 0.28, rh: 0.46, rot: -0.025 },
+        { t0: 32.80, rx: 0.67, ry: 0.08, rw: 0.30, rh: 0.44, rot: 0.020 },
+        { t0: 33.65, rx: 0.41, ry: 0.48, rw: 0.28, rh: 0.46, rot: 0.018 },
+        { t0: 34.45, rx: 0.67, ry: 0.49, rw: 0.30, rh: 0.46, rot: -0.022 },
+      ];
+      const tStep = step12(t);
+      quads.forEach((q) => {
+        const pq = easeBack(p01(tStep, q.t0, q.t0 + 0.35));
+        if (pq <= 0) return;
+        const sx = q.rx * IMGS.q4.naturalWidth, sy = q.ry * IMGS.q4.naturalHeight;
+        const sw = q.rw * IMGS.q4.naturalWidth, sh = q.rh * IMGS.q4.naturalHeight;
+        const dx = q.rx * W, dy = q.ry * H, dw = q.rw * W, dh = q.rh * H;
+        ctx.save();
+        ctx.translate(dx + dw/2, dy + dh/2 + lerp(-90, 0, pq));
+        ctx.rotate(lerp(q.rot * 3, 0, pq));
+        ctx.scale(lerp(1.18, 1.0, pq), lerp(1.18, 1.0, pq));
+        ctx.shadowColor = 'rgba(28,28,30,0.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
+        ctx.drawImage(IMGS.q4, sx, sy, sw, sh, -dw/2, -dh/2, dw, dh);
+        ctx.restore();
+      });
+      drawBoldBrush(820, 290, 1280, 290, easeOut(p01(t, 34.62, 35.30)), 'rgba(200,138,75,0.45)', 22, 1.0);
+      drawFilmOverlay(false);
+    } else if (t < 41.10) {
+      // 37.30 - 41.10s: BRAND NEW Wolf vs Dog Skull Blueprint (q_skull) — Pan left -> right!
+      const p = p01(t, 37.30, 41.10);
+      drawMedia(IMGS.q_skull, 0, 0, W, H, lerp(1.04, 1.24, easeInOut(p)), lerp(90, -140, easeInOut(p)), lerp(10, -25, p));
+      // Pulsing bold caramel highlight ring over the dog's LAOM muscle on the right!
+      const pRing = easeOut(p01(t, 39.40, 40.20));
+      if (pRing > 0) {
+        ctx.save();
+        ctx.strokeStyle = MEL; ctx.lineWidth = 8; ctx.setLineDash([16, 10]);
+        ctx.beginPath(); ctx.arc(1380, 440, 130 + Math.sin(t * 8) * 10, 0, Math.PI * 2 * pRing); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      drawFilmOverlay(false);
+    } else if (t < 45.90) {
+      // 41.10 - 45.90s: Graphite Oxytocin Infinity Loop (q5) + Racing Pulses!
+      const p = p01(t, 41.10, 45.90);
+      drawMedia(IMGS.q5, 0, 0, W, H, lerp(1.02, 1.18, easeInOut(p)), lerp(45, -45, p), 0);
+      for (let i = 0; i < 3; i++) {
+        const a = (t * 2.4 + i * (Math.PI * 2 / 3));
+        const lx = W/2 + Math.sin(a) * 430, ly = H/2 + 40 + Math.sin(a * 2) * 185;
+        ctx.save();
+        ctx.fillStyle = 'rgba(200, 138, 75, 0.35)'; ctx.beginPath(); ctx.arc(lx, ly, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = MEL; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(lx, ly, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+      drawFilmOverlay(false);
+    } else if (t < 55.10) {
+      // 45.90 - 55.10s: fMRI Blueprint (q6) — Continuous Pan + Rotating Ring -> Zoom on Caudate Nucleus!
+      const pCont = p01(t, 45.90, 55.10);
+      const pZoom = easeInOut(p01(t, 50.80, 53.00));
+      const zoom = lerp(1.04, 1.24, p01(t, 45.90, 50.80)) + lerp(0, 0.62, pZoom);
+      const panX = lerp(220, 40, p01(t, 45.90, 50.80)) + lerp(0, -520, pZoom);
+      const panY = lerp(25, -10, pCont) - pZoom * 20;
+      drawMedia(IMGS.q6, 0, 0, W, H, zoom, panX, panY);
+
+      if (t < 52.0) {
+        ctx.save();
+        ctx.globalAlpha = (1 - p01(t, 50.8, 52.0)) * 0.78;
+        ctx.strokeStyle = MEL; ctx.lineWidth = 7; ctx.setLineDash([18, 14]);
+        const sx = lerp(650, 480, p01(t, 45.90, 50.80)) - pZoom * 420;
+        ctx.beginPath(); ctx.arc(sx, 560, 240 + Math.sin(t * 4.5) * 14, t * 1.5, t * 1.5 + Math.PI * 1.5); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      const pGlow = easeOut(p01(t, 52.20, 53.20));
+      if (pGlow > 0) {
+        const cx = lerp(1360, 1120, pZoom), cy = 540;
+        const wave = ((t - 52.20) * 1.8) % 1;
+        ctx.save();
+        ctx.strokeStyle = `rgba(200, 138, 75, ${(1 - wave) * 0.92 * pGlow})`; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(cx, cy, 55 + wave * 190, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        drawBoldStamp(W/2, H - 96, 'NÚCLEO CAUDADO · ATIVADO', {
+          align: 'center', fontSize: 38, bg: INK, color: MEL, scale: easeBack(p01(t, 52.35, 52.95)), bar: true
+        });
+      }
+      drawFilmOverlay(false);
+    } else {
+      // 55.10 - 57.30s: REAL 2.2s RESPIRO — UNIQUE Cozy Home Golden Retriever (extra_4)!
+      await seekVid(VIDS.v_c05a, (t - 55.10) * 0.9);
+      drawMedia(VIDS.v_c05a, 0, 0, W, H, lerp(1.04, 1.14, p01(t, 55.10, 57.30)), 0, 0);
+      drawFilmOverlay(true);
+    }
+  }
+
+  // =========================================================================
+  // C05 (57.30 - 80.50s): Arrival (extra_4) -> Ready (extra_5 + key) -> Wagging Tail (dog_tail) -> Joyful Run (dog_run)
+  // =========================================================================
+  async function renderC05(t) {
+    if (t < 64.00) {
+      await seekVid(VIDS.v_c05a, (t - 55.10) * 0.9);
+      drawMedia(VIDS.v_c05a, 0, 0, W, H, lerp(1.14, 1.26, p01(t, 57.30, 64.00)), lerp(0, -35, p01(t, 57.30, 64.00)), 0);
+      drawFilmOverlay(true);
+      if (t >= 57.60 && t <= 62.60) {
+        const pIn = easeBack(p01(t, 57.60, 58.15));
+        const pOut = 1 - easeOut(p01(t, 62.00, 62.60));
+        drawBoldStamp(84, 128, '01 / 02 · A CHEGADA', { fontSize: 40, bg: INK, color: CREAM, scale: pIn, alpha: pOut, bar: true });
+      }
+    } else if (t < 67.40) {
+      // 64.00 - 67.40s: UNIQUE Indoor Playful Dog (extra_5) + BOLD Rotating Key!
+      await seekVid(VIDS.v_c05b, (t - 64.00) * 1.0);
+      drawMedia(VIDS.v_c05b, 0, 0, W, H, lerp(1.04, 1.18, p01(t, 64.00, 67.40)), lerp(-20, 20, p01(t, 64.00, 67.40)), 0);
+      drawFilmOverlay(true);
+      const pk = easeBack(p01(t, 64.25, 64.75));
+      const turn = easeInOut(p01(t, 65.35, 66.20)) * (Math.PI * 0.55);
+      ctx.save();
+      drawBoldStamp(W - 84, H - 120, 'ANTES DE GIRAR A CHAVE', { align: 'right', fontSize: 34, bg: INK, color: MEL, scale: pk, bar: true });
+      ctx.translate(W - 640, H - 120); ctx.rotate(turn);
+      ctx.strokeStyle = CREAM; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(-18, 0, 20, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(48, 0); ctx.moveTo(30, 0); ctx.lineTo(30, 14); ctx.moveTo(44, 0); ctx.lineTo(44, 14); ctx.stroke();
+      ctx.restore();
+    } else if (t < 74.40) {
+      // 67.40 - 74.40s: UNIQUE Real Caramel Dog Wagging Tail Indoors (dog_tail) + Bold Wiper Arc!
+      await seekVid(VIDS.v_tail, (t - 67.40) * 1.0);
+      drawMedia(VIDS.v_tail, 0, 0, W, H, lerp(1.04, 1.18, p01(t, 67.40, 74.40)), lerp(20, -30, p01(t, 67.40, 74.40)), 0);
+      drawFilmOverlay(true);
+      if (t >= 71.25) {
+        const pw = easeBack(p01(t, 71.25, 71.70));
+        const osc = Math.sin((t - 71.25) * 16.5) * 0.95;
+        ctx.save(); ctx.globalAlpha = clamp(pw);
+        const wx = 460, wy = 225;
+        ctx.strokeStyle = CREAM; ctx.lineWidth = 6; ctx.setLineDash([12, 10]);
+        ctx.beginPath(); ctx.arc(wx, wy, 155, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = MEL; ctx.lineWidth = 11; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.sin(osc) * 155, wy - Math.cos(osc) * 155); ctx.stroke();
+        drawBoldStamp(96, H - 120, 'MODO PARA-BRISA: MÁXIMO', { fontSize: 40, bg: INK, color: MEL, scale: pw, bar: true });
+        ctx.restore();
+      }
+    } else {
+      // 74.40 - 80.50s: UNIQUE Real Joyful Dog Running (dog_run) + "10 MINUTOS FORA"!
+      await seekVid(VIDS.v_run, (t - 74.40) * 0.85);
+      drawMedia(VIDS.v_run, 0, 0, W, H, lerp(1.04, 1.24, p01(t, 74.40, 80.50)), lerp(-35, 35, p01(t, 74.40, 80.50)), 0);
+      drawFilmOverlay(true);
+      if (t >= 78.30) {
+        drawBoldStamp(W - 88, 132, '10 MINUTOS FORA', { align: 'right', fontSize: 48, bg: INK, color: CREAM, scale: easeBack(p01(t, 78.30, 78.85)), bar: true });
+      }
+    }
+  }
+
+  window.seek = async (t) => {
+    ctx.clearRect(0, 0, W, H);
+    if (t < 6.10) await renderC01(t);
+    else if (t < 24.40) await renderC02(t);
+    else if (t < 31.80) await renderC03(t);
+    else if (t < 57.30) await renderC04(t);
+    else await renderC05(t);
+  };
+
+  Promise.all([
+    ...Object.entries(VID_LIST).map(async ([k, u]) => { VIDS[k] = await loadVideo(u); }),
+    ...Object.entries(IMG_LIST).map(async ([k, u]) => { IMGS[k] = await loadImage(u); }),
+  ]).then(async () => {
+    await window.seek(0);
+    window.__ready = true;
+  }).catch((e) => {
+    window.__error = String(e);
+  });
+})();
+</script>
+</body>
+</html>

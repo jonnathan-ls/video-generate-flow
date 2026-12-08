@@ -1,0 +1,11 @@
+# Brief — quadro-chave da cena 10 (still)
+- **Estilo:** `studio/estilos/lowpoly/prompt.md` (ler inteiro).
+- **O que aparece:** Silhuetas sem rosto chegam em fila, carregadas em redes e tábuas; ao lado, as três molduras com a gravura de enterro na Bahia no meio. Três molduras iguais de madeira escura, simétricas; a do meio com um marcador visível "imagem de arquivo a licenciar" (a gravura ainda não tem licença registrada; não baixar nada).
+- **Gatilho:** "Africanos" (em 1:38 no roteiro v4).
+- **Câmera:** travelling paralelo à fila até as molduras. Still no ápice do movimento.
+- **Som (para o bloco, não renderizar agora):** passos na terra começam em "Africanos".
+- **Material:** código + arquivo (a licenciar): gravura de Rugendas.
+- **Duração do momento no vídeo:** ~5 s.
+- **Entrada:** copiar `studio/estilos/lowpoly/base/` para `videos/2026-11-24-cemiterio-salvador/cenas/quadros/`; linha da cena em `videos/2026-11-24-cemiterio-salvador/mapa.md`; referência visual só para olhar (não copiar código): `lab/cemiterio-15s/lowpoly/lowpoly_15s_t01.jpg`, `_t04`, `_t09`, `_t13`.
+- **Saída:** `media/catalogo/mapa/2026-11-24-cemiterio-salvador/cena-10.jpg` (1920×1080, JPG); logs em `videos/2026-11-24-cemiterio-salvador/logs/`.
+- **Estimativa:** render do still ~2 s a 32 amostras (medido, `knowledge/tempos.md`, 2026-11-25); montar a cena em código é chute (~5–8 min por quadro; a única medida é ~17 min para uma amostra de 60 s do zero).

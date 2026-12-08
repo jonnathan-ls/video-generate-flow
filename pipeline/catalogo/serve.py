@@ -3,14 +3,42 @@
 
 uso: python3 pipeline/catalogo/serve.py [porta=8780] [pasta=media/catalogo]
 O http.server padrão ignora Range, e o navegador não consegue pular para um tempo do vídeo.
+Também serve a mesa de prévia (/mesa/..., ver mesa.py).
 """
 import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mesa
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        alvo = getattr(self, "_mesa_path", None)
+        if alvo is not None:
+            return str(alvo)
+        p = super().translate_path(path)
+        if not os.path.exists(p):
+            r = mesa.arquivo_raiz(self)  # /clips/... e /nimel_kit.js pedidos pela cena aberta na mesa
+            if r:
+                return str(r)
+        return p
+
+    def do_POST(self):
+        self._mesa_path = self._mesa_cookie = None
+        if not mesa.post(self):
+            self.send_error(404)
+
     def send_head(self):
+        self._mesa_path = self._mesa_cookie = None
+        m = mesa.get(self)
+        if m is True:
+            return None
+        if m is False:
+            self.send_error(404)
+            return None
+        if m is not None:
+            self._mesa_path = m
         rng = self.headers.get("Range")
         path = self.translate_path(self.path)
         if not rng or not os.path.isfile(path):
@@ -57,6 +85,9 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Cache-Control", "no-cache")
+        if getattr(self, "_mesa_cookie", None):
+            self.send_header("Set-Cookie", f"mesa_cena={self._mesa_cookie}; Path=/; SameSite=Lax")
+            self._mesa_cookie = None
         super().end_headers()
 
     def log_message(self, *a):

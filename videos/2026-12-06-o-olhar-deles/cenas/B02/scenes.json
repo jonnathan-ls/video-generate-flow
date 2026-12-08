@@ -1,0 +1,12 @@
+{
+  "duration": 60.84,
+  "scenes": [
+    {"id": "C06a", "start": 0.00,  "end": 15.10, "clip": "b02_01_quiet_floor.mp4", "frameStyle": "sketch-double"},
+    {"id": "C06b", "start": 15.10, "end": 24.20, "clip": "b02_02_sweet_dog.mp4",   "frameStyle": "polaroid-tape"},
+    {"id": "C06c", "start": 24.20, "end": 33.28, "clip": "b02_03_royal_dog.mp4",   "frameStyle": "corner-mounts"},
+    {"id": "R01_C07a", "start": 33.28, "end": 43.65, "clip": "b02_04_window_eyes.mp4", "frameStyle": "sketch-double"},
+    {"id": "C07b", "start": 43.65, "end": 50.05, "clip": "b02_05_wolf_stare.mp4",  "frameStyle": "corner-mounts"},
+    {"id": "C07c", "start": 50.05, "end": 58.04, "clip": "b02_06_bond_gaze.mp4",   "frameStyle": "polaroid-tape"},
+    {"id": "C08",  "start": 58.04, "end": 60.84, "clip": null,                     "frameStyle": "chapter-card"}
+  ]
+}

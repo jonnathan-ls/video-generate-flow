@@ -1,0 +1,11 @@
+# Brief — quadro-chave da cena 29 (still)
+- **Estilo:** `studio/estilos/lowpoly/prompt.md` (ler inteiro).
+- **O que aparece:** Multidão de silhuetas com machados e estandartes avança sobre o muro novo. Momento épico. Silhuetas sem rosto; nada de violência contra pessoas: o alvo é o muro.
+- **Gatilho:** "quatro mil" (em 5:56 no roteiro v4).
+- **Câmera:** baixa, recuando à frente da multidão. Still no ápice do movimento.
+- **Som (para o bloco, não renderizar agora):** multidão cresce em "quatro mil".
+- **Material:** código.
+- **Duração do momento no vídeo:** ~10 s.
+- **Entrada:** copiar `studio/estilos/lowpoly/base/` para `videos/2026-11-24-cemiterio-salvador/cenas/quadros/`; linha da cena em `videos/2026-11-24-cemiterio-salvador/mapa.md`; referência visual só para olhar (não copiar código): `lab/cemiterio-15s/lowpoly/lowpoly_15s_t01.jpg`, `_t04`, `_t09`, `_t13`.
+- **Saída:** `media/catalogo/mapa/2026-11-24-cemiterio-salvador/cena-29.jpg` (1920×1080, JPG); logs em `videos/2026-11-24-cemiterio-salvador/logs/`.
+- **Estimativa:** render do still ~2 s a 32 amostras (medido, `knowledge/tempos.md`, 2026-11-25); montar a cena em código é chute (~5–8 min por quadro; a única medida é ~17 min para uma amostra de 60 s do zero).

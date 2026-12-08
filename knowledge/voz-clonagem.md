@@ -6,12 +6,12 @@
 - **Dono da voz:** o próprio usuário, dono do canal.
 - **Gravação:** `media/voz-usuario/gravacao-2026-11-24b.mp3`. Tem 6 min com erros de leitura e som de fundo. O arquivo `gravacao-2026-11-24.mp3` está mudo, porque foi gravado da tela.
 - **Palavras do usuário no chat:** "eu até gravei meu áudio para ser utilizado como uma clonagem de voz" e "clonagem pelo roteiro V3. Pode fazer os dois".
-- **Uso permitido:** narração dos vídeos do canal. Nunca clonar a voz de outra pessoa (`knowledge/licenses.md`).
+- **Uso permitido:** narração dos vídeos do canal (usuário, 2026-11-24).
 
 ## Ferramenta
-- **Chatterbox Multilingual (Resemble AI), licença MIT.** Toda saída leva a marca d'água inaudível Perth.
+- **Chatterbox Multilingual (Resemble AI).** Toda saída leva a marca d'água inaudível Perth.
 - O README de https://github.com/resemble-ai/chatterbox diz que o projeto foi aposentado em agosto de 2026 e não recebe mais manutenção.
-- **Versão melhor para nós:** o ajuste V3 para português do Brasil, `ResembleAI/Chatterbox-Multilingual-pt-br` (MIT no cartão do modelo). O pacote do PyPI (0.1.7) não carrega o V3; é preciso instalar do GitHub.
+- **Versão melhor para nós:** o ajuste V3 para português do Brasil, `ResembleAI/Chatterbox-Multilingual-pt-br`. O pacote do PyPI (0.1.7) não carrega o V3; é preciso instalar do GitHub.
 - **Pasta do modelo:**
   - `t3_pt_br.safetensors`
   - `s3gen_v3.pt`, renomeado para `s3gen.pt`

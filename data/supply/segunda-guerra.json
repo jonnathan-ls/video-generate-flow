@@ -1,106 +1,90 @@
 {
  "slug": "segunda-guerra",
- "date": "2026-11-24",
+ "date": "2026-12-02",
  "queries": [
   "segunda guerra mundial",
   "segunda guerra mundial história completa",
   "segunda guerra mundial documentário",
   "segunda guerra mundial resumo",
-  "2ª guerra mundial",
   "segunda guerra explicada",
-  "1939 1945 guerra",
+  "como começou a segunda guerra",
   "segunda guerra mundial animação",
-  "como começou a segunda guerra"
+  "1939 1945 guerra"
  ],
  "new_per_query": [
   [
    "segunda guerra mundial",
-   20
+   14
   ],
   [
    "segunda guerra mundial história completa",
-   10
+   7
   ],
   [
    "segunda guerra mundial documentário",
-   8
+   9
   ],
   [
    "segunda guerra mundial resumo",
-   3
-  ],
-  [
-   "2ª guerra mundial",
-   1
+   2
   ],
   [
    "segunda guerra explicada",
-   0
-  ],
-  [
-   "1939 1945 guerra",
-   13
-  ],
-  [
-   "segunda guerra mundial animação",
-   3
+   6
   ],
   [
    "como começou a segunda guerra",
+   1
+  ],
+  [
+   "segunda guerra mundial animação",
    2
+  ],
+  [
+   "1939 1945 guerra",
+   9
   ]
  ],
- "S_videos": 21,
- "S_channels": 9,
- "leader_views": 4922403,
- "median_without_leader": 46655.5,
- "median_without_top2": 46275,
- "share_below_5k": 0.1,
- "convergence": true,
- "meta_ok": "48/60",
- "grade": "NÍVEL DECISÃO",
+ "S_videos": 16,
+ "S_channels": 8,
+ "leader_views": 1288823,
+ "median_without_leader": 30913,
+ "median_without_top2": 24578.0,
+ "share_below_5k": 0.2,
+ "convergence": false,
+ "meta_ok": "44/50",
+ "grade": "TRIAGEM (não serve para decidir)",
  "videos": [
-  {
-   "id": "CVe0_6s4gMo",
-   "title": "TOM HANKS EXPLICA O INÍCIO DA GUERRA COMO NUNCA | Ep #1 Completo: Segunda Guerra com Tom Hanks",
-   "channel": "Canal History Brasil",
-   "subs": 5460000,
-   "date": "2026-08-02",
-   "age": 114,
-   "views": 4922403,
-   "min": 42.5,
-   "lang": "pt-BR"
-  },
-  {
-   "id": "mTVdsVL8Y0U",
-   "title": "SEGUNDA GUERRA MUNDIAL: do primeiro tiro ao último dia",
-   "channel": "Ampulheta",
-   "subs": 35500,
-   "date": "2026-10-26",
-   "age": 29,
-   "views": 1639172,
-   "min": 49.0,
-   "lang": "pt-BR"
-  },
   {
    "id": "iC6Yyo0qhM8",
    "title": "EPISÓDIO #2 COMPLETO: Segunda Guerra com Tom Hanks | COMO A FRANÇA CAIU TÃO RÁPIDO?",
    "channel": "Canal History Brasil",
-   "subs": 5460000,
+   "subs": 5470000,
    "date": "2026-10-04",
-   "age": 51,
-   "views": 1244549,
+   "age": 59,
+   "views": 1288823,
    "min": 42.2,
    "lang": "pt-BR"
+  },
+  {
+   "id": "e0ilaWufId4",
+   "title": "A SEGUNDA GUERRA MUNDIAL: TUDO O QUE ACONTECEU",
+   "channel": "orbis historias",
+   "subs": 4760,
+   "date": "2026-11-15",
+   "age": 17,
+   "views": 522389,
+   "min": 36.2,
+   "lang": "pt"
   },
   {
    "id": "LXJI33ijaUQ",
    "title": "Segunda Guerra Mundial: a semana de 1941 que decidiu a guerra?",
    "channel": "ElHistorian",
-   "subs": 2800,
+   "subs": 3100,
    "date": "2026-11-06",
-   "age": 18,
-   "views": 206755,
+   "age": 26,
+   "views": 233471,
    "min": 58.4,
    "lang": "pt-BR"
   },
@@ -108,10 +92,10 @@
    "id": "LgvnetpM130",
    "title": "A HISTÓRIA INTEIRA da Segunda Guerra Mundial",
    "channel": "History Easy Guide",
-   "subs": 4090,
+   "subs": 4610,
    "date": "2026-11-02",
-   "age": 22,
-   "views": 118792,
+   "age": 30,
+   "views": 122211,
    "min": 21.4,
    "lang": "pt-BR"
   },
@@ -119,120 +103,65 @@
    "id": "mu9h7VnizmY",
    "title": "TODA a História das DROGAS na Segunda Guerra Mundial | 1939-1945",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-08-27",
-   "age": 89,
-   "views": 98924,
+   "age": 97,
+   "views": 98996,
    "min": 78.0,
-   "lang": "pt"
-  },
-  {
-   "id": "AAARVY3ayY8",
-   "title": "TODA A Segunda Guerra Mundial Sob A Perspectiva JAPONESA | EM CORES VIVAS",
-   "channel": "Der Kommandant POR",
-   "subs": 54500,
-   "date": "2026-07-31",
-   "age": 116,
-   "views": 92160,
-   "min": 79.3,
    "lang": "pt"
   },
   {
    "id": "C2qxewjx1l0",
    "title": "TODA a Segunda Guerra Mundial Pela Perspectiva dos ESTADOS UNIDOS | DOCUMENTÁRIO",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-09-06",
-   "age": 79,
-   "views": 74425,
+   "age": 87,
+   "views": 76753,
    "min": 82.1,
-   "lang": "pt"
-  },
-  {
-   "id": "4QfuKyvuvlU",
-   "title": "Desenhos Proibidos Absurdos Da Segunda Guerra Mundial",
-   "channel": "Abel Analises",
-   "subs": 25400,
-   "date": "2026-10-08",
-   "age": 47,
-   "views": 67115,
-   "min": 25.4,
-   "lang": "pt-BR"
-  },
-  {
-   "id": "HYI2hEkA1OQ",
-   "title": "2ª GUERRA MUNDIAL (1939–1945): O Conflito Que Destruiu Mais de 70 Milhões e refez o mundo",
-   "channel": "BattleHUB",
-   "subs": 3050,
-   "date": "2026-10-13",
-   "age": 42,
-   "views": 65641,
-   "min": 50.7,
-   "lang": "pt-BR"
-  },
-  {
-   "id": "nDz1MUsvjzE",
-   "title": "Por Que Hitler IGNOROU Seus Melhores Generais na Segunda Guerra?",
-   "channel": "Der PanzerGrenadier PT",
-   "subs": 2250,
-   "date": "2026-11-01",
-   "age": 23,
-   "views": 47036,
-   "min": 76.5,
-   "lang": "pt-PT"
-  },
-  {
-   "id": "2uVpVcBCbOY",
-   "title": "Toda a Segunda Guerra Mundial Desde a Perspetiva Aérea (1939–1945) | DOCUMENTÁRIO",
-   "channel": "Der Kommandant POR",
-   "subs": 54500,
-   "date": "2026-08-22",
-   "age": 94,
-   "views": 46275,
-   "min": 88.3,
-   "lang": "pt"
-  },
-  {
-   "id": "biHiU6Mb5D4",
-   "title": "Por Que a Alemanha Esteve Tão Perto de Vencer a Segunda Guerra Mundial? Documentário",
-   "channel": "Der Kommandant POR",
-   "subs": 54500,
-   "date": "2026-08-07",
-   "age": 109,
-   "views": 38333,
-   "min": 85.5,
-   "lang": "pt"
-  },
-  {
-   "id": "HHAOgM3ti1k",
-   "title": "TODA a Segunda Guerra Mundial pela Perspectiva dos Derrotados (1939–1945)",
-   "channel": "Der Kommandant POR",
-   "subs": 54500,
-   "date": "2026-09-13",
-   "age": 72,
-   "views": 30609,
-   "min": 85.8,
    "lang": "pt"
   },
   {
    "id": "ExBXQNeY5MM",
    "title": "A Segunda Guerra Mundial Inteira em 1 Hora | Documentário Completo (1939–1945)",
    "channel": "Mundo Registrado",
-   "subs": 229,
+   "subs": 272,
    "date": "2026-11-14",
-   "age": 10,
-   "views": 27055,
+   "age": 18,
+   "views": 36577,
    "min": 65.9,
    "lang": "pt-PT"
+  },
+  {
+   "id": "D96DuZf5Mwg",
+   "title": "A Segunda GUERRA MUNDIAL explicada",
+   "channel": "Bonfim DOCX",
+   "subs": 141,
+   "date": "2026-11-16",
+   "age": 16,
+   "views": 31981,
+   "min": 20.1,
+   "lang": "pt-BR"
+  },
+  {
+   "id": "HHAOgM3ti1k",
+   "title": "TODA a Segunda Guerra Mundial pela Perspectiva dos Derrotados (1939–1945)",
+   "channel": "Der Kommandant POR",
+   "subs": 54700,
+   "date": "2026-09-13",
+   "age": 80,
+   "views": 30913,
+   "min": 85.8,
+   "lang": "pt"
   },
   {
    "id": "LbZQ-toVDC4",
    "title": "Segunda Guerra Mundial Dia a Dia | A História COMPLETA do Conflito do Início ao Fim",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-10-20",
-   "age": 35,
-   "views": 18016,
+   "age": 43,
+   "views": 18243,
    "min": 79.8,
    "lang": "pt"
   },
@@ -240,10 +169,10 @@
    "id": "gYYM_sFeCzc",
    "title": "TODA a Segunda Guerra Mundial da Perspectiva da FRANÇA (1939–1945)",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-09-09",
-   "age": 76,
-   "views": 11847,
+   "age": 84,
+   "views": 11881,
    "min": 79.8,
    "lang": "pt"
   },
@@ -251,10 +180,10 @@
    "id": "xmxb0MOJB7I",
    "title": "TODA a Segunda Guerra Mundial Pela Perspectiva de MUSSOLINI (1939–1945)",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-08-10",
-   "age": 106,
-   "views": 8319,
+   "age": 114,
+   "views": 8405,
    "min": 75.5,
    "lang": "pt"
   },
@@ -262,10 +191,10 @@
    "id": "jW__kVgs6KM",
    "title": "Toda a Segunda Guerra Mundial da Perspectiva do ESPAÇO | DOCUMENTÁRIO",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-08-23",
-   "age": 93,
-   "views": 7151,
+   "age": 101,
+   "views": 7304,
    "min": 93.7,
    "lang": "pt"
   },
@@ -273,10 +202,10 @@
    "id": "VO2SN5vsKfU",
    "title": "TODA a SEGUNDA GUERRA MUNDIAL sob a Perspectiva da ITÁLIA FASCISTA (1939–1945) | Documentário",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-08-08",
-   "age": 108,
-   "views": 3281,
+   "age": 116,
+   "views": 3339,
    "min": 76.5,
    "lang": "pt"
   },
@@ -284,12 +213,23 @@
    "id": "7OAEfAgcUhk",
    "title": "Como Começou REALMENTE a SEGUNDA GUERRA MUNDIAL | O Caminho para 1939 que Mudou o Mundo",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-08-09",
-   "age": 107,
-   "views": 1686,
+   "age": 115,
+   "views": 1731,
    "min": 84.3,
    "lang": "pt"
+  },
+  {
+   "id": "fhvMyyWwoMw",
+   "title": "Segunda Guerra Mundial - Documentário",
+   "channel": "HISTÓRIA GERAL",
+   "subs": 1,
+   "date": "2026-09-24",
+   "age": 69,
+   "views": 118,
+   "min": 282.8,
+   "lang": "pt-PT"
   }
  ]
 }

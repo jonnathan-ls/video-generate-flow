@@ -30,14 +30,14 @@ _arquivo/orchestra/logs/
 orchestra/.fila.lock
 data/cache/
 research/kit-triage/
-channels/**/research/raw/
+videos/**/research/raw/
 **/__pycache__/
 .flow-mcp/
 lab/**/vendor/
 studio/estilos/*/base/vendor/
 studio/estilos/node_modules/
 studio/estilos/*/base/stills/
-channels/**/cenas/_motor/vendor/
+videos/**/cenas/_motor/vendor/
 .venv-ferramentas/
 .venv-earshot/
 .claude/hooks/.tokens_estado.json

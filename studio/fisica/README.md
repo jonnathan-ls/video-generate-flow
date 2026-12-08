@@ -1,7 +1,7 @@
 # Física real nas cenas (Rapier)
 
 Aprovada pelo usuário em 2026-11-25 (prédio desabando, `lab/predio-fisica`, vídeo `out/predio_desabando.mp4`).
-Licença: Rapier Apache-2.0 (`knowledge/licenses.md`). Roda na CPU uma vez por cena (o prédio: 1,3–1,5 s); o render continua na GPU.
+Roda na CPU uma vez por cena (o prédio: 1,3–1,5 s); o render continua na GPU.
 
 **Quando usar:** desabamento, explosão que espalha coisas, pilha que cai, objetos atirados, dominó. Movimento que a física
 faria melhor que uma curva desenhada à mão. Não usar para câmera, texto ou movimento de personagem.
@@ -9,8 +9,8 @@ faria melhor que uma curva desenhada à mão. Não usar para câmera, texto ou m
 ## Como funciona
 1. **Gravar** (`fisica.mjs`, Node): a cena descreve as peças (caixas) e o roteiro (o que quebra e quando). A simulação grava
    posição e giro de cada peça a 60 quadros/s e as **pancadas** (quando uma queda para de repente). Resultado: um JSON.
-2. **Tocar** (`replay.js`, no navegador): o estilo desenha cada peça do seu jeito e só lê a gravação. Quadro t é sempre
-   igual: render por trechos e cache continuam valendo.
+2. **Tocar** (`replay.js`, no navegador): o estilo desenha cada peça do seu jeito e só lê a gravação. Quadro t é determinístico:
+   render por trechos e cache continuam valendo.
 3. **Som:** `FISICA.sons(bake)` agrupa as pancadas em eventos (grave para peça grande, entulho para caco), com `som` para o
    Earshot. A cena chama `k.P(...)` e `k.ev(t, kind, nota, undefined, som)`.
 
@@ -32,4 +32,3 @@ faria melhor que uma curva desenhada à mão. Não usar para câmera, texto ou m
 ## Medidas (prédio, 2026-11-25)
 - 389 peças, 475 pancadas, gravação 5,2 MB; o exemplo reproduz a gravação aprovada idêntica (diferença 0 m no último quadro).
 - Pancada = velocidade de queda > 1,6 m/s que freia > 1,4 m/s num quadro (calibrado a olho e ouvido no prédio; provisório para outros materiais).
-- Som: no máximo 40 eventos por cena, os mais fortes (a mixagem embola acima disso; provisório, medir no primeiro bloco real).

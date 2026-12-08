@@ -149,7 +149,8 @@ def main() -> int:
 
     palavras = sum(len(" ".join(c["fala"]).split()) for c in cenas)
     brief_p = v / "brief.md"
-    wpm = float(next((l.split(":")[1] for l in brief_p.read_text(encoding="utf-8").splitlines() if l.startswith("wpm:")), 118)) if brief_p.exists() else 118.0
+    # operacional: 156 wpm falando (medido no pm_santa 0,88; pausas sem voz somadas à parte abaixo)
+    wpm = float(next((l.split(":")[1] for l in brief_p.read_text(encoding="utf-8").splitlines() if l.startswith("wpm:")), 156)) if brief_p.exists() else 156.0
     pausa_s = sum(int(m) for c in cenas for d in c["dir"] for m in re.findall(r"^(?:respiro\s+(\d+))", d))
     pausa_s += sum(int(m) for c in cenas for d in c["dir"] if d.startswith("cart") for m in re.findall(r"(\d+)\s*s\b", d)[:1])
     dur = palavras / wpm + pausa_s / 60

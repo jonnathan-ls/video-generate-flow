@@ -1,75 +1,92 @@
 {
  "slug": "gestapo",
- "date": "2026-11-24",
+ "date": "2026-12-02",
  "queries": [
   "gestapo",
   "gestapo história",
   "gestapo documentário",
-  "gestapo história completa",
-  "gestapo nazista",
-  "gestapo e ss",
-  "polícia secreta nazista gestapo",
+  "polícia secreta nazista",
   "gestapo segunda guerra",
-  "como funcionava a gestapo"
+  "heinrich müller gestapo",
+  "gestapo como funcionava",
+  "chefe da gestapo"
  ],
  "new_per_query": [
   [
    "gestapo",
-   18
+   21
   ],
   [
    "gestapo história",
-   12
-  ],
-  [
-   "gestapo documentário",
-   14
-  ],
-  [
-   "gestapo história completa",
-   5
-  ],
-  [
-   "gestapo nazista",
    10
   ],
   [
-   "gestapo e ss",
-   4
+   "gestapo documentário",
+   12
   ],
   [
-   "polícia secreta nazista gestapo",
-   9
+   "polícia secreta nazista",
+   7
   ],
   [
    "gestapo segunda guerra",
-   5
+   6
   ],
   [
-   "como funcionava a gestapo",
-   3
+   "heinrich müller gestapo",
+   17
+  ],
+  [
+   "gestapo como funcionava",
+   6
+  ],
+  [
+   "chefe da gestapo",
+   7
   ]
  ],
- "S_videos": 1,
- "S_channels": 1,
- "leader_views": 20371,
- "median_without_leader": null,
+ "S_videos": 3,
+ "S_channels": 3,
+ "leader_views": 20438,
+ "median_without_leader": 5.5,
  "median_without_top2": null,
- "share_below_5k": 0.0,
- "convergence": true,
- "meta_ok": "24/80",
- "grade": "NÍVEL DECISÃO",
+ "share_below_5k": 1.0,
+ "convergence": false,
+ "meta_ok": "25/86",
+ "grade": "TRIAGEM (não serve para decidir)",
  "videos": [
   {
    "id": "ZLO90tio84w",
    "title": "Como Funcionava REALMENTE a Gestapo? | A ORDEM NEGRA de Heydrich",
    "channel": "Der Kommandant POR",
-   "subs": 54500,
+   "subs": 54700,
    "date": "2026-09-05",
-   "age": 80,
-   "views": 20371,
+   "age": 88,
+   "views": 20438,
    "min": 94.2,
    "lang": "pt"
+  },
+  {
+   "id": "8tGCap2rV6U",
+   "title": "Heinrich Müller: O Chefe da Gestapo Que Desapareceu Após a 2ª Guerra",
+   "channel": "LETHAL DESIGN PT",
+   "subs": 944,
+   "date": "2026-10-05",
+   "age": 58,
+   "views": 11,
+   "min": 15.2,
+   "lang": "pt-PT"
+  },
+  {
+   "id": "Mz6N0-DSsg4",
+   "title": "A Gestapo não era onipresente — então como espalhava tanto medo?",
+   "channel": "Dr.Arquivo",
+   "subs": 0,
+   "date": "2026-09-17",
+   "age": 76,
+   "views": 0,
+   "min": 19.7,
+   "lang": "pt-BR"
   }
  ]
 }

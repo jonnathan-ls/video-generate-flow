@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Nimel Intro v5 — Ink + Brush + Varied Real Video</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+// Palette — High-contrast Dark Fountain Ink + Warm Cream Sketchbook + Terracotta/Ochre/Sage Brush
+const PAPER = '#f2ece0';
+const INK = '#18191e';
+const INK_SOFT = '#3b3c44';
+const RED = '#c8563c';
+const RED_WASH = 'rgba(200, 86, 60, 0.24)';
+const OCHRE = '#d49446';
+const OCHRE_WASH = 'rgba(212, 148, 70, 0.24)';
+const SAGE = '#4b6b5d';
+const SAGE_WASH = 'rgba(75, 107, 93, 0.20)';
+const SLATE = '#3a5468';
+const SLATE_WASH = 'rgba(58, 84, 104, 0.20)';
+
+// Pre-rendered organic sketchbook paper texture (fast 60fps blit)
+const paperCv = document.createElement('canvas');
+paperCv.width = W; paperCv.height = H;
+const pctx = paperCv.getContext('2d');
+pctx.fillStyle = PAPER;
+pctx.fillRect(0, 0, W, H);
+// Subtle warm edge vignette & paper tooth
+const grad = pctx.createRadialGradient(W*0.5, H*0.48, 320, W*0.5, H*0.5, 1180);
+grad.addColorStop(0, 'rgba(255,252,245,0.22)');
+grad.addColorStop(1, 'rgba(175,158,132,0.24)');
+pctx.fillStyle = grad;
+pctx.fillRect(0, 0, W, H);
+// Deterministic paper speckles & faint drafting rules
+let seed = 1337;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+for (let i = 0; i < 6500; i++) {
+  const x = rnd() * W, y = rnd() * H, a = rnd() * 0.055;
+  pctx.fillStyle = rnd() > 0.5 ? `rgba(60,52,40,${a})` : `rgba(255,250,240,${a*1.4})`;
+  pctx.fillRect(x, y, 2, 2);
+}
+// Faint sketchbook page margin frame
+pctx.strokeStyle = 'rgba(24,25,30,0.08)';
+pctx.lineWidth = 2;
+pctx.strokeRect(36, 36, W - 72, H - 72);
+
+// Helpers
+const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / Math.max(0.001, b - a));
+const easeOut = u => 1 - Math.pow(1 - u, 3);
+const easeInOut = u => u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3) / 2;
+const lerp = (a, b, u) => a + (b - a) * u;
+
+// Organic hand-drawn ink line (with progressive draw u: 0..1)
+function inkLine(x0, y0, x1, y1, u=1, col=INK, lw=4.5) {
+  if (u <= 0) return;
+  const xe = lerp(x0, x1, u), ye = lerp(y0, y1, u);
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  // Double-pass subtle fountain-pen weight
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  const mx = (x0 + xe) * 0.5 + Math.sin(x0 * 0.03 + y0 * 0.02) * 2.2;
+  const my = (y0 + ye) * 0.5 + Math.cos(x1 * 0.02 + y1 * 0.03) * 2.2;
+  ctx.quadraticCurveTo(mx, my, xe, ye);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Watercolor brush wash dab (organic elliptical stroke)
+function brushWash(cx, cy, rx, ry, rot, col, u=1) {
+  if (u <= 0) return;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.globalAlpha = easeOut(u);
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rx * (0.4 + 0.6 * easeOut(u)), ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(rx*0.12, ry*0.14, rx * 0.72 * easeOut(u), ry * 0.78, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Bold editorial handwritten/ink headline with progressive reveal & optional red underline
+function inkText(txt, x, y, size, u=1, col=INK, align='left', underline=false) {
+  if (u <= 0) return;
+  const eu = easeOut(u);
+  ctx.save();
+  ctx.font = `900 ${size}px "DejaVu Sans", "Liberation Sans", sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  const m = ctx.measureText(txt);
+  // Clip horizontally for smooth writing reveal
+  const w = m.width + 24;
+  const rx = align === 'center' ? x - w/2 : align === 'right' ? x - w : x - 8;
+  ctx.beginPath();
+  ctx.rect(rx, y - size * 0.8, w * eu, size * 1.6);
+  ctx.clip();
+  ctx.fillStyle = col;
+  ctx.fillText(txt, x, y);
+  ctx.restore();
+  if (underline && u > 0.35) {
+    const lu = seg(u, 0.35, 1.0);
+    const ux0 = align === 'center' ? x - m.width/2 : align === 'right' ? x - m.width : x;
+    inkLine(ux0, y + size*0.58, ux0 + m.width, y + size*0.58, easeOut(lu), RED, 5.5);
+  }
+}
+
+function subText(txt, x, y, size, u=1, col=INK_SOFT, align='left') {
+  if (u <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = easeOut(u);
+  ctx.font = `700 ${size}px "DejaVu Sans", "Liberation Sans", sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = col;
+  ctx.fillText(txt, x, y);
+  ctx.restore();
+}
+
+function inkArrow(x0, y0, x1, y1, u=1, col=RED, lw=5.5) {
+  if (u <= 0) return;
+  const eu = easeOut(u);
+  inkLine(x0, y0, x1, y1, eu, col, lw);
+  if (eu > 0.72) {
+    const hu = seg(eu, 0.72, 1.0);
+    const ang = Math.atan2(y1 - y0, x1 - x0), hl = 24;
+    inkLine(x1, y1, x1 - Math.cos(ang - 0.5) * hl, y1 - Math.sin(ang - 0.5) * hl, hu, col, lw);
+    inkLine(x1, y1, x1 - Math.cos(ang + 0.5) * hl, y1 - Math.sin(ang + 0.5) * hl, hu, col, lw);
+  }
+}
+
+function inkCross(x0, y0, x1, y1, u=1, col=RED, lw=11) {
+  if (u <= 0) return;
+  inkLine(x0, y0, x1, y1, easeOut(seg(u, 0, 0.55)), col, lw);
+  inkLine(x0, y1, x1, y0, easeOut(seg(u, 0.42, 1.0)), col, lw);
+}
+
+function inkCircle(cx, cy, rx, ry, u=1, col=RED, lw=5.0) {
+  if (u <= 0) return;
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  const maxA = Math.PI * 2.12 * easeOut(u);
+  for (let a = 0; a <= maxA; a += 0.08) {
+    const px = cx + Math.cos(a - 0.4) * rx * (1 + Math.sin(a * 3) * 0.02);
+    const py = cy + Math.sin(a - 0.4) * ry * (1 + Math.cos(a * 2) * 0.02);
+    if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+// ================================================================ EXPRESSIVE SCENE ILLUSTRATIONS (BOLD INK + WATERCOLOR)
+
+// 1. Expressive Dog Head & Anatomical Brow Muscle (real contours, never a box!)
+function drawDogFace(cx, cy, sc, browLift, u, showMuscle=true) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+
+  // Soft warm ochre fur wash behind head
+  brushWash(0, 15, 195, 180, -0.1, OCHRE_WASH, u);
+
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Floppy ears (expressive organic curves)
+  ctx.fillStyle = '#e5d6bd';
+  ctx.beginPath();
+  ctx.moveTo(-145, -75);
+  ctx.bezierCurveTo(-240, -50, -255, 115, -185, 150);
+  ctx.bezierCurveTo(-140, 165, -125, 60, -135, -20);
+  ctx.fill(); ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(145, -75);
+  ctx.bezierCurveTo(240, -50, 255, 115, 185, 150);
+  ctx.bezierCurveTo(140, 165, 125, 60, 135, -20);
+  ctx.fill(); ctx.stroke();
+
+  // Head dome + cheeks
+  ctx.fillStyle = '#f8f2e6';
+  ctx.beginPath();
+  ctx.moveTo(-145, -70);
+  ctx.bezierCurveTo(-125, -185, 125, -185, 145, -70);
+  ctx.bezierCurveTo(165, 35, 135, 155, 0, 175);
+  ctx.bezierCurveTo(-135, 155, -165, 35, -145, -70);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Snout + wet dark nose + gentle mouth
+  ctx.fillStyle = '#efe5d4';
+  ctx.beginPath();
+  ctx.ellipse(0, 75, 72, 58, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.moveTo(-28, 52);
+  ctx.bezierCurveTo(-30, 32, 30, 32, 28, 52);
+  ctx.bezierCurveTo(22, 74, -22, 74, -28, 52);
+  ctx.fill();
+  // Mouth smile
+  ctx.beginPath();
+  ctx.moveTo(0, 70); ctx.lineTo(0, 96);
+  ctx.moveTo(-36, 98); ctx.quadraticCurveTo(0, 118, 36, 98);
+  ctx.stroke();
+
+  // Expressive almond eyes (scale up slightly when brow lifts!)
+  const eyeSc = 1 + 0.14 * browLift;
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(side * 66, -15);
+    ctx.scale(eyeSc, eyeSc);
+    ctx.fillStyle = '#fffdf8';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 32, 26, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Dark warm iris + specular catchlight
+    ctx.fillStyle = '#241e1c';
+    ctx.beginPath();
+    ctx.arc(0, 0, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(-6, -7, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Articulated inner eyebrow! Tilts UP on inner corner when browLift > 0
+    ctx.save();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8.5;
+    ctx.beginPath();
+    const ox = side * 102, oy = -58;
+    const ix = side * 30, iy = -64 - browLift * 36;
+    ctx.moveTo(ox, oy);
+    ctx.quadraticCurveTo(side * 68, -74 - browLift * 18, ix, iy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Highlighted terracotta LAOM muscle fiber above right inner brow
+  if (showMuscle) {
+    brushWash(46, -108 - browLift * 16, 48, 28, -0.35, RED_WASH, 1);
+    ctx.strokeStyle = RED;
+    ctx.lineWidth = 5;
+    for (let k = -2; k <= 2; k++) {
+      ctx.beginPath();
+      ctx.moveTo(28 + k * 7, -72 - browLift * 30);
+      ctx.quadraticCurveTo(44 + k * 7, -110 - browLift * 20, 62 + k * 6, -138);
+      ctx.stroke();
+    }
+    if (browLift > 0.15) {
+      inkArrow(46, -110, 46, -185, browLift, RED, 5.5);
+    }
+  }
+  ctx.restore();
+}
+
+// 2. Expressive Wolf Head (angular, pointed ears, flat brow ridge, NO LAOM)
+function drawWolfFace(cx, cy, sc, u) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+  brushWash(0, 10, 185, 165, 0.1, SLATE_WASH, u);
+
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6.5;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#e4e2dc';
+
+  // Pointed tall ears
+  ctx.beginPath();
+  ctx.moveTo(-125, -75); ctx.lineTo(-155, -205); ctx.lineTo(-55, -135); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(125, -75); ctx.lineTo(155, -205); ctx.lineTo(55, -135); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Sharp angular wolf face
+  ctx.beginPath();
+  ctx.moveTo(-135, -75); ctx.lineTo(0, -145); ctx.lineTo(135, -75);
+  ctx.lineTo(165, 20); ctx.lineTo(68, 125); ctx.lineTo(0, 165); ctx.lineTo(-68, 125); ctx.lineTo(-165, 20);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Narrow intense eyes + rigid FLAT brow ridge
+  for (const side of [-1, 1]) {
+    ctx.fillStyle = '#e8c468';
+    ctx.beginPath();
+    ctx.moveTo(side*32, -18); ctx.lineTo(side*92, -32); ctx.lineTo(side*80, -4); ctx.lineTo(side*36, 0); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(side*62, -16, 8, 0, Math.PI*2); ctx.fill();
+  }
+  // Heavy straight brow bar
+  ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(-105, -48); ctx.lineTo(105, -48); ctx.stroke();
+  // Nose
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.moveTo(-24, 95); ctx.lineTo(24, 95); ctx.lineTo(0, 124); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+// 3. Empty Metal Bowl + Stopwatch (5 MIN) + Calendar
+function drawEmptyBowlScene(cx, cy, sc, u, clockSweep) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+
+  // Empty metal dog bowl
+  brushWash(0, 80, 210, 70, 0, SLATE_WASH, u);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#dde3e8';
+  ctx.beginPath();
+  ctx.moveTo(-155, 10); ctx.lineTo(-185, 115);
+  ctx.bezierCurveTo(-185, 155, 185, 155, 185, 115);
+  ctx.lineTo(155, 10); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Top elliptical opening
+  ctx.fillStyle = '#c5ced6';
+  ctx.beginPath(); ctx.ellipse(0, 10, 155, 42, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // 3 tiny crumbs inside
+  ctx.fillStyle = RED;
+  for (const [bx, by] of [[-42, 16], [24, 24], [-8, 6]]) {
+    ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Bold Stopwatch on upper right
+  ctx.save();
+  ctx.translate(290, -55);
+  brushWash(0, 0, 110, 110, 0, RED_WASH, u);
+  ctx.fillStyle = '#fffdf8';
+  ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Top crown button
+  ctx.fillStyle = RED;
+  ctx.fillRect(-16, -118, 32, 22); ctx.strokeRect(-16, -118, 32, 22);
+  // 5-minute red wedge
+  ctx.fillStyle = 'rgba(200,86,60,0.45)';
+  ctx.beginPath(); ctx.moveTo(0, 0);
+  ctx.arc(0, 0, 76, -Math.PI/2, -Math.PI/2 + clockSweep * (Math.PI / 2.2));
+  ctx.closePath(); ctx.fill();
+  // Clock hand
+  const ang = -Math.PI/2 + clockSweep * (Math.PI / 2.2);
+  ctx.strokeStyle = RED; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang)*68, Math.sin(ang)*68); ctx.stroke();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+
+// 4. Dog Treat Bone (for "NÃO É SÓ CHANTAGEM")
+function drawTreatBone(cx, cy, sc, u) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+  brushWash(0, 0, 210, 110, -0.08, OCHRE_WASH, u);
+  ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.fillStyle = '#f5e4c3';
+  ctx.beginPath();
+  ctx.moveTo(-120, -34); ctx.lineTo(120, -34);
+  ctx.arc(140, -45, 36, Math.PI*0.8, Math.PI*2.4);
+  ctx.arc(140, 45, 36, -Math.PI*0.4, Math.PI*1.2);
+  ctx.lineTo(-120, 34);
+  ctx.arc(-140, 45, 36, -Math.PI*0.2, Math.PI*1.4);
+  ctx.arc(-140, -45, 36, Math.PI*0.6, Math.PI*2.2);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+// 5. 4 Fanned Scientific Journals (PNAS, Science, Current Biology, Behavioural Proc.)
+function drawJournals(cx, cy, u, t) {
+  const items = [
+    { name: 'CURRENT\nBIOLOGY', yr: '2003', x: -330, y: 40, rot: -0.14, col: '#dce6df', hi: false, at: 32.1 },
+    { name: 'BEHAVIOURAL\nPROCESSES', yr: '2015', x: -115, y: 15, rot: -0.05, col: '#dde4ea', hi: false, at: 32.8 },
+    { name: 'PNAS', yr: '2019', x: 110, y: 5, rot: 0.04, col: '#f7d5ca', hi: t > 35.2, at: 33.5 },
+    { name: 'SCIENCE', yr: '2015', x: 335, y: 30, rot: 0.13, col: '#f7d5ca', hi: t > 36.7, at: 34.2 },
+  ];
+  items.forEach(it => {
+    const ju = easeOut(seg(t, it.at, it.at + 0.7));
+    if (ju <= 0) return;
+    ctx.save();
+    ctx.translate(cx + it.x, cy + it.y + (1 - ju) * 90);
+    ctx.rotate(it.rot);
+    ctx.scale(0.92 + 0.08 * ju, 0.92 + 0.08 * ju);
+    ctx.globalAlpha = ju;
+    // Shadow
+    ctx.fillStyle = 'rgba(24,25,30,0.16)';
+    ctx.fillRect(-108 + 12, -165 + 14, 216, 310);
+    // Cover
+    ctx.fillStyle = it.hi ? '#f5cfc2' : it.col;
+    ctx.strokeStyle = it.hi ? RED : INK;
+    ctx.lineWidth = it.hi ? 7 : 5.5;
+    ctx.fillRect(-108, -165, 216, 310);
+    ctx.strokeRect(-108, -165, 216, 310);
+    // Top journal masthead band
+    ctx.fillStyle = it.hi ? RED : INK;
+    ctx.fillRect(-108, -165, 216, 56);
+    ctx.fillStyle = '#fffdf8';
+    ctx.font = '900 22px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(it.yr, 0, -137);
+    // Title
+    ctx.fillStyle = INK;
+    ctx.font = `900 ${it.name.length < 10 ? 38 : 22}px "DejaVu Sans", sans-serif`;
+    it.name.split('\n').forEach((ln, idx) => ctx.fillText(ln, 0, -30 + idx * 34));
+    // Fake ink article lines
+    ctx.strokeStyle = 'rgba(24,25,30,0.35)'; ctx.lineWidth = 3.5;
+    for (let r = 0; r < 5; r++) {
+      ctx.beginPath(); ctx.moveTo(-78, 45 + r * 18); ctx.lineTo(78 - (r%2)*24, 45 + r * 18); ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+
+// 6. Oxytocin Chemical Circuit (CÃO <-> HUMANO)
+function drawOxytocinLoop(cx, cy, sc, t, u) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+  brushWash(0, 0, 230, 195, 0, RED_WASH, u);
+
+  // Rotating dashed orbital loop
+  ctx.save();
+  ctx.rotate(t * 0.7);
+  ctx.strokeStyle = RED; ctx.lineWidth = 8;
+  ctx.setLineDash([28, 16]);
+  ctx.beginPath(); ctx.arc(0, 0, 160, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  // Pulsing oxytocin molecule nodes
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2;
+    ctx.fillStyle = i % 2 === 0 ? RED : INK;
+    ctx.beginPath(); ctx.arc(Math.cos(a)*160, Math.sin(a)*160, 14, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+
+  // Center heart + eye bond emblem
+  const pulse = 1 + 0.08 * Math.sin(t * 5.5);
+  ctx.save(); ctx.scale(pulse, pulse);
+  ctx.fillStyle = RED;
+  ctx.strokeStyle = INK; ctx.lineWidth = 5.5;
+  ctx.beginPath();
+  ctx.moveTo(0, 48);
+  ctx.bezierCurveTo(-90, -10, -75, -75, 0, -25);
+  ctx.bezierCurveTo(75, -75, 90, -10, 0, 48);
+  ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+
+// 7. Cutaway fMRI Scanner with Awake Dog + Glowing Caudate Brain!
+function drawFmriScene(cx, cy, sc, t, u, brainGlow) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+
+  brushWash(0, 30, 270, 210, 0, SLATE_WASH, u);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  // Cylindrical MRI gantry outer body
+  ctx.fillStyle = '#e7edf2';
+  ctx.beginPath(); ctx.roundRect(-210, -155, 420, 340, 48); ctx.fill(); ctx.stroke();
+  // Inner circular bore
+  ctx.fillStyle = '#cdd7df';
+  ctx.beginPath(); ctx.arc(0, 0, 128, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f2ece0';
+  ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+  // Sliding bed + awake dog resting chin comfortably
+  ctx.fillStyle = '#d49446';
+  ctx.fillRect(-75, 58, 150, 26); ctx.strokeRect(-75, 58, 150, 26);
+  // Dog head resting on chin rest
+  ctx.fillStyle = '#f5dfb8';
+  ctx.beginPath();
+  ctx.ellipse(0, 18, 54, 42, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Floppy ears
+  ctx.beginPath(); ctx.ellipse(-52, 22, 16, 36, 0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(52, 22, 16, 36, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Calm awake eyes
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(-20, 12, 6, 0, Math.PI*2); ctx.arc(20, 12, 6, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 34, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+
+  // Exploded Brain Callout rising above scanner when brainGlow > 0
+  if (brainGlow > 0) {
+    const bu = easeOut(brainGlow);
+    ctx.save();
+    ctx.translate(0, lerp(-110, -255, bu));
+    ctx.globalAlpha = bu;
+    // Callout connector
+    ctx.strokeStyle = RED; ctx.lineWidth = 4; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(0, 75); ctx.lineTo(0, 200); ctx.stroke();
+    ctx.setLineDash([]);
+    // Brain silhouette
+    ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 118, 72, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    // Pulsing Caudate Nucleus glow!
+    const p = 1 + 0.16 * Math.sin(t * 6.0);
+    brushWash(10, -2, 54 * p, 38 * p, 0, 'rgba(200, 86, 60, 0.55)', 1);
+    ctx.fillStyle = RED;
+    ctx.beginPath(); ctx.arc(10, -2, 24 * p, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// 8. Window + Joyful Dog + Oscillating Red Windshield-Wiper Gauge
+function drawWindowWiper(cx, cy, sc, t, u, wiperActive) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+  brushWash(0, 0, 230, 190, 0, OCHRE_WASH, u);
+
+  ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // Window frame + blue sky pane
+  ctx.fillStyle = '#dce8f0';
+  ctx.fillRect(-170, -170, 340, 290); ctx.strokeRect(-170, -170, 340, 290);
+  // Cross mullions
+  ctx.beginPath(); ctx.moveTo(0, -170); ctx.lineTo(0, 120); ctx.moveTo(-170, -25); ctx.lineTo(170, -25); ctx.stroke();
+  // Wooden sill
+  ctx.fillStyle = '#d9b991';
+  ctx.fillRect(-195, 115, 390, 34); ctx.strokeRect(-195, 115, 390, 34);
+  // Happy dog perched on sill
+  ctx.fillStyle = '#f6e4c4';
+  ctx.beginPath(); ctx.arc(0, 48, 62, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-60, 56, 18, 42, 0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(60, 56, 18, 42, -0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  // Happy eyes + paws on sill
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(-22, 36, 7, 0, Math.PI*2); ctx.arc(22, 36, 7, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 58, 12, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#f6e4c4';
+  ctx.beginPath(); ctx.ellipse(-52, 118, 22, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(52, 118, 22, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+  // Oscillating red windshield-wiper arc above window!
+  if (wiperActive > 0) {
+    ctx.save();
+    ctx.translate(0, -145);
+    ctx.strokeStyle = RED; ctx.lineWidth = 5; ctx.setLineDash([12, 10]);
+    ctx.beginPath(); ctx.arc(0, 0, 125, -Math.PI*0.85, -Math.PI*0.15); ctx.stroke();
+    ctx.setLineDash([]);
+    const ang = -Math.PI/2 + Math.sin(t * 16.0) * 0.95;
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang)*118, Math.sin(ang)*118); ctx.stroke();
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// 9. 10-Minute Bread Bag + Stopwatch Finale
+function drawBreadBag(cx, cy, sc, u) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  ctx.globalAlpha = easeOut(u);
+  brushWash(0, 15, 220, 165, 0, OCHRE_WASH, u);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  // French baguette poking out of kraft paper bag
+  ctx.save(); ctx.rotate(-0.22);
+  ctx.fillStyle = '#e0a054';
+  ctx.beginPath(); ctx.roundRect(-22, -210, 62, 185, 30); ctx.fill(); ctx.stroke();
+  // Diagonal crust slashes
+  ctx.lineWidth = 4;
+  for (let y = -175; y <= -85; y += 30) {
+    ctx.beginPath(); ctx.moveTo(-6, y); ctx.lineTo(28, y - 16); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Kraft paper bag
+  ctx.fillStyle = '#e4c9a2';
+  ctx.beginPath();
+  ctx.moveTo(-95, -55); ctx.lineTo(95, -55); ctx.lineTo(82, 155); ctx.lineTo(-82, 155); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Bag zig-zag rim
+  ctx.fillStyle = '#d4b487';
+  ctx.beginPath(); ctx.moveTo(-95, -55); ctx.lineTo(-65, -35); ctx.lineTo(-35, -55); ctx.lineTo(0, -35); ctx.lineTo(35, -55); ctx.lineTo(65, -35); ctx.lineTo(95, -55); ctx.stroke();
+  ctx.restore();
+}
+
+// ================================================================ VIDEO REGISTRY (10 UNIQUE REAL CLIPS)
+const VIDEO_DEFS = [
+  { id: 'v01', file: 'dog_close.mp4', ss: 0.4,  t0: 0.25,  t1: 3.78,  mode: 'split-right', label: 'CÃO · MÚSCULO LAOM' },
+  { id: 'v02', file: 'wolf.mp4',      ss: 0.5,  t0: 3.78,  t1: 6.12,  mode: 'split-left',  label: 'LOBO · AUSENTE' },
+  { id: 'v03', file: 'extra_1.mp4',   ss: 0.3,  t0: 9.60,  t1: 15.55, mode: 'polaroid-r',  label: 'TERNURA + PEDIDO MUDO' },
+  { id: 'v04', file: 'extra_3.mp4',   ss: 0.2,  t0: 18.70, t1: 22.30, mode: 'strip-bot',   label: 'POTE VAZIO HÁ 5 MINUTOS' },
+  { id: 'v05', file: 'dog_up.mp4',    ss: 0.4,  t0: 26.20, t1: 31.80, mode: 'polaroid-l',  label: 'NÃO É SÓ CHANTAGEM' },
+  { id: 'v06', file: 'extra_2.mp4',   ss: 0.3,  t0: 41.80, t1: 47.20, mode: 'split-left',  label: 'VÍNCULO NO OLHAR' },
+  { id: 'v07', file: 'extra_4.mp4',   ss: 0.2,  t0: 55.50, t1: 61.40, mode: 'polaroid-r2', label: 'QUANDO PENSAM EM NÓS' },
+  { id: 'v08', file: 'door_2.mp4',    ss: 0.2,  t0: 67.50, t1: 71.00, mode: 'split-left',  label: '01 · ANTES DE GIRAR A CHAVE', panX: -0.22 },
+  { id: 'v09', file: 'dog_tail.mp4',  ss: 0.1,  t0: 74.20, t1: 77.60, mode: 'polaroid-r',  label: 'LIMPADOR NO MÁXIMO' },
+  { id: 'v10', file: 'dog_run.mp4',   ss: 0.2,  t0: 77.60, t1: 80.50, mode: 'strip-top',   label: 'FESTA SEM TAMANHO PELA SALA' },
+];
+
+const videos = {};
+window.__ready = false;
+
+async function initVideos() {
+  for (const v of VIDEO_DEFS) {
+    const el = document.createElement('video');
+    el.src = `clips/${v.file}`;
+    el.muted = true;
+    el.playsInline = true;
+    el.preload = 'auto';
+    el.load();
+    await new Promise((res) => {
+      if (el.readyState >= 2) res();
+      else { el.onloadeddata = res; el.onerror = res; }
+    });
+    videos[v.id] = el;
+  }
+  window.__ready = true;
+}
+
+function drawCover(vid, x, y, w, h, zoom=1.04, panX=0) {
+  const vw = vid.videoWidth || 1280, vh = vid.videoHeight || 720;
+  const sc = Math.max(w / vw, h / vh) * zoom;
+  const dw = vw * sc, dh = vh * sc;
+  ctx.drawImage(vid, x + (w - dw)/2 + panX * w, y + (h - dh)/2, dw, dh);
+}
+
+// Render varied real-video layout integrated into the sketchbook!
+function drawVideoModule(def, t) {
+  const vid = videos[def.id];
+  if (!vid) return;
+  const fadeIn = easeOut(seg(t, def.t0, def.t0 + 0.28));
+  const fadeOut = 1 - easeOut(seg(t, def.t1 - 0.24, def.t1));
+  const alpha = clamp(Math.min(fadeIn, fadeOut), 0, 1);
+  if (alpha <= 0.01) return;
+  const zoom = 1.02 + 0.05 * seg(t, def.t0, def.t1);
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
+  if (def.mode === 'split-right' || def.mode === 'split-left') {
+    const isRight = def.mode === 'split-right';
+    const sx = isRight ? 960 : 0;
+    const sw = 960;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx, 0, sw, H); ctx.clip();
+    drawCover(vid, sx, 0, sw, H, zoom, def.panX || 0);
+    // Subtle warm film harmony tint
+    ctx.fillStyle = 'rgba(242, 236, 224, 0.08)';
+    ctx.fillRect(sx, 0, sw, H);
+    ctx.restore();
+    // Crisp dark fountain-ink vertical divider + terracotta tag
+    const divX = 960;
+    ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(divX, 0); ctx.lineTo(divX, H); ctx.stroke();
+    // Editorial badge in bottom corner of video half
+    const bx = isRight ? 1005 : 45, by = 975;
+    ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.fillRect(bx, by, 450, 56); ctx.strokeRect(bx, by, 450, 56);
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(bx + 26, by + 28, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = '900 22px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(def.label, bx + 46, by + 29);
+  } else if (def.mode === 'strip-bot' || def.mode === 'strip-top') {
+    const isTop = def.mode === 'strip-top';
+    const sy = isTop ? 0 : 600, sh = 480;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, sy, W, sh); ctx.clip();
+    drawCover(vid, 0, sy, W, sh, zoom);
+    ctx.fillStyle = 'rgba(242, 236, 224, 0.07)';
+    ctx.fillRect(0, sy, W, sh);
+    ctx.restore();
+    const divY = isTop ? sh : sy;
+    ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(0, divY); ctx.lineTo(W, divY); ctx.stroke();
+    // Terracotta badge
+    const bx = 54, by = isTop ? 404 : 624;
+    ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.fillRect(bx, by, 490, 52); ctx.strokeRect(bx, by, 490, 52);
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(bx + 24, by + 26, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = '900 21px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(def.label, bx + 44, by + 27);
+  } else {
+    // Angled Taped Polaroid (varied left / right / tilt!)
+    const isLeft = def.mode === 'polaroid-l';
+    const tilt = def.mode === 'polaroid-l' ? 0.032 : def.mode === 'polaroid-r2' ? 0.036 : -0.035;
+    const cx = isLeft ? 485 : 1410;
+    const cy = 540;
+    const pw = 840, ph = 560;
+    ctx.save();
+    ctx.translate(cx, cy + (1 - fadeIn) * 35);
+    ctx.rotate(tilt);
+    // Drop shadow
+    ctx.fillStyle = 'rgba(24,25,30,0.22)';
+    ctx.fillRect(-pw/2 + 14, -ph/2 + 18, pw, ph);
+    // Warm paper frame
+    ctx.fillStyle = '#faf6ee';
+    ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.fillRect(-pw/2, -ph/2, pw, ph);
+    ctx.strokeRect(-pw/2, -ph/2, pw, ph);
+    // Video inside
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-pw/2 + 22, -ph/2 + 22, pw - 44, ph - 102); ctx.clip();
+    drawCover(vid, -pw/2 + 22, -ph/2 + 22, pw - 44, ph - 102, zoom);
+    ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.strokeRect(-pw/2 + 22, -ph/2 + 22, pw - 44, ph - 102);
+    // Caption
+    ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(-pw/2 + 36, ph/2 - 38, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = '900 24px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(def.label, -pw/2 + 58, ph/2 - 37);
+    // Masking tape strips on corners
+    for (const [tx, ty, tr] of [[-pw/2 + 44, -ph/2 + 6, -0.45], [pw/2 - 44, -ph/2 + 6, 0.42]]) {
+      ctx.save();
+      ctx.translate(tx, ty); ctx.rotate(tr);
+      ctx.fillStyle = 'rgba(228, 214, 186, 0.85)';
+      ctx.strokeStyle = 'rgba(150, 138, 114, 0.65)'; ctx.lineWidth = 2;
+      ctx.fillRect(-68, -19, 136, 38); ctx.strokeRect(-68, -19, 136, 38);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ================================================================ MAIN RENDER FRAME(t)
+function renderFrame(t) {
+  ctx.drawImage(paperCv, 0, 0);
+
+  if (t < 3.78) {
+    // BEAT 1A (0.00 - 3.78s): Left Ink Anatomy Dog + Right 50/50 Split Video (dog_close)
+    const u = seg(t, 0.0, 0.8);
+    const lift = easeOut(seg(t, 0.8, 2.5));
+    drawDogFace(465, 585, 1.32, lift, u, true);
+    inkText('MÚSCULO LAOM', 76, 125, 58, seg(t, 0.1, 0.7), RED, 'left', true);
+    subText('BEM ACIMA DO OLHO DO SEU CACHORRO', 76, 196, 26, seg(t, 0.45, 1.0));
+    inkArrow(675, 420, 935, 360, seg(t, 1.2, 1.9), RED, 6);
+  } else if (t < 6.12) {
+    // BEAT 1B (3.78 - 6.12s): Left 50/50 Split Video (wolf) + Right Ink Wolf Face slashed with RED X!
+    const u = seg(t, 3.78, 4.3);
+    drawWolfFace(1440, 560, 1.28, u);
+    inkCross(1260, 390, 1620, 690, seg(t, 4.15, 4.85), RED, 14);
+    inkText('LOBOS: NÃO TÊM', 1030, 130, 56, seg(t, 3.85, 4.45), RED, 'left', true);
+    subText('EXCLUSIVO DOS CÃES DOMÉSTICOS', 1030, 200, 26, seg(t, 4.25, 4.8));
+  } else if (t < 15.55) {
+    // BEAT 2 (6.12 - 15.55s): Pure Ink Brow Mechanism (6.12-9.6) -> + Right Angled Polaroid (extra_1, 9.6-15.55)
+    const shiftX = lerp(960, 470, easeInOut(seg(t, 9.1, 9.9)));
+    const lift = easeOut(seg(t, 6.8, 9.2));
+    drawDogFace(shiftX, 590, lerp(1.55, 1.32, easeInOut(seg(t, 9.1, 9.9))), lift, seg(t, 6.12, 6.6), true);
+    inkText('PUXA O CANTO INTERNO ↑', 76, 118, 54, seg(t, 6.3, 7.1), RED, 'left', true);
+    subText('1 · SOBRANCELHA SOBE  ·  2 · OLHOS PARECEM MAIORES', 76, 188, 25, seg(t, 7.2, 8.2));
+    if (t > 12.6) {
+      inkText('PEDIDO MUDO', 76, 935, 50, seg(t, 12.8, 13.5), RED, 'left');
+      subText('IMPOSSÍVEL DE IGNORAR', 76, 995, 28, seg(t, 13.4, 14.1), INK);
+      inkCircle(285, 935, 225, 48, seg(t, 13.8, 14.5), RED, 5);
+    }
+  } else if (t < 24.58) {
+    // BEAT 3 (15.55 - 24.58s): "Não como há 3 semanas" -> Bottom Panoramic Video Strip (extra_3) + 5 MIN Stopwatch -> Engenharia
+    const u = seg(t, 15.55, 16.2);
+    inkText('“NÃO COMO HÁ 3 SEMANAS”', 960, 105, 58, seg(t, 15.6, 16.5), INK, 'center');
+    if (t > 18.6) {
+      inkCross(480, 72, 1440, 138, seg(t, 18.7, 19.3), RED, 11);
+    }
+    const bowlY = lerp(520, 355, easeInOut(seg(t, 18.4, 19.0)));
+    const bowlSc = lerp(1.25, 0.96, easeInOut(seg(t, 18.4, 19.0)));
+    drawEmptyBowlScene(760, bowlY, bowlSc, u, easeOut(seg(t, 19.2, 21.2)));
+    if (t > 22.1) {
+      inkText('TEM ENGENHARIA POR TRÁS', 960, 810, 62, seg(t, 22.3, 23.2), RED, 'center', true);
+      subText('NÃO É ACASO — É ADAPTAÇÃO EVOLUTIVA', 960, 892, 29, seg(t, 22.9, 23.6), INK, 'center');
+    }
+  } else if (t < 31.90) {
+    // BEAT 4 (24.58 - 31.90s): Left Angled Polaroid (dog_up) + Right Ink Treat Bone slashed with Red X!
+    const boneX = lerp(960, 1410, easeInOut(seg(t, 25.8, 26.5)));
+    drawTreatBone(boneX, 550, 1.35, seg(t, 24.6, 25.2));
+    inkCross(boneX - 240, 410, boneX + 240, 690, seg(t, 28.4, 29.1), RED, 15);
+    inkText('O ERRO COMUM', 980, 145, 54, seg(t, 24.8, 25.5), RED, 'left', true);
+    subText('ACHAR QUE É SÓ CHANTAGEM POR PETISCO', 980, 218, 28, seg(t, 26.5, 27.4), INK);
+    if (t > 29.0) {
+      inkText('NÃO É SÓ COMIDA.', 980, 885, 52, seg(t, 29.2, 30.0), RED, 'left');
+    }
+  } else if (t < 39.75) {
+    // BEAT 5 (31.90 - 39.75s): 4 Fanned Scientific Journals (bold covers + PNAS & Science pop!)
+    inkText('4 ESTUDOS CIENTÍFICOS', 960, 125, 64, seg(t, 32.0, 32.8), RED, 'center', true);
+    subText('PUBLICADOS NAS MAIORES REVISTAS DO MUNDO', 960, 200, 28, seg(t, 32.6, 33.4), INK_SOFT, 'center');
+    drawJournals(960, 585, seg(t, 32.0, 34.8), t);
+    if (t > 35.2) inkCircle(1070, 585, 138, 185, seg(t, 35.3, 36.0), RED, 6);
+    if (t > 36.7) inkCircle(1295, 610, 138, 185, seg(t, 36.8, 37.5), RED, 6);
+  } else if (t < 47.20) {
+    // BEAT 6 (39.75 - 47.20s): Wolf->Dog (39.75-41.8) -> Left 50/50 Video (extra_2) + Right Oxytocin Circuit!
+    if (t < 41.8) {
+      drawWolfFace(480, 545, 1.15, seg(t, 39.8, 40.3));
+      inkArrow(740, 545, 1140, 545, seg(t, 40.2, 40.9), RED, 9);
+      drawDogFace(1430, 545, 1.15, 0.9, seg(t, 40.5, 41.1), true);
+      inkText('MUDARAM O PRÓPRIO ROSTO', 960, 125, 60, seg(t, 40.0, 40.8), RED, 'center', true);
+    } else {
+      drawOxytocinLoop(1440, 555, 1.25, t, seg(t, 41.8, 42.6));
+      inkText('CIRCUITO QUÍMICO', 1020, 135, 56, seg(t, 42.2, 43.0), RED, 'left', true);
+      subText('OCITOCINA: CÃO  ⇄  HUMANO', 1020, 208, 30, seg(t, 43.2, 44.0), INK);
+      subText('ABERTO DENTRO DO NOSSO CORPO', 1020, 915, 28, seg(t, 44.6, 45.4), INK_SOFT);
+    }
+  } else if (t < 61.88) {
+    // BEAT 7 (47.20 - 61.88s): Cutaway fMRI Scanner with Awake Dog -> + Right Angled Polaroid (extra_4, 55.5-61.4)
+    const fx = lerp(960, 505, easeInOut(seg(t, 55.0, 55.8)));
+    const fsc = lerp(1.18, 0.98, easeInOut(seg(t, 55.0, 55.8)));
+    drawFmriScene(fx, 635, fsc, t, seg(t, 47.25, 48.2), seg(t, 53.0, 54.4));
+    inkText('RESSONÂNCIA MAGNÉTICA', 76, 115, 56, seg(t, 47.4, 48.3), RED, 'left', true);
+    subText('CÃES ACORDADOS, TREINADOS SEM SEDAÇÃO', 76, 186, 26, seg(t, 49.0, 50.0), INK);
+    if (t > 54.5) {
+      inkText('O QUE ACENDE?', 76, 935, 48, seg(t, 54.8, 55.6), RED, 'left');
+      subText('QUANDO ELES PENSAM EM NÓS', 76, 995, 28, seg(t, 56.2, 57.2), INK);
+    }
+  } else if (t < 71.00) {
+    // BEAT 8 (61.88 - 71.00s): 2 Scenes Divider -> + Left 50/50 Video (door_2, 67.5-71.0)
+    if (t < 67.5) {
+      inkText('DUAS CENAS QUE VOCÊ CONHECE DE COR', 960, 155, 54, seg(t, 62.0, 63.0), RED, 'center', true);
+      // Clean two-column sketchbook cards
+      for (const [idx, cx, lbl, sub, active] of [
+        [1, 520, 'CENA 01', 'A CHEGADA EM CASA', true],
+        [2, 1400, 'CENA 02', 'O SILÊNCIO DA SALA', false]
+      ]) {
+        const cu = easeOut(seg(t, 63.0 + idx * 0.6, 63.8 + idx * 0.6));
+        ctx.save(); ctx.globalAlpha = cu * (active ? 1 : 0.45);
+        ctx.fillStyle = active ? '#faf5ea' : '#ebe4d5';
+        ctx.strokeStyle = active ? RED : INK; ctx.lineWidth = active ? 7 : 4;
+        ctx.fillRect(cx - 320, 310, 640, 480); ctx.strokeRect(cx - 320, 310, 640, 480);
+        inkText(lbl, cx, 475, 64, cu, active ? RED : INK, 'center');
+        subText(sub, cx, 575, 30, cu, INK_SOFT, 'center');
+        ctx.restore();
+      }
+    } else {
+      inkText('CENA 01', 1020, 145, 62, seg(t, 67.55, 68.1), RED, 'left', true);
+      subText('ANTES MESMO DE VOCÊ GIRAR A CHAVE', 1020, 225, 30, seg(t, 67.9, 68.6), INK);
+      drawDogFace(1430, 635, 1.25, 0.75, seg(t, 67.6, 68.3), false);
+    }
+  } else if (t < 77.60) {
+    // BEAT 9 (71.00 - 77.60s): Window + Joyful Dog + Oscillating Wiper -> + Right Angled Polaroid (dog_tail, 74.2-77.6)
+    const wx = lerp(960, 485, easeInOut(seg(t, 73.8, 74.5)));
+    drawWindowWiper(wx, 595, 1.22, t, seg(t, 71.0, 71.7), seg(t, 73.2, 73.9));
+    inkText('PENDURADO NA JANELA', 76, 118, 56, seg(t, 71.1, 71.9), INK, 'left', true);
+    if (t > 73.6) {
+      inkText('LIMPADOR NO MÁXIMO', 76, 945, 50, seg(t, 73.8, 74.6), RED, 'left');
+    }
+  } else {
+    // BEAT 10 (77.60 - 83.14s): Top Panoramic Video (dog_run, 77.6-80.5) + Bottom Callout -> 10 MIN Bread Bag Finale (80.5-83.14)!
+    if (t < 80.5) {
+      inkText('A PORTA ABRE E VIRA UMA FESTA!', 960, 675, 64, seg(t, 77.7, 78.5), RED, 'center', true);
+      subText('PELA SALA INTEIRA, TODA SANTA VEZ', 960, 770, 32, seg(t, 78.4, 79.2), INK, 'center');
+    } else {
+      drawBreadBag(560, 565, 1.45, seg(t, 80.5, 81.1));
+      inkText('SÓ 10 MINUTOS', 940, 415, 76, seg(t, 80.6, 81.3), RED, 'left', true);
+      inkText('PARA COMPRAR PÃO', 940, 535, 56, seg(t, 81.2, 81.9), INK, 'left');
+      subText('E PARA ELE, VOCÊ VOLTOU DE UMA EXPEDIÇÃO.', 940, 645, 28, seg(t, 81.8, 82.5), INK_SOFT, 'left');
+    }
+  }
+
+  // Draw active real-video module cleanly integrated on the page
+  for (const def of VIDEO_DEFS) {
+    if (t >= def.t0 && t <= def.t1) {
+      drawVideoModule(def, t);
+    }
+  }
+}
+
+window.seek = async (t) => {
+  const seeks = [];
+  for (const def of VIDEO_DEFS) {
+    if (t >= def.t0 && t <= def.t1) {
+      const vid = videos[def.id];
+      if (vid && vid.duration) {
+        const target = (def.ss + (t - def.t0)) % Math.max(0.5, vid.duration - 0.1);
+        if (Math.abs(vid.currentTime - target) > 0.015) {
+          seeks.push(new Promise((res) => {
+            const done = () => { vid.removeEventListener('seeked', done); res(); };
+            vid.addEventListener('seeked', done);
+            vid.currentTime = target;
+            setTimeout(done, 150);
+          }));
+        }
+      }
+    }
+  }
+  if (seeks.length) await Promise.all(seeks);
+  renderFrame(t);
+};
+
+initVideos();
+</script>
+</body>
+</html>

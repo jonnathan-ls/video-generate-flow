@@ -27,7 +27,7 @@ Substitui a parte de descrição de `seo.md`. O horário está em `postagem.md`;
   Fonte: [Search Engine Journal](https://www.searchenginejournal.com/does-google-traffic-affect-youtube-recommendations-what-to-know/540280/).
 
 ## O que os canais que explodiram fazem
-Amostra: os 2 vídeos mais vistos de 11 canais de história em PT-BR que cresceram rápido, 19 vídeos ao todo (`channels/pt-br-historia/competitors.md`). Dados coletados com yt-dlp em 2026-11-23.
+Amostra: os 2 vídeos mais vistos de 11 canais de história em PT-BR que cresceram rápido, 19 vídeos ao todo (`_arquivo/canais-2026-12-07/pt-br-historia/competitors.md`). Dados coletados com yt-dlp em 2026-11-23.
 
 | Item | O que se vê |
 |---|---|
@@ -51,25 +51,13 @@ Modelo mais próximo do nosso: Ampulheta, "SEGUNDA GUERRA MUNDIAL: do primeiro t
 7. 3 hashtags.
 
 ## Regra do Lacre: descrição do vídeo longo
-1. **Linhas 1–2 (até cerca de 150 caracteres):** o fato concreto do gancho, com o **termo principal do título** escrito por extenso (ex.: "Guerra do Vietnã"). Sem "Neste vídeo", sem adjetivo vazio, sem revelar a resposta que o título promete.
-2. **Parágrafo de assuntos (2–4 frases):** o que o vídeo percorre, em ordem, com nomes, datas e lugares. Cada item já está no roteiro e em `sources.md`.
-3. **CAPÍTULOS:** os tempos reais do filme (regras oficiais acima).
-4. **FONTES:** as principais, com link, agrupadas (documentos, arquivos, pesquisa), tiradas de `sources.md`.
-5. **CRÉDITOS:** só o que a licença exige (música com atribuição, foto que pede crédito).
-6. **Links do canal**, quando existirem: playlist da série e 1 vídeo relacionado.
-7. **3 hashtags no fim:** o tema, o recorte do canal e o formato (ex.: `#guerradovietnã #históriadobrasil #documentário`).
-8. **Proibido:**
-   - frase de aviso de IA (o aviso é a marcação do upload, ver `policies-ai.md`);
-   - empilhar palavras-chave;
-   - pedido de inscrição longo;
-   - texto genérico que serviria para qualquer vídeo.
-9. **Tags:** de 5 a 15. Termo principal, variações e grafias erradas comuns (ex.: "guerra do vietna" sem til).
-10. Passar em `python3 pipeline/validate/slop_check.py` antes do upload.
+1. **1ª linha:** começar com o termo exato que o público digita na busca (ref: CUft-1LV34Y 9:25; YouTube Help answer/12948449).
+2. **CAPÍTULOS:** os tempos reais do filme, nomeando os capítulos com termos pesquisáveis do tema (ref: CUft-1LV34Y 10:18; YouTube Help answer/9884579).
+3. **FONTES:** as principais, com link, agrupadas (documentos, arquivos, pesquisa), tiradas de `sources.md` (ref: SXN9SMLWLzw 49:32).
+4. Passar em `python3 pipeline/validate/slop_check.py` antes do upload (usuário, 2026-11-19).
 
-## Depois de publicar (prática de mercado, sem estudo controlado)
-Não achei estudo que isole o efeito de comentário fixado, tela final ou post na comunidade. É prática comum e custa pouco. Fontes: [Search Engine Land, hashtags](https://searchengineland.com/guide/youtube-hashtags), [Entrepreneur](https://www.entrepreneur.com/building-a-business/run-your-business/3-native-youtube-seo-tools-most-creators-dont-leverage), [Backlinko, fatores de ranking](https://backlinko.com/youtube-ranking-factors) (correlação entre número de comentários e posição, não causa).
-1. **Comentário fixado:** uma pergunta ligada ao vídeo, que convide a responder. Não pode ser genérica.
-2. **Tela final (últimos 5–20 s):** 1 vídeo ou a playlist, mais o botão de inscrição, quando o canal tiver outro vídeo.
-3. **Cards:** de 1 a 2, nos pontos de queda prevista (`structure.md`), quando houver vídeo relacionado.
-4. **Post na comunidade e Short derivado** logo depois da publicação (`knowledge/shorts.md`). Os guias falam nas primeiras horas, sem prova de efeito.
-5. **24 h depois:** ler CTR e retenção (skill `canal` §2). Mexer na embalagem só com dado.
+## Depois de publicar
+1. **Comentários:** pedir um comentário específico (pergunta aberta ou sugestão de próximo tema) no fim do vídeo e responder nas primeiras 3 h — respostas ficam com o usuário (ref: SXN9SMLWLzw 102:39; 6YiBI17oICI 16:40).
+2. **Tela final (últimos 5–20 s):** 1 vídeo ou a playlist, mais o botão de inscrição, quando o canal tiver outro vídeo (ref: SXN9SMLWLzw 115:20; EBMhiweVN2E 8:26).
+3. **Aba Comunidade e Shorts derivados:** 1 post na Comunidade por vídeo (quando liberada, aprovado pelo usuário) e Shorts derivados conforme a cadência aprovada em `knowledge/shorts.md` (ref: oGjHGcmHin4 8:20; n5upxXteYuY 14:57; usuário, 2026-11-23).
+4. **3 h e 24 h depois:** às 3 h, só observar CTR e impressões contra o típico da série (ref: iUNQyMGAx8s 7:30); a partir de 24 h, ler CTR e retenção (skill `canal` §2) e mexer na embalagem só com dado, uma variável por vez (ref: cF0wTWOQE1s 5:43, 6:16, 7:19; 2g6hbhclpKo).

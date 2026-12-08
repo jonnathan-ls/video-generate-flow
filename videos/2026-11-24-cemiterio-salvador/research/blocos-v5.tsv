@@ -1,0 +1,23 @@
+ID	inicio_s	fim_s	conteudo (mapa)
+B01	0.0	40.65	Bloco 1 Abertura, cenas 01-05 (gancho + âncora com as 3 perguntas)
+VIN	40.65	46.65	Vinheta do canal (respiro 6 s, sem fala)
+CP1	46.65	52.9	Cartão "Parte um. O depósito." (cena 07)
+B02	52.9	136.4	Bloco 2 O campo antigo, cenas 08-14
+CP2	136.4	142.7	Cartão "Parte dois. Os malês." (cena 15)
+B03	142.7	190.1	Bloco 3 A revolta à noite, cenas 16-18
+B04	190.1	245.8	Bloco 4 Execução e registros, cenas 19-23
+CP3	245.8	252.3	Cartão "Parte três. Os machados." (cena 24)
+B05	252.3	297.8	Bloco 5 A igreja e a lei, cenas 25-28
+B06	297.8	350.4	Bloco 6 A Cemiterada, cenas 29-32 (épico)
+CP4	350.4	357.0	Cartão "Parte quatro. Terra por cima." (cena 33)
+B07	357.0	410.5	Bloco 7 O aterro, cenas 34-38
+CP5	410.5	417.4	Cartão "Parte cinco. A cruz e o Y." (cena 39)
+B08	417.4	491.5	Bloco 8 O escritório dos mapas, cenas 40-46
+CP6	491.5	497.8	Cartão "Parte seis. Quinto dia." (cena 47)
+B09	497.8	539.2	Bloco 9 A cerimônia e a chuva, cenas 48-51
+B10	539.2	583.2	Bloco 10 O achado, cenas 52-54 (épico)
+CP7	583.2	589.6	Cartão "Parte sete. Os livros." (cena 55)
+B11	589.6	678.4	Bloco 11 O arquivo, cenas 56-62
+CP8	678.4	685.0	Cartão "Parte oito. O chão devolvido." (cena 63)
+B12	685.0	737.7	Bloco 12 O sítio, cenas 64-67
+B13	737.7	780.5	Bloco 13 Fechamento, cenas 68-70 (tela final com espaço do próximo vídeo e inscrição)

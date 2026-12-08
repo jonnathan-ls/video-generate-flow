@@ -41,9 +41,8 @@
   Vídeo grande saiu em qualquer faixa; dá para ver que a hora não separou quem explodiu. Ressalva: é uma observação, não um experimento (só aparecem os que deram certo).
 
 ## Regra do canal Lacre (até ter dados próprios)
-1. **Constância vale mais que o horário.** Mesmo dia e mesma hora toda semana, para o público e para o algoritmo aprenderem o ritmo.
-2. **Público do Lacre:** adulto de 20 a 55 anos que vê documentário longo na TV ou ouvindo (`audience.md`). Esse uso cai à noite e no fim de semana.
-3. **Horário:** decisão do usuário. Os dados acima mostram efeito pequeno da hora; domingo tem leve vantagem no vidIQ (+3,5%). As 17h em dia útil eram hipótese do Claude, sem estudo.
-4. **Subir antes só para as verificações terminarem** (Ritchie): o vídeo privado pronto pode ser agendado para qualquer hora depois disso.
-5. **Trocar pelo dado real** quando o relatório "Quando seus espectadores estão no YouTube" aparecer (skill `canal`, revisão semanal).
-6. **Shorts derivados** do vídeo longo (skill `roteiro`) nos dias entre os longos, para alimentar o canal.
+1. **Constância e qualidade:** no início, manter constância sem travar no perfeccionismo para o sistema achar o público certo (ref: oGjHGcmHin4 10:39; SXN9SMLWLzw 3:54; EBMhiweVN2E 23:24); após ganhar domínio, flexibilizar cadência se necessário para elevar qualidade (ref: 5wvmDSMH9AM 22:49; iUNQyMGAx8s 4:28). **Sem data fixa na fila:** publicar quando tudo estiver pronto e o usuário decidir (usuário, 2026-12-02).
+2. **Horário:** decisão do usuário (segurança). Os dados acima mostram efeito pequeno da hora; domingo tem leve vantagem no vidIQ (+3,5%).
+3. **Subir antes só para as verificações terminarem** (Ritchie): o vídeo privado pronto pode ser agendado para qualquer hora depois disso (segurança).
+4. **Trocar pelo dado real** quando o relatório "Quando seus espectadores estão no YouTube" aparecer (skill `canal`, revisão semanal).
+5. **Shorts derivados** do vídeo longo nos dias entre os longos, conforme a cadência aprovada em `knowledge/shorts.md` (usuário, 2026-11-23).

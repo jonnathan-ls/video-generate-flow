@@ -4,8 +4,8 @@ Você é analista de crescimento de canais de documentário histórico em PT-BR 
 1. Lista de 113 vídeos de canais pequenos (<100 mil inscritos) que estouraram (views ≥ 3× a mediana do próprio canal), nicho história PT-BR, nov/2026: `knowledge/referencias/estouros_pequenos_2026-11-24.tsv` (colunas: id, território, inscritos, views, multiplicador, minutos, canal, título).
 2. Os primeiros 4 minutos falados dos 20 maiores estouros: `knowledge/referencias/estouros/transcricoes/*.txt`.
 3. Nossos 2 vídeos longos (canal com 9 inscritos, 2 vídeos):
-   - Vietnã: título "Vietnã: o dia em que os EUA pediram soldados ao Brasil"; roteiro `channels/pt-br-historia/videos/2026-11-19-guerra-do-vietna/script.md`; métricas reais do Studio em `.../postmortem.md` e `.../metrics.md`.
-   - Cemitério: título "O estacionamento que escondeu um cemitério em Salvador"; roteiro `channels/pt-br-historia/videos/2026-11-24-cemiterio-salvador/script.md`; embalagem em `.../packaging.md` (o vídeo saiu em 29/11, sem métricas ainda; 54 views públicas em 01/12).
+   - Vietnã: título "Vietnã: o dia em que os EUA pediram soldados ao Brasil"; roteiro `videos/2026-11-19-guerra-do-vietna/script.md`; métricas reais do Studio em `.../postmortem.md` e `.../metrics.md`.
+   - Cemitério: título "O estacionamento que escondeu um cemitério em Salvador"; roteiro `videos/2026-11-24-cemiterio-salvador/script.md`; embalagem em `.../packaging.md` (o vídeo saiu em 29/11, sem métricas ainda; 54 views públicas em 01/12).
 
 ## Tarefa
 Por que nossos vídeos não estouram e os desses canais pequenos sim? Compare em 4 eixos:

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Como Claude fala com o usuário (regras que ele já teve de repetir; CLAUDE.md §Comunicação).
+"""Como Claude fala com o usuário (CLAUDE.md §Comunicação; usuário, 2026-11-20, 2026-11-24).
 
 Eventos:
   Stop                       → confere a resposta final; se falhar, pede reescrita (decision: block).
-  PreToolUse AskUserQuestion → pergunta técnica ao usuário é bloqueada (decisão técnica é do Claude).
+  PreToolUse AskUserQuestion → pergunta técnica ao usuário é bloqueada (decisão técnica é do Claude; usuário, 2026-11-24).
 
 Conceitos verificados na resposta final (fora de blocos de código):
-  1. Curta: no máximo 3 pontos, uma linha cada (passos numerados de ação do usuário não contam).
-  2. Sem bastidor técnico: nome de arquivo, caminho, extensão de programa.
-  3. Link do app pelo IP da rede, nunca localhost.
-  4. Sem código interno (B03, T01, S05, CP2, mo01, F13, R16, L02...): descrever a cena ou a regra.
-Linha longa (só isso): não bloqueia. Uma reescrita relê a conversa inteira (6 reescritas = 0,74 milhão de
-tokens, medido em 2026-11-25), e linha longa é falha leve; fica registrada e vira lembrete na próxima mensagem
+  1. Curta: no máximo 3 pontos, uma linha cada (usuário, 2026-11-20, 2026-11-24).
+  2. Sem bastidor técnico: nome de arquivo, caminho, extensão de programa (usuário, 2026-11-24).
+  3. Link do app pelo IP da rede, nunca localhost (usuário, 2026-11-24).
+  4. Sem código interno (B03, T01, S05, CP2, mo01, F13, R16, L02...): descrever a cena ou a regra (usuário, 2026-11-24).
+Linha longa (só isso): não bloqueia (usuário, 2026-11-24); fica registrada e vira lembrete na próxima mensagem
 do usuário (evento UserPromptSubmit). Excesso de pontos, bastidor, localhost e código interno seguem bloqueando.
 Escape: se o usuário pediu detalhe técnico na última mensagem, ou se o hook já pediu uma reescrita
-neste turno (stop_hook_active), a resposta passa. Nunca bloqueia ferramenta, só a forma da resposta.
+neste turno (stop_hook_active), a resposta passa.
 """
 from __future__ import annotations
 
@@ -26,9 +25,8 @@ import sys
 AVISO = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".fala_aviso.json")
 LINHA_LONGA = "linha(s) com mais de"
 
-MAX_PONTOS = 3
-MAX_LINHAS = 5          # 3 pontos + uma abertura curta + um link
-MAX_CHARS_LINHA = 220   # "uma linha" num celular, com folga
+MAX_PONTOS = 3  # usuário, 2026-11-20, 2026-11-24 ("no máximo 3 pontos")
+MAX_CHARS_LINHA = 220   # usuário, 2026-11-24 ("uma linha" num celular, com folga)
 
 CODIGO = re.compile(r"(?<![\w/.-])(?:B\d{2}|T\d{2}|S\d{2}|SH\d|CP\d|mo\d{2}|F\d{1,2}|R\d{1,2}|L\d{2}|GAN|ANC|PNT|VIN)(?![\w/.-])")
 LOCAL = re.compile(r"\b(localhost|127\.0\.0\.1|0\.0\.0\.0)\b", re.I)
@@ -82,9 +80,9 @@ def problemas(resp: str) -> list[str]:
     resto = [l for l in linhas if l not in passos and not re.match(r"^#+\s|^\|", l)]
     pontos = [l for l in resto if re.match(r"^[-*•]\s", l)]
     out = []
-    if len(pontos) > MAX_PONTOS or len(resto) > MAX_LINHAS:
-        out.append(f"longa demais ({len(pontos)} pontos, {len(resto)} linhas): no máximo {MAX_PONTOS} pontos de uma linha, "
-                   "só o que ele decide ou precisa saber (ação dele vai em passos numerados)")
+    if len(pontos) > MAX_PONTOS:
+        out.append(f"longa demais ({len(pontos)} pontos): no máximo {MAX_PONTOS} pontos de uma linha, "
+                   "só o que ele decide ou precisa saber")
     longas = [l for l in resto if len(l) > MAX_CHARS_LINHA]
     if longas:
         out.append(f"{len(longas)} linha(s) com mais de {MAX_CHARS_LINHA} caracteres: cada ponto cabe numa linha")

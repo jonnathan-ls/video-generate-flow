@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "t": 1.4,
+      "kind": "paper",
+      "reason": "word:acima",
+      "note": "traço mel destaca músculo AU101"
+    },
+    {
+      "t": 3.14,
+      "kind": "click",
+      "reason": "word:lobos",
+      "note": "divisão editorial Lobo vs Cão"
+    },
+    {
+      "t": 6.66,
+      "kind": "paper",
+      "reason": "word:puxar",
+      "note": "diagrama de vetor da sobrancelha"
+    },
+    {
+      "t": 11.18,
+      "kind": "whoosh",
+      "reason": "word:ternura",
+      "note": "corte para cena naturalista da mesa"
+    },
+    {
+      "t": 14.74,
+      "kind": "click",
+      "reason": "word:Sabe",
+      "note": "entra cartela 3 semanas"
+    },
+    {
+      "t": 18.64,
+      "kind": "click",
+      "reason": "word:pote",
+      "note": "virada para 5 minutos"
+    },
+    {
+      "t": 21.86,
+      "kind": "chime",
+      "reason": "word:engenharia",
+      "note": "grade editorial de engenharia"
+    },
+    {
+      "t": 23.82,
+      "kind": "whoosh",
+      "reason": "word:erro",
+      "note": "enquadramento dividido O Erro Comum"
+    },
+    {
+      "t": 29.05,
+      "kind": "slash",
+      "reason": "word:petisco",
+      "note": "risco mel corta frase de chantagem"
+    },
+    {
+      "t": 30.36,
+      "kind": "pulse",
+      "reason": "word:4",
+      "note": "entra numeral 04 + cartão PNAS"
+    },
+    {
+      "t": 31.45,
+      "kind": "pulse",
+      "reason": "word:publicados",
+      "note": "cartão Current Biology"
+    },
+    {
+      "t": 32.25,
+      "kind": "pulse",
+      "reason": "word:de",
+      "note": "cartão Science"
+    },
+    {
+      "t": 33.05,
+      "kind": "pulse",
+      "reason": "word:mostraram",
+      "note": "cartão Behavioural Processes"
+    },
+    {
+      "t": 35.96,
+      "kind": "paper",
+      "reason": "word:Para",
+      "note": "blueprint anatômico do rosto"
+    },
+    {
+      "t": 39.38,
+      "kind": "chime",
+      "reason": "word:abriram",
+      "note": "circuito químico humano-cão"
+    },
+    {
+      "t": 44.44,
+      "kind": "mri",
+      "reason": "word:cientistas",
+      "note": "wireframe scanner fMRI"
+    },
+    {
+      "t": 50.1,
+      "kind": "chime",
+      "reason": "word:que",
+      "note": "núcleo caudado acende em mel"
+    },
+    {
+      "t": 53.25,
+      "kind": "chime",
+      "reason": "scene:C04@53.25",
+      "note": "respiro naturalista na janela"
+    },
+    {
+      "t": 63.36,
+      "kind": "key",
+      "reason": "word:girar",
+      "note": "chave girando antes da porta"
+    },
+    {
+      "t": 65.06,
+      "kind": "whoosh",
+      "reason": "word:Ele",
+      "note": "corte para cão na janela"
+    },
+    {
+      "t": 69.7,
+      "kind": "wiper",
+      "reason": "word:rabo",
+      "note": "limpador de para-brisa no máximo"
+    },
+    {
+      "t": 72.8,
+      "kind": "whoosh",
+      "reason": "word:porta",
+      "note": "porta abre e festa pela sala"
+    }
+  ]
+}

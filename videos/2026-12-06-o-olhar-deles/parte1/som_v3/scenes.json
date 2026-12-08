@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {
+      "id": "C01",
+      "start": 0.0,
+      "end": 6.1,
+      "kind": "scene"
+    },
+    {
+      "id": "C02",
+      "start": 6.1,
+      "end": 24.4,
+      "kind": "scene"
+    },
+    {
+      "id": "C03",
+      "start": 24.4,
+      "end": 31.8,
+      "kind": "scene"
+    },
+    {
+      "id": "C04",
+      "start": 31.8,
+      "end": 57.3,
+      "kind": "scene"
+    },
+    {
+      "id": "C05",
+      "start": 57.3,
+      "end": 80.47,
+      "kind": "scene"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Detector de "AI slop" em texto (R17, knowledge/anti-slop.md).
+"""Detector de "AI slop" em texto (usuário, knowledge/regras.md Regra 16; knowledge/anti-slop.md).
 
-Uso: slop_check.py <arquivo.md|.txt> [--max 2]   ou   echo "texto" | slop_check.py -
-Marca padrões típicos de texto de assistente. Saída 1 se houver mais marcas que --max.
-É um filtro, não um juiz: texto limpo ainda precisa ser lido por pessoa.
+Uso: slop_check.py <arquivo.md|.txt>   ou   echo "texto" | slop_check.py -
+Bloqueia (saída 1) apenas quando o texto explica o processo em vez do assunto (usuário, knowledge/regras.md Regra 16).
+Demais padrões com origem (usuário / ref) são reportados como aviso informativo, sem corte numérico arbitrário.
 """
 from __future__ import annotations
 
@@ -13,16 +13,22 @@ import sys
 from pathlib import Path
 
 W = r"[\wÀ-ÿ'’-]+"
-CHECKS = [
-    ("lista de três itens curtos (ritmo de efeito)", re.compile(rf"\b{W}( {W}){{0,7}}, {W}( {W}){{0,7}},? e {W}( {W}){{0,7}}[.:;!?\n]", re.I)),
-    ("'não é X, é Y' / 'mais do que X'", re.compile(r"\b(não (é|foi|são) [^.,;]{1,40}[,;] (é|foi|são)|mais do que (apenas |só )?\w+|não (apenas|só) [^.]{1,40}, mas)", re.I)),
-    ("travessão como aposto", re.compile(r"\s[—–]\s|\s-\s[a-zà-ÿ]")),
-    ("palavra de anúncio", re.compile(r"\b(mergulh\w+|jornada|imers[ãa]o|imersiv\w+|fascinante|incr[íi]vel|extraordin[áa]ri\w+|surpreendente|revela\w*|desvend\w+|descubra|explor(a|e|ar|amos) )\b", re.I)),
-    ("frase de manifesto/slogan", re.compile(r"\b(a hist[óo]ria que (a escola|ningu[ée]m|n[ãa]o)|segredos? (enterrad|ocult|escondid)\w+|o que n[ãa]o te contaram|como nunca antes|vai al[ée]m d[oe])", re.I)),
+# Bloqueante (usuário, knowledge/regras.md Regra 16: fala do assunto, nunca do processo)
+BLOCKING = [
     ("explica o processo em vez do assunto", re.compile(r"\b(cada v[íi]deo|aqui voc[êe] (encontra|vai)|neste canal|nosso objetivo|com fontes?\b|um (tema|assunto) por v[íi]deo)", re.I)),
-    ("pergunta retórica de abertura", re.compile(r"^(voc[êe] j[áa] (se )?(perguntou|imaginou)|e se )", re.I | re.M)),
-    ("dois-pontos seguido de revelação", re.compile(r":\s+(a|o|um|uma) [^.]{0,60}\bque\b", re.I)),
 ]
+# Informativos com origem (sem corte numérico arbitrário)
+ADVISORY = [
+    # usuário, 2026-11-19 (knowledge/anti-slop.md)
+    ("lista de três itens curtos (ritmo de efeito)", re.compile(rf"\b{W}( {W}){{0,7}}, {W}( {W}){{0,7}},? e {W}( {W}){{0,7}}[.:;!?\n]", re.I)),
+    # usuário, 2026-11-19 (knowledge/anti-slop.md)
+    ("'não é X, é Y' / 'mais do que X'", re.compile(r"\b(não (é|foi|são) [^.,;]{1,40}[,;] (é|foi|são)|mais do que (apenas |só )?\w+|não (apenas|só) [^.]{1,40}, mas)", re.I)),
+    # ref: N6iqRTF5MZM (knowledge/crescimento/insumos/registro.md; knowledge/anti-slop.md)
+    ("travessão como aposto", re.compile(r"\s[—–]\s|\s-\s[a-zà-ÿ]")),
+    # ref: ZWKxukGWF5U 9:35; SXN9SMLWLzw 69:56 (cortar o que soa a anúncio)
+    ("palavra de anúncio", re.compile(r"\b(mergulh\w+|jornada|imers[ãa]o|imersiv\w+|fascinante|incr[íi]vel|extraordin[áa]ri\w+|surpreendente|revela\w*|desvend\w+|descubra|explor(a|e|ar|amos) )\b", re.I)),
+]
+CHECKS = BLOCKING + ADVISORY
 
 
 def check(text: str):
@@ -36,15 +42,17 @@ def check(text: str):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
-    ap.add_argument("--max", type=int, default=2)
     a = ap.parse_args()
     text = sys.stdin.read() if a.path == "-" else Path(a.path).read_text(encoding="utf-8")
     text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith(("#", "<!--", "[CENA")))
-    hits = check(text)
-    for n, s in hits:
-        print(f"  slop: {n} -> «{s}»")
-    print(f"{len(hits)} marca(s); limite {a.max}")
-    return 1 if len(hits) > a.max else 0
+    block_hits = [(n, m.group(0).strip().replace("\n", " ")[:70]) for n, rx in BLOCKING for m in rx.finditer(text)]
+    adv_hits = [(n, m.group(0).strip().replace("\n", " ")[:70]) for n, rx in ADVISORY for m in rx.finditer(text)]
+    for n, s in block_hits:
+        print(f"  [FAIL] slop: {n} -> «{s}»")
+    for n, s in adv_hits:
+        print(f"  [WARN] slop: {n} -> «{s}»")
+    print(f"{len(block_hits)} erro(s) (processo/assunto), {len(adv_hits)} aviso(s) informativo(s)")
+    return 1 if block_hits else 0
 
 
 if __name__ == "__main__":

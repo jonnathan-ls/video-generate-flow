@@ -51,13 +51,13 @@ Analisado em 2026-11-24. Material bruto em `lab/ref-fotorreal/`: o vídeo, a tra
 - **Funcionou:**
   - silhueta contra o sol (o helicóptero no telhado);
   - sombras de grade no chão;
-  - céu fotografado de domínio público (Poly Haven, CC0);
+  - céu fotografado (Poly Haven);
   - desfoque de movimento e de foco.
 - **Continuou com cara de 3D:**
   - objeto pequeno feito de caixas e cilindros (fuzil, tanque);
   - árvore de partículas;
   - prédio ao fundo sem detalhe.
-- **Lição:** com primitivas, a luz sozinha não salva o objeto em primeiro plano. Ou o objeto principal ganha modelagem de verdade (ou um modelo CC0), ou o enquadramento o deixa em silhueta, contra a luz ou desfocado.
+- **Lição:** com primitivas, a luz sozinha não salva o objeto em primeiro plano. Ou o objeto principal ganha modelagem de verdade (ou um modelo 3D detalhado), ou o enquadramento o deixa em silhueta, contra a luz ou desfocado.
 - **Custo medido:** 15 s em 1920×1080 com 48 amostras levaram 35 min de render na RTX 3060 Laptop (2,9 s por quadro no telhado, 7,2 s no portão com árvores). O tempo de montagem da cena pelo Claude não foi cronometrado. Os tempos estão em `lab/blender-saigon/tempos_render.txt`.
 
 ## Técnicas de render de cinema (pesquisa de 2026-11-24)
@@ -67,14 +67,14 @@ Cada item traz a fonte. O que vem do manual do Blender é oficial; o resto é pr
 |---|---|---|
 | **Cor em espaço linear + AgX** | Renderizar em cor linear e converter com AgX. O Filmic está obsoleto. O AgX guarda 16,5 stops de faixa e tira a saturação do que estoura, como o filme faz. | [Manual do Blender, gestão de cor](https://docs.blender.org/manual/en/4.5/render/color_management.html) |
 | **Exposição em stops** | Ajustar o brilho pela exposição (saída = render × 2^exposição), e não mexendo na força das luzes uma a uma. | mesmo manual |
-| **Céu físico** | Sky Texture "Multiple Scattering": o modelo mais preciso, com o sol separado (tamanho e intensidade). Vem muito claro, então baixar a exposição. Alternativa: HDRI fotografado CC0. | [Manual, Sky Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html) |
+| **Céu físico** | Sky Texture "Multiple Scattering": o modelo mais preciso, com o sol separado (tamanho e intensidade). Vem muito claro, então baixar a exposição. Alternativa: HDRI fotografado. | [Manual, Sky Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html) |
 | **Névoa de verdade** | Um cubo com Principled Volume envolvendo a cena. O volume no mundo anula o céu e o sol. É mais caro que a névoa por profundidade (passe Mist) que usamos. | [Manual, Principled Volume](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html) |
 | **Ruído sem pontos brilhantes** | Limitar (clamp) a luz indireta mais que a direta, desligar as cáusticas e usar Filter Glossy. Tudo isso troca um pouco de precisão por menos ruído. Denoiser OIDN com os passes de apoio. | [Manual, Light Paths](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html), [Reducing Noise](https://docs.blender.org/manual/en/latest/render/cycles/optimizations/reducing_noise.html), [Sampling](https://docs.blender.org/manual/en/5.2/render/cycles/render_settings/sampling.html) |
 | **Cor de material dentro da faixa real** | Albedo (cor sem luz) de não metal entre cerca de 0,04 (carvão) e 0,8 (tinta branca, neve), em linear. A Unity trata abaixo de 0,2 ou acima de 0,8 como suspeito para superfície pintada. Não metal reflete de 2% a 5% de frente (IOR em torno de 1,5). | [Unity, materiais críveis](https://docs.unity3d.com/2020.2/Documentation/Manual/BestPracticeMakingBelievableVisuals5.html); tabela compilada sem garantia ([CSDN](https://blog.csdn.net/cubesky/article/details/106095521)) |
 | **Defeitos de câmera com moderação** | Grão mais forte no escuro do que no claro, aplicado depois do tone mapping. Aberração cromática e lens flare em excesso denunciam CG; bloom forte sugere lente ruim. | [Unity, pós-processamento](https://docs.unity3d.com/ru/2021.1/Manual/BestPracticeMakingBelievableVisuals8.html), [Blender Studio, Tears of Steel](https://mango.blender.org/artwork/make-stuff-more-real/), [Creative Bloq](https://www.creativebloq.com/cinema-4d/core-skills-camera-lens-effects-101413351) |
 | **Imperfeição de operador** | Câmera na mão, foco que erra um pouco, sujeira na lente, leve oscilação de quadro (gate weave) e tremulação de brilho. | [RedShark News](https://www.redsharknews.com/post-vfx/item/4784-can-you-create-perfection-with-imperfection?hs_amp=true), [Unreal, efeitos de pós](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?lang=en-US) |
 
-**O que já aplicamos no teste:** AgX, HDRI CC0, sol mirado, denoiser, desfoque de movimento e de foco, câmera na mão.
+**O que já aplicamos no teste:** AgX, HDRI fotografado, sol mirado, denoiser, desfoque de movimento e de foco, câmera na mão.
 
 **O que ainda não testamos (hipótese, não medido):** volume real em vez da névoa por profundidade; céu Multiple Scattering; conferir o albedo de cada material; grão só nas sombras; aberração cromática mais fraca (a nossa está em 0,012).
 
@@ -83,24 +83,21 @@ Cada item traz a fonte. O que vem do manual do Blender é oficial; o resto é pr
 > Faça um trecho de [DURAÇÃO] para um documentário de história, sobre [TEMA/CENA], que pareça filmagem real e seja feito inteiro com código (Blender + Python, render Cycles na GPU). Narração e tempos de cada batida: [TEXTO E TEMPOS].
 >
 > **O que torna real (gastar o esforço aqui):**
-> - **Luz:** path tracing, sol baixo e mirado em relação à câmera (contraluz ou lateral), céu fotografado CC0, luz rebatida.
+> - **Luz:** path tracing, sol baixo e mirado em relação à câmera (contraluz ou lateral), céu fotografado, luz rebatida.
 > - **Câmera física:** lente com distorção, profundidade de campo, obturador de 180°, foco que hesita. Cor em linear + AgX, brilho ajustado pela exposição em stops.
 > - **Defeitos com moderação:** grão mais forte nas sombras, depois do tone mapping; aberração cromática, brilho e flare quase invisíveis (em excesso, denunciam CG).
 > - **Atmosfera:** céu físico (Multiple Scattering) ou HDRI fotografado; névoa por volume que envolve a cena quando houver distância.
 > - **Materiais com cor real:** albedo de não metal entre 0,04 e 0,8 (linear); nada de branco puro nem preto puro.
 > - **Ruído limpo:** limitar a luz indireta, cáusticas desligadas, denoiser com os passes de apoio.
 > - **Movimento de um corpo:** operador na mão, drone ou câmera presa num veículo. Aceleração limitada, tremor, tranco no impacto.
-> - **Escala real e variação:** bevel em tudo, nada repetido, sujeira e desgaste em toda superfície. Texturas escaneadas CC0 (Poly Haven, ambientCG).
-> - **O objeto que enche o quadro** recebe modelagem detalhada (ou modelo CC0). O resto pode ser simples, desde que fique em silhueta, contra a luz, na névoa ou fora de foco.
+> - **Escala real e variação:** bevel em tudo, nada repetido, sujeira e desgaste em toda superfície. Texturas escaneadas (Poly Haven, ambientCG).
+> - **O objeto que enche o quadro** recebe modelagem detalhada (ou modelo 3D detalhado). O resto pode ser simples, desde que fique em silhueta, contra a luz, na névoa ou fora de foco.
 > - **Som** a partir de uma lista de eventos exportada pela própria cena (pancada, motor, metal), sincronizado com a imagem.
 >
 > **Regras:**
 > - sem pessoas visíveis, rostos ou mãos;
 > - época correta;
-> - sem violência gráfica;
-> - no máximo 6 palavras na tela;
-> - só fatos da narração;
-> - todo asset com licença comercial registrada.
+> - só fatos da narração.
 >
 > **Como trabalhar:**
 > - stills de cada tomada em meia resolução, revisados antes do render;
@@ -110,4 +107,4 @@ Cada item traz a fonte. O que vem do manual do Blender é oficial; o resto é pr
 
 ## Onde serve no canal (hipótese, não medido)
 - **Bom para:** lugares, máquinas e objetos de época (telhado, portão, armas no chão), em planos curtos.
-- **Fraco para:** gente e multidão. Pelas regras do canal, conteúdo realista de evento real pede a marcação de conteúdo sintético no upload (`CLAUDE.md`, regra 7).
+- **Fraco para:** gente e multidão.

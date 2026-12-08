@@ -16,17 +16,15 @@ Vigia mensal do texto oficial: `python3 pipeline/research/policy_watch.py` (avis
 | Esclarecimento de jul/2026 | três tipos de inautêntico: genérico/repetitivo; perturbador ou chocante; persona de IA em tema sensível (cobertura de imprensa, não li o texto oficial novo) | [TechCrunch](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/) |
 
 ## Checklist por vídeo (o gate cobre os itens com ✱)
-1. ✱ Roteiro não repete trechos de outro vídeo do canal (exceto a vinheta e o fecho fixos).
-2. ✱ Abertura diferente: a 1ª frase não segue o mesmo molde do vídeo anterior.
-3. ✱ Título não usa a mesma fórmula dos últimos 3 vídeos.
-4. Pesquisa própria com fontes (`sources.md`) e um ponto de vista que só este vídeo tem (a pergunta central).
-5. Visual sincronizado ao texto e feito para este tema (não um banco de cenas trocando só a legenda).
-6. Narração com intenção (pausas, ênfase); nada de "ler artigo".
-7. Nenhum trecho de terceiros como peça central.
+1. ✱ Roteiro não repete trechos de outro vídeo do canal (exceto a vinheta e o fecho fixos) (YouTube Help answer/1311392).
+2. Pesquisa própria com fontes (`sources.md`), ganho de informação real e perspectiva humana do criador (2–3 reações rápidas antes do roteiro) (ref: SXN9SMLWLzw 49:32; Ao_wI27-U6s 13:34, 13:41; usuário, 2026-12-02, 2026-12-06).
+3. **Variar estrutura narrativa entre vídeos:** não repetir sempre os mesmos blocos na mesma ordem, duração e fecho (evita parecer template em detecção de escala — ref: Ao_wI27-U6s 2:44, 10:46, 11:06; YouTube Help answer/1311392).
+4. Visual sincronizado ao texto e feito para este tema (não um banco de cenas trocando só a legenda) (usuário, 2026-11-19, 2026-11-28; YouTube Help answer/1311392).
+5. Narração com intenção (pausas, ênfase); nada de "ler artigo" (YouTube Help answer/1311392).
+6. Nenhum trecho de terceiros como peça central e guardar provas do processo (fontes, roteiro, código de cenas) para eventual recurso (YouTube Help answer/1311392; ref: Ao_wI27-U6s 13:02).
 
 ## Checklist do canal (revisão mensal, skill `canal` §5)
-1. ✱ Estilo visual: nenhum estilo em mais de 3 vídeos seguidos sem variação de formato.
-2. ✱ Ritmo: avisar se o canal publicar mais de 1 vídeo longo por dia (sinal de produção em massa).
-3. Os 3 vídeos mais vistos e os 3 mais novos passariam na revisão humana? (é isso que o revisor abre).
-4. "Sobre" e descrições dizem como o vídeo é feito (pesquisa, fontes), sem frase de aviso de IA.
-5. Postou algo nos últimos 30 dias.
+1. Os 3 vídeos mais vistos e os 3 mais novos passariam na revisão humana? (é isso que o revisor abre; YouTube Help answer/1311392, answer/72851).
+2. **Grade variada:** formatos de thumbnail e padrões de título variam entre vídeos (não repetir o mesmo molde na maioria dos uploads nem clonar o próprio vídeo mais visto como fórmula fixa — ref: Ao_wI27-U6s 6:50, 12:01, 12:22, 12:43).
+3. Descrição "Sobre" do canal detalhada e autoral, explicando o diferencial real (ref: Ao_wI27-U6s 12:29; YouTube Help answer/1311392).
+4. Postou algo nos últimos 6 meses (regra oficial de inatividade YPP; YouTube Help answer/72851).

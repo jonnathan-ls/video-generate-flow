@@ -187,14 +187,14 @@ def main() -> int:
             f = tmp / f"m_{near}_{gb}.wav"
             mix(voz, bed, str(lv), str(f), gb)
             r, txt = score(voz, f, fx, words)
-            ok = int(txt.split("F13: ")[1].split(" de ")[0])
+            ok = int(txt.split("F13: ")[1].split(" de ")[0]) if "F13: " in txt else 0
             print(f"  ação {near:+.0f} dB da voz · fundo {gb}: {len(r.errors)} erro(s) · {ok} ações audíveis")
             for e in r.errors:
                 print("     ", e[:150])
             key = (-len(r.errors), ok, -gb)   # empate: fundo mais baixo
             if best is None or key > best[0]:
                 best = (key, f, (near, gb), txt)
-    Path(best[1]).replace(out)
+    shutil.move(str(best[1]), out)
     cam = Path(out).with_name("camadas")
     if cam.exists():
         shutil.rmtree(cam)

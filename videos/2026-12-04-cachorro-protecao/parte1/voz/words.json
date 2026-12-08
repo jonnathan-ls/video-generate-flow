@@ -1,0 +1,973 @@
+{
+  "engine": "faster-whisper/medium",
+  "werApprox": 0.0436,
+  "words": [
+    {
+      "i": 0,
+      "word": "O",
+      "start": 0.0,
+      "end": 0.12
+    },
+    {
+      "i": 1,
+      "word": "perigo",
+      "start": 0.12,
+      "end": 0.58
+    },
+    {
+      "i": 2,
+      "word": "que",
+      "start": 0.58,
+      "end": 0.76
+    },
+    {
+      "i": 3,
+      "word": "seu",
+      "start": 0.76,
+      "end": 0.94
+    },
+    {
+      "i": 4,
+      "word": "cachorro",
+      "start": 0.94,
+      "end": 1.44
+    },
+    {
+      "i": 5,
+      "word": "sente",
+      "start": 1.44,
+      "end": 1.84
+    },
+    {
+      "i": 6,
+      "word": "pode",
+      "start": 1.84,
+      "end": 2.24
+    },
+    {
+      "i": 7,
+      "word": "estar",
+      "start": 2.24,
+      "end": 2.58
+    },
+    {
+      "i": 8,
+      "word": "em",
+      "start": 2.58,
+      "end": 2.8
+    },
+    {
+      "i": 9,
+      "word": "você.",
+      "start": 2.8,
+      "end": 3.36
+    },
+    {
+      "i": 10,
+      "word": "Ele",
+      "start": 5.04,
+      "end": 5.18
+    },
+    {
+      "i": 11,
+      "word": "largou",
+      "start": 5.18,
+      "end": 5.56
+    },
+    {
+      "i": 12,
+      "word": "a",
+      "start": 5.56,
+      "end": 5.86
+    },
+    {
+      "i": 13,
+      "word": "porta",
+      "start": 5.86,
+      "end": 6.12
+    },
+    {
+      "i": 14,
+      "word": "e",
+      "start": 6.12,
+      "end": 6.36
+    },
+    {
+      "i": 15,
+      "word": "cravou",
+      "start": 6.36,
+      "end": 6.72
+    },
+    {
+      "i": 16,
+      "word": "os",
+      "start": 6.72,
+      "end": 6.96
+    },
+    {
+      "i": 17,
+      "word": "olhos",
+      "start": 6.96,
+      "end": 7.24
+    },
+    {
+      "i": 18,
+      "word": "no",
+      "start": 7.24,
+      "end": 7.52
+    },
+    {
+      "i": 19,
+      "word": "seu",
+      "start": 7.52,
+      "end": 7.72
+    },
+    {
+      "i": 20,
+      "word": "corpo.",
+      "start": 7.72,
+      "end": 8.14
+    },
+    {
+      "i": 21,
+      "word": "Ele",
+      "start": 8.78,
+      "end": 9.06
+    },
+    {
+      "i": 22,
+      "word": "capta",
+      "start": 9.06,
+      "end": 9.38
+    },
+    {
+      "i": 23,
+      "word": "sinais",
+      "start": 9.38,
+      "end": 9.9
+    },
+    {
+      "i": 24,
+      "word": "no",
+      "start": 9.9,
+      "end": 10.1
+    },
+    {
+      "i": 25,
+      "word": "seu",
+      "start": 10.1,
+      "end": 10.34
+    },
+    {
+      "i": 26,
+      "word": "hálito",
+      "start": 10.34,
+      "end": 10.78
+    },
+    {
+      "i": 27,
+      "word": "e",
+      "start": 10.78,
+      "end": 11.16
+    },
+    {
+      "i": 28,
+      "word": "no",
+      "start": 11.16,
+      "end": 11.32
+    },
+    {
+      "i": 29,
+      "word": "seu",
+      "start": 11.32,
+      "end": 11.54
+    },
+    {
+      "i": 30,
+      "word": "suor",
+      "start": 11.54,
+      "end": 11.92
+    },
+    {
+      "i": 31,
+      "word": "que",
+      "start": 11.92,
+      "end": 12.14
+    },
+    {
+      "i": 32,
+      "word": "escapam",
+      "start": 12.14,
+      "end": 12.5
+    },
+    {
+      "i": 33,
+      "word": "ao",
+      "start": 12.5,
+      "end": 12.62
+    },
+    {
+      "i": 34,
+      "word": "nariz",
+      "start": 12.62,
+      "end": 12.94
+    },
+    {
+      "i": 35,
+      "word": "humano.",
+      "start": 12.94,
+      "end": 13.3
+    },
+    {
+      "i": 36,
+      "word": "Em",
+      "start": 15.46,
+      "end": 15.68
+    },
+    {
+      "i": 37,
+      "word": "setecentos",
+      "start": 15.68,
+      "end": 16.02
+    },
+    {
+      "i": 38,
+      "word": "e",
+      "start": 16.02,
+      "end": 16.36
+    },
+    {
+      "i": 39,
+      "word": "vinte",
+      "start": 16.36,
+      "end": 16.7
+    },
+    {
+      "i": 40,
+      "word": "testes",
+      "start": 16.7,
+      "end": 17.36
+    },
+    {
+      "i": 41,
+      "word": "duplo-cegos,",
+      "start": 17.36,
+      "end": 18.42
+    },
+    {
+      "i": 42,
+      "word": "cães",
+      "start": 18.58,
+      "end": 18.8
+    },
+    {
+      "i": 43,
+      "word": "atingiram",
+      "start": 18.8,
+      "end": 19.32
+    },
+    {
+      "i": 44,
+      "word": "noventa",
+      "start": 19.32,
+      "end": 19.88
+    },
+    {
+      "i": 45,
+      "word": "e",
+      "start": 19.88,
+      "end": 20.12
+    },
+    {
+      "i": 46,
+      "word": "três",
+      "start": 20.12,
+      "end": 20.466
+    },
+    {
+      "i": 47,
+      "word": "vírgula",
+      "start": 20.466,
+      "end": 20.811
+    },
+    {
+      "i": 48,
+      "word": "setenta",
+      "start": 20.811,
+      "end": 21.157
+    },
+    {
+      "i": 49,
+      "word": "e",
+      "start": 21.157,
+      "end": 21.503
+    },
+    {
+      "i": 50,
+      "word": "cinco",
+      "start": 21.503,
+      "end": 21.849
+    },
+    {
+      "i": 51,
+      "word": "por",
+      "start": 21.849,
+      "end": 22.194
+    },
+    {
+      "i": 52,
+      "word": "cento",
+      "start": 22.194,
+      "end": 22.54
+    },
+    {
+      "i": 53,
+      "word": "farejando",
+      "start": 22.54,
+      "end": 23.16
+    },
+    {
+      "i": 54,
+      "word": "estresse",
+      "start": 23.34,
+      "end": 23.56
+    },
+    {
+      "i": 55,
+      "word": "humano.",
+      "start": 23.56,
+      "end": 23.98
+    },
+    {
+      "i": 56,
+      "word": "Num",
+      "start": 23.98,
+      "end": 24.52
+    },
+    {
+      "i": 57,
+      "word": "segundo",
+      "start": 24.52,
+      "end": 24.98
+    },
+    {
+      "i": 58,
+      "word": "teste,",
+      "start": 24.98,
+      "end": 25.56
+    },
+    {
+      "i": 59,
+      "word": "dezenove",
+      "start": 25.94,
+      "end": 26.3
+    },
+    {
+      "i": 60,
+      "word": "de",
+      "start": 26.3,
+      "end": 26.48
+    },
+    {
+      "i": 61,
+      "word": "dezenove",
+      "start": 26.48,
+      "end": 27.08
+    },
+    {
+      "i": 62,
+      "word": "cães",
+      "start": 27.08,
+      "end": 27.44
+    },
+    {
+      "i": 63,
+      "word": "sem",
+      "start": 27.44,
+      "end": 27.66
+    },
+    {
+      "i": 64,
+      "word": "treino",
+      "start": 27.66,
+      "end": 28.26
+    },
+    {
+      "i": 65,
+      "word": "encararam",
+      "start": 28.26,
+      "end": 28.82
+    },
+    {
+      "i": 66,
+      "word": "o",
+      "start": 28.82,
+      "end": 29.0
+    },
+    {
+      "i": 67,
+      "word": "dono",
+      "start": 29.0,
+      "end": 29.26
+    },
+    {
+      "i": 68,
+      "word": "diante",
+      "start": 29.26,
+      "end": 29.66
+    },
+    {
+      "i": 69,
+      "word": "do",
+      "start": 29.66,
+      "end": 29.86
+    },
+    {
+      "i": 70,
+      "word": "odor",
+      "start": 29.86,
+      "end": 30.12
+    },
+    {
+      "i": 71,
+      "word": "de",
+      "start": 30.12,
+      "end": 30.32
+    },
+    {
+      "i": 72,
+      "word": "uma",
+      "start": 30.32,
+      "end": 30.54
+    },
+    {
+      "i": 73,
+      "word": "crise",
+      "start": 30.54,
+      "end": 30.86
+    },
+    {
+      "i": 74,
+      "word": "epiléptica.",
+      "start": 30.86,
+      "end": 32.14
+    },
+    {
+      "i": 75,
+      "word": "Ignorar",
+      "start": 34.04,
+      "end": 34.38
+    },
+    {
+      "i": 76,
+      "word": "esses",
+      "start": 34.38,
+      "end": 34.68
+    },
+    {
+      "i": 77,
+      "word": "avisos",
+      "start": 34.68,
+      "end": 35.2
+    },
+    {
+      "i": 78,
+      "word": "esconde",
+      "start": 35.2,
+      "end": 35.62
+    },
+    {
+      "i": 79,
+      "word": "riscos",
+      "start": 35.62,
+      "end": 36.12
+    },
+    {
+      "i": 80,
+      "word": "reais.",
+      "start": 36.12,
+      "end": 36.58
+    },
+    {
+      "i": 81,
+      "word": "A",
+      "start": 36.98,
+      "end": 37.12
+    },
+    {
+      "i": 82,
+      "word": "descoberta",
+      "start": 37.12,
+      "end": 37.64
+    },
+    {
+      "i": 83,
+      "word": "mais",
+      "start": 37.64,
+      "end": 38.04
+    },
+    {
+      "i": 84,
+      "word": "forte",
+      "start": 38.04,
+      "end": 38.38
+    },
+    {
+      "i": 85,
+      "word": "vem",
+      "start": 38.38,
+      "end": 38.6
+    },
+    {
+      "i": 86,
+      "word": "no",
+      "start": 38.68,
+      "end": 38.92
+    },
+    {
+      "i": 87,
+      "word": "fim,",
+      "start": 38.92,
+      "end": 39.1
+    },
+    {
+      "i": 88,
+      "word": "ligando",
+      "start": 39.42,
+      "end": 39.7
+    },
+    {
+      "i": 89,
+      "word": "o",
+      "start": 39.7,
+      "end": 39.94
+    },
+    {
+      "i": 90,
+      "word": "corpo",
+      "start": 39.94,
+      "end": 40.2
+    },
+    {
+      "i": 91,
+      "word": "dele",
+      "start": 40.2,
+      "end": 40.38
+    },
+    {
+      "i": 92,
+      "word": "ao",
+      "start": 40.38,
+      "end": 40.56
+    },
+    {
+      "i": 93,
+      "word": "seu",
+      "start": 40.56,
+      "end": 40.82
+    },
+    {
+      "i": 94,
+      "word": "estresse",
+      "start": 40.82,
+      "end": 41.1
+    },
+    {
+      "i": 95,
+      "word": "por",
+      "start": 41.1,
+      "end": 41.36
+    },
+    {
+      "i": 96,
+      "word": "meses.",
+      "start": 41.36,
+      "end": 41.88
+    },
+    {
+      "i": 97,
+      "word": "Como",
+      "start": 42.14,
+      "end": 42.34
+    },
+    {
+      "i": 98,
+      "word": "ele",
+      "start": 42.34,
+      "end": 42.68
+    },
+    {
+      "i": 99,
+      "word": "sente",
+      "start": 42.68,
+      "end": 42.96
+    },
+    {
+      "i": 100,
+      "word": "antes",
+      "start": 42.96,
+      "end": 43.34
+    },
+    {
+      "i": 101,
+      "word": "de",
+      "start": 43.34,
+      "end": 43.6
+    },
+    {
+      "i": 102,
+      "word": "você?",
+      "start": 43.6,
+      "end": 43.96
+    },
+    {
+      "i": 103,
+      "word": "Fim",
+      "start": 44.54,
+      "end": 44.78
+    },
+    {
+      "i": 104,
+      "word": "de",
+      "start": 44.78,
+      "end": 45.04
+    },
+    {
+      "i": 105,
+      "word": "tarde",
+      "start": 45.04,
+      "end": 45.26
+    },
+    {
+      "i": 106,
+      "word": "numa",
+      "start": 45.3,
+      "end": 45.52
+    },
+    {
+      "i": 107,
+      "word": "sala",
+      "start": 45.52,
+      "end": 45.82
+    },
+    {
+      "i": 108,
+      "word": "silenciosa.",
+      "start": 45.82,
+      "end": 46.88
+    },
+    {
+      "i": 109,
+      "word": "A",
+      "start": 47.08,
+      "end": 47.16
+    },
+    {
+      "i": 110,
+      "word": "luz",
+      "start": 47.16,
+      "end": 47.34
+    },
+    {
+      "i": 111,
+      "word": "baixa",
+      "start": 47.34,
+      "end": 47.78
+    },
+    {
+      "i": 112,
+      "word": "cruza",
+      "start": 47.78,
+      "end": 48.04
+    },
+    {
+      "i": 113,
+      "word": "o",
+      "start": 48.04,
+      "end": 48.2
+    },
+    {
+      "i": 114,
+      "word": "tapete.",
+      "start": 48.2,
+      "end": 48.7
+    },
+    {
+      "i": 115,
+      "word": "O",
+      "start": 48.96,
+      "end": 49.08
+    },
+    {
+      "i": 116,
+      "word": "dono",
+      "start": 49.08,
+      "end": 49.32
+    },
+    {
+      "i": 117,
+      "word": "senta",
+      "start": 49.32,
+      "end": 49.62
+    },
+    {
+      "i": 118,
+      "word": "no",
+      "start": 49.62,
+      "end": 49.78
+    },
+    {
+      "i": 119,
+      "word": "sofá",
+      "start": 49.78,
+      "end": 50.06
+    },
+    {
+      "i": 120,
+      "word": "olhando",
+      "start": 50.06,
+      "end": 50.4
+    },
+    {
+      "i": 121,
+      "word": "para",
+      "start": 50.4,
+      "end": 50.66
+    },
+    {
+      "i": 122,
+      "word": "a",
+      "start": 50.66,
+      "end": 50.76
+    },
+    {
+      "i": 123,
+      "word": "tela.",
+      "start": 50.76,
+      "end": 50.96
+    },
+    {
+      "i": 124,
+      "word": "A",
+      "start": 50.96,
+      "end": 51.34
+    },
+    {
+      "i": 125,
+      "word": "dois",
+      "start": 51.34,
+      "end": 51.62
+    },
+    {
+      "i": 126,
+      "word": "metros",
+      "start": 51.62,
+      "end": 51.94
+    },
+    {
+      "i": 127,
+      "word": "dali,",
+      "start": 51.94,
+      "end": 52.26
+    },
+    {
+      "i": 128,
+      "word": "o",
+      "start": 52.36,
+      "end": 52.52
+    },
+    {
+      "i": 129,
+      "word": "cachorro",
+      "start": 52.52,
+      "end": 52.8
+    },
+    {
+      "i": 130,
+      "word": "não",
+      "start": 52.8,
+      "end": 53.02
+    },
+    {
+      "i": 131,
+      "word": "late",
+      "start": 53.02,
+      "end": 53.48
+    },
+    {
+      "i": 132,
+      "word": "nem",
+      "start": 53.48,
+      "end": 53.7
+    },
+    {
+      "i": 133,
+      "word": "rosna.",
+      "start": 53.7,
+      "end": 54.04
+    },
+    {
+      "i": 134,
+      "word": "Ele",
+      "start": 54.3,
+      "end": 54.5
+    },
+    {
+      "i": 135,
+      "word": "apenas",
+      "start": 54.5,
+      "end": 54.84
+    },
+    {
+      "i": 136,
+      "word": "vira",
+      "start": 54.84,
+      "end": 55.1
+    },
+    {
+      "i": 137,
+      "word": "a",
+      "start": 55.1,
+      "end": 55.26
+    },
+    {
+      "i": 138,
+      "word": "cabeça",
+      "start": 55.26,
+      "end": 55.54
+    },
+    {
+      "i": 139,
+      "word": "de",
+      "start": 55.54,
+      "end": 55.82
+    },
+    {
+      "i": 140,
+      "word": "lado.",
+      "start": 55.82,
+      "end": 56.06
+    },
+    {
+      "i": 141,
+      "word": "Desvia",
+      "start": 56.3,
+      "end": 56.5
+    },
+    {
+      "i": 142,
+      "word": "os",
+      "start": 56.5,
+      "end": 56.76
+    },
+    {
+      "i": 143,
+      "word": "olhos.",
+      "start": 56.76,
+      "end": 57.14
+    },
+    {
+      "i": 144,
+      "word": "Abre",
+      "start": 57.56,
+      "end": 57.68
+    },
+    {
+      "i": 145,
+      "word": "um",
+      "start": 57.68,
+      "end": 57.84
+    },
+    {
+      "i": 146,
+      "word": "bocejo",
+      "start": 57.84,
+      "end": 58.26
+    },
+    {
+      "i": 147,
+      "word": "devagar,",
+      "start": 58.26,
+      "end": 58.76
+    },
+    {
+      "i": 148,
+      "word": "sem",
+      "start": 58.96,
+      "end": 59.06
+    },
+    {
+      "i": 149,
+      "word": "sono",
+      "start": 59.06,
+      "end": 59.4
+    },
+    {
+      "i": 150,
+      "word": "nenhum.",
+      "start": 59.4,
+      "end": 59.9
+    },
+    {
+      "i": 151,
+      "word": "Depois",
+      "start": 60.24,
+      "end": 60.6
+    },
+    {
+      "i": 152,
+      "word": "passa",
+      "start": 60.6,
+      "end": 61.0
+    },
+    {
+      "i": 153,
+      "word": "a",
+      "start": 61.0,
+      "end": 61.14
+    },
+    {
+      "i": 154,
+      "word": "língua",
+      "start": 61.14,
+      "end": 61.38
+    },
+    {
+      "i": 155,
+      "word": "uma",
+      "start": 61.38,
+      "end": 61.66
+    },
+    {
+      "i": 156,
+      "word": "vez",
+      "start": 61.66,
+      "end": 61.84
+    },
+    {
+      "i": 157,
+      "word": "pela",
+      "start": 61.84,
+      "end": 62.06
+    },
+    {
+      "i": 158,
+      "word": "ponta",
+      "start": 62.06,
+      "end": 62.38
+    },
+    {
+      "i": 159,
+      "word": "do",
+      "start": 62.38,
+      "end": 62.56
+    },
+    {
+      "i": 160,
+      "word": "focinho.",
+      "start": 62.56,
+      "end": 63.12
+    }
+  ],
+  "duration": 65.0
+}

@@ -1,0 +1,363 @@
+{
+  "duration": 65,
+  "leito": "quiet late afternoon living room tone soft distant indoor air",
+  "events": [
+    {
+      "t": 0,
+      "kind": "ambient",
+      "reason": "scene:S01@0.0",
+      "note": "silêncio doméstico de fim de tarde na sala",
+      "som": null
+    },
+    {
+      "t": 15.48,
+      "kind": "ambient",
+      "reason": "scene:S02@0.0",
+      "note": "ambiente clínico de laboratório Wilson",
+      "som": null
+    },
+    {
+      "t": 33.85,
+      "kind": "ambient",
+      "reason": "scene:S03@0.0",
+      "note": "tensão grave para estaca e relances épicos",
+      "som": null
+    },
+    {
+      "t": 44.55,
+      "kind": "ambient",
+      "reason": "scene:S04@0.0",
+      "note": "sala silenciosa de fim de tarde com relógio distante",
+      "som": null
+    },
+    {
+      "t": 0.12,
+      "kind": "thud",
+      "reason": "word:perigo",
+      "note": "pulso grave na abertura T21",
+      "som": "a low subtle cinematic sub thud"
+    },
+    {
+      "t": 2.8,
+      "kind": "impact",
+      "reason": "word:você#1",
+      "note": "ressonância grave no halo âmbar",
+      "som": "a deep soft cinematic bass impact"
+    },
+    {
+      "t": 3.55,
+      "kind": "whoosh",
+      "reason": "scene:S01@3.55",
+      "note": "respiração e movimento de orelhas no respiro 1",
+      "som": "soft indoor air movement and dog breathing"
+    },
+    {
+      "t": 5.18,
+      "kind": "swish",
+      "reason": "word:largou",
+      "note": "peso das patas no tapete ao virar",
+      "som": "soft padded footstep shifting lightly on carpet"
+    },
+    {
+      "t": 5.86,
+      "kind": "tock",
+      "reason": "word:porta",
+      "note": "estalido sutil na porta fechada",
+      "som": "a soft distant wooden door latch creak"
+    },
+    {
+      "t": 6.36,
+      "kind": "thud",
+      "reason": "word:cravou",
+      "note": "pulso duplo seco no travamento do olhar",
+      "som": "a tight double heartbeat pulse"
+    },
+    {
+      "t": 7.62,
+      "kind": "whoosh",
+      "reason": "word:corpo#1",
+      "note": "passagem óptica do eixo de olhar",
+      "som": "a low smooth dark cinematic whoosh"
+    },
+    {
+      "t": 10.3,
+      "kind": "whoosh",
+      "reason": "word:hálito",
+      "note": "sopro de respiração na pluma âmbar",
+      "som": "a gentle human exhale breath in quiet room"
+    },
+    {
+      "t": 11.54,
+      "kind": "thud",
+      "reason": "word:suor",
+      "note": "pulso grave nas partículas de suor",
+      "som": "a deep soft low frequency pulse"
+    },
+    {
+      "t": 12.62,
+      "kind": "swish",
+      "reason": "word:nariz",
+      "note": "farejo ativo no focinho úmido",
+      "som": "quick gentle breath inhale through nose"
+    },
+    {
+      "t": 13.55,
+      "kind": "riser",
+      "reason": "scene:S01@13.55",
+      "note": "sustentação no respiro 2",
+      "som": "sint"
+    },
+    {
+      "t": 15.05,
+      "kind": "whoosh",
+      "reason": "scene:S01@15.05",
+      "note": "J-cut transição para laboratório Wilson",
+      "som": "a crisp fast cinematic transition whoosh"
+    },
+    {
+      "t": 15.68,
+      "kind": "click",
+      "reason": "word:setecentos",
+      "note": "cliques de bancada de laboratório",
+      "som": "glass laboratory jar clicking on stainless steel"
+    },
+    {
+      "t": 16.7,
+      "kind": "tock",
+      "reason": "word:testes",
+      "note": "encaixe de suporte de amostra",
+      "som": "metal laboratory canister click"
+    },
+    {
+      "t": 18.58,
+      "kind": "slap",
+      "reason": "word:cães#1",
+      "note": "patas do cão andando no piso do lab",
+      "som": "dog walking lightly on smooth tile floor"
+    },
+    {
+      "t": 19.32,
+      "kind": "impact",
+      "reason": "word:noventa",
+      "note": "disparo da barra 93,75%",
+      "som": "a clean punchy documentary data hit"
+    },
+    {
+      "t": 21.5,
+      "kind": "ding",
+      "reason": "word:cinco",
+      "note": "confirmação do resultado 93,75%",
+      "som": "a soft clean glass laboratory chime"
+    },
+    {
+      "t": 23.8,
+      "kind": "whoosh",
+      "reason": "scene:S02@8.32",
+      "note": "J-cut transição para sala Powell",
+      "som": "a smooth airy transition whoosh"
+    },
+    {
+      "t": 24.52,
+      "kind": "tock",
+      "reason": "word:segundo",
+      "note": "cadeira na sala de experimento Powell",
+      "som": "wooden chair settling on concrete floor"
+    },
+    {
+      "t": 25.94,
+      "kind": "stamp",
+      "reason": "word:dezenove#1",
+      "note": "carimbo 19 de 19 zero treino",
+      "som": "a firm documentary rubber stamp thud"
+    },
+    {
+      "t": 28.26,
+      "kind": "swish",
+      "reason": "word:encararam",
+      "note": "cão avançando até o dono",
+      "som": "dog footsteps approaching steadily on floor"
+    },
+    {
+      "t": 29.86,
+      "kind": "whoosh",
+      "reason": "word:odor",
+      "note": "onda química subindo sob a cadeira",
+      "som": "a low warm rising air wave whoosh"
+    },
+    {
+      "t": 30.86,
+      "kind": "thud",
+      "reason": "word:epiléptica",
+      "note": "nota grave no olhar fixo",
+      "som": "a deep resonant low cinematic boom"
+    },
+    {
+      "t": 32.35,
+      "kind": "riser",
+      "reason": "scene:S02@16.87",
+      "note": "sustentação tensa no respiro após 19 de 19",
+      "som": "sint"
+    },
+    {
+      "t": 33.45,
+      "kind": "riser",
+      "reason": "scene:S02@17.97",
+      "note": "J-cut riser para CENA 03",
+      "som": "sint"
+    },
+    {
+      "t": 34.04,
+      "kind": "impact",
+      "reason": "word:Ignorar",
+      "note": "impacto frio no recuo do cão",
+      "som": "a tense dry low cinematic impact"
+    },
+    {
+      "t": 35.62,
+      "kind": "thud",
+      "reason": "word:riscos",
+      "note": "pulso de ressonância magnética fMRI",
+      "som": "an MRI scanner magnetic pulse hum"
+    },
+    {
+      "t": 38.04,
+      "kind": "paper",
+      "reason": "word:forte",
+      "note": "páginas do calendário virando rápido",
+      "som": "rapid calendar paper pages flipping"
+    },
+    {
+      "t": 39.42,
+      "kind": "whoosh",
+      "reason": "word:ligando",
+      "note": "varredura no fio de pelo luminoso",
+      "som": "a sleek bright airy sweep whoosh"
+    },
+    {
+      "t": 40.82,
+      "kind": "thud",
+      "reason": "word:estresse#2",
+      "note": "pico das duas ondas de cortisol",
+      "som": "a deep pulsing synth bass thud"
+    },
+    {
+      "t": 43.6,
+      "kind": "impact",
+      "reason": "word:você#2",
+      "note": "corte seco na pergunta do gancho",
+      "som": "a clean tight cinematic drum hit"
+    },
+    {
+      "t": 44.55,
+      "kind": "whoosh",
+      "reason": "word:Fim",
+      "note": "entrada limpa na sala de fim de tarde",
+      "som": "a very soft gentle room air swell"
+    },
+    {
+      "t": 47.16,
+      "kind": "swish",
+      "reason": "word:luz",
+      "note": "ar quente no feixe de luz",
+      "som": "sint"
+    },
+    {
+      "t": 49.08,
+      "kind": "click",
+      "reason": "word:dono#2",
+      "note": "toque abafado de tela de celular",
+      "som": "a quiet soft thumb tap on smartphone glass"
+    },
+    {
+      "t": 51.34,
+      "kind": "whoosh",
+      "reason": "word:dois",
+      "note": "deslize rente ao tapete 2 metros",
+      "som": "a very low soft floor glide air sound"
+    },
+    {
+      "t": 53.02,
+      "kind": "swish",
+      "reason": "word:late",
+      "note": "respiração nasal calma do cão",
+      "som": "soft quiet slow exhale breath close up"
+    },
+    {
+      "t": 54.84,
+      "kind": "swish",
+      "reason": "word:vira",
+      "note": "roçar de pelo ao virar a cabeça",
+      "som": "soft fur and collar rustle as dog turns head"
+    },
+    {
+      "t": 56.3,
+      "kind": "tock",
+      "reason": "word:Desvia",
+      "note": "pulso íntimo no desvio do olhar",
+      "som": "a soft muffled wooden wall clock tick"
+    },
+    {
+      "t": 57.84,
+      "kind": "swish",
+      "reason": "word:bocejo",
+      "note": "bocejo lento e expiração do cão",
+      "som": "a quiet dog sigh and slow yawn breath"
+    },
+    {
+      "t": 61.14,
+      "kind": "swish",
+      "reason": "word:língua",
+      "note": "estalo úmido da língua no focinho",
+      "som": "soft subtle wet lip click sound"
+    },
+    {
+      "t": 63.35,
+      "kind": "riser",
+      "reason": "scene:S04@18.80",
+      "note": "respiração e relógio no respiro final",
+      "som": "soft quiet room tone air exhale"
+    }
+  ],
+  "leito_env": [
+    [
+      0,
+      0.95,
+      0.15
+    ],
+    [
+      14.9,
+      1,
+      0.1
+    ],
+    [
+      15.48,
+      0.72,
+      0.4
+    ],
+    [
+      24.18,
+      0.85,
+      0.25
+    ],
+    [
+      33.85,
+      1.05,
+      0.1
+    ],
+    [
+      44.05,
+      0.6,
+      0.35
+    ],
+    [
+      44.55,
+      0.95,
+      0.08
+    ],
+    [
+      65,
+      1,
+      0.05
+    ]
+  ]
+}

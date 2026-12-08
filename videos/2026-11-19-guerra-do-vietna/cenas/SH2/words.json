@@ -1,0 +1,678 @@
+{
+ "engine": "faster-whisper/medium",
+ "werApprox": 0.0222,
+ "words": [
+  {
+   "i": 0,
+   "word": "Mais",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "i": 1,
+   "word": "de",
+   "start": 0.38,
+   "end": 0.64
+  },
+  {
+   "i": 2,
+   "word": "meio",
+   "start": 0.64,
+   "end": 0.86
+  },
+  {
+   "i": 3,
+   "word": "milhão",
+   "start": 0.86,
+   "end": 1.3
+  },
+  {
+   "i": 4,
+   "word": "de",
+   "start": 1.3,
+   "end": 1.58
+  },
+  {
+   "i": 5,
+   "word": "soldados",
+   "start": 1.58,
+   "end": 2.04
+  },
+  {
+   "i": 6,
+   "word": "americanos",
+   "start": 2.04,
+   "end": 2.76
+  },
+  {
+   "i": 7,
+   "word": "foram",
+   "start": 2.76,
+   "end": 2.98
+  },
+  {
+   "i": 8,
+   "word": "ao",
+   "start": 2.98,
+   "end": 3.18
+  },
+  {
+   "i": 9,
+   "word": "Vietnã",
+   "start": 3.18,
+   "end": 3.62
+  },
+  {
+   "i": 10,
+   "word": "depois",
+   "start": 3.62,
+   "end": 4.14
+  },
+  {
+   "i": 11,
+   "word": "de",
+   "start": 4.14,
+   "end": 4.3
+  },
+  {
+   "i": 12,
+   "word": "um",
+   "start": 4.3,
+   "end": 4.56
+  },
+  {
+   "i": 13,
+   "word": "ataque",
+   "start": 4.56,
+   "end": 4.9
+  },
+  {
+   "i": 14,
+   "word": "que,",
+   "start": 4.9,
+   "end": 5.48
+  },
+  {
+   "i": 15,
+   "word": "segundo",
+   "start": 5.7,
+   "end": 5.84
+  },
+  {
+   "i": 16,
+   "word": "a",
+   "start": 5.84,
+   "end": 6.02
+  },
+  {
+   "i": 17,
+   "word": "própria",
+   "start": 6.02,
+   "end": 6.3
+  },
+  {
+   "i": 18,
+   "word": "inteligência",
+   "start": 6.3,
+   "end": 6.98
+  },
+  {
+   "i": 19,
+   "word": "americana,",
+   "start": 6.98,
+   "end": 7.56
+  },
+  {
+   "i": 20,
+   "word": "nunca",
+   "start": 7.68,
+   "end": 8.0
+  },
+  {
+   "i": 21,
+   "word": "aconteceu.",
+   "start": 8.0,
+   "end": 8.72
+  },
+  {
+   "i": 22,
+   "word": "Agosto",
+   "start": 9.4,
+   "end": 9.84
+  },
+  {
+   "i": 23,
+   "word": "de",
+   "start": 9.84,
+   "end": 10.06
+  },
+  {
+   "i": 24,
+   "word": "1964.",
+   "start": 10.06,
+   "end": 11.48
+  },
+  {
+   "i": 25,
+   "word": "Golfo",
+   "start": 12.26,
+   "end": 12.56
+  },
+  {
+   "i": 26,
+   "word": "de",
+   "start": 12.56,
+   "end": 12.72
+  },
+  {
+   "i": 27,
+   "word": "Tonkin.",
+   "start": 12.72,
+   "end": 13.22
+  },
+  {
+   "i": 28,
+   "word": "Em",
+   "start": 13.6,
+   "end": 13.82
+  },
+  {
+   "i": 29,
+   "word": "2",
+   "start": 13.82,
+   "end": 14.02
+  },
+  {
+   "i": 30,
+   "word": "de",
+   "start": 14.02,
+   "end": 14.2
+  },
+  {
+   "i": 31,
+   "word": "agosto,",
+   "start": 14.2,
+   "end": 14.66
+  },
+  {
+   "i": 32,
+   "word": "forças",
+   "start": 14.94,
+   "end": 15.2
+  },
+  {
+   "i": 33,
+   "word": "norte-vietnamitas",
+   "start": 15.2,
+   "end": 16.24
+  },
+  {
+   "i": 34,
+   "word": "atacam",
+   "start": 16.24,
+   "end": 16.74
+  },
+  {
+   "i": 35,
+   "word": "o",
+   "start": 16.74,
+   "end": 16.94
+  },
+  {
+   "i": 36,
+   "word": "navio",
+   "start": 16.94,
+   "end": 17.18
+  },
+  {
+   "i": 37,
+   "word": "americano",
+   "start": 17.18,
+   "end": 17.7
+  },
+  {
+   "i": 38,
+   "word": "Maddox.",
+   "start": 17.7,
+   "end": 18.4
+  },
+  {
+   "i": 39,
+   "word": "Em",
+   "start": 18.68,
+   "end": 18.94
+  },
+  {
+   "i": 40,
+   "word": "4",
+   "start": 18.94,
+   "end": 19.24
+  },
+  {
+   "i": 41,
+   "word": "de",
+   "start": 19.24,
+   "end": 19.44
+  },
+  {
+   "i": 42,
+   "word": "agosto,",
+   "start": 19.44,
+   "end": 19.84
+  },
+  {
+   "i": 43,
+   "word": "os",
+   "start": 20.0,
+   "end": 20.24
+  },
+  {
+   "i": 44,
+   "word": "Estados",
+   "start": 20.24,
+   "end": 20.54
+  },
+  {
+   "i": 45,
+   "word": "Unidos",
+   "start": 20.54,
+   "end": 20.94
+  },
+  {
+   "i": 46,
+   "word": "dizem",
+   "start": 20.94,
+   "end": 21.46
+  },
+  {
+   "i": 47,
+   "word": "que",
+   "start": 21.46,
+   "end": 21.64
+  },
+  {
+   "i": 48,
+   "word": "houve",
+   "start": 21.64,
+   "end": 21.88
+  },
+  {
+   "i": 49,
+   "word": "um",
+   "start": 21.88,
+   "end": 22.1
+  },
+  {
+   "i": 50,
+   "word": "segundo",
+   "start": 22.1,
+   "end": 22.42
+  },
+  {
+   "i": 51,
+   "word": "ataque.",
+   "start": 22.42,
+   "end": 22.9
+  },
+  {
+   "i": 52,
+   "word": "Três",
+   "start": 23.5,
+   "end": 23.84
+  },
+  {
+   "i": 53,
+   "word": "dias",
+   "start": 23.84,
+   "end": 24.16
+  },
+  {
+   "i": 54,
+   "word": "depois,",
+   "start": 24.16,
+   "end": 24.74
+  },
+  {
+   "i": 55,
+   "word": "o",
+   "start": 24.92,
+   "end": 25.12
+  },
+  {
+   "i": 56,
+   "word": "Congresso",
+   "start": 25.12,
+   "end": 25.48
+  },
+  {
+   "i": 57,
+   "word": "dá",
+   "start": 25.48,
+   "end": 25.64
+  },
+  {
+   "i": 58,
+   "word": "ao",
+   "start": 25.64,
+   "end": 25.82
+  },
+  {
+   "i": 59,
+   "word": "presidente",
+   "start": 25.82,
+   "end": 26.28
+  },
+  {
+   "i": 60,
+   "word": "poder",
+   "start": 26.28,
+   "end": 26.68
+  },
+  {
+   "i": 61,
+   "word": "para",
+   "start": 26.68,
+   "end": 26.98
+  },
+  {
+   "i": 62,
+   "word": "agir.",
+   "start": 26.98,
+   "end": 27.62
+  },
+  {
+   "i": 63,
+   "word": "Na",
+   "start": 27.76,
+   "end": 27.82
+  },
+  {
+   "i": 64,
+   "word": "Câmara,",
+   "start": 27.82,
+   "end": 28.24
+  },
+  {
+   "i": 65,
+   "word": "416",
+   "start": 28.24,
+   "end": 29.5
+  },
+  {
+   "i": 66,
+   "word": "a",
+   "start": 29.5,
+   "end": 29.84
+  },
+  {
+   "i": 67,
+   "word": "zero.",
+   "start": 29.84,
+   "end": 30.18
+  },
+  {
+   "i": 68,
+   "word": "No",
+   "start": 30.48,
+   "end": 30.58
+  },
+  {
+   "i": 69,
+   "word": "Senado,",
+   "start": 30.58,
+   "end": 31.1
+  },
+  {
+   "i": 70,
+   "word": "88",
+   "start": 31.1,
+   "end": 31.82
+  },
+  {
+   "i": 71,
+   "word": "a",
+   "start": 31.82,
+   "end": 32.12
+  },
+  {
+   "i": 72,
+   "word": "2.",
+   "start": 32.12,
+   "end": 32.56
+  },
+  {
+   "i": 73,
+   "word": "Em",
+   "start": 33.22,
+   "end": 33.48
+  },
+  {
+   "i": 74,
+   "word": "2005,",
+   "start": 33.48,
+   "end": 34.38
+  },
+  {
+   "i": 75,
+   "word": "a",
+   "start": 34.74,
+   "end": 34.84
+  },
+  {
+   "i": 76,
+   "word": "Agência",
+   "start": 34.84,
+   "end": 35.2
+  },
+  {
+   "i": 77,
+   "word": "de",
+   "start": 35.2,
+   "end": 35.44
+  },
+  {
+   "i": 78,
+   "word": "Segurança",
+   "start": 35.44,
+   "end": 35.92
+  },
+  {
+   "i": 79,
+   "word": "Nacional",
+   "start": 35.92,
+   "end": 36.46
+  },
+  {
+   "i": 80,
+   "word": "americana",
+   "start": 36.46,
+   "end": 37.06
+  },
+  {
+   "i": 81,
+   "word": "liberou",
+   "start": 37.06,
+   "end": 37.52
+  },
+  {
+   "i": 82,
+   "word": "um",
+   "start": 37.52,
+   "end": 37.76
+  },
+  {
+   "i": 83,
+   "word": "estudo",
+   "start": 37.76,
+   "end": 38.06
+  },
+  {
+   "i": 84,
+   "word": "interno.",
+   "start": 38.06,
+   "end": 38.74
+  },
+  {
+   "i": 85,
+   "word": "A",
+   "start": 39.02,
+   "end": 39.26
+  },
+  {
+   "i": 86,
+   "word": "conclusão:",
+   "start": 39.26,
+   "end": 39.7
+  },
+  {
+   "i": 87,
+   "word": "em",
+   "start": 40.0,
+   "end": 40.16
+  },
+  {
+   "i": 88,
+   "word": "4",
+   "start": 40.16,
+   "end": 40.46
+  },
+  {
+   "i": 89,
+   "word": "de",
+   "start": 40.46,
+   "end": 40.66
+  },
+  {
+   "i": 90,
+   "word": "agosto,",
+   "start": 40.66,
+   "end": 41.04
+  },
+  {
+   "i": 91,
+   "word": "não",
+   "start": 41.04,
+   "end": 41.26
+  },
+  {
+   "i": 92,
+   "word": "houve",
+   "start": 41.26,
+   "end": 41.58
+  },
+  {
+   "i": 93,
+   "word": "ataque.",
+   "start": 41.58,
+   "end": 41.98
+  },
+  {
+   "i": 94,
+   "word": "Uma",
+   "start": 42.7,
+   "end": 42.94
+  },
+  {
+   "i": 95,
+   "word": "semana",
+   "start": 42.94,
+   "end": 43.28
+  },
+  {
+   "i": 96,
+   "word": "depois",
+   "start": 43.28,
+   "end": 43.78
+  },
+  {
+   "i": 97,
+   "word": "de",
+   "start": 43.78,
+   "end": 44.02
+  },
+  {
+   "i": 98,
+   "word": "Tonkin,",
+   "start": 44.02,
+   "end": 44.42
+  },
+  {
+   "i": 99,
+   "word": "o",
+   "start": 44.74,
+   "end": 44.94
+  },
+  {
+   "i": 100,
+   "word": "presidente",
+   "start": 44.94,
+   "end": 45.42
+  },
+  {
+   "i": 101,
+   "word": "do",
+   "start": 45.42,
+   "end": 45.6
+  },
+  {
+   "i": 102,
+   "word": "Brasil",
+   "start": 45.6,
+   "end": 45.98
+  },
+  {
+   "i": 103,
+   "word": "escreveu",
+   "start": 45.98,
+   "end": 46.64
+  },
+  {
+   "i": 104,
+   "word": "a",
+   "start": 46.64,
+   "end": 46.84
+  },
+  {
+   "i": 105,
+   "word": "Johnson:",
+   "start": 46.84,
+   "end": 47.3
+  },
+  {
+   "i": 106,
+   "word": "o",
+   "start": 47.68,
+   "end": 47.9
+  },
+  {
+   "i": 107,
+   "word": "ataque",
+   "start": 47.9,
+   "end": 48.14
+  },
+  {
+   "i": 108,
+   "word": "justificava",
+   "start": 48.14,
+   "end": 49.04
+  },
+  {
+   "i": 109,
+   "word": "a",
+   "start": 49.04,
+   "end": 49.26
+  },
+  {
+   "i": 110,
+   "word": "defesa",
+   "start": 49.26,
+   "end": 49.6
+  },
+  {
+   "i": 111,
+   "word": "americana.",
+   "start": 49.6,
+   "end": 50.16
+  }
+ ]
+}

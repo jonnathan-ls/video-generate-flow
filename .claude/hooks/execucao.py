@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Como Claude executa trabalho pesado (regras que o usuário já teve de repetir).
+"""Como Claude executa trabalho pesado (usuário, 2026-11-22, 2026-11-24).
 
 PreToolUse Bash:
-  1. GPU sempre (CLAUDE.md regra 5): bloqueia codificar com libx264/libx265, Chrome com SwiftShader ou
-     sem GPU, e rodar modelo forçado no processador. Se a GPU falhar, conserta; nunca cai para a CPU.
-  2. Estimativa antes de render (só render: o resto é rápido ou não muda decisão dele)
+  1. GPU sempre (CLAUDE.md regra 4; usuário, 2026-11-24): bloqueia codificar com libx264/libx265, Chrome com SwiftShader ou
+     sem GPU, e rodar modelo forçado no processador. Se a GPU falhar, conserta; nunca cai para a CPU (usuário, 2026-11-24).
+  2. Estimativa antes de render (usuário, 2026-11-22, 2026-11-24):
      só roda se a descrição do comando (ou a última fala do Claude) disser o tempo esperado
      ("~5 min, medido" / "chute: 10 min"). Basta pôr a estimativa na descrição do comando.
-Comandos de leitura (grep, cat, ls...) e --help passam sempre.
+Comandos de leitura (grep, cat, ls...) e --help passam sempre (usuário, 2026-11-24).
 """
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def main() -> None:
         return
     for rx, o_que in CPU:
         if rx.search(sem_aspas(cmd)):
-            negar(f"GPU sempre (CLAUDE.md regra 5): {o_que}. Se a GPU falhou, conserte a causa; não troque para o processador.")
+            negar(f"GPU sempre (CLAUDE.md regra 4; usuário, 2026-11-24): {o_que}. Se a GPU falhou, conserte a causa; não troque para o processador.")
     if LONGO.search(sem_aspas(cmd)) and not LEVE.search(cmd):
         desc = str(inp.get("description", ""))
         if not ESTIMATIVA.search(desc) and not ESTIMATIVA.search(ultima_fala_claude(payload.get("transcript_path", ""))):

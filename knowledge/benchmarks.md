@@ -1,16 +1,6 @@
-# Benchmarks iniciais (heurísticas, NÃO metas absolutas)
+# Referência de métricas do canal
 
-> Use só até termos ≥ 10 vídeos. Depois, a referência passa a ser a **mediana do próprio canal** (calculada em `data/metrics.sqlite`). Fontes desta tabela: consenso de mercado e documentação do YouTube, que diz que metade dos vídeos tem CTR entre 2% e 10%.
-
-| Métrica | Fraco | OK | Bom |
-|---|---|---|---|
-| CTR de impressões (longo) | < 3% | 4–6% | > 7% |
-| Retenção aos 30 s (longo) | < 60% | 65–75% | > 75% |
-| % média assistida (8–12 min) | < 30% | 35–45% | > 50% |
-| Shorts: viewed vs swiped | < 55% | 60–70% | > 75% |
-| Inscritos por 1.000 views (longo) | < 2 | 3–6 | > 8 |
-
-## Marcos de crescimento (canal novo, cenário realista)
-- Mês 1–2: tração mínima; o foco é a qualidade do processo e os aprendizados.
-- Mês 3–6: primeiros vídeos acima da mediana; padrão de formato emergindo.
-- Mês 6–12: possibilidade de atingir os requisitos do YPP com constância e iteração.
+- **Régua do próprio canal:** avaliar a tendência relativa entre os nossos vídeos e usar a **mediana do próprio canal** (`data/metrics.sqlite`) como referência; dar pelo menos 10 vídeos antes de julgar o nicho (ref: EBMhiweVN2E 12:11; SXN9SMLWLzw 5:13; cF0wTWOQE1s 6:16).
+- **CTR:** varia por nicho e cai naturalmente quando as impressões sobem para públicos mais frios; metade dos vídeos no YouTube tem CTR entre 2% e 10% (documentação YouTube; ref: SXN9SMLWLzw 92:33; IHDJkJpYC90; 0TolBiTrUg4 26:51).
+- **Retenção:** 70% é referência de vídeo de desafio (MrBeast), não meta fixa do canal; nossa régua sai dos nossos próprios vídeos (ref: 5zu8s38ZwtQ 0:02; 5wvmDSMH9AM 14:24; Izmx3UVjNIc 0:59).
+- **Inscritos:** não definir meta com prazo fixo para inscritos; otimizar por visualizações médias e desempenho dos vídeos (ref: SXN9SMLWLzw 16:12).

@@ -1,0 +1,110 @@
+{
+  "nota": "Mixagem do filme em camadas (pipeline/audio/mixagem.py) do vídeo 'O estacionamento que escondia um cemitério em Salvador'. Tom sóbrio/documentário, sem repetir faixa em capítulos vizinhos. Cartões CP1–CP8 fazem corte seco de música (entrada 0.3 s / saída 0.4 s).",
+  "render": "media/pt-br-historia/cemiterio/render",
+  "blocos": "media/pt-br-historia/cemiterio/blocos",
+  "saida": "filme.mp4",
+  "legenda": {
+    "queimada": false,
+    "srt": "videos/2026-11-24-cemiterio-salvador/legenda.pt-BR.srt",
+    "nota": "sem legenda queimada; o .srt vai no upload"
+  },
+  "ajustes": [],
+  "musica": {
+    "nota": "Faixas da Biblioteca de Áudio do YouTube (CREATOR_MUSIC_LICENSE_TYPE_YOUTUBE, sem atribuição exigida), reutilizadas de media/pt-br-historia/vietna/musica. Nível: voz - música = 25 dB nas janelas de fala de cada capítulo.",
+    "pasta": "media/pt-br-historia/vietna/musica",
+    "alvo": -31,
+    "gap": 25,
+    "cruzamento": 2.5,
+    "ducking": "threshold=0.06:ratio=4:attack=20:release=500",
+    "partes": [
+      {
+        "parte": "0. Abertura (gancho e 3 perguntas)",
+        "faixa": "caverns.mp3",
+        "de": "B01",
+        "ate": "B01:fim",
+        "ini": 60,
+        "clima": "tensão grave e contida; sai antes da vinheta",
+        "saida": 0.4
+      },
+      {
+        "parte": "1. O depósito",
+        "faixa": "under_the_rug.mp3",
+        "de": "CP1",
+        "ate": "CP2",
+        "ini": 0,
+        "clima": "sombrio e grave, o campo antigo",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "2. Os malês",
+        "faixa": "future_ancient_now.mp3",
+        "de": "CP2",
+        "ate": "CP3",
+        "ini": 0,
+        "clima": "pulso constante: a revolta à noite e os registros",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "3. Os machados (A Cemiterada)",
+        "faixa": "in_the_void.mp3",
+        "de": "CP3",
+        "ate": "CP4",
+        "ini": 20,
+        "clima": "tensão pesada para a igreja, a lei e a Cemiterada",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "4. Terra por cima",
+        "faixa": "aether.mp3",
+        "de": "CP4",
+        "ate": "CP5",
+        "ini": 120,
+        "clima": "suspenso e calmo, o aterro e o tempo passando",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "5. A cruz e o Y",
+        "faixa": "caverns.mp3",
+        "de": "CP5",
+        "ate": "CP6",
+        "ini": 180,
+        "clima": "investigação grave no escritório dos mapas (outro trecho)",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "6. Quinto dia",
+        "faixa": "future_ancient_now.mp3",
+        "de": "CP6",
+        "ate": "CP7",
+        "ini": 130,
+        "clima": "tensão crescente na cerimônia, chuva e achado (outro trecho)",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "7. Os livros",
+        "faixa": "aether.mp3",
+        "de": "CP7",
+        "ate": "CP8",
+        "ini": 280,
+        "clima": "escuro e reflexivo para o arquivo (outro trecho)",
+        "entrada": 0.3,
+        "saida": 0.4
+      },
+      {
+        "parte": "8. O chão devolvido e fechamento",
+        "faixa": "no8_requiem.mp3",
+        "de": "CP8",
+        "ini": 20,
+        "comprimir": true,
+        "clima": "piano e cordas sóbrios para o sítio, o memorial e a tela final",
+        "entrada": 0.3
+      }
+    ]
+  }
+}

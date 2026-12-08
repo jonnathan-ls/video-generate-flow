@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #F5F3EF; }
+  canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = +(params.get('w') || 1920);
+  const H = +(params.get('h') || 1080);
+  window.DURATION = 623.0;
+
+  const BG = '#F5F3EF';
+  const INK = '#1C1C1E';
+  const MUTED = 'rgba(28, 28, 30, 0.56)';
+  const MEL = '#C88A4B';
+  const CREAM = '#F5F1E6';
+  const SERIF = '"Liberation Serif", Georgia, serif';
+  const SANS = '"Inter", "Liberation Sans", sans-serif';
+
+  const canvas = document.getElementById('c');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Balanced, smooth easing (no exaggerated cartoon overshoot!)
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const p01 = (t, t0, t1) => clamp((t - t0) / Math.max(0.001, t1 - t0));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+  const step12 = (t) => Math.floor(t * 12) / 12;
+
+  // All 13 unique free real videos + 6 editorial art plates
+  const VID_LIST = {
+    v_dog1: '/filme/clips_intra/extra_1.mp4',
+    v_wolf: '/filme/clips_intra/wolf.mp4',
+    v_dogc: '/filme/clips_intra/dog_close.mp4',
+    v_tend: '/filme/clips_intra/extra_2.mp4',
+    v_bowl: '/filme/clips_intra/extra_3.mp4',
+    v_up:   '/filme/clips_intra/dog_up.mp4',
+    v_home: '/filme/clips_intra/extra_4.mp4',
+    v_play: '/filme/clips_intra/extra_5.mp4',
+    v_tail: '/filme/clips_intra/dog_tail.mp4',
+    v_run:  '/filme/clips_intra/dog_run.mp4',
+    v_door_open: '/filme/clips_intra/door_1.mp4',
+    v_door_key:  '/filme/clips_intra/door_2.mp4',
+    v_sofa:      '/filme/clips_intra/sofa_1.mp4',
+  };
+  const IMG_LIST = {
+    q2:      '/parte1/assets_v2/q2.jpg',
+    q4:      '/parte1/assets_v2/q4.jpg',
+    q_skull: '/parte1/assets_v2/q_skull.jpg',
+    q5:      '/parte1/assets_v2/q5.jpg',
+    q6:      '/parte1/assets_v2/q6.jpg',
+    resp:    '/parte1/assets/c04_respiro.jpg',
+    janela:  '/parte1/assets/c05_janela.jpg',
+  };
+  const VIDS = {}, IMGS = {};
+
+  const loadVideo = (src) => new Promise((res, rej) => {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src;
+    v.onloadeddata = () => res(v);
+    v.onerror = () => rej(new Error('Video failed: ' + src));
+    v.load();
+  });
+  const loadImage = (src) => new Promise((res, rej) => {
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Img failed: ' + src)); im.src = src;
+  });
+  async function seekVid(v, targetT) {
+    const dur = Math.max(0.1, v.duration - 0.05);
+    const t = ((targetT % dur) + dur) % dur;
+    if (Math.abs(v.currentTime - t) < 0.008) return;
+    await new Promise((resolve) => {
+      const done = () => { v.removeEventListener('seeked', done); resolve(); };
+      v.addEventListener('seeked', done, { once: true });
+      v.currentTime = t;
+      setTimeout(done, 100);
+    });
+  }
+
+  function drawMedia(media, dx, dy, dw, dh, zoom = 1.0, panX = 0, panY = 0) {
+    const mw = media.videoWidth || media.naturalWidth || 1280;
+    const mh = media.videoHeight || media.naturalHeight || 720;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(dx, dy, dw, dh); ctx.clip();
+    const scale = Math.max(dw / mw, dh / mh) * zoom;
+    const sw = mw * scale, sh = mh * scale;
+    ctx.drawImage(media, dx + (dw - sw) / 2 + panX, dy + (dh - sh) / 2 + panY, sw, sh);
+    ctx.restore();
+  }
+
+  // Editorial warm paper with subtle moving grid (never static!)
+  function drawPaper(t = 0) {
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(28, 28, 30, 0.055)';
+    ctx.lineWidth = 1.5;
+    const step = 64, ox = ((t * 6) % step), oy = ((t * 3) % step);
+    ctx.beginPath();
+    for (let x = ox; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = oy; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    // Balanced 4px corner marks
+    ctx.strokeStyle = 'rgba(28, 28, 30, 0.28)'; ctx.lineWidth = 4;
+    const m = 48;
+    ctx.beginPath();
+    ctx.moveTo(m, m + 28); ctx.lineTo(m, m); ctx.lineTo(m + 28, m);
+    ctx.moveTo(W - m - 28, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + 28);
+    ctx.moveTo(m, H - m - 28); ctx.lineTo(m, H - m); ctx.lineTo(m + 28, H - m);
+    ctx.moveTo(W - m - 28, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - 28);
+    ctx.stroke();
+  }
+
+  function drawVignette(dark = false) {
+    const g = ctx.createRadialGradient(W/2, H/2, W*0.30, W/2, H/2, W*0.72);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, dark ? 'rgba(18,14,10,0.28)' : 'rgba(28,24,20,0.08)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  // Balanced strokes (5-10px robust, never exaggerated 18px!)
+  function drawStroke(x0, y0, x1, y1, p, color = MEL, width = 7, alpha = 0.94) {
+    if (p <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawStamp(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 34;
+    ctx.font = `800 ${fs}px ${SANS}`;
+    const padX = opts.padX ?? 24, padY = opts.padY ?? 13;
+    const tw = ctx.measureText(text).width;
+    const bw = tw + padX * 2, bh = fs + padY * 2;
+    const ax = opts.align === 'center' ? x - bw/2 : (opts.align === 'right' ? x - bw : x);
+    const ay = y - bh/2;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.translate(ax + bw/2, ay + bh/2);
+    const sc = opts.scale ?? 1;
+    ctx.scale(sc, sc);
+    ctx.fillStyle = opts.bg || INK;
+    ctx.fillRect(-bw/2, -bh/2, bw, bh);
+    if (opts.bar) { ctx.fillStyle = MEL; ctx.fillRect(-bw/2, -bh/2, 7, bh); }
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 1);
+    ctx.restore();
+  }
+
+  function drawHeadline(x, y, text, opts = {}) {
+    ctx.save();
+    const fs = opts.fontSize || 88;
+    ctx.font = opts.serif ? `700 ${fs}px ${SERIF}` : `900 ${fs}px ${SANS}`;
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.textAlign = opts.align || 'left'; ctx.textBaseline = 'middle';
+    if (opts.shadow !== false) {
+      ctx.shadowColor = 'rgba(18, 15, 12, 0.55)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+    }
+    ctx.fillStyle = opts.color || CREAM;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  // Clean Chapter Card (2.0-2.8s, dry music cut, zero narrated title)
+  function drawChapterCard(t, t0, t1, num, title) {
+    drawPaper(t);
+    const pIn = easeOut(p01(t, t0, t0 + 0.45));
+    const pLine = easeOut(p01(t, t0 + 0.25, t0 + 0.85));
+    ctx.save();
+    ctx.globalAlpha = pIn;
+    ctx.fillStyle = MEL; ctx.font = `800 24px ${SANS}`; ctx.textAlign = 'center';
+    ctx.fillText(num, W/2, H/2 - 90);
+    ctx.fillStyle = INK; ctx.font = `700 72px ${SERIF}`;
+    ctx.fillText(title, W/2, H/2 + 8);
+    drawStroke(W/2 - 220, H/2 + 78, W/2 + 220, H/2 + 78, pLine, MEL, 7);
+    ctx.restore();
+    drawVignette(false);
+  }
+
+  // =========================================================================
+  // ACT 0: INTRO & HOOK (C01 - C07: 0.00 - 141.18s)
+  // =========================================================================
+  async function renderAct0(t) {
+    if (t < 6.12) {
+      // C01: Expressive frontal dog -> Split Wolf vs Dog
+      if (t < 3.70) {
+        await seekVid(VIDS.v_dog1, t);
+        const p = p01(t, 0, 3.70);
+        drawMedia(VIDS.v_dog1, 0, 0, W, H, lerp(1.03, 1.15, p), lerp(-20, 25, p), 0);
+        drawVignette(true);
+        const p1 = easeOut(p01(t, 0.10, 0.55)), p2 = easeOut(p01(t, 0.45, 0.90));
+        drawHeadline(88, 360 + lerp(28, 0, p1), 'UM MÚSCULO', { fontSize: 88, alpha: p1 });
+        drawHeadline(88, 458 + lerp(28, 0, p2), 'ACIMA DO OLHO.', { fontSize: 88, color: MEL, alpha: p2 });
+        drawStroke(88, 520, 480, 520, easeOut(p01(t, 0.70, 1.20)), CREAM, 6);
+        if (t > 1.35) drawStamp(W - 88, 128, 'MÚSCULO AU101', { align: 'right', fontSize: 30, color: MEL, alpha: easeOut(p01(t, 1.35, 1.75)), bar: true });
+      } else {
+        await Promise.all([seekVid(VIDS.v_wolf, (t - 3.70) + 1.0), seekVid(VIDS.v_dogc, (t - 3.70) + 0.5)]);
+        const splitX = lerp(0, W/2, easeOut(p01(t, 3.70, 4.05)));
+        drawMedia(VIDS.v_dogc, 0, 0, W, H, lerp(1.03, 1.12, p01(t, 3.70, 6.12)), 280, 150);
+        drawMedia(VIDS.v_wolf, 0, 0, splitX, H, lerp(1.05, 1.16, p01(t, 3.70, 6.12)), 25, 0);
+        drawVignette(true);
+        ctx.fillStyle = CREAM; ctx.fillRect(splitX - 4, 0, 8, H);
+        const ps = easeOut(p01(t, 3.80, 4.25));
+        drawStamp(W*0.25, 128, 'LOBOS NÃO TÊM', { align: 'center', fontSize: 46, alpha: ps, padX: 30, padY: 16 });
+        drawStamp(W*0.75, 128, 'CÃES TÊM · AU101', { align: 'center', fontSize: 40, bg: MEL, color: '#FFF', alpha: ps, padX: 28, padY: 15 });
+      }
+    } else if (t < 24.58) {
+      // C02: Halftone Anatomy (q2) -> Tender Video -> Real Food Bowl Video
+      if (t < 12.30) {
+        const p = p01(t, 6.12, 12.30);
+        drawMedia(IMGS.q2, 0, 0, W, H, lerp(1.00, 1.12, p), lerp(8, -20, p), lerp(6, -10, p));
+        const pHi = easeOut(p01(t, 8.90, 10.10));
+        if (pHi > 0) {
+          ctx.save(); ctx.globalCompositeOperation = 'multiply';
+          ctx.strokeStyle = 'rgba(200, 138, 75, 0.50)'; ctx.lineWidth = 36; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(1060, 460); ctx.quadraticCurveTo(1310, 325, lerp(1060, 1540, pHi), lerp(460, 468, pHi)); ctx.stroke();
+          ctx.restore();
+        }
+        drawStroke(158, 700, 640, 700, easeOut(p01(t, 6.40, 7.05)), MEL, 8);
+        drawVignette(false);
+      } else if (t < 15.60) {
+        await seekVid(VIDS.v_tend, (t - 12.30) + 0.4);
+        drawMedia(VIDS.v_tend, 0, 0, W, H, lerp(1.03, 1.14, p01(t, 12.30, 15.60)), 0, 0);
+        drawVignette(true);
+        drawStamp(88, H - 120, 'TERNURA + PEDIDO MUDO', { fontSize: 34, alpha: easeOut(p01(t, 12.40, 12.85)), bar: true });
+      } else {
+        await seekVid(VIDS.v_bowl, (t - 15.60));
+        drawMedia(VIDS.v_bowl, 0, 0, W, H, lerp(1.03, 1.16, p01(t, 15.60, 24.58)), lerp(15, -30, p01(t, 15.60, 24.58)), 0);
+        drawVignette(true);
+        if (t < 22.40) {
+          const p3 = easeOut(p01(t, 15.70, 16.15));
+          drawHeadline(96, 360 + lerp(24, 0, p3), '3 SEMANAS', { fontSize: 112, alpha: p3 });
+          drawStroke(84, 382, 760, 336, easeOut(p01(t, 18.90, 19.35)), MEL, 11);
+          const p5 = easeOut(p01(t, 20.45, 20.90));
+          if (p5 > 0) drawHeadline(96, 496 + lerp(24, 0, p5), '5 MINUTOS', { fontSize: 112, color: MEL, alpha: p5 });
+        } else {
+          const pe = easeOut(p01(t, 22.50, 23.00));
+          drawStamp(96, 148, 'ENGENHARIA EVOLUTIVA', { fontSize: 36, color: MEL, alpha: pe, bar: true });
+        }
+      }
+    } else if (t < 31.90) {
+      // C03: Golden dog looking up + "É só chantagem?" cleanly slashed
+      await seekVid(VIDS.v_up, (t - 24.58) + 1.0);
+      drawPaper(t);
+      drawMedia(VIDS.v_up, 68, 76, 990, H - 152, lerp(1.04, 1.16, p01(t, 24.58, 31.90)), 0, 0);
+      ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(68, 76, 990, H - 152);
+      const rx = 1120;
+      drawStamp(rx, 240, 'O ERRO COMUM', { fontSize: 26, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 24.70, 25.15)) });
+      [{ txt: '“É só', t0: 27.6, y: 385 }, { txt: 'chantagem', t0: 29.0, y: 485 }, { txt: 'barata por', t0: 29.7, y: 585 }, { txt: 'petisco?”', t0: 30.2, y: 685 }].forEach(l => {
+        const pl = easeOut(p01(t, l.t0, l.t0 + 0.35));
+        if (pl > 0) drawHeadline(rx, l.y + lerp(18, 0, pl), l.txt, { fontSize: 78, serif: true, color: INK, shadow: false, alpha: pl });
+      });
+      drawStroke(rx - 20, 675, rx + 660, 395, easeOut(p01(t, 30.55, 31.00)), MEL, 11);
+      drawVignette(false);
+    } else if (t < 61.88) {
+      // C04: 4 Archival Studies -> Wolf/Dog Skull -> Oxytocin Loop -> fMRI -> Respiro
+      if (t < 37.50) {
+        drawPaper(t);
+        const pL = easeOut(p01(t, 31.95, 32.40));
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W*0.42, H); ctx.clip();
+        drawMedia(IMGS.q4, lerp(-35, 0, pL), 0, W, H, lerp(1.00, 1.07, p01(t, 31.90, 37.50)), 0, 0);
+        ctx.restore();
+        const tS = step12(t);
+        [
+          { t0: 32.20, rx: 0.41, ry: 0.05, rw: 0.28, rh: 0.46 },
+          { t0: 32.90, rx: 0.67, ry: 0.08, rw: 0.30, rh: 0.44 },
+          { t0: 33.75, rx: 0.41, ry: 0.48, rw: 0.28, rh: 0.46 },
+          { t0: 34.55, rx: 0.67, ry: 0.49, rw: 0.30, rh: 0.46 },
+        ].forEach(q => {
+          const pq = easeOut(p01(tS, q.t0, q.t0 + 0.32));
+          if (pq <= 0) return;
+          const sx = q.rx*IMGS.q4.naturalWidth, sy = q.ry*IMGS.q4.naturalHeight, sw = q.rw*IMGS.q4.naturalWidth, sh = q.rh*IMGS.q4.naturalHeight;
+          const dx = q.rx*W, dy = q.ry*H, dw = q.rw*W, dh = q.rh*H;
+          ctx.save(); ctx.globalAlpha = pq;
+          ctx.translate(dx + dw/2, dy + dh/2 + lerp(-55, 0, pq));
+          ctx.shadowColor = 'rgba(28,28,30,0.20)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 10;
+          ctx.drawImage(IMGS.q4, sx, sy, sw, sh, -dw/2, -dh/2, dw, dh);
+          ctx.restore();
+        });
+        drawVignette(false);
+      } else if (t < 42.00) {
+        const p = p01(t, 37.50, 42.00);
+        drawMedia(IMGS.q_skull, 0, 0, W, H, lerp(1.03, 1.18, easeInOut(p)), lerp(70, -110, easeInOut(p)), 0);
+        drawVignette(false);
+      } else if (t < 48.00) {
+        const p = p01(t, 42.00, 48.00);
+        drawMedia(IMGS.q5, 0, 0, W, H, lerp(1.02, 1.14, easeInOut(p)), lerp(30, -30, p), 0);
+        for (let i = 0; i < 3; i++) {
+          const a = t * 2.1 + i * (Math.PI * 2 / 3);
+          const lx = W/2 + Math.sin(a) * 430, ly = H/2 + 40 + Math.sin(a * 2) * 185;
+          ctx.save(); ctx.fillStyle = 'rgba(200,138,75,0.32)'; ctx.beginPath(); ctx.arc(lx, ly, 24, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = MEL; ctx.beginPath(); ctx.arc(lx, ly, 9, 0, Math.PI*2); ctx.fill(); ctx.restore();
+        }
+        drawVignette(false);
+      } else if (t < 59.38) {
+        const pZ = easeInOut(p01(t, 53.50, 56.20));
+        const zoom = lerp(1.03, 1.20, p01(t, 48.00, 53.50)) + pZ * 0.56;
+        const panX = lerp(180, 30, p01(t, 48.00, 53.50)) - pZ * 480;
+        drawMedia(IMGS.q6, 0, 0, W, H, zoom, panX, lerp(18, -24, p01(t, 48.00, 59.38)));
+        if (t > 55.20) {
+          const wv = ((t - 55.2) * 1.4) % 1;
+          ctx.save(); ctx.strokeStyle = `rgba(200,138,75,${(1-wv)*0.85})`; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(1120, 540, 50 + wv * 160, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+          drawStamp(W/2, H - 96, 'NÚCLEO CAUDADO · ATIVADO', { align: 'center', fontSize: 34, color: MEL, alpha: easeOut(p01(t, 55.3, 55.8)), bar: true });
+        }
+        drawVignette(false);
+      } else {
+        // 59.38 - 61.88s: Respiro 1
+        drawMedia(IMGS.resp, 0, 0, W, H, lerp(1.03, 1.11, p01(t, 59.38, 61.88)), lerp(-15, 15, p01(t, 59.38, 61.88)), 0);
+        drawVignette(true);
+      }
+    } else if (t < 83.14) {
+      // C05: LITERAL NARRATIVE MATCH — Arrival -> REAL DOOR+KEY -> REAL WAGGING TAIL -> REAL DOOR OPENING -> REAL JOYFUL RUN!
+      if (t < 67.80) {
+        await seekVid(VIDS.v_home, (t - 61.88) * 0.9);
+        drawMedia(VIDS.v_home, 0, 0, W, H, lerp(1.03, 1.14, p01(t, 61.88, 67.80)), 0, 0);
+        drawVignette(true);
+        drawStamp(88, 128, '01 / 02 · A CHEGADA', { fontSize: 36, alpha: easeOut(p01(t, 62.1, 62.6)) * (1 - p01(t, 66.8, 67.5)), bar: true });
+      } else if (t < 71.80) {
+        // REAL WHITE DOOR WITH KEY IN LOCK! ("antes mesmo de você girar a chave")
+        await seekVid(VIDS.v_door_key, (t - 67.80) * 1.0);
+        drawMedia(VIDS.v_door_key, 0, 0, W, H, lerp(1.03, 1.16, p01(t, 67.80, 71.80)), 0, 0);
+        drawVignette(true);
+        drawStamp(W - 88, H - 116, 'ANTES DE GIRAR A CHAVE', { align: 'right', fontSize: 32, color: MEL, alpha: easeOut(p01(t, 68.0, 68.5)), bar: true });
+      } else if (t < 77.60) {
+        // REAL CARAMEL DOG WAGGING TAIL + BALANCED WIPER ARC!
+        await seekVid(VIDS.v_tail, (t - 71.80) * 1.0);
+        drawMedia(VIDS.v_tail, 0, 0, W, H, lerp(1.03, 1.15, p01(t, 71.80, 77.60)), 0, 0);
+        drawVignette(true);
+        if (t > 74.20) {
+          const osc = Math.sin((t - 74.20) * 14.0) * 0.90;
+          const wx = 460, wy = 225;
+          ctx.save(); ctx.strokeStyle = CREAM; ctx.lineWidth = 5; ctx.setLineDash([10, 8]);
+          ctx.beginPath(); ctx.arc(wx, wy, 135, Math.PI*1.08, Math.PI*1.92); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = MEL; ctx.lineWidth = 8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + Math.sin(osc)*135, wy - Math.cos(osc)*135); ctx.stroke();
+          ctx.restore();
+          drawStamp(88, H - 116, 'MODO PARA-BRISA: MÁXIMO', { fontSize: 34, color: MEL, alpha: easeOut(p01(t, 74.25, 74.65)), bar: true });
+        }
+      } else if (t < 79.80) {
+        // REAL HAND OPENING WOODEN DOOR! ("A porta abre...")
+        await seekVid(VIDS.v_door_open, (t - 77.60) * 1.1);
+        drawMedia(VIDS.v_door_open, 0, 0, W, H, lerp(1.04, 1.14, p01(t, 77.60, 79.80)), 0, 0);
+        drawVignette(true);
+      } else {
+        // REAL JOYFUL DOG RUNNING! ("...e vira uma festa sem tamanho pela sala")
+        await seekVid(VIDS.v_run, (t - 79.80) * 0.95);
+        drawMedia(VIDS.v_run, 0, 0, W, H, lerp(1.04, 1.16, p01(t, 79.80, 83.14)), 0, 0);
+        drawVignette(true);
+        if (t > 81.2) drawStamp(W - 88, 128, '10 MINUTOS FORA', { align: 'right', fontSize: 40, alpha: easeOut(p01(t, 81.2, 81.7)), bar: true });
+      }
+    } else if (t < 118.44) {
+      // C06: Quiet Living Room (sofa_1) -> Calm Dog Looking Up -> 2 Personalities Split -> Respiro
+      if (t < 94.00) {
+        await seekVid(VIDS.v_sofa, (t - 83.14) * 0.7);
+        drawMedia(VIDS.v_sofa, 0, 0, W, H, lerp(1.03, 1.14, p01(t, 83.14, 94.00)), lerp(-15, 20, p01(t, 83.14, 94.00)), 0);
+        drawVignette(true);
+        drawStamp(88, 128, '02 / 02 · A SALA QUIETA', { fontSize: 36, alpha: easeOut(p01(t, 83.4, 83.9)), bar: true });
+      } else if (t < 106.00) {
+        drawMedia(IMGS.resp, 0, 0, W, H, lerp(1.03, 1.15, p01(t, 94.00, 106.00)), lerp(20, -25, p01(t, 94.00, 106.00)), 0);
+        drawVignette(true);
+      } else if (t < 116.42) {
+        // Split: "O cão derretido" vs "A pequena realeza"
+        await Promise.all([seekVid(VIDS.v_tend, (t - 106.0) + 1.0), seekVid(VIDS.v_dog1, (t - 106.0) + 2.0)]);
+        drawMedia(VIDS.v_tend, 0, 0, W/2, H, lerp(1.03, 1.12, p01(t, 106.0, 116.42)), 0, 0);
+        drawMedia(VIDS.v_dog1, W/2, 0, W/2, H, lerp(1.03, 1.12, p01(t, 106.0, 116.42)), 0, 0);
+        ctx.fillStyle = CREAM; ctx.fillRect(W/2 - 4, 0, 8, H);
+        drawVignette(true);
+        drawStamp(W*0.25, H - 120, 'O CÃO DERRETIDO', { align: 'center', fontSize: 34, alpha: easeOut(p01(t, 106.3, 106.8)), bar: true });
+        drawStamp(W*0.75, H - 120, 'A PEQUENA REALEZA', { align: 'center', fontSize: 34, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 110.2, 110.7)) });
+      } else {
+        drawMedia(IMGS.resp, 0, 0, W, H, lerp(1.15, 1.22, p01(t, 116.42, 118.44)), 0, -15);
+        drawVignette(true);
+      }
+    } else {
+      // C07 (118.44 - 141.18s): Evolutionary Bridge — Wolf (threat gaze) -> Domestic Dog (new muscle)
+      drawPaper(t);
+      const p = p01(t, 118.44, 141.18);
+      drawHeadline(W/2, 170, 'NA NATUREZA, ENCARAR É DESAFIO.', { align: 'center', fontSize: 54, color: INK, shadow: false, alpha: easeOut(p01(t, 118.8, 119.5)) });
+      // Animated evolutionary line connecting two framed video medallions!
+      await Promise.all([seekVid(VIDS.v_wolf, (t - 118.44) * 0.8), seekVid(VIDS.v_dogc, (t - 118.44) * 0.8)]);
+      const pLine = easeInOut(p01(t, 124.0, 134.0));
+      drawStroke(560, 560, 1360, 560, pLine, MEL, 8);
+      // Left Wolf card
+      drawMedia(VIDS.v_wolf, 140, 320, 440, 460, lerp(1.04, 1.14, p), 0, 0);
+      ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(140, 320, 440, 460);
+      drawStamp(360, 825, 'LOBO · OLHAR = CONFLITO', { align: 'center', fontSize: 24 });
+      // Right Dog card
+      drawMedia(VIDS.v_dogc, 1340, 320, 440, 460, lerp(1.04, 1.14, p), 40, 60);
+      ctx.strokeStyle = MEL; ctx.lineWidth = 6; ctx.strokeRect(1340, 320, 440, 460);
+      drawStamp(1560, 825, 'CÃO · NOVA PEÇA NO ROSTO', { align: 'center', fontSize: 24, bg: MEL, color: '#FFF' });
+      drawStamp(W/2, 560, 'DOMESTICAÇÃO', { align: 'center', fontSize: 26, bg: BG, color: INK, alpha: pLine });
+      drawVignette(false);
+    }
+  }
+
+  // =========================================================================
+  // ACT 1: CAPÍTULO 1 — O MÚSCULO QUE LOBOS NÃO TÊM (C08 - C14: 141.18 - 267.08s)
+  // =========================================================================
+  async function renderAct1(t) {
+    if (t < 143.98) {
+      drawChapterCard(t, 141.18, 143.98, 'CAPÍTULO 01', 'O Músculo Que Lobos Não Têm');
+    } else if (t < 160.32) {
+      // C09: Kaminski 2019 PNAS — 6 Dogs vs 4 Grey Wolves
+      const p = p01(t, 143.98, 160.32);
+      drawMedia(IMGS.q_skull, 0, 0, W, H, lerp(1.02, 1.14, p), lerp(20, -25, p), 0);
+      drawStamp(W/2, 110, 'PNAS · 2019 · JULIANE KAMINSKI', { align: 'center', fontSize: 28, color: MEL, alpha: easeOut(p01(t, 144.2, 144.8)), bar: true });
+      drawStamp(W*0.26, H - 108, '4 LOBOS CINZENTOS', { align: 'center', fontSize: 34, alpha: easeOut(p01(t, 151.0, 151.6)) });
+      drawStamp(W*0.74, H - 108, '6 CÃES DOMÉSTICOS', { align: 'center', fontSize: 34, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 149.5, 150.1)) });
+      drawVignette(false);
+    } else if (t < 189.98) {
+      // C10: Deep zoom comparing LAOM muscle ("cabinho puxador") vs Wolf absent fibers
+      const p = p01(t, 160.32, 189.98);
+      const pShift = easeInOut(p01(t, 178.0, 183.0)); // pans right (dog) -> left (wolf) when talking about wolves!
+      drawMedia(IMGS.q_skull, 0, 0, W, H, lerp(1.22, 1.48, p), lerp(-220, 260, pShift), -20);
+      if (t < 179.0) {
+        drawStamp(88, 128, 'LEVATOR ANGULI OCULI MEDIALIS', { fontSize: 30, color: MEL, alpha: easeOut(p01(t, 168.0, 168.6)), bar: true });
+        if (t > 173.5) drawStamp(88, 206, '“CABINHO PUXADOR” DA SOBRANCELHA', { fontSize: 30, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 173.5, 174.1)) });
+      } else {
+        drawStamp(W - 88, 128, 'LOBOS: AUSENTE OU FIBRAS SOLTAS', { align: 'right', fontSize: 32, alpha: easeOut(p01(t, 179.5, 180.1)), bar: true });
+      }
+      drawVignette(false);
+    } else if (t < 207.26) {
+      // C11: Two optical tricks (baby eyes + sad brow) over halftone eye anatomy
+      const p = p01(t, 189.98, 207.26);
+      drawMedia(IMGS.q2, 0, 0, W, H, lerp(1.02, 1.15, p), lerp(10, -20, p), 0);
+      drawStamp(88, H - 208, 'TRUQUE 1 · OLHOS PARECEM MAIORES (BEBÊ)', { fontSize: 28, alpha: easeOut(p01(t, 195.5, 196.1)), bar: true });
+      drawStamp(88, H - 124, 'TRUQUE 2 · IMITA SOBRANCELHA DE TRISTEZA', { fontSize: 28, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 199.5, 200.1)) });
+      drawVignette(false);
+    } else if (t < 225.36) {
+      // C12: 27 Shelter Dogs vs 9 Wolves + 2-Minute Stopwatch Bar Chart!
+      drawPaper(t);
+      const p = p01(t, 207.26, 225.36);
+      drawHeadline(120, 160, 'TESTE DE COMPORTAMENTO · 2 MINUTOS', { fontSize: 48, color: INK, shadow: false });
+      drawStroke(120, 204, 620, 204, easeOut(p01(t, 207.5, 208.3)), MEL, 7);
+
+      // Animated stopwatch top right
+      const sec = Math.min(120, Math.round(p * 145));
+      const mm = Math.floor(sec / 60), ss = sec % 60;
+      drawStamp(W - 120, 160, `⏱  0${mm}:${String(ss).padStart(2, '0')}`, { align: 'right', fontSize: 40, color: MEL, bar: true });
+
+      // Two clean robust comparative bars
+      const pBar = easeOut(p01(t, 214.0, 219.0));
+      // Bar 1: 27 CÃES
+      ctx.fillStyle = INK; ctx.font = `800 32px ${SANS}`; ctx.textAlign = 'left';
+      ctx.fillText('27 CÃES DE ABRIGO', 120, 420);
+      ctx.fillStyle = MEL;
+      ctx.fillRect(120, 450, lerp(40, 1280, pBar), 86);
+      ctx.fillStyle = '#FFF'; ctx.font = `800 30px ${SANS}`;
+      if (pBar > 0.35) ctx.fillText('MUITO MAIS FREQUÊNCIA E INTENSIDADE', 152, 503);
+
+      // Bar 2: 9 LOBOS
+      ctx.fillStyle = MUTED; ctx.font = `800 32px ${SANS}`;
+      ctx.fillText('9 LOBOS CINZENTOS', 120, 650);
+      ctx.fillStyle = 'rgba(28,28,30,0.22)';
+      ctx.fillRect(120, 680, lerp(40, 240, pBar), 86);
+      ctx.fillStyle = INK; ctx.font = `700 26px ${SANS}`;
+      if (pBar > 0.35) ctx.fillText('RARO / BAIXA INTENSIDADE', 385, 732);
+      drawVignette(false);
+    } else if (t < 243.68) {
+      // C13: Thousands of Years Evolutionary Timeline
+      drawPaper(t);
+      const p = p01(t, 225.36, 243.68);
+      drawHeadline(W/2, 190, 'MILHARES DE ANOS DE CONVIVÊNCIA', { align: 'center', fontSize: 56, color: INK, shadow: false });
+      drawStroke(180, 560, 1740, 560, easeInOut(p01(t, 226.0, 238.0)), MEL, 8);
+      const nodes = [
+        { x: 280, t0: 226.5, label: 'OLHAR EXPRESSIVO', sub: 'Ativa reflexo de cuidado' },
+        { x: 960, t0: 232.0, label: 'MAIS PROTEÇÃO', sub: 'Humanos cuidam mais' },
+        { x: 1640, t0: 237.0, label: 'SELEÇÃO NATURAL', sub: 'Empatia moldou o rosto' },
+      ];
+      nodes.forEach(n => {
+        const pn = easeOut(p01(t, n.t0, n.t0 + 0.6));
+        if (pn <= 0) return;
+        ctx.save(); ctx.globalAlpha = pn;
+        ctx.fillStyle = MEL; ctx.beginPath(); ctx.arc(n.x, 560, 22, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(n.x, 560, 34, 0, Math.PI*2); ctx.stroke();
+        drawStamp(n.x, 460, n.label, { align: 'center', fontSize: 26 });
+        ctx.fillStyle = MUTED; ctx.font = `600 24px ${SANS}`; ctx.textAlign = 'center';
+        ctx.fillText(n.sub, n.x, 635);
+        ctx.restore();
+      });
+      drawVignette(false);
+    } else {
+      // C14 (243.68 - 267.08s): "Basta soltar a palavra RUA!" — REAL DOOR -> PERKED DOG -> WAGGING TAIL!
+      if (t < 251.50) {
+        await seekVid(VIDS.v_door_open, (t - 243.68) * 0.7);
+        drawMedia(VIDS.v_door_open, 0, 0, W, H, lerp(1.03, 1.14, p01(t, 243.68, 251.50)), 0, 0);
+        drawVignette(true);
+        if (t > 246.5) drawHeadline(96, 480, '“RUA?”', { fontSize: 130, color: MEL, alpha: easeOut(p01(t, 246.5, 247.0)) });
+      } else if (t < 259.00) {
+        await seekVid(VIDS.v_dog1, (t - 251.50) + 1.5);
+        drawMedia(VIDS.v_dog1, 0, 0, W, H, lerp(1.04, 1.16, p01(t, 251.50, 259.00)), 0, 0);
+        drawVignette(true);
+        drawStamp(88, H - 120, 'ORELHA EM ALERTA MÁXIMO', { fontSize: 34, color: MEL, alpha: easeOut(p01(t, 251.8, 252.3)), bar: true });
+      } else {
+        await seekVid(VIDS.v_tail, (t - 259.00) + 1.0);
+        drawMedia(VIDS.v_tail, 0, 0, W, H, lerp(1.04, 1.15, p01(t, 259.00, 267.08)), 0, 0);
+        drawVignette(true);
+        drawStamp(W - 88, 128, 'POR QUE PEDIR AJUDA PELO OLHAR?', { align: 'right', fontSize: 32, alpha: easeOut(p01(t, 260.0, 260.6)), bar: true });
+      }
+    }
+  }
+
+  // =========================================================================
+  // ACT 2: CAPÍTULO 2 — A TAREFA IMPOSSÍVEL (C15 - C19: 267.08 - 350.30s)
+  // =========================================================================
+  async function renderAct2(t) {
+    if (t < 269.60) {
+      drawChapterCard(t, 267.08, 269.60, 'CAPÍTULO 02', 'A Tarefa Impossível');
+    } else if (t < 286.72) {
+      // C16: Overhead Floor Plan (Current Biology 2003, Miklósi)
+      drawPaper(t);
+      const p = p01(t, 269.60, 286.72);
+      drawStamp(88, 108, 'CURRENT BIOLOGY · 2003 · ÁDÁM MIKLÓSI', { fontSize: 26, color: MEL, bar: true });
+      drawHeadline(88, 188, 'Planta da Sala de Testes', { fontSize: 54, serif: true, color: INK, shadow: false });
+      // Overhead room box
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(240, 280, 1440, 680);
+      // Container at center
+      const pulse = Math.sin(t * 4) * 6;
+      ctx.fillStyle = MEL; ctx.fillRect(910, 570, 100, 100);
+      ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(910 - pulse/2, 570 - pulse/2, 100 + pulse, 100 + pulse);
+      drawStamp(960, 725, 'RECIPIENTE COM COMIDA', { align: 'center', fontSize: 22 });
+      // Researcher 2 steps away
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(1460, 620, 42, 0, Math.PI*2); ctx.fill();
+      drawStamp(1460, 710, 'PESQUISADOR', { align: 'center', fontSize: 22, bg: MEL, color: '#FFF' });
+      // Two groups entering from left
+      drawStamp(460, 440, 'GRUPO A · CÃES SOCIALIZADOS', { align: 'center', fontSize: 24, alpha: easeOut(p01(t, 279.0, 279.6)), bar: true });
+      drawStamp(460, 800, 'GRUPO B · LOBOS CRIADOS À MÃO', { align: 'center', fontSize: 24, alpha: easeOut(p01(t, 281.5, 282.1)) });
+      drawVignette(false);
+    } else if (t < 302.94) {
+      // C17: 2-Step Container Animation (Open -> Locked!)
+      drawPaper(t);
+      const locked = t >= 294.50;
+      drawHeadline(W/2, 170, locked ? 'RODADA 2 · POTE TRAVADO' : 'RODADA 1 · TAMPA FÁCIL', { align: 'center', fontSize: 58, color: locked ? MEL : INK, shadow: false });
+      // Draw container
+      const bx = W/2 - 190, by = 460, bw = 380, bh = 260;
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+      ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+      // Sliding lid
+      const slide = locked ? 0 : easeInOut(p01(t, 288.0, 291.5)) * 220;
+      ctx.fillStyle = locked ? MEL : INK;
+      ctx.fillRect(bx - 16 + slide, by - 46, bw + 32, 46);
+      if (locked) {
+        const pl = easeOut(p01(t, 294.50, 295.20));
+        ctx.save(); ctx.globalAlpha = pl;
+        // Bold padlock icon right on the lid
+        ctx.strokeStyle = INK; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.arc(W/2, by - 65, 42, Math.PI, 0); ctx.stroke();
+        ctx.fillStyle = INK; ctx.fillRect(W/2 - 58, by - 65, 116, 92);
+        ctx.fillStyle = CREAM; ctx.font = `900 28px ${SANS}`; ctx.textAlign = 'center';
+        ctx.fillText('TRAVADO', W/2, by - 10);
+        ctx.restore();
+      }
+      drawVignette(false);
+    } else if (t < 328.76) {
+      // C18: Split-screen Wolf (brute force on box) vs Dog (turns to look at Researcher!)
+      drawPaper(t);
+      const p = p01(t, 302.94, 328.76);
+      ctx.strokeStyle = 'rgba(28,28,30,0.22)'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(W/2, 110); ctx.lineTo(W/2, H - 110); ctx.stroke();
+
+      // LEFT: WOLF insisting on locked box
+      drawStamp(W*0.25, 160, 'LOBO · FORÇA BRUTA', { align: 'center', fontSize: 34 });
+      const shake = Math.sin(t * 22) * 8;
+      ctx.fillStyle = '#FFF'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+      ctx.fillRect(W*0.25 - 90 + shake, 500, 180, 140); ctx.strokeRect(W*0.25 - 90 + shake, 500, 180, 140);
+      drawHeadline(W*0.25, 570, 'CAIXA', { align: 'center', fontSize: 34, color: INK, shadow: false });
+      ctx.fillStyle = MUTED; ctx.font = `700 26px ${SANS}`; ctx.textAlign = 'center';
+      ctx.fillText('Ignora o humano na sala', W*0.25, 760);
+
+      // RIGHT: DOG stops and looks straight at Researcher!
+      drawStamp(W*0.75, 160, 'CÃO · OLHA PARA O HUMANO', { align: 'center', fontSize: 34, bg: MEL, color: '#FFF' });
+      const pGaze = easeOut(p01(t, 316.0, 321.0));
+      ctx.fillStyle = '#FFF'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+      ctx.fillRect(W*0.64 - 70, 520, 140, 110); ctx.strokeRect(W*0.64 - 70, 520, 140, 110);
+      // Caramel gaze beam to Researcher
+      drawStroke(W*0.64 + 70, 560, W*0.86 - 50, 420, pGaze, MEL, 10);
+      ctx.fillStyle = MEL; ctx.beginPath(); ctx.arc(W*0.86, 400, 54, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#FFF'; ctx.font = `800 20px ${SANS}`; ctx.textAlign = 'center';
+      ctx.fillText('HUMANO', W*0.86, 406);
+      if (t > 322.0) drawStamp(W*0.75, 775, '“ESSA AQUI É COM VOCÊ”', { align: 'center', fontSize: 30, color: MEL, alpha: easeOut(p01(t, 322.0, 322.7)), bar: true });
+      drawVignette(false);
+    } else {
+      // C19 (328.76 - 350.30s): 2 Cognitive Routes (Linear vs Social Triangle!)
+      drawPaper(t);
+      drawHeadline(W/2, 150, 'DUAS ROTAS MENTAIS DIFERENTES', { align: 'center', fontSize: 52, color: INK, shadow: false });
+      // Left: Wolf linear
+      drawStamp(W*0.25, 270, 'LOBO: SÓ O OBJETO', { align: 'center', fontSize: 28 });
+      drawStroke(240, 560, 720, 560, easeOut(p01(t, 330.0, 332.5)), INK, 8);
+      drawStamp(240, 560, 'ANIMAL', { align: 'center', fontSize: 24 });
+      drawStamp(720, 560, 'CAIXA', { align: 'center', fontSize: 24, bg: MUTED });
+      // Right: Dog Social Triangle!
+      drawStamp(W*0.75, 270, 'CÃO: TRIÂNGULO SOCIAL', { align: 'center', fontSize: 28, bg: MEL, color: '#FFF' });
+      const pt = easeOut(p01(t, 334.0, 338.0));
+      drawStroke(1180, 680, 1680, 680, pt, INK, 7);
+      drawStroke(1180, 680, 1430, 390, pt, MEL, 9);
+      drawStroke(1430, 390, 1680, 680, pt, MEL, 9);
+      drawStamp(1180, 680, 'CÃO', { align: 'center', fontSize: 24 });
+      drawStamp(1680, 680, 'PROBLEMA', { align: 'center', fontSize: 24 });
+      drawStamp(1430, 390, 'SEU ROSTO', { align: 'center', fontSize: 26, bg: MEL, color: '#FFF' });
+      drawVignette(false);
+    }
+  }
+
+  // =========================================================================
+  // ACT 3: CAPÍTULO 3 — O ESPELHO QUÍMICO (C20 - C25: 350.30 - 472.98s)
+  // =========================================================================
+  async function renderAct3(t) {
+    if (t < 353.04) {
+      drawChapterCard(t, 350.30, 353.04, 'CAPÍTULO 03', 'O Espelho Químico');
+    } else if (t < 376.70) {
+      // C21: Science 2015 Nagasawa Protocol (30 Dog-Owner pairs vs 11 Wolves, 30 min)
+      drawPaper(t);
+      drawStamp(88, 108, 'SCIENCE · 2015 · MIHO NAGASAWA (JAPÃO)', { fontSize: 26, color: MEL, bar: true });
+      drawHeadline(88, 188, 'O Experimento da Ocitocina', { fontSize: 54, serif: true, color: INK, shadow: false });
+      drawStamp(460, 440, '30 DUPLAS CÃO-TUTOR', { align: 'center', fontSize: 34, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 358.0, 358.8)) });
+      drawStamp(1460, 440, '11 LOBOS + CUIDADORES', { align: 'center', fontSize: 34, alpha: easeOut(p01(t, 366.0, 366.8)) });
+      drawStamp(W/2, 630, '⏱  30 MINUTOS DE INTERAÇÃO LIVRE', { align: 'center', fontSize: 32, alpha: easeOut(p01(t, 362.0, 362.8)), bar: true });
+      drawStamp(W/2, 790, 'MEDIÇÃO DE OCITOCINA: ANTES  →  DEPOIS', { align: 'center', fontSize: 30, bg: BG, color: INK, alpha: easeOut(p01(t, 371.0, 371.8)) });
+      drawVignette(false);
+    } else if (t < 396.16) {
+      // C22: Graphite Oxytocin Infinity Loop (q5) — "A cola social do corpo"
+      const p = p01(t, 376.70, 396.16);
+      drawMedia(IMGS.q5, 0, 0, W, H, lerp(1.02, 1.14, p), lerp(25, -25, p), 0);
+      for (let i = 0; i < 3; i++) {
+        const a = t * 2.0 + i * (Math.PI * 2 / 3);
+        const lx = W/2 + Math.sin(a) * 430, ly = H/2 + 40 + Math.sin(a * 2) * 185;
+        ctx.save(); ctx.fillStyle = 'rgba(200,138,75,0.32)'; ctx.beginPath(); ctx.arc(lx, ly, 24, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = MEL; ctx.beginPath(); ctx.arc(lx, ly, 9, 0, Math.PI*2); ctx.fill(); ctx.restore();
+      }
+      drawStamp(W/2, H - 92, 'A COLA SOCIAL DO CORPO', { align: 'center', fontSize: 32, color: MEL, alpha: easeOut(p01(t, 380.0, 380.8)), bar: true });
+      drawVignette(false);
+    } else if (t < 418.06) {
+      // C23: Comparative Bar Chart — Long Gaze Dogs vs Wolves (Flat 0)
+      drawPaper(t);
+      const pBar = easeOut(p01(t, 398.5, 408.0));
+      drawHeadline(120, 160, 'RESULTADO: SUBIDA DE OCITOCINA', { fontSize: 50, color: INK, shadow: false });
+      drawStroke(120, 204, 620, 204, 1, MEL, 7);
+      // Dogs + Owners
+      ctx.fillStyle = INK; ctx.font = `800 30px ${SANS}`; ctx.textAlign = 'left';
+      ctx.fillText('OLHAR LONGO · HUMANOS', 120, 360);
+      ctx.fillStyle = MEL; ctx.fillRect(120, 384, lerp(30, 1180, pBar), 68);
+      ctx.fillStyle = INK; ctx.fillText('OLHAR LONGO · CÃES', 120, 520);
+      ctx.fillStyle = MEL; ctx.fillRect(120, 544, lerp(30, 1120, pBar), 68);
+      // Wolves
+      ctx.fillStyle = MUTED; ctx.fillText('LOBOS E CUIDADORES', 120, 710);
+      ctx.fillStyle = 'rgba(28,28,30,0.22)'; ctx.fillRect(120, 734, 80, 68);
+      ctx.fillStyle = INK; ctx.font = `800 28px ${SANS}`; ctx.fillText('PARADO NO ZERO', 224, 778);
+      drawVignette(false);
+    } else if (t < 443.44) {
+      // C24: Experiment 2 Nasal Spray -> Respiro with Hand Petting Dog!
+      if (t < 441.26) {
+        drawPaper(t);
+        drawStamp(88, 108, 'EXPERIMENTO 2 · PROVA DE CAUSA', { fontSize: 26, color: MEL, bar: true });
+        drawHeadline(88, 188, 'Spray Nasal de Ocitocina (Só no Cão)', { fontSize: 52, serif: true, color: INK, shadow: false });
+        const p1 = easeOut(p01(t, 421.0, 424.0)), p2 = easeOut(p01(t, 428.0, 433.0));
+        drawStamp(340, 520, '1 · SPRAY SÓ NO CÃO', { align: 'center', fontSize: 28, alpha: p1 });
+        drawStroke(540, 520, 820, 520, p1, MEL, 8);
+        drawStamp(960, 520, '2 · OLHAR DEMORADO', { align: 'center', fontSize: 28, bg: MEL, color: '#FFF', alpha: p2 });
+        drawStroke(1140, 520, 1380, 520, p2, MEL, 8);
+        drawStamp(1580, 520, '3 · SOBE NO HUMANO', { align: 'center', fontSize: 28, alpha: p2, bar: true });
+        ctx.fillStyle = MUTED; ctx.font = `700 28px ${SANS}`; ctx.textAlign = 'center';
+        if (p2 > 0.5) ctx.fillText('Sem o humano nunca ter chegado perto do spray.', W/2, 690);
+        drawVignette(false);
+      } else {
+        await seekVid(VIDS.v_tend, (t - 441.26) + 2.0);
+        drawMedia(VIDS.v_tend, 0, 0, W, H, lerp(1.04, 1.12, p01(t, 441.26, 443.44)), 0, 0);
+        drawVignette(true);
+      }
+    } else {
+      // C25 (443.44 - 472.98s): Living room quietness -> "O que acontece dentro da cabeça dele?"
+      if (t < 458.0) {
+        await seekVid(VIDS.v_sofa, (t - 443.44) * 0.6 + 1.0);
+        drawMedia(VIDS.v_sofa, 0, 0, W, H, lerp(1.03, 1.13, p01(t, 443.44, 458.0)), 0, 0);
+      } else {
+        await seekVid(VIDS.v_up, (t - 458.0) * 0.8 + 2.0);
+        drawMedia(VIDS.v_up, 0, 0, W, H, lerp(1.04, 1.15, p01(t, 458.0, 472.98)), 0, 0);
+      }
+      drawVignette(true);
+      if (t > 459.0) drawHeadline(W/2, H - 150, 'O QUE ELE SENTE DE VERDADE?', { align: 'center', fontSize: 56, color: CREAM, alpha: easeOut(p01(t, 459.0, 459.8)) });
+    }
+  }
+
+  // =========================================================================
+  // ACT 4: CAPÍTULO 4 — DENTRO DO CÉREBRO ACORDADO + FECHO (C26 - C33: 472.98 - 623.0s)
+  // =========================================================================
+  async function renderAct4(t) {
+    if (t < 475.44) {
+      drawChapterCard(t, 472.98, 475.44, 'CAPÍTULO 04', 'Dentro do Cérebro Acordado');
+    } else if (t < 499.20) {
+      // C27: Gregory Berns fMRI Scanner (left side of q6)
+      const p = p01(t, 475.44, 499.20);
+      drawMedia(IMGS.q6, 0, 0, W, H, lerp(1.04, 1.30, p), lerp(180, 260, p), 10);
+      drawStamp(88, 108, 'BEHAVIOURAL PROCESSES · 2015 · GREGORY BERNS', { fontSize: 26, color: MEL, bar: true });
+      drawStamp(88, H - 108, 'CÃES TREINADOS PARA ENTRAR ACORDADOS', { fontSize: 30, alpha: easeOut(p01(t, 487.0, 487.8)), bar: true });
+      drawVignette(false);
+    } else if (t < 520.02) {
+      // C28: 5 Scent Cards sliding in horizontally!
+      drawPaper(t);
+      drawHeadline(W/2, 160, 'OS 5 CHEIROS TESTADOS NA RESSONÂNCIA', { align: 'center', fontSize: 48, color: INK, shadow: false });
+      const cards = [
+        { t0: 506.0, title: '01', label: 'PRÓPRIO\nCHEIRO', hi: false },
+        { t0: 508.2, title: '02', label: 'CÃO DA\nCASA', hi: false },
+        { t0: 511.0, title: '03', label: 'CÃO\nESTRANHO', hi: false },
+        { t0: 513.5, title: '04', label: 'HUMANO\nESTRANHO', hi: false },
+        { t0: 516.0, title: '05', label: 'HUMANO DA CASA\n(AUSENTE)', hi: true },
+      ];
+      cards.forEach((c, idx) => {
+        const pc = easeOut(p01(t, c.t0, c.t0 + 0.55));
+        if (pc <= 0) return;
+        const x = 110 + idx * 348, y = 340 + lerp(40, 0, pc), cw = 316, ch = 410;
+        ctx.save(); ctx.globalAlpha = pc;
+        ctx.fillStyle = c.hi ? MEL : '#FFFFFF';
+        ctx.strokeStyle = c.hi ? MEL : INK; ctx.lineWidth = c.hi ? 6 : 4;
+        ctx.fillRect(x, y, cw, ch); ctx.strokeRect(x, y, cw, ch);
+        ctx.fillStyle = c.hi ? '#FFF' : MEL; ctx.font = `900 54px ${SERIF}`; ctx.textAlign = 'center';
+        ctx.fillText(c.title, x + cw/2, y + 110);
+        ctx.fillStyle = c.hi ? '#FFF' : INK; ctx.font = `800 28px ${SANS}`;
+        c.label.split('\n').forEach((ln, li) => ctx.fillText(ln, x + cw/2, y + 230 + li * 42));
+        ctx.restore();
+      });
+      drawVignette(false);
+    } else if (t < 538.86) {
+      // C29: Zoom into Caudate Nucleus on q6!
+      const p = p01(t, 520.02, 538.86);
+      drawMedia(IMGS.q6, 0, 0, W, H, lerp(1.45, 1.85, p), lerp(-380, -490, p), -24);
+      const wv = (t * 1.4) % 1;
+      ctx.save(); ctx.strokeStyle = `rgba(200,138,75,${(1-wv)*0.85})`; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(1120, 540, 50 + wv * 165, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+      drawStamp(W/2, H - 104, 'NÚCLEO CAUDADO · PAINEL DE RECOMPENSA', { align: 'center', fontSize: 34, color: MEL, bar: true });
+      drawVignette(false);
+    } else if (t < 565.20) {
+      // C30: 5-Bar Brain Activation Chart -> HUMANO DA CASA WINS! -> 3.5s Respiro!
+      if (t < 561.64) {
+        drawPaper(t);
+        const pb = easeOut(p01(t, 540.0, 548.0));
+        drawHeadline(120, 140, 'RESPOSTA DO NÚCLEO CAUDADO', { fontSize: 50, color: INK, shadow: false });
+        drawStroke(120, 184, 620, 184, 1, MEL, 7);
+        const bars = [
+          { lbl: 'HUMANO DA CASA (AUSENTE)', w: 1220, hi: true },
+          { lbl: 'CÃO DA MESMA CASA', w: 720, hi: false },
+          { lbl: 'PRÓPRIO CHEIRO', w: 540, hi: false },
+          { lbl: 'CÃO ESTRANHO', w: 460, hi: false },
+          { lbl: 'HUMANO ESTRANHO', w: 420, hi: false },
+        ];
+        bars.forEach((b, i) => {
+          const y = 270 + i * 130;
+          ctx.fillStyle = b.hi ? INK : MUTED; ctx.font = `800 26px ${SANS}`; ctx.textAlign = 'left';
+          ctx.fillText(b.lbl, 120, y);
+          ctx.fillStyle = b.hi ? MEL : 'rgba(28,28,30,0.22)';
+          ctx.fillRect(120, y + 18, lerp(30, b.w, pb), 56);
+        });
+        if (t > 552.0) drawStamp(W - 100, H - 100, 'SEM PETISCO · SÓ O SEU CHEIRO', { align: 'right', fontSize: 32, color: MEL, alpha: easeOut(p01(t, 552.0, 552.8)), bar: true });
+        drawVignette(false);
+      } else {
+        drawMedia(IMGS.resp, 0, 0, W, H, lerp(1.03, 1.12, p01(t, 561.64, 565.20)), 0, 0);
+        drawVignette(true);
+      }
+    } else if (t < 580.88) {
+      // C31: Full-Circle Return to Window & Calm Living Room
+      if (t < 573.0) {
+        drawMedia(IMGS.janela, 0, 0, W, H, lerp(1.03, 1.13, p01(t, 565.20, 573.0)), lerp(-15, 20, p01(t, 565.20, 573.0)), 0);
+      } else {
+        await seekVid(VIDS.v_tend, (t - 573.0) + 1.0);
+        drawMedia(VIDS.v_tend, 0, 0, W, H, lerp(1.04, 1.13, p01(t, 573.0, 580.88)), 0, 0);
+      }
+      drawVignette(true);
+    } else if (t < 611.72) {
+      // C32: Serene Close-Up + 3 Takeaways -> Silent Breath
+      await seekVid(VIDS.v_dog1, (t - 580.88) * 0.7 + 1.0);
+      drawMedia(VIDS.v_dog1, 0, 0, W, H, lerp(1.03, 1.14, p01(t, 580.88, 611.72)), 0, 0);
+      drawVignette(true);
+      if (t > 594.0 && t < 609.0) {
+        drawStamp(88, H - 270, '1 · UM MÚSCULO QUE NENHUM LOBO TEM', { fontSize: 28, alpha: easeOut(p01(t, 594.5, 595.2)), bar: true });
+        drawStamp(88, H - 190, '2 · UM HORMÔNIO QUE SOBE NOS DOIS', { fontSize: 28, alpha: easeOut(p01(t, 597.5, 598.2)), bar: true });
+        drawStamp(88, H - 110, '3 · UM CÉREBRO QUE GUARDA O SEU CHEIRO', { fontSize: 28, bg: MEL, color: '#FFF', alpha: easeOut(p01(t, 600.5, 601.2)) });
+      }
+    } else {
+      // C33 (611.72 - 623.0s): Clean Closing Engagement Card on #F5F3EF
+      drawPaper(t);
+      const p = easeOut(p01(t, 611.8, 612.6));
+      ctx.save(); ctx.globalAlpha = p;
+      ctx.fillStyle = MEL; ctx.font = `800 24px ${SANS}`; ctx.textAlign = 'center';
+      ctx.fillText('NIMEL', W/2, 310);
+      ctx.fillStyle = INK; ctx.font = `700 62px ${SERIF}`;
+      ctx.fillText('Qual é o jeitão do seu cachorro', W/2, 460);
+      ctx.fillText('quando quer chamar a sua atenção?', W/2, 540);
+      drawStroke(W/2 - 220, 620, W/2 + 220, 620, easeOut(p01(t, 613.0, 614.2)), MEL, 7);
+      ctx.fillStyle = MUTED; ctx.font = `600 28px ${SANS}`;
+      ctx.fillText('Conta aqui nos comentários.', W/2, 700);
+      ctx.restore();
+      drawVignette(false);
+    }
+  }
+
+  window.seek = async (t) => {
+    ctx.clearRect(0, 0, W, H);
+    if (t < 141.18) await renderAct0(t);
+    else if (t < 267.08) await renderAct1(t);
+    else if (t < 350.30) await renderAct2(t);
+    else if (t < 472.98) await renderAct3(t);
+    else await renderAct4(t);
+  };
+
+  Promise.all([
+    ...Object.entries(VID_LIST).map(async ([k, u]) => { VIDS[k] = await loadVideo(u); }),
+    ...Object.entries(IMG_LIST).map(async ([k, u]) => { IMGS[k] = await loadImage(u); }),
+  ]).then(async () => {
+    await window.seek(0);
+    window.__ready = true;
+  }).catch((e) => { window.__error = String(e); });
+})();
+</script>
+</body>
+</html>

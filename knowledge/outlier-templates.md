@@ -1,36 +1,28 @@
 # Baú de Templates de Outliers (Cross-Nicho)
 
-> Origem: insumo `https://youtu.be/kpCOGP-U6jA` (2026-11-28, opinião — em validação no experimento `E3` em `channels/pt-br-historia/experiments.md`).
-> Regra de modelagem (`knowledge/modeling.md`): extrair **apenas a estrutura**, nunca copiar palavras (`packaging_check.py` barra ≥ 70% de similaridade). Todo fato ou promessa precisa ser verdadeiro e cumprido no roteiro.
+> Origem: vídeo de referência `kpCOGP-U6jA` (ref: kpCOGP-U6jA; usuário, 2026-11-28 — em validação no experimento `E3` em `knowledge/experimentos.md`).
+> Regra de modelagem (`knowledge/modeling.md`): extrair **apenas a estrutura**, nunca copiar palavras (usuário, 2026-11-19, 2026-12-02). Todo fato ou promessa precisa ser verdadeiro e cumprido no roteiro (ref: SXN9SMLWLzw 49:32; 5wvmDSMH9AM 3:46).
 
 ## Como alimentar o baú (sem ferramenta paga)
-1. **Critérios de seleção de outlier:** vídeo com `≥ 3×` a mediana dos 5 vídeos anteriores e 5 posteriores do próprio canal (ou `views > inscritos` em canal pequeno), `≥ 100 mil` views e publicado nos últimos `3–6 meses` (máx. 1–2 anos).
-2. **Garimpo cross-nicho em inglês:** buscar em nichos vizinhos (documentário, ciência, arqueologia, arquitetura, psicologia, mistérios reais) via `yt-dlp` ou feed de pesquisa.
-3. **Formato de 3 linhas (extração):**
+1. **Critérios de seleção de outlier (variante E3):** vídeo com `≥ 3×` a mediana dos 5 vídeos anteriores e 5 posteriores do próprio canal (ou `views > inscritos` em canal pequeno), `≥ 100 mil` views e publicado nos últimos `3–6 meses` (máx. 1–2 anos) (ref: kpCOGP-U6jA; BSx1r5kj_OE 6:35, 6:43). *(Nota: para recência no radar do canal vale a janela do usuário `7–120 d` em `rubrics/idea-scoring.md` e `> 14 d` em `BSx1r5kj_OE 5:06`.)*
+2. **Garimpo cross-nicho em inglês e lista "Model Ten":** manter uma lista fixa de ~10 canais de outros nichos com formato parecido ("Model Ten") para extrair estruturas de vídeos outliers (ref: SXN9SMLWLzw 31:04), além do garimpo em nichos vizinhos (documentário, ciência, arqueologia, arquitetura, psicologia, mistérios reais) via `yt-dlp` ou feed de pesquisa (ref: kpCOGP-U6jA; usuário, 2026-11-28, E3).
+3. **Formato de 3 linhas (extração):** (ref: kpCOGP-U6jA; cF0wTWOQE1s 1:31)
    - **Original:** título traduzido + fonte (canal / múltiplo / data).
    - **Template:** substituir elementos específicos por variáveis `[X]`, `[Y]`, `[Z]`.
-   - **Aplicação ao canal:** testar no tema do vídeo atual (sem autocrítica inicial; filtrar depois pela rubrica de `rubrics/packaging.md`).
+   - **Aplicação ao canal:** testar no tema do vídeo atual e filtrar por `rubrics/packaging.md`.
 
-## Templates de Título (base inicial)
-| # | Template parametrizado | Mecânica | Exemplo aplicado ao nicho de história |
-|---|---|---|---|
-| O1 | `O [lugar comum] que escondia [descoberta/segredo] em [local]` | Contraste cotidiano vs. oculto | *O estacionamento que escondia um cemitério em Salvador* |
-| O2 | `Como [instituição/cidade] apagou [algo gigantesco] embaixo de [lugar comum]` | Ação ativa + mistério material | *Como Salvador apagou um cemitério embaixo de um estacionamento* |
-| O3 | `[Objeto simples] que revelou [segredo histórico] depois de [tempo]` | Objeto-chave + virada | *A cruz num mapa antigo que revelou um cemitério em Salvador* |
-| O4 | `[Ação/Hábito] é [superpoder/arma] — e [inimigo em comum] tentou esconder isso` | Tensão + antagonista claro | *Ler era um crime — e o Império tentou apagar quem sabia* |
-| O5 | `De [estado inicial improvável] a [resultado histórico]: como [personagem/grupo] mudou [área]` | Arco de transformação | *De mapa esquecido a sítio arqueológico: como acharam o cemitério* |
-| O6 | `Por que [grupo/cidade] [fez escolha contraintuitiva] (e o que aconteceu depois)` | Pergunta com lacuna + consequência | *Por que Salvador proibiu enterros nas igrejas (e o que aconteceu depois)* |
-| O7 | `A [ciência/lógica] por trás de [evento extremo] — e como [grupo] sobreviveu` | Explicação estrutural + estaca | *A engenharia por trás do maior aterro que escondeu um cemitério* |
+## Templates de Título
+Extrair templates diretamente de outliers reais garimpados pelo formato de 3 linhas acima (ref: kpCOGP-U6jA; cF0wTWOQE1s 1:31; SXN9SMLWLzw 31:04).
 
-## Método "Frankenstein" de Embalagem (2 camadas na Thumbnail)
-Ao criar os 3 conceitos de thumbnail em `package`:
-1. **Camada Design (layout visual):** escolher a composição/enquadramento de 1 outlier visual validado (sempre respeitando a regra do canal: imagem gerada no **Google Flow**, nunca quadro do vídeo por código; pessoa grande à direita ocupando ⅓+, fundo dramático, canto inferior direito livre).
-2. **Camada Copy (texto curto):** escolher o padrão de texto (1 a 4 palavras, uma em amarelo) de **outro** outlier, complementando o título sem repeti-lo.
+## Método "Frankenstein" de Embalagem (variante de teste E3)
+Ao criar os 3 conceitos de thumbnail em `package` (ref: kpCOGP-U6jA; usuário, 2026-11-28, experimento E3):
+1. **Camada Design (layout visual):** escolher a composição/enquadramento de 1 outlier visual validado (respeitando a regra do canal: imagem gerada no **Google Flow**, nunca quadro do vídeo por código — usuário, 2026-11-25; canto inferior direito livre para o tempo do vídeo).
+2. **Camada Copy (texto curto):** escolher o padrão de texto (até 5 palavras — ref: 0TolBiTrUg4 17:04, 17:09; SXN9SMLWLzw 43:45) de **outro** outlier, complementando o título sem repeti-lo.
 3. **Combinação no vídeo:** título (template A) + design de thumb (outlier B) + copy de thumb (outlier C) + estrutura narrativa validada (`research.md`).
 
 ## Regra de Portfólio (evitar máximo local)
-- **70–80%** dos vídeos usando estruturas/templates validados (previsibilidade).
-- **20–30%** de risco criativo em ângulos ou embalagens experimentais, marcados em `experiments.md`.
+- **Variante E3:** 70–80% dos vídeos usando estruturas/templates validados e 20–30% de risco criativo marcados em `experiments.md` (ref: kpCOGP-U6jA; usuário, 2026-11-28).
+- **Referência Aprilynne:** 1 vídeo experimental a cada 5–6 vídeos comprovados (ref: 6YiBI17oICI 13:35).
 
 ## Outliers Reais Garimpados (Descoberta / Mistério Histórico — 2026-11-28)
 Dados coletados via `yt-dlp` em `media/insumos/outliers-cemiterio/outliers.json` (múltiplo = views ÷ mediana recente do canal):

@@ -1,0 +1,41 @@
+{
+  "engine": "kokoro-onnx",
+  "model": "kokoro-v1.0",
+  "license": "Apache-2.0",
+  "voice": "pm_santa",
+  "speed": 0.88,
+  "sampleRate": 24000,
+  "duration": 14.969,
+  "paragraphs": [
+    {
+      "index": 0,
+      "text": "O perigo que seu cachorro sente pode estar em você.",
+      "start": 0.0,
+      "end": 4.927
+    },
+    {
+      "index": 1,
+      "text": "Ele largou a porta e cravou os olhos no seu corpo.",
+      "start": 4.927,
+      "end": 8.167
+    },
+    {
+      "index": 2,
+      "text": "Ele capta sinais no seu hálito e no seu suor que escapam ao nariz humano.",
+      "start": 8.717,
+      "end": 14.969
+    }
+  ],
+  "respiros": [
+    {
+      "start": 3.327,
+      "end": 4.927,
+      "note": "a silhueta desfocada do dono brilha em âmbar enquanto as orelhas do cão giram saindo da porta"
+    },
+    {
+      "start": 13.369,
+      "end": 14.969,
+      "note": "a pluma âmbar alcança o focinho úmido do cão enquanto o humano segue imóvel"
+    }
+  ]
+}

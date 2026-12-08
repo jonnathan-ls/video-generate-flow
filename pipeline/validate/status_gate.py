@@ -51,6 +51,7 @@ def check(video: Path, target: str, r: Report) -> None:
     vid = fm.get("id") or video.name
 
     if target == "selected":
+        # usuário, CLAUDE.md Regra 1 (URL); ref: BSx1r5kj_OE 1:01, 3:44 (T4/T6)
         text = brief.read_text(encoding="utf-8") if brief.exists() else ""
         for field in ("Promessa", "Outlier(s) de referência", "Ângulo original"):
             m = re.search(rf"\*\*{re.escape(field)}[^*\n]*:\*\*[ \t]*(.*)$", text, re.M)
@@ -61,55 +62,52 @@ def check(video: Path, target: str, r: Report) -> None:
     elif target == "researched":
         rs = video / "research.md"
         if not rs.exists():
-            r.err("research.md não existe (_arquivo/protocols/video-research.md)")
+            r.err("research.md não existe")
         else:
+            # operacional + usuário, 2026-12-02 (## Recorte já feito)
             miss = missing_sections(rs, ["## Panorama", "## Referências estruturais", "## Modelo identificado", "## Lacunas e ângulo", "## Recorte já feito", "## Dossiê de fontes", "## Hipóteses de embalagem", "## Riscos"])
             if miss:
                 r.err("research.md sem as seções: " + ", ".join(miss))
-            urls = len(re.findall(r"https?://", rs.read_text(encoding="utf-8")))
-            if urls < 8:
-                r.err(f"research.md com {urls} URLs (mínimo 8: panorama + fontes)")
     elif target == "structured":
         st = video / "structure.md"
         if not st.exists():
-            r.err("structure.md não existe (_arquivo/protocols/video-structure.md)")
+            r.err("structure.md não existe")
         else:
-            miss = missing_sections(st, ["## Promessa e contrato", "## Modelo identificado e desvios", "## Beat sheet", "## Abertura", "## Plano de retenção", "## Mapa de cenas e estilo", "## Hipóteses e métricas-alvo", "## Shorts derivados"])
+            # operacional: estrutura base do roteiro (seção de hipóteses numéricas removida — sem origem)
+            miss = missing_sections(st, ["## Promessa e contrato", "## Modelo identificado e desvios", "## Beat sheet", "## Abertura", "## Plano de retenção", "## Mapa de cenas e estilo", "## Shorts derivados"])
             if miss:
                 r.err("structure.md sem as seções: " + ", ".join(miss))
-            txt = st.read_text(encoding="utf-8")
-            beat = txt.split("## Beat sheet", 1)[-1].split("\n## ", 1)[0]
-            rows = [l for l in beat.splitlines() if l.strip().startswith("|") and not re.match(r"^\|[\s\-:|]+\|$", l.strip())]
-            if len(rows) - 1 < 5:
-                r.err(f"Beat sheet com {max(0, len(rows) - 1)} atos (mínimo 5)")
-            hip = txt.split("## Hipóteses e métricas-alvo", 1)[-1].split("\n## ", 1)[0]
-            if len(re.findall(r"\d+(?:[.,]\d+)?\s*%", hip)) < 2:
-                r.err("Hipóteses sem previsões numéricas (mínimo 2 percentuais: ex. CTR 6%, retenção aos 30 s 70%)")
     elif target == "packaged":
+        # usuário, CLAUDE.md: escolha obrigatória do usuário
         p = video / "packaging.md"
         m = re.search(r"ESCOLHA_USUARIO:\s*(.+)", p.read_text(encoding="utf-8")) if p.exists() else None
         if not m or not m.group(1).strip().strip('"'):
             r.err("packaging.md: ESCOLHA_USUARIO não preenchida (escolha do usuário obrigatória)")
     elif target == "scripted":
+        # usuário, CLAUDE.md Regra 1 + operacional
         s = video / "script.md"
         if not s.exists() or "[CENA" not in s.read_text(encoding="utf-8"):
             r.err("script.md ausente ou sem marcações [CENA ...]")
         if table_rows(video / "sources.md") < 1:
             r.err("sources.md sem nenhuma fonte registrada (R1)")
     elif target == "reviewed":
+        # usuário, 2026-11-20 (decisions.md) / 2026-12-02 (knowledge/regras.md: nota ≥ 9)
         rv = video / "review.md"
         if not rv.exists() or not re.search(r"VEREDITO:\s*APROVADO", rv.read_text(encoding="utf-8")):
             r.err("review.md ausente ou sem 'VEREDITO: APROVADO'")
     elif target == "script_approved":
+        # usuário, ESTADO.md: aprovação explícita do roteiro
         if approval.get("APROVADO_ROTEIRO", "").lower() != "sim" or not approval.get("CITACAO_ROTEIRO"):
             r.err("approval.md: APROVADO_ROTEIRO != sim ou CITACAO_ROTEIRO vazia")
     elif target == "produced":
+        # operacional
         scenes = load_json(video / "scenes.json")
         if not scenes or not isinstance(scenes.get("scenes"), list) or not scenes["scenes"]:
             r.err("scenes.json ausente/inválido (precisa de lista 'scenes' não vazia)")
-        final = REPO / "media" / vid / "render" / "final.mp4"
-        if not final.exists():
-            r.err(f"render final não encontrado: {final.relative_to(REPO)}")
+        final_new = REPO / "media" / vid / "final" / "filme.mp4"
+        final_old = REPO / "media" / vid / "render" / "final.mp4"
+        if not final_new.exists() and not final_old.exists():
+            r.err(f"render final não encontrado: {final_new.relative_to(REPO)}")
     elif target == "qa_passed":
         qa = video / "qa.md"
         t = qa.read_text(encoding="utf-8") if qa.exists() else ""

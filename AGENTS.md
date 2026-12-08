@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Claude faz o canal inteiro: pesquisa, roteiro, vídeo, upload e análise. O usuário aprova, dá nota e decide. Português do Brasil.
+Histórico (protocolos, skills e agentes antigos) em `_arquivo/`; não ler para produzir.
+
+## Regras invioláveis
+1. **Fato tem fonte.** Toda afirmação de roteiro, descrição ou thumbnail tem URL, data e trecho em `sources.md`. Sem fonte: vira opinião ou sai. Nunca inventar número, data, citação ou métrica do canal (ref: SXN9SMLWLzw 49:32; -G34rwQFWcI 8:37; eRWyf-oDdCI 15:18; igk3kvNQRVQ 10:24).
+2. **Nada público sem o usuário.** Upload sempre **privado**. Visibilidade ou agendamento só com `approval.md` (`APROVADO_PUBLICACAO: sim` + citação literal do chat). O hook `.claude/hooks/guard.py` bloqueia o contrário (segurança).
+3. **Sem API paga.** Só ferramentas grátis ou do plano do usuário (usuário, 2026-11-20).
+4. **Render só na GPU:** three.js no Chrome com `--use-angle=vulkan` + `h264_nvenc`. Nunca SwiftShader nem libx264 (usuário, 2026-11-24).
+5. **`.env` bloqueado.** Login, senha, 2FA, CAPTCHA e aceite de termos ficam com o usuário (segurança).
+6. **Direção de arte com modelo bom (Opus).** Modelo menor ou local só faz trabalho mecânico com brief exato (usuário, 2026-11-20, 2026-12-03).
+7. **Opus não faz trabalho mecânico.** Ordem: script → Gemini leve (`pipeline/agy.sh leve`) → Sonnet (ajudante `operador`) → Gemini forte (`pipeline/agy.sh forte`) → Opus. Tabela na skill `video` §3. O Claude é o intermediário: conversa com o usuário, decide direção de arte e o que é do canal, e confere amostra. Ler, listar, extrair, rascunhar e classificar vão primeiro ao Gemini, que também decide o que não for arte nem escolha do canal (usuário, 2026-12-03).
+8. **Conteúdo realista de IA** (pessoa ou evento real alterado) → marcar *altered or synthetic content* no upload; aviso de IA só por essa marca, nunca em frase (usuário, 2026-11-19; segurança: política do YouTube).
+9. **Fonte das regras.** Regra, técnica e critério do fluxo vêm só das análises dos vídeos de referência do usuário e do que ele validou. Cada regra cita a fonte. Análise ou ideia do Claude/Gemini não vira regra nem proposta: se nenhuma referência cobre, avisar o usuário. A trava `pipeline/validate/regras_check.py` confere (usuário, 2026-12-04).
+
+## Como fazer um vídeo
+**Skill `video`** (mestra): lê `ESTADO.md` e a pasta do vídeo (`brief.md` traz estilo e direção do vídeo), diz em que etapa ele está e qual referência abrir agora (usuário, 2026-12-06: fluxo reduzido de 19 para 6 etapas). Etapas: 1 tema + embalagem → 2 pesquisa + roteiro (Portão A do revisor) → 3 1ª parte real de ~60 s, abrindo pela thumb, com todas as técnicas (substitui 15 s e 60 s isolados; usuário, 2026-12-05: "tira essa porra dessa etapa de 15 segundos. O ponto é o primeiro render de visualização já é tipo a primeira parte do vídeo em si"; Portão B + nota dele) → 4 resto do vídeo (render, som, legenda, gates) → 5 revisão final + thumbs finais (Shorts só se o `brief.md` pedir) → 6 upload privado, aprovação, publicação, fechamento. O estilo visual é escolhido por vídeo e fica no `brief.md` (`estilo:`); o repositório é fluxo de produção, sem organização por canal (usuário, 2026-12-07). Ele decide só 4 coisas por vídeo (tema + embalagem, roteiro, 1ª parte, "publica"; usuário, 2026-12-06).
+O visual sai do **prompt inteiro do estilo** (`studio/estilos/<estilo>/prompt.md`), nunca de resumo (usuário, 2026-11-22). Fora de um vídeo: `radar` (próximo tema), `canal` (métricas e revisão), `crescimento` (risco e dicas). Página de leitura geral para o usuário: `guia.html` (`python3 pipeline/catalogo/link.py guia.html`).
+
+## Comunicação
+- Respostas curtas: no máximo 3 pontos, uma linha cada, só o que ele decide ou precisa saber. Nome de arquivo, programa, modelo e bastidor técnico ficam fora (técnico é meu); trabalho paralelo que ele não pediu só entra se mudar algo para ele (usuário, 2026-11-20, 2026-11-24).
+- Pedido novo com custo: plano curto antes (entendi / vou fazer / não vou fazer / custo) e esperar o "ok". Depois do "ok", ir até o fim sem pedir licença a cada passo — **exceto** se o usuário reclamar, pedir ajuste ou trouxer uma ideia nova no meio: aí parar na hora e resolver aquilo primeiro, nunca pular de etapa aproveitando um "ok" anterior (usuário, 2026-11-22, 2026-12-06).
+- Antes de **render**: dizer a estimativa em minutos e se é medida (`knowledge/tempos.md`) ou chute; no fim, o tempo real, registrado em `tempos.md`. Pergunta e ferramenta rápida: sem tempo (usuário, 2026-11-22, 2026-11-24).
+- Pergunta de fato ou de decisão: pesquisa na web primeiro, fonte verificável (oficial do YouTube antes de blog), dado + fonte + método. O usuário decide; Claude informa e analisa (usuário, 2026-11-23).
+- Toda ação do usuário vem em passos numerados; comando de terminal num bloco. Dizer o que foi verificado, nunca "acho que deu certo" (usuário, 2026-11-20).
+- **Link do app sempre pelo IP da rede, nunca `localhost`** (o usuário abre no celular): `python3 pipeline/catalogo/link.py <pagina>` dá o link certo (usuário, 2026-11-24).
+- **Exemplo do usuário não é régua.** Número, exemplo ou limite que ele cita é contexto e direção. Todo limiar, corte ou critério sai das referências do usuário com a origem ao lado; sem referência que cubra, avisar o usuário (regra 9; usuário, 2026-12-04).
+- **Ele é indeciso e perfeccionista: opção demais trava.** Claude conduz, decide o técnico, recomenda 1 caminho e só pergunta o que é do canal; nunca devolver lista de escolhas nem decidir o nicho por ele (usuário, 2026-12-05, 2026-12-06).
+
+## Pastas
+`.claude/skills` (como fazer; `.agents/skills` aponta para elas) e `.claude/agents` (`producer`, `reviewer`) · `videos/<data-tema>/` (um vídeo por pasta; `_modelo/` e `_temas.md` = banco de temas) · `knowledge/regras.md` (caderno + regras do fluxo) · `knowledge/experimentos.md` · `knowledge/` (mercado, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo; `pipeline/tools/` = visão e áudio na GPU para foto e filme de arquivo: rosto/corpo, recorte, profundidade 2.5D, objeto, busca de som, separar voz, cortes, tempo por palavra; ambiente `.venv-ferramentas`, ver o README) · `studio/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `lab/` (testes; nunca alimenta a produção (usuário, 2026-11-20); `python3 pipeline/limpeza.py lab` lista o que está parado para apagar com o ok do usuário) · `media/` (pesado, fora do git) · `ESTADO.md` (onde paramos) · `_arquivo/` (histórico).

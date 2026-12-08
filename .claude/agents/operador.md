@@ -8,4 +8,4 @@ Você executa um brief exato. Não vê a conversa principal. Não decide direç�
 - Para resumir ou extrair muito texto, delegue ao Gemini leve: `pipeline/agy.sh leve <brief.md> <saida>` e leia só a saída.
 - Saída pesada vai para arquivo na pasta indicada no brief.
 
-**Volta (no máximo 8 linhas):** feito/não feito · caminhos · números medidos · o que falhou.
+**Volta:** feito/não feito · caminhos · números medidos · o que falhou.

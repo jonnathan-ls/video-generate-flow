@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Validador do render final (cena ou vídeo inteiro): volume, picos, tela preta, quadro congelado e silêncio.
 
-Uso: python3 pipeline/validate/render_check.py <video.mp4> [--dur 21.4] [--json saida.json] [--freeze 2.0]
+Uso: python3 pipeline/validate/render_check.py <video.mp4> [--dur 21.4] [--json saida.json] [--freeze 3.0]
 Sai com código 1 se algum critério FALHAR. Só lê o arquivo; nunca o altera.
 
-Critérios (YouTube normaliza para cerca de -14 LUFS; R16 exige voz sempre entendível; R18 proíbe imagem parada):
-- loudness integrado entre -16 e -12 LUFS; true peak <= -1,0 dBTP;
-- tela preta > 0,5 s fora do primeiro e do último segundo = FALHA;
-- quadro congelado > --freeze s (padrão 2,0) = FALHA (imagem parada; R18);
-- silêncio < -45 dB por > 1,5 s fora das pontas = FALHA (narração caiu);
-- duração diferente da esperada (--dur) em mais de 0,3 s = FALHA.
+Critérios:
+- loudness integrado entre -16 e -12 LUFS (operacional: YouTube normaliza para -14 LUFS); true peak <= -1,0 dBTP (operacional);
+- tela preta > 0,5 s fora do primeiro e do último segundo = FALHA (operacional; usuário, 2026-11-28 knowledge/regras.md Regra 24);
+- quadro congelado > --freeze s (padrão 3,0) = FALHA (usuário, 2026-11-19 knowledge/regras.md Regra 1: nada parado > ~3 s);
+- silêncio < -45 dB por > 1,5 s fora das pontas = FALHA (ref: externas/ampulheta-primeira-guerra.md L19 + operacional);
+- duração diferente da esperada (--dur) em mais de 0,3 s = FALHA (operacional).
 Decodifica com -hwaccel cuda quando disponível (regra: GPU).
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def main() -> int:
     ap.add_argument("video")
     ap.add_argument("--dur", type=float)
     ap.add_argument("--json")
-    ap.add_argument("--freeze", type=float, default=2.0)
+    ap.add_argument("--freeze", type=float, default=3.0)  # usuário, 2026-11-19 (knowledge/regras.md Regra 1: nada parado > ~3 s)
     a = ap.parse_args()
     total = duration(a.video)
     hw = ["-hwaccel", "cuda"]
@@ -67,11 +67,11 @@ def main() -> int:
     silence = [x for x in spans(alog, "silence", total) if inner(*x)]
 
     checks = {
-        "loudness": {"ok": -16 <= lufs <= -12, "valor": f"{lufs:.1f} LUFS (alvo -14 ±2)"},
-        "true_peak": {"ok": tp <= -1.0, "valor": f"{tp:.1f} dBTP (máx. -1,0)"},
-        "tela_preta": {"ok": not black, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in black]},
-        "congelado": {"ok": not freeze, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in freeze]},
-        "silencio": {"ok": not silence, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in silence]},
+        "loudness": {"ok": -16 <= lufs <= -12, "valor": f"{lufs:.1f} LUFS (alvo -14 ±2)"},  # operacional (YouTube -14 LUFS)
+        "true_peak": {"ok": tp <= -1.0, "valor": f"{tp:.1f} dBTP (máx. -1,0)"},             # operacional (anti-clipping AAC)
+        "tela_preta": {"ok": not black, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in black]},  # operacional; usuário, 2026-11-28 (knowledge/regras.md Regra 24)
+        "congelado": {"ok": not freeze, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in freeze]}, # usuário, 2026-11-19 (knowledge/regras.md Regra 1: ~3 s)
+        "silencio": {"ok": not silence, "valor": [f"{s:.2f}-{e:.2f}s" for s, e in silence]},# ref: externas/ampulheta-primeira-guerra.md L19 + operacional
     }
     if a.dur is not None:
         checks["duracao"] = {"ok": abs(total - a.dur) <= 0.3, "valor": f"{total:.2f}s (esperado {a.dur:.2f}s)"}

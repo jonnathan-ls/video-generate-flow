@@ -2,7 +2,7 @@
 """Troca os efeitos sintetizados do kit pelos do Earshot (padrão do canal desde 2026-11-25; validado no cemitério 15 s).
 
 O kit continua decidindo QUANDO e COM QUE FORÇA cada som toca (eventos + faixas sintetizadas). Este script só troca
-o timbre: para cada evento gera o som no Earshot (licença MIT, fontes CC0; knowledge/licenses.md), põe o pico do som
+o timbre: para cada evento gera o som no Earshot, põe o pico do som
 no instante do evento e iguala o nível ao do som sintetizado naquele ponto (RMS em [t−0,1; t+0,25] s, teto de 1,6× o
 pico original). O evento vai para a mesma faixa (ação ou fundo) onde o som sintetizado estava.
 

@@ -1,0 +1,8 @@
+{
+  "scenes": [
+    { "id": "S01", "start": 0.0,   "end": 15.48, "kind": "scene" },
+    { "id": "S02", "start": 15.48, "end": 33.85, "kind": "scene" },
+    { "id": "S03", "start": 33.85, "end": 44.55, "kind": "scene" },
+    { "id": "S04", "start": 44.55, "end": 65.00, "kind": "scene" }
+  ]
+}
