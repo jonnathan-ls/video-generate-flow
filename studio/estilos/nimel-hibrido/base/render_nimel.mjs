@@ -68,6 +68,20 @@ const MIME = {
 
 const BASE_KIT_DIR = path.join(REPO, 'studio/estilos/nimel-hibrido/base');
 
+// Toda função `function drawAlgo(` da cena vira elemento arrastável na mesa, sem marcar nada à mão.
+// Mesma regra de auto_desenhos() em pipeline/catalogo/mesa.py (mesa e render têm de dar as mesmas chaves).
+// Entra na mesma linha do `})();` final: os números de linha (parte da chave) não mudam.
+// Pedido do usuário (2026-12-08): "tudo que for novo... ser automaticamente mexível sozinho".
+function injetaAutoDesenhos(html) {
+  const fim = html.lastIndexOf('})();', html.lastIndexOf('</script>'));
+  if (fim < 0) return html;
+  const nomes = [...new Set([...html.matchAll(/\bfunction\s+(draw[A-Za-z0-9_]+)\s*\(/g)].map((m) => m[1]))].sort();
+  if (!nomes.length) return html;
+  const humano = (n) => n.slice(4).replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ').toLowerCase().trim() || n;
+  const linhas = nomes.map((n) => `if(typeof ${n}==='function'&&!${n}.__grupo&&!K.${n})try{${n}=K.grupoFn('${humano(n)}',${n})}catch(e){}`).join('');
+  return html.slice(0, fim) + `if(typeof K!=='undefined'&&K.grupoFn){${linhas}}` + html.slice(fim);
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'scene.html';
   let filePath = path.join(SCENE_DIR, urlPath);
@@ -76,6 +90,11 @@ const server = http.createServer((req, res) => {
   if (!fs.existsSync(filePath)) filePath = path.join(REPO, 'media/catalogo/fonts', path.basename(urlPath));
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     res.writeHead(404); res.end('Not found'); return;
+  }
+  if (path.basename(filePath) === 'scene.html') {
+    const corpo = Buffer.from(injetaAutoDesenhos(fs.readFileSync(filePath, 'utf-8')));
+    res.writeHead(200, { 'Content-Length': corpo.length, 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(corpo); return;
   }
   const stat = fs.statSync(filePath);
   const ext = path.extname(filePath);
@@ -160,6 +179,26 @@ if (STILLS) {
     await page.screenshot({ path: outPng, type: 'png' });
     console.log('still ->', path.relative(REPO, outPng));
   }
+}
+
+// Trava da mesa: todo desenho tem de ser mexível. Amostra 1 quadro a cada 2 s e falha se sobrar
+// desenho cru fora de grupo (regra 10 do prompt do estilo; usuário, 2026-12-08).
+if (VIDEO && !has('skip-soltos')) {
+  const soltos = {};
+  for (let ts = 0; ts < DUR; ts += 2) {
+    await page.evaluate(async (t) => await window.seek(t), ts);
+    const so = await page.evaluate(() => Object.keys(window.__MESA_SOLTOS || {}));
+    for (const k of so) (soltos[k] = soltos[k] || []).push(ts);
+  }
+  const ks = Object.keys(soltos);
+  if (ks.length) {
+    console.error('BLOQUEADO: desenho solto fora de grupo (não dá para mexer na mesa). Embrulhe em function drawX ou K.forma(\'nome\', () => {...}):');
+    for (const k of ks) console.error(`  linha ${k.slice(1)} do scene.html (em ${soltos[k].slice(0, 4).map((x) => x + ' s').join(', ')})`);
+    await browser.close();
+    server.close();
+    process.exit(3);
+  }
+  console.log('Trava da mesa: nenhum desenho solto, tudo mexível.');
 }
 
 if (VIDEO) {

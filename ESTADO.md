@@ -10,7 +10,7 @@
 3. **Narração, Alinhamento, Legenda e Metadados:** PRONTOS (`filme/voz/narration.wav` 622,6 s Kokoro `pm_santa` 0,88; `filme/voz/words.json`; `filme/legenda.srt`; `filme/timeline.json`; `metadata.md`).
 
 ## Blindagem contra o loop de revisão (2026-12-07, pronta)
-- **Mesa de prévia:** `python3 pipeline/catalogo/link.py mesa-edicao.html` — bloco animado com voz antes do render (~10 quadros/s), botão "render pronto" fluido, ajuste de clipes (salva `overrides.json`), feedback por cena e segundo, "Aprovar esta cena" e "Liberar render". Servidor: `pipeline/catalogo/serve.py` (8780) com `mesa.py`.
+- **Mesa de prévia:** `python3 pipeline/catalogo/link.py mesa-edicao.html` — bloco animado com voz antes do render (~10 quadros/s), botão "render pronto" fluido, "Mexer no quadro": arrastar, aumentar e girar qualquer clipe, texto ou desenho com o dedo (salva `overrides.json`, o render usa), "Selecionar vários" (ou Shift+clique) move, gira e aumenta vários juntos; o motor registra sozinho todo desenho novo de qualquer cena/vídeo (sem marcar à mão) e o render `--video` bloqueia se sobrar desenho solto (regra 10 do `prompt.md`, 2026-12-08), feedback por cena e segundo, "Aprovar esta cena" e "Liberar render". Servidor: `pipeline/catalogo/serve.py` (8780) com `mesa.py`.
 - **Portão antes do render** (`pre_render_gate.py`, automático no `render_nimel.mjs --video`): B01 e B02 hoje só falham em "prévia não liberada na mesa" (esperado).
 - **Trava de cenas** (`trava_cenas_check.py`): nenhuma cena travada ainda; o usuário aprova na mesa.
 - **Biblioteca fixa de sons:** `media/biblioteca-sons/nimel-hibrido/` com 52 sons dos blocos B01 e B02 (`biblioteca_sons.py`).

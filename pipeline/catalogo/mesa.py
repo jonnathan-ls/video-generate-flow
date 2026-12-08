@@ -13,7 +13,8 @@ Rotas (serve.py repassa tudo que começa com /mesa/):
   GET  /mesa/api/blocos                 blocos com scene.html (videos/*/cenas/B*)
   GET  /mesa/api/bloco?id=…             cenas, áudio de prévia, ajustes salvos, travas
   GET  /mesa/cena/<id>/<arquivo>        arquivos do bloco (cookie mesa_cena resolve /clips/… e /nimel_kit.js)
-  POST /mesa/api/salvar    {id, overrides}            grava <bloco>/overrides.json (o render usa sozinho)
+  POST /mesa/api/salvar    {id, overrides}            grava <bloco>/overrides.json (o render usa sozinho):
+                                                      clips / textos / elementos (desenho com nome) -> {dx, dy, scale, rotDeg, ...}
   POST /mesa/api/feedback  {id, texto}                grava <bloco>/feedback_mesa.md
   POST /mesa/api/marca     {id, t, cena, x, y, w, h, alvo, texto, img}  comentário preso a um ponto do quadro
                            → <bloco>/marcas.json + marcas/<n>.jpg (status "aberta"; só se aplica quando o usuário pede)
@@ -26,6 +27,7 @@ from __future__ import annotations
 import datetime as dt
 import base64
 import json
+import re
 import subprocess
 import sys
 from http import cookies
@@ -87,6 +89,26 @@ def _arquivo(b: Path, rel: str) -> Path | None:
     return None
 
 
+def auto_desenhos(html: str) -> str:
+    """Toda função `function drawAlgo(` da cena vira elemento arrastável na mesa, sem marcar nada à mão.
+
+    Mesma regra de `injetaAutoDesenhos` em render_nimel.mjs (mesa e render têm de dar as mesmas chaves).
+    Entra na mesma linha do `})();` final, então os números de linha (parte da chave) não mudam.
+    Pedido do usuário (2026-12-08): "tudo que for novo... ser automaticamente mexível sozinho".
+    """
+    fim = html.rfind("})();", 0, html.rfind("</script>"))
+    if fim < 0:
+        return html
+    nomes = sorted(set(re.findall(r"\bfunction\s+(draw[A-Za-z0-9_]+)\s*\(", html)))
+    if not nomes:
+        return html
+    def humano(n: str) -> str:
+        return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", n[4:]).lower().strip() or n
+    linhas = "".join(f"if(typeof {n}==='function'&&!{n}.__grupo&&!K.{n})try{{{n}=K.grupoFn('{humano(n)}',{n})}}catch(e){{}}" for n in nomes)
+    cod = f"if(typeof K!=='undefined'&&K.grupoFn){{{linhas}}}"
+    return html[:fim] + cod + html[fim:]
+
+
 def _cena_cookie(h) -> str | None:
     c = cookies.SimpleCookie(h.headers.get("Cookie", ""))
     return c["mesa_cena"].value if "mesa_cena" in c else None
@@ -137,6 +159,13 @@ def get(h) -> Path | None | bool:
         p = _arquivo(bs[i], rel) if i in bs else None
         if p and p.name == "scene.html":
             h._mesa_cookie = i
+            corpo = auto_desenhos(p.read_text()).encode()
+            h.send_response(200)
+            h.send_header("Content-Type", "text/html; charset=utf-8")
+            h.send_header("Content-Length", str(len(corpo)))
+            h.end_headers()
+            h.wfile.write(corpo)
+            return True
         return p or False
     return False
 
@@ -160,6 +189,9 @@ def post(h) -> bool:
     quando = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     if u.path == "/mesa/api/salvar":
         ov = d.get("overrides") or {"clips": {}, "scenes": {}}
+        for g in ("textos", "elementos"):  # grupo vazio não entra no arquivo (render igual ao de antes)
+            if g in ov and not ov[g]:
+                del ov[g]
         (b / "overrides.json").write_text(json.dumps(ov, ensure_ascii=False, indent=1))
         _json(h, 200, {"ok": True, "msg": "ajustes salvos; o próximo render usa sozinho"})
     elif u.path == "/mesa/api/feedback":
@@ -228,11 +260,16 @@ textarea{min-height:110px}
 #marca .alvo{position:absolute;border:2px dotted #fff;background:#fff2}
 .mk{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:start;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
 .mk img{width:120px;border-radius:4px;cursor:pointer}
+#edit{position:absolute;inset:0;z-index:4;pointer-events:none;touch-action:none}#edit.on{pointer-events:auto;outline:3px solid var(--ok);outline-offset:-3px}
+#edit svg{width:100%;height:100%;display:block}
+#edit .o{fill:#ffffff14;stroke:#fff;stroke-dasharray:6 4;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#edit .s{fill:none;stroke:var(--acc);stroke-width:2.5;vector-effect:non-scaling-stroke}
+#edit .h{fill:#fff;stroke:var(--acc);stroke-width:3;vector-effect:non-scaling-stroke}#edit .h.g{fill:var(--acc)}
 #nota{display:none;margin-top:8px}#nota.on{display:block}.tempo{font-variant-numeric:tabular-nums;color:var(--soft)}
 </style></head><body><main>
 <h1>Mesa de prévia</h1>
 <select id="sel"></select>
-<div id="palco"><div id="marca"></div><iframe id="cena"></iframe><video id="rend" muted playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%"></video></div>
+<div id="palco"><div id="marca"></div><div id="edit"></div><iframe id="cena"></iframe><video id="rend" muted playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%"></video></div>
 <div class="linha"><button id="play" class="pri">▶ Tocar</button><button id="modo">Ver render pronto (fluido)</button><span class="tempo" id="tempo">0,0 s</span>
 <span class="tempo" id="fps"></span><span class="tempo" id="aviso"></span></div>
 <div id="tl"><div id="cursor"></div></div>
@@ -240,7 +277,9 @@ textarea{min-height:110px}
  <section class="card"><h2>Cena atual: <span id="cenaAtual">—</span></h2>
   <div class="linha"><button id="aprovar">✓ Aprovar esta cena</button><button id="liberar">Liberar render do bloco</button></div>
   <p class="msg" id="msgTrava"></p>
-  <h2>Ajustar clipes visíveis</h2><div id="clips"><p class="msg">Toque ou pause para ver os clipes desta cena.</p></div>
+  <h2>Mexer no quadro</h2><div class="linha"><button id="mexer" class="pri">✥ Mexer no quadro</button><button id="varios">☐ Selecionar vários</button></div>
+  <p class="msg" id="msgSoltos" style="color:var(--acc)"></p>
+  <div id="clips"><p class="msg">Toque em "✥ Mexer no quadro" e pegue qualquer clipe, texto ou desenho.</p></div>
   <div class="linha"><button id="salvar" class="pri">Salvar ajustes</button><button id="desfazer">Desfazer ajustes não salvos</button></div>
   <p class="msg" id="msgAjuste"></p></section>
  <section class="card"><h2>Feedback</h2>
@@ -256,7 +295,7 @@ textarea{min-height:110px}
 </div></main>
 <script>
 const $=s=>document.querySelector(s);
-let B=null,ov={clips:{},scenes:{}},ovSalvo='{}',tocando=false,ocupado=false,ultT=0,frames=0,t0fps=0;
+let B=null,ov={clips:{},textos:{},elementos:{},scenes:{}},ovSalvo='{}',tocando=false,ocupado=false,ultT=0,frames=0,t0fps=0;
 const audio=new Audio();audio.preload='auto';
 const fmt=t=>t.toFixed(1).replace('.',',')+' s';
 const win=()=>$('#cena').contentWindow;
@@ -274,7 +313,7 @@ $('#sel').onchange=e=>abre(e.target.value);
 async function abre(id){
   pausa();if(render)$('#modo').click();try{localStorage.setItem('mesaBloco',id)}catch(e){}
   B=await api('/mesa/api/bloco?id='+encodeURIComponent(id));
-  ov=B.overrides||{clips:{},scenes:{}};ov.clips=ov.clips||{};ovSalvo=JSON.stringify(ov);
+  ov=norm(B.overrides||{});ovSalvo=JSON.stringify(ov);sels=[];
   $('#fb').value=B.feedback.replace(/^# .*\n\n?/,'');
   audio.src=B.audio?`/mesa/cena/${id}/${B.audio}`:'';
   $('#aviso').textContent=B.audio?'':'sem áudio de prévia neste bloco';
@@ -315,7 +354,7 @@ function mostra(t){
   $('#tempo').textContent=fmt(t)+' / '+fmt(dur());$('#cursor').style.left=(t/dur()*100)+'%';
   const c=cenaEm(t);if(!c)return;$('#cenaAtual').textContent=c.id+(B.travadas.includes(c.id)?' (aprovada)':'');
   document.querySelectorAll('#tl .seg').forEach(e=>e.classList.toggle('atual',e.dataset.id===c.id));
-  if(!tocando&&!render)painelClips();
+  if(!tocando&&!render)desenhaEdit();
   desenhaMarcas();
 }
 async function loop(){while(tocando){
@@ -325,26 +364,110 @@ async function loop(){while(tocando){
   await new Promise(r=>setTimeout(r,0))}}
 let render=false;const rv=$('#rend');
 function fonte(){return render?rv:audio}
-$('#modo').onclick=()=>{if(!B||!B.renderizado)return;pausa();render=!render;const t=ultT;
+$('#modo').onclick=()=>{if(!B||!B.renderizado)return;pausa();if(editando)$('#mexer').click();render=!render;const t=ultT;
   $('#cena').style.display=render?'none':'';rv.style.display=render?'':'none';
   $('#modo').textContent=render?'Ver prévia ao vivo (ajustável)':'Ver render pronto (fluido)';
   if(render){rv.src=`/mesa/cena/${B.id}/video_raw.mp4`;rv.onloadedmetadata=()=>{rv.currentTime=t};rv.ontimeupdate=()=>{ultT=rv.currentTime;mostra(ultT)};
     audio.currentTime=t;$('#fps').textContent='render pronto: ajustes daqui só aparecem no próximo render'}else{vai(t)}};
 rv.onplay=()=>{audio.currentTime=rv.currentTime;audio.play().catch(()=>{})};rv.onpause=()=>audio.pause();
-function toca(){if(!B)return;if(render){tocando=true;$('#play').textContent='❚❚ Pausar';rv.currentTime=ultT;rv.play();return}tocando=true;$('#play').textContent='❚❚ Pausar';audio.currentTime=ultT;aoVivo(true);audio.play().catch(()=>{});t0fps=performance.now();frames=0;loop()}
+function toca(){if(!B)return;if(editando)$('#mexer').click();if(render){tocando=true;$('#play').textContent='❚❚ Pausar';rv.currentTime=ultT;rv.play();return}tocando=true;$('#play').textContent='❚❚ Pausar';audio.currentTime=ultT;aoVivo(true);audio.play().catch(()=>{});t0fps=performance.now();frames=0;loop()}
 function pausa(){tocando=false;aoVivo(false);audio.pause();$('#play').textContent='▶ Tocar';if(render){rv.pause();return}if(B)vai(audio.currentTime||ultT)}
 $('#play').onclick=()=>tocando?pausa():toca();
-const CAMPOS=[['dx','mover ↔',-400,400,1],['dy','mover ↕',-300,300,1],['scale','tamanho',0.5,1.6,0.01],['rotDeg','girar',-15,15,0.5],['videoZoom','zoom dentro',0.8,1.6,0.01],['panX','enquadrar ↔',-0.3,0.3,0.01],['panY','enquadrar ↕',-0.3,0.3,0.01]];
-const PAD={dx:0,dy:0,scale:1,rotDeg:0,videoZoom:1,panX:0,panY:0};
-function painelClips(){
-  const w=win();const ks=Object.keys((w&&w.__MESA_DRAWN_CLIPS)||{});const box=$('#clips');
-  if(!ks.length){box.innerHTML='<p class="msg">Nenhum clipe de vídeo neste momento (cena só desenhada).</p>';return}
-  box.innerHTML=ks.map(k=>`<div class="clip"><b>${k}</b>${CAMPOS.map(([c,n,a,z,p])=>{const v=(ov.clips[k]||{})[c]??PAD[c];
-    return `<label>${n}<input type="range" min="${a}" max="${z}" step="${p}" value="${v}" data-k="${k}" data-c="${c}"><span>${(+v).toFixed(p<1?2:0)}</span></label>`}).join('')}</div>`).join('');
-  box.querySelectorAll('input').forEach(i=>i.oninput=()=>{const {k,c}=i.dataset;ov.clips[k]=ov.clips[k]||{};ov.clips[k][c]=+i.value;
-    i.nextElementSibling.textContent=(+i.value).toFixed(+i.step<1?2:0);$('#msgAjuste').textContent='ajuste não salvo';vai(ultT)});
-}
-$('#desfazer').onclick=()=>{ov=JSON.parse(ovSalvo);ov.clips=ov.clips||{};$('#msgAjuste').textContent='voltou ao salvo';vai(ultT).then(painelClips)};
+const norm=o=>{for(const k of ['clips','textos','elementos','scenes'])o[k]=o[k]||{};return o};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const nomeTipo=t=>({texto:'texto',clipe:'clipe',desenho:'desenho',etiqueta:'etiqueta'})[t]||t;
+const rotulo=a=>a.tipo==='texto'?'texto “'+a.nome+'”':nomeTipo(a.tipo)+' '+a.nome;
+function sujo(){$('#msgAjuste').textContent='ajuste não salvo: toque em "Salvar ajustes"'}
+// ---- Mexer no quadro: pegar qualquer elemento, arrastar, mudar tamanho e girar ----
+const E=$('#edit');let editando=false,varios=false,sels=[],gesto=null,pedido=false,rodando=false;
+function els(){const w=win();return ((w&&w.__MESA_ELEMENTS)||[]).filter(e=>e.grupo&&e.chave!=null&&e.pts)}
+function acha(s){return s&&els().find(e=>e.grupo===s.grupo&&e.chave===s.chave)}
+const mesmo=(a,b)=>a.grupo===b.grupo&&a.chave===b.chave;
+function vivos(){return sels.map(acha).filter(Boolean)}
+const P=e=>e.pts.map(([x,y])=>[x*1920,y*1080]);
+const centro=p=>[p.reduce((a,q)=>a+q[0],0)/p.length,p.reduce((a,q)=>a+q[1],0)/p.length];
+const px=()=>1920/Math.max(1,E.clientWidth); // unidades da cena por pixel de tela
+function relE(e){const r=E.getBoundingClientRect();return [(e.clientX-r.left)/r.width*1920,(e.clientY-r.top)/r.height*1080]}
+function dentroPoli(p,[x,y]){let d=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)d=!d}return d}
+function alca(p){const c=centro(p),m=[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];const dx=m[0]-c[0],dy=m[1]-c[1],L=Math.hypot(dx,dy)||1,f=40*px();return [m,[m[0]+dx/L*f,m[1]+dy/L*f]]}
+// contorno com alças: 1 elemento = o próprio contorno girado; vários = caixa em volta de todos
+function caixa(vs){if(vs.length===1)return P(vs[0]);const t=vs.flatMap(P),xs=t.map(q=>q[0]),ys=t.map(q=>q[1]);
+  const a=Math.min(...xs),b=Math.min(...ys),c=Math.max(...xs),d=Math.max(...ys);return [[a,b],[c,b],[c,d],[a,d]]}
+function desenhaEdit(){
+  if(!editando){E.innerHTML='';return}
+  const r=13*px(),vs=vivos();let h='<svg viewBox="0 0 1920 1080" preserveAspectRatio="none">';
+  for(const e of els())if(!vs.includes(e))h+=`<polygon points="${P(e).join(' ')}" class="o"/>`;
+  for(const e of vs)h+=`<polygon points="${P(e).join(' ')}" class="s"/>`;
+  if(vs.length){const p=caixa(vs),[m,a]=alca(p);
+    if(vs.length>1)h+=`<polygon points="${p.join(' ')}" class="s" style="stroke-dasharray:10 6"/>`;
+    h+=`<line x1="${m[0]}" y1="${m[1]}" x2="${a[0]}" y2="${a[1]}" class="s"/>`+
+       `<circle cx="${p[2][0]}" cy="${p[2][1]}" r="${r}" class="h"/><circle cx="${a[0]}" cy="${a[1]}" r="${r}" class="h g"/>`}
+  E.innerHTML=h+'</svg>';soltos()}
+// desenho que o motor não conseguiu registrar (feito fora de grupo): avisa para não parecer que "não pega"
+function soltos(){const w=win(),so=Object.keys((w&&w.__MESA_SOLTOS)||{});
+  $('#msgSoltos').textContent=editando&&so.length?`⚠ ${so.length} desenho(s) desta tela não dá para pegar ainda (linha ${so.map(k=>k.slice(1)).join(', ')} da cena). O render avisa e pede para corrigir.`:''}
+async function atualiza(){pedido=true;if(rodando)return;rodando=true;
+  while(pedido){pedido=false;while(ocupado)await new Promise(r=>setTimeout(r,8));await vai(ultT)}rodando=false}
+$('#mexer').onclick=async()=>{if(!B)return;if(render)$('#modo').click();if(tocando)pausa();if(marcando)$('#marcarQ').click();
+  editando=!editando;E.classList.toggle('on',editando);$('#mexer').textContent=editando?'✓ Terminar de mexer':'✥ Mexer no quadro';
+  if(!editando){sels=[];gesto=null}desenhaEdit();painelSel()};
+$('#varios').onclick=()=>{varios=!varios;$('#varios').classList.toggle('pri',varios);
+  $('#varios').textContent=varios?'✓ Vários (toque para somar)':'☐ Selecionar vários';if(!editando&&B)$('#mexer').click();else painelSel()};
+E.onpointerdown=e=>{if(!editando)return;e.preventDefault();const q=relE(e),tol=26*px(),multi=varios||e.shiftKey;
+  let vs=vivos(),modo=null,toque=null;
+  if(vs.length){const p=caixa(vs),[,a]=alca(p);
+    if(Math.hypot(q[0]-a[0],q[1]-a[1])<tol)modo='girar';else if(Math.hypot(q[0]-p[2][0],q[1]-p[2][1])<tol)modo='tamanho'}
+  if(!modo){const sob=vs.filter(x=>dentroPoli(P(x),q)).sort((a,b)=>a.w*a.h-b.w*b.h)[0];
+    if(sob){modo='mover';if(multi)toque=sob}}
+  if(!modo){const s=els().filter(x=>dentroPoli(P(x),q)).sort((a,b)=>a.w*a.h-b.w*b.h)[0];
+    if(!s){if(!multi)sels=[];desenhaEdit();painelSel();return}
+    const it={grupo:s.grupo,chave:s.chave,tipo:s.tipo,nome:s.nome};sels=multi?[...sels,it]:[it];modo='mover';vs=vivos()}
+  const C=centro(caixa(vs)),itens=[];
+  for(const s of vs){const g=s.grupo;ov[g]=ov[g]||{};const o=ov[g][s.chave]=ov[g][s.chave]||{};
+    // desenho e texto giram e crescem em volta do próprio centro (fixado no primeiro ajuste)
+    if(g!=='clips'&&s.c0&&!Number.isFinite(o.cx)&&!o.rotDeg&&(o.scale||1)===1){o.cx=+s.c0[0].toFixed(1);o.cy=+s.c0[1].toFixed(1)}
+    const p=P(s),k=s.k||1;
+    itens.push({g,chave:s.chave,o0:{...o},k,c:centro(p),w0:Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])/k,h0:Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1])/k})}
+  gesto={modo,q0:q,C,itens,toque,andou:false};E.setPointerCapture(e.pointerId);desenhaEdit();painelSel()};
+E.onpointermove=e=>{if(!gesto)return;const q=relE(e),G=gesto,C=G.C;
+  if(Math.hypot(q[0]-G.q0[0],q[1]-G.q0[1])>4*px())G.andou=true;if(!G.andou)return;
+  let r=1,d=0;
+  if(G.modo==='tamanho')r=Math.max(0.15,Math.hypot(q[0]-C[0],q[1]-C[1])/Math.max(1,Math.hypot(G.q0[0]-C[0],G.q0[1]-C[1])));
+  if(G.modo==='girar')d=Math.atan2(q[1]-C[1],q[0]-C[0])-Math.atan2(G.q0[1]-C[1],G.q0[0]-C[0]);
+  for(const I of G.itens){const o=ov[I.g][I.chave],o0=I.o0;let mx=0,my=0;
+    if(G.modo==='mover'){mx=q[0]-G.q0[0];my=q[1]-G.q0[1]}
+    else{const vx=I.c[0]-C[0],vy=I.c[1]-C[1];   // em grupo, o centro de cada um também acompanha o grupo
+      mx=C[0]+(vx*Math.cos(d)-vy*Math.sin(d))*r-I.c[0];my=C[1]+(vx*Math.sin(d)+vy*Math.cos(d))*r-I.c[1]}
+    let dx=(o0.dx||0)+mx/I.k,dy=(o0.dy||0)+my/I.k;
+    if(G.modo==='tamanho'){const s0=o0.scale||1,sc=+(s0*r).toFixed(3);o.scale=sc;
+      if(I.g==='clips'){const f=sc/s0-1;dx-=I.w0*f/2;dy-=I.h0*f/2}}
+    if(G.modo==='girar'){let rr=(o0.rotDeg||0)+d*180/Math.PI;rr=((rr+540)%360)-180;o.rotDeg=Math.abs(rr)<1.5?0:+rr.toFixed(1)}
+    o.dx=+dx.toFixed(1);o.dy=+dy.toFixed(1)}
+  sujo();atualiza()};
+E.onpointerup=E.onpointercancel=()=>{if(!gesto)return;const G=gesto;gesto=null;
+  if(G.toque&&!G.andou)sels=sels.filter(x=>!mesmo(x,G.toque)); // em "vários", tocar de novo tira da seleção
+  for(const I of G.itens){const g=ov[I.g]||{},o=g[I.chave];
+    if(o&&!Object.keys(o).some(c=>c!=='cx'&&c!=='cy'&&!(c==='scale'?o[c]===1:o[c]===0)))delete g[I.chave]}
+  desenhaEdit();painelSel()};
+const DENTRO=[['videoZoom','zoom dentro',0.8,1.6,1],['panX','enquadrar ↔',-0.3,0.3,0],['panY','enquadrar ↕',-0.3,0.3,0]];
+function painelSel(){const box=$('#clips');
+  if(!editando){box.innerHTML='<p class="msg">Toque em "✥ Mexer no quadro" e pegue qualquer clipe, texto ou desenho.</p>';return}
+  if(!sels.length){box.innerHTML=`<p class="msg">Toque num elemento do quadro (contorno tracejado) para pegar.${varios?' Toque em vários para mexer juntos.':' Para pegar vários: "Selecionar vários" ou Shift+clique.'}</p>`;return}
+  if(sels.length>1){box.innerHTML=`<p><b>${sels.length} elementos juntos</b></p><p class="msg">${esc(sels.map(s=>s.nome).join(' · '))}\nArraste qualquer um para mover todos · bolinha branca: tamanho · bolinha de cima: girar · toque num marcado para tirar</p>`+
+    '<div class="linha"><button id="volta">Voltar todos ao original</button><button id="limpaSel">Soltar seleção</button></div>';
+    $('#volta').onclick=()=>{for(const s of sels)delete (ov[s.grupo]||{})[s.chave];sujo();atualiza().then(painelSel)};
+    $('#limpaSel').onclick=()=>{sels=[];desenhaEdit();painelSel()};return}
+  const sel=sels[0],o=(ov[sel.grupo]||{})[sel.chave]||{};
+  box.innerHTML=`<p><b>${esc(nomeTipo(sel.tipo)+': '+sel.nome)}</b></p><p class="msg">Arraste para mover · bolinha branca do canto: tamanho · bolinha de cima: girar${varios?' · toque em outros para somar':''}</p>`+
+   (sel.grupo==='clips'?'<div class="clip">'+DENTRO.map(([c,n,a,z,d])=>`<label>${n}<input type="range" min="${a}" max="${z}" step="0.01" value="${o[c]??d}" data-c="${c}"><span>${(+(o[c]??d)).toFixed(2)}</span></label>`).join('')+'</div>':'')+
+   '<div class="linha"><button id="volta">Voltar ao original</button></div>';
+  box.querySelectorAll('input').forEach(i=>i.oninput=()=>{const g=ov.clips[sel.chave]=ov.clips[sel.chave]||{};g[i.dataset.c]=+i.value;
+    i.nextElementSibling.textContent=(+i.value).toFixed(2);sujo();atualiza()});
+  $('#volta').onclick=()=>{delete (ov[sel.grupo]||{})[sel.chave];sujo();atualiza().then(painelSel)}}
+function resumoAjustes(){const l=[];for(const [g,n] of [['clips','clipe'],['textos','texto'],['elementos','desenho']])
+  for(const [k,v] of Object.entries(ov[g]||{}))l.push(`- ${n} ${k.replace(/@L\d+$/,'')}: ${Object.entries(v).filter(([c])=>c!=='cx'&&c!=='cy').map(([c,x])=>c+'='+x).join(', ')}`);
+  return l.join('\n')||'nenhum'}
+$('#desfazer').onclick=()=>{ov=norm(JSON.parse(ovSalvo));$('#msgAjuste').textContent='voltou ao salvo';vai(ultT).then(painelSel)};
 $('#salvar').onclick=async()=>{const r=await api('/mesa/api/salvar',{id:B.id,overrides:ov});ovSalvo=JSON.stringify(ov);$('#msgAjuste').textContent=r.msg||r.erro};
 $('#aprovar').onclick=async()=>{const c=cenaEm(ultT);if(!c)return;
   if(!B.renderizado){$('#msgTrava').textContent='Este bloco ainda não foi renderizado: aprove depois do render (a trava compara o vídeo).';return}
@@ -352,15 +475,15 @@ $('#aprovar').onclick=async()=>{const c=cenaEm(ultT);if(!c)return;
   if(r.ok){B.travadas.push(c.id);desenhaTL();mostra(ultT)}};
 $('#liberar').onclick=async()=>{const r=await api('/mesa/api/liberar',{id:B.id});$('#msgTrava').textContent=r.msg||r.erro};
 $('#marcar').onclick=()=>{const c=cenaEm(ultT);const f=$('#fb');f.value+=(f.value&&!f.value.endsWith('\n')?'\n':'')+`- [${c?c.id:''} @ ${fmt(ultT)}] `;f.focus()};
-function textoFb(){const mud=JSON.stringify(ov)!==ovSalvo?'\n(ajustes de clipe ainda não salvos)':'';
-  return `Bloco ${B.bloco} (${B.video})\nCenas aprovadas: ${B.travadas.join(', ')||'nenhuma'}\n\n${$('#fb').value.trim()}${mud}\n\nMarcas no quadro:\n${(B.marcas||[]).map(m=>`- ${m.n}. [${m.cena} @ ${fmt(m.t)}] ${m.alvo?m.alvo.tipo+' '+m.alvo.nome:'ponto ('+m.x+', '+m.y+')'}: ${m.texto}`).join('\n')||'nenhuma'}\n\nAjustes de clipe: ${JSON.stringify(ov.clips)}`}
+function textoFb(){const mud=JSON.stringify(ov)!==ovSalvo?'\n(ajustes no quadro ainda não salvos)':'';
+  return `Bloco ${B.bloco} (${B.video})\nCenas aprovadas: ${B.travadas.join(', ')||'nenhuma'}\n\n${$('#fb').value.trim()}${mud}\n\nMarcas no quadro:\n${(B.marcas||[]).map(m=>`- ${m.n}. [${m.cena} @ ${fmt(m.t)}] ${m.alvo?m.alvo.tipo+' '+m.alvo.nome:'ponto ('+m.x+', '+m.y+')'}: ${m.texto}`).join('\n')||'nenhuma'}\n\nAjustes no quadro:\n${resumoAjustes()}`}
 $('#salvarFb').onclick=async()=>{const r=await api('/mesa/api/feedback',{id:B.id,texto:textoFb()});$('#msgFb').textContent=r.msg||r.erro};
 $('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText(textoFb());$('#msgFb').textContent='copiado'}catch(e){$('#fb').select();$('#msgFb').textContent='selecionado: copie com o menu do aparelho'}};
 // ---- Comentário preso ao ponto do quadro ----
 let marcando=false,arrasto=null,pend=null;
 const M=$('#marca');
 function rel(e){const r=M.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-$('#marcarQ').onclick=()=>{if(!B)return;if(tocando)pausa();marcando=!marcando;M.classList.toggle('on',marcando);$('#marcarQ').textContent=marcando?'Cancelar marcação':'◎ Marcar no quadro';if(!marcando)desenhaMarcas()};
+$('#marcarQ').onclick=()=>{if(!B)return;if(tocando)pausa();if(editando)$('#mexer').click();marcando=!marcando;M.classList.toggle('on',marcando);$('#marcarQ').textContent=marcando?'Cancelar marcação':'◎ Marcar no quadro';if(!marcando)desenhaMarcas()};
 M.onpointerdown=e=>{if(!marcando)return;e.preventDefault();M.setPointerCapture(e.pointerId);arrasto=rel(e);M.querySelectorAll('.m.nova').forEach(x=>x.remove())};
 M.onpointermove=e=>{if(!arrasto)return;const [x,y]=rel(e);circ(arrasto,[x,y])};
 M.onpointerup=async e=>{if(!arrasto)return;const a=arrasto,b2=rel(e);arrasto=null;
@@ -369,7 +492,7 @@ M.onpointerup=async e=>{if(!arrasto)return;const a=arrasto,b2=rel(e);arrasto=nul
   pend={x:+x.toFixed(4),y:+y.toFixed(4),w:+w.toFixed(4),h:+h.toFixed(4),t:ultT,cena:(cenaEm(ultT)||{}).id};
   if(render)await vai(ultT);
   pend.alvo=alvo(pend);circ([x,y],[x+w,y+h]);
-  $('#alvoTxt').textContent=`${pend.cena} @ ${fmt(pend.t)} · ${pend.alvo?(pend.alvo.tipo==='texto'?'texto "'+pend.alvo.nome+'"':'clipe '+pend.alvo.nome):'ponto do desenho (sem texto nem clipe ali)'}`;
+  $('#alvoTxt').textContent=`${pend.cena} @ ${fmt(pend.t)} · ${pend.alvo?rotulo(pend.alvo):'ponto do desenho (sem elemento com nome ali)'}`;
   $('#nota').classList.add('on');$('#notaTxt').focus()};
 function circ(a,b2){let e=M.querySelector('.m.nova');if(!e){e=document.createElement('div');e.className='m nova';M.appendChild(e)}
   const x=Math.min(a[0],b2[0]),y=Math.min(a[1],b2[1]);Object.assign(e.style,{left:x*100+'%',top:y*100+'%',width:Math.max(Math.abs(b2[0]-a[0]),.01)*100+'%',height:Math.max(Math.abs(b2[1]-a[1]),.01)*100+'%'})}
@@ -389,7 +512,7 @@ function desenhaMarcas(){if(marcando)return;M.innerHTML='';for(const m of (B&&B.
   e.innerHTML=`<b>${m.n}</b>`;e.title=m.texto;M.appendChild(e)}}
 function listaMarcas(){const ms=(B&&B.marcas)||[];$('#nMarcas').textContent=ms.length?`(${ms.length})`:'';
   $('#marcas').innerHTML=ms.length?ms.map(m=>`<div class="mk">${m.quadro?`<img src="/mesa/cena/${B.id}/${m.quadro}" data-t="${m.t}">`:'<span></span>'}
-   <div><b>${m.n}. ${m.cena||''} @ ${fmt(m.t)}</b> · ${m.alvo?(m.alvo.tipo==='texto'?'texto “'+m.alvo.nome+'”':'clipe '+m.alvo.nome):'ponto do desenho'}<br>${m.texto.replace(/</g,'&lt;')}</div>
+   <div><b>${m.n}. ${m.cena||''} @ ${fmt(m.t)}</b> · ${m.alvo?esc(rotulo(m.alvo)):'ponto do desenho'}<br>${m.texto.replace(/</g,'&lt;')}</div>
    <button data-n="${m.n}">apagar</button></div>`).join(''):'<p class="msg">Nenhuma marca ainda.</p>';
   $('#marcas').querySelectorAll('img').forEach(i=>i.onclick=()=>{const t=+i.dataset.t;audio.currentTime=t;if(render){rv.currentTime=t;ultT=t;mostra(t)}else vai(t)});
   $('#marcas').querySelectorAll('button').forEach(x=>x.onclick=async()=>{const r=await api('/mesa/api/marca',{id:B.id,apagar:+x.dataset.n});if(r.ok){B.marcas=r.marcas;listaMarcas();desenhaMarcas()}});

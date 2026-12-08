@@ -26,6 +26,7 @@ Especificação oficial do estilo visual do canal **Nimel**, partindo sempre da 
    - Sempre exibidos em **molduras 16:9 ou 4:3 inteiras** (`sketch-double`, `corner-mounts`, `polaroid-tape`), variando posição, tamanho e ângulo, respeitando `overrides.json` salvo pelo usuário na Mesa de Prévia ao Vivo.
    - **Conferência visual obrigatória** (folha de contato) de 100% dos clipes contra a frase literal antes do render (ex.: nunca clipe de parque externo quando a frase descreve interior de sala).
 9. **Ritmo e passe do tédio:** dinamismo visual contínuo a cada **2–3 s** (máximo `≤ 2 s` sem mudança na introdução e `≤ 5 s` no corpo; validar com `pipeline/validate/movimento_check.py`).
+10. **Todo elemento mexível na Mesa, sem marcar à mão:** todo desenho fica numa `function drawAlgo(...)`, num bloco `K.forma('nome', () => { ... })` ou usa as primitivas do kit; nada de `ctx` cru solto no `renderFrame`. O motor registra sozinho cada elemento (o render e a mesa injetam `K.grupoFn` em toda `function draw*`) e o render com `--video` **falha** se sobrar desenho solto (`__MESA_SOLTOS`) (usuário, 2026-12-08: "tem que cobrir tudo que for novo que for entrar, ser automaticamente mexível sozinho... sem ter que gastar tokens para isso").
 
 ## 3. Motor Único e Portões Anti-Loop (Obrigatório — NÃO pular etapas)
 1. **Copiar `studio/estilos/nimel-hibrido/base/` para `cenas/_motor/`** no início do vídeo.
