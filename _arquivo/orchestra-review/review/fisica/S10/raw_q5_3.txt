@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_jeep_us","ok":true,"motivo":"Veiculo apoiado corretamente na estrada de paralelepipedos em todos os quadros."}
-```

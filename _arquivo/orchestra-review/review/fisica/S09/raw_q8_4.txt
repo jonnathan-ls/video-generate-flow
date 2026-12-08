@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_us_truck","ok":true,"motivo":"Rodas apoiadas corretamente no chão da rua em todos os quadros."}
-```

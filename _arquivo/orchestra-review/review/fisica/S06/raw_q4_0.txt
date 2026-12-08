@@ -1,3 +1,0 @@
-```json
-{"ator":"c47","ok":true,"motivo":"o avião avança da esquerda para a direita com o nariz voltado para a direita em todos os quadros"}
-```

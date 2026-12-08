@@ -1,3 +1,0 @@
-```json
-{"ator":"pasta","ok":true,"motivo":"pasta desliza apoiada na mesa corretamente nos três quadros"}
-```

@@ -2,14 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "painel",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "_arquivo/orchestra/dashboard/server.py"
-      ],
-      "port": 8765
-    },
-    {
       "name": "catalogo",
       "runtimeExecutable": "python3",
       "runtimeArgs": [

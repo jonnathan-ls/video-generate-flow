@@ -1,1 +1,0 @@
-{"ator":"pasta","ok":true,"motivo":"desliza apoiada sobre a mesa corretamente"}

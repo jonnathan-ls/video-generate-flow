@@ -1,6 +1,6 @@
 # Física real nas cenas (Rapier)
 
-Aprovada pelo usuário em 2026-11-25 (prédio desabando, `lab/predio-fisica`, vídeo `out/predio_desabando.mp4`).
+Aprovada pelo usuário em 2026-11-25 (prédio desabando, `../ai-youtube-channel-arquivo/lab/predio-fisica`, vídeo `out/predio_desabando.mp4`).
 Roda na CPU uma vez por cena (o prédio: 1,3–1,5 s); o render continua na GPU.
 
 **Quando usar:** desabamento, explosão que espalha coisas, pilha que cai, objetos atirados, dominó. Movimento que a física
@@ -20,7 +20,7 @@ faria melhor que uma curva desenhada à mão. Não usar para câmera, texto ou m
 2. No `style.js` da cena: `window.PRELOAD = [fetch('./bake.json').then(r => r.json()).then(b => (window.BAKE = b))]`.
    O `boot.js` já carrega o `replay.js` (`window.FISICA`).
 3. `build`: um mesh por peça (`bake.pieces[i]`: `kind`, `size`, dados livres como `floor`, `colour`); `update(t)`: `FISICA.posar(BAKE, t, meshes)`;
-   tremida: `FISICA.tremida(BAKE, t)`; poeira nas `marcas` e nas pancadas fortes (ver `lab/predio-fisica/style.js`).
+   tremida: `FISICA.tremida(BAKE, t)`; poeira nas `marcas` e nas pancadas fortes (ver `../ai-youtube-channel-arquivo/lab/predio-fisica/style.js`).
 4. Som: `for (const s of FISICA.sons(BAKE, { somGrande: '...', somPequeno: '...' })) { k.P(s.kind, T0 + s.t, { gain: s.gain, pan: s.pan }); k.ev(T0 + s.t, s.kind, s.nota, undefined, s.som); }`.
 
 ## API da gravação (`F` dentro de `montar` e do `roteiro`)

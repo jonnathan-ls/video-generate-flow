@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_advisor","ok":true,"motivo":"curto"}

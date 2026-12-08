@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_crowd_run","ok":true,"motivo":"os corredores estao apoiados no chao da estrada, sem flutuar ou passar por cima de casas"}
-```

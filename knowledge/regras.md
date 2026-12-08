@@ -1,6 +1,6 @@
 # Regras de produção
 
-Regras que valem para qualquer vídeo, vindas das análises dos vídeos de referência e do que o usuário validou (CLAUDE.md regra 9). Antes ficavam espalhadas por canal; juntadas aqui em 2026-12-07 (usuário, 2026-12-07: foco é a produção dos vídeos, sem organização por canal). Histórico dos canais: `_arquivo/canais-2026-12-07/`.
+Regras que valem para qualquer vídeo, vindas das análises dos vídeos de referência e do que o usuário validou (CLAUDE.md regra 9). Antes ficavam espalhadas por canal; juntadas aqui em 2026-12-07 (usuário, 2026-12-07: foco é a produção dos vídeos, sem organização por canal). Histórico dos canais: `../ai-youtube-channel-arquivo/repo-arquivo/canais-2026-12-07/`.
 
 - **Caderno:** pedidos do usuário que podem valer para outros vídeos e ainda **não** viraram regra.
 - **Regras:** princípios já adotados; o caso que originou cada uma fica no histórico.

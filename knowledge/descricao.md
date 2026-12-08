@@ -27,7 +27,7 @@ Substitui a parte de descrição de `seo.md`. O horário está em `postagem.md`;
   Fonte: [Search Engine Journal](https://www.searchenginejournal.com/does-google-traffic-affect-youtube-recommendations-what-to-know/540280/).
 
 ## O que os canais que explodiram fazem
-Amostra: os 2 vídeos mais vistos de 11 canais de história em PT-BR que cresceram rápido, 19 vídeos ao todo (`_arquivo/canais-2026-12-07/pt-br-historia/competitors.md`). Dados coletados com yt-dlp em 2026-11-23.
+Amostra: os 2 vídeos mais vistos de 11 canais de história em PT-BR que cresceram rápido, 19 vídeos ao todo (`../ai-youtube-channel-arquivo/repo-arquivo/canais-2026-12-07/pt-br-historia/competitors.md`). Dados coletados com yt-dlp em 2026-11-23.
 
 | Item | O que se vê |
 |---|---|

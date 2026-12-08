@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_cyclo","ok":true,"motivo":"Todos os quadros mostram o rickshaw em contato direto com a estrada, sem contato com casas, tendas, telhados ou outros objetos; os pés do motorista estão sobre o chão da estrada e as rodas estão em contato com a superfície livre da rua."}

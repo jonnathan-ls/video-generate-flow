@@ -1,1 +1,0 @@
-{"ator":"l2_vm_column","ok":true,"motivo":"os soldados caminham normalmente sobre o solo/estrada em todos os quadros"}

@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_advisor","ok":true,"motivo":"ator caminha diretamente sobre o chao livre da pista de pouso em todos os quadros"}
-```

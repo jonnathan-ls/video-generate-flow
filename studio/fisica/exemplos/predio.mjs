@@ -1,4 +1,4 @@
-// Exemplo aprovado (2026-11-25, lab/predio-fisica, Low-Poly): prédio de 5 andares cede pelos pilares do térreo.
+// Exemplo aprovado (2026-11-25, ../ai-youtube-channel-arquivo/lab/predio-fisica, Low-Poly): prédio de 5 andares cede pelos pilares do térreo.
 //   node exemplos/predio.mjs [saida.json]
 import { simular } from '../fisica.mjs';
 

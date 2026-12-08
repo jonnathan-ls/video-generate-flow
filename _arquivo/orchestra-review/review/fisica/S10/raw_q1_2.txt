@@ -1,1 +1,0 @@
-{"ator":"l2_advisor","ok":true,"motivo":"Ator apoiado diretamente no chao da pista de pouso, sem flutuar ou passar por cima de estruturas."}

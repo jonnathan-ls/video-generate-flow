@@ -1,2 +1,0 @@
-[agy]
-{"ator":"l2_sampan","ok":false,"motivo":"No primeiro quadro o sampan está encalhado/sobre a margem de terra, e no último quadro está sobreposto/atravessando os soldados"}

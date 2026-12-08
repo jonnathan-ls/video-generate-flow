@@ -1,2 +1,0 @@
-[agy]
-{"ator":"l2_vm_column_pa","ok":true,"motivo":"coluna marcha apoiada no solo ao longo do percurso"}

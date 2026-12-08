@@ -1,1 +1,0 @@
-{"ator":"l2_cyclo","ok":true,"motivo":"Rodas apoiadas corretamente na rua em todos os quadros, sem flutuação ou sobreposição a telhados."}

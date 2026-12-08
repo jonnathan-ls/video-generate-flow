@@ -1,2 +1,0 @@
-[agy]
-{"ator":"l2_sampan","ok":true,"motivo":"O barco está na água em todos os quadros com contato coerente e sem sobrepor margem ou estruturas."}

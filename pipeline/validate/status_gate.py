@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate da máquina de estados do vídeo (_arquivo/protocols/status-machine.md).
+"""Gate da máquina de estados do vídeo (../ai-youtube-channel-arquivo/repo-arquivo/protocols/status-machine.md).
 
 Uso:
   status_gate.py <pasta-do-video> --to <status> [--check-only] [--note "motivo"]
@@ -166,7 +166,7 @@ def main() -> int:
             r.err(f"status atual '{current}' ainda não chegou em '{prev}' (exigido antes de '{a.to}')")
         return r.finish("status_gate --check-only")
     if ti not in allowed_next:
-        r.err(f"transição proibida: {current} → {a.to} (não pule etapas; ver _arquivo/protocols/status-machine.md)")
+        r.err(f"transição proibida: {current} → {a.to} (não pule etapas; ver ../ai-youtube-channel-arquivo/repo-arquivo/protocols/status-machine.md)")
         return r.finish("status_gate")
 
     check(video, a.to, r)

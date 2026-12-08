@@ -1,6 +1,6 @@
 # Fotorreal por código (referência de estilo)
 
-Analisado em 2026-11-24. Material bruto em `lab/ref-fotorreal/`: o vídeo, a transcrição local, a folha de contato e os dois repositórios.
+Analisado em 2026-11-24. Material bruto em `../ai-youtube-channel-arquivo/lab/ref-fotorreal/`: o vídeo, a transcrição local, a folha de contato e os dois repositórios.
 
 ## Fontes
 - **Vídeo:** "Claude Can Now Create Photorealistic Videos (With Only Code)", canal Moritz | AI Systems, 18/11/2026. https://youtu.be/3utcgqnRMH0
@@ -58,7 +58,7 @@ Analisado em 2026-11-24. Material bruto em `lab/ref-fotorreal/`: o vídeo, a tra
   - árvore de partículas;
   - prédio ao fundo sem detalhe.
 - **Lição:** com primitivas, a luz sozinha não salva o objeto em primeiro plano. Ou o objeto principal ganha modelagem de verdade (ou um modelo 3D detalhado), ou o enquadramento o deixa em silhueta, contra a luz ou desfocado.
-- **Custo medido:** 15 s em 1920×1080 com 48 amostras levaram 35 min de render na RTX 3060 Laptop (2,9 s por quadro no telhado, 7,2 s no portão com árvores). O tempo de montagem da cena pelo Claude não foi cronometrado. Os tempos estão em `lab/blender-saigon/tempos_render.txt`.
+- **Custo medido:** 15 s em 1920×1080 com 48 amostras levaram 35 min de render na RTX 3060 Laptop (2,9 s por quadro no telhado, 7,2 s no portão com árvores). O tempo de montagem da cena pelo Claude não foi cronometrado. Os tempos estão em `../ai-youtube-channel-arquivo/lab/blender-saigon/tempos_render.txt`.
 
 ## Técnicas de render de cinema (pesquisa de 2026-11-24)
 Cada item traz a fonte. O que vem do manual do Blender é oficial; o resto é prática de mercado.

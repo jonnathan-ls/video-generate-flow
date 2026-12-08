@@ -1,2 +1,0 @@
-[local]
-{"ator":"memorando na mesa","ok":true,"motivo":"memorando está deitado plano sobre a mesa, sem flutuar nem atravessar, e o grifo amarelo está sobre a linha de texto da citação"}

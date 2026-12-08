@@ -1,2 +1,0 @@
-[agy]
-{"ator":"l2_vm_column_pa","ok":true,"motivo":"pés apoiados no chão da estrada em todos os quadros"}

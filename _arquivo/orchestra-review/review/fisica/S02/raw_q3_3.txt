@@ -1,3 +1,0 @@
-```json
-{"ator":"coluna_br65_a","ok":true,"motivo":"soldados marcham apoiados no chao plano da estrada sem sobreposicao incorreta"}
-```

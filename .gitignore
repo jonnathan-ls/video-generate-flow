@@ -14,33 +14,35 @@ token*.json
 .tools/
 node_modules/
 # 2026-11-20: pesados e regeneráveis
-lab/**/out/
-lab/**/*.png
-lab/**/*.jpg
-lab/**/*.jpeg
-lab/**/kits/
-lab/**/node_modules
-studio/remotion/public/lab/
 studio/remotion/public/vietna/
 studio/remotion/out/
 *.webm
 *.mov
 .tmp*/
-_arquivo/orchestra/logs/
 orchestra/.fila.lock
 data/cache/
 research/kit-triage/
-videos/**/research/raw/
 **/__pycache__/
 .flow-mcp/
-lab/**/vendor/
 studio/estilos/*/base/vendor/
 studio/estilos/node_modules/
 studio/estilos/*/base/stills/
-videos/**/cenas/_motor/vendor/
 .venv-ferramentas/
 .venv-earshot/
 .claude/hooks/.tokens_estado.json
 .claude/hooks/tokens.log
 .claude/hooks/sessoes.csv
 .claude/hooks/.fala_aviso.json
+# 2026-12-07: só o kit é versionado (usuário: "não arquivos de sujeira durante produção").
+# Produção de vídeo fica no disco, fora do git; o arquivo morto fica fora do projeto
+# (/home/jonnathan/projects/ai-youtube-channel-arquivo); vídeos concluídos: media/finais/.
+videos/*
+!videos/_modelo/
+!videos/_temas.md
+lab/
+_arquivo/
+data/*
+!data/calib2/
+!data/calibracao_*.json
+*.log
+*.err

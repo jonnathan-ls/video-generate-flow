@@ -1,2 +1,0 @@
-[agy]
-{"ator":"pasta","ok":false,"motivo":"a pasta flutua e corta a borda da mesa sem apoiar na superfície"}

@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_sedan_54","ok":true,"motivo":"o carro está apoiado corretamente na estrada em todos os quadros"}
-```

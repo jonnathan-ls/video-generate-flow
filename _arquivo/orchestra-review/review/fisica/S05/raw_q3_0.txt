@@ -1,3 +1,0 @@
-```json
-{"ator":"ship","ok":true,"motivo":"o navio navega corretamente na agua do rio ao longo dos quadros"}
-```

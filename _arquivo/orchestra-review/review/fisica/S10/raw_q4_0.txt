@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_advisor","ok":true,"motivo":"O ator está em contato com a estrada em todos os quadros, sem estar sobre tendas, telhados, caixotes ou casas."}

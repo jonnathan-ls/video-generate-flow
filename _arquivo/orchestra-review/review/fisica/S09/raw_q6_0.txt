@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_vm_column_pa","ok":true,"motivo":"Os soldados estão em contato com o chão natural (colina) em todos os quadros, sem estar sobre tendas, telhados, caixotes ou casas."}

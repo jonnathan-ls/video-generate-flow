@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_steamer","ok":true,"motivo":"o barco navega corretamente na água do rio em todos os quadros"}
-```

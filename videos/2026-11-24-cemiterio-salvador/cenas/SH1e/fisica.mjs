@@ -1,1 +1,0 @@
-../B06/fisica.mjs

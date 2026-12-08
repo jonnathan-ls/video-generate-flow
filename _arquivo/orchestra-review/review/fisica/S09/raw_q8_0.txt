@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_us_truck","ok":true,"motivo":"As rodas do caminhão estão em contato direto com a estrada em todos os quadros, sem estar sobre casas, tendas, telhados ou outros objetos. O movimento é linear e o caminhão permanece sobre o chão livre da estrada."}

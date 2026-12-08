@@ -2,7 +2,7 @@
 """Trava de cenas aprovadas: o que o usuário aprovou não muda sem ele pedir.
 
 Por quê: o loop de revisão vinha de consertar uma cena e estragar outra já aprovada sem ninguém ver
-(diagnóstico 2026-12-07, arquivado em media/_arquivo/limpeza-2026-12-07/catalogo/diagnostico-edicao.html). O autor de referência trava as cenas
+(diagnóstico 2026-12-07, arquivado em ../ai-youtube-channel-arquivo/media-arquivo/limpeza-2026-12-07/catalogo/diagnostico-edicao.html). O autor de referência trava as cenas
 aprovadas no app de revisão e só mexe no que recebeu feedback (ref: 81Wyc063P3w, dica 7).
 
 Como funciona: ao aprovar, grava em <bloco>/locks.json uma miniatura cinza (64x36) de 3 quadros de cada

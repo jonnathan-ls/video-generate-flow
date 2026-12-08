@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_vm_column","ok":false,"motivo":"os soldados andam sobre estruturas fortificadas/trincheiras e não no chão livre da estrada"}
-```

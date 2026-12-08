@@ -1,2 +1,0 @@
-file '/home/jonnathan/projects/ai-youtube-channel/videos/2026-12-04-cachorro-protecao/parte1/blocos/b1.mp4'
-file '/home/jonnathan/projects/ai-youtube-channel/videos/2026-12-04-cachorro-protecao/parte1/blocos/b2.mp4'

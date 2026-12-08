@@ -1,1 +1,0 @@
-{"ator":"l2_crowd_run","ok":false,"motivo":"personagens correndo passando por cima de muros e cortando estruturas da casa ao fundo"}

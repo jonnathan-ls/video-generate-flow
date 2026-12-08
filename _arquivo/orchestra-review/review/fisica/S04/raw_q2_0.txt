@@ -1,3 +1,0 @@
-```json
-{"ator":"decl_us","ok":true,"motivo":"o documento desliza apoiado sobre a superficie da mesa"}
-```

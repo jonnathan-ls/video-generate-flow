@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_advisor","ok":false,"motivo":"O ator apresenta falhas graves de glitch e distorção na renderização (pernas fragmentadas e duplicadas em todos os quadros) e está andando sobre a estrada mas com artefatos visuais severos."}
-```

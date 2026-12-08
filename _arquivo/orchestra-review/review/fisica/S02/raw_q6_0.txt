@@ -1,3 +1,0 @@
-```json
-{"ator":"selo","ok":true,"motivo":"o documento e o selo deslizam juntos apoiados sobre a mesa"}
-```

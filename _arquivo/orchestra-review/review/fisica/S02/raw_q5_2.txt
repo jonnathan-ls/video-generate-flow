@@ -1,3 +1,0 @@
-```json
-{"ator":"pasta","ok":false,"motivo":"a pasta surge do alto no primeiro quadro sem estar apoiada na mesa"}
-```

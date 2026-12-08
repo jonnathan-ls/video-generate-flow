@@ -1,2 +1,0 @@
-[agy]
-{"ator":"pasta","ok":true,"motivo":"A pasta desliza continuamente apoiada sobre a superfície da mesa."}

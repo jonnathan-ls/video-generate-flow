@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_cyclo","ok":true,"motivo":"ciclo apoiado no chão livre da rua em todos os quadros"}
-```

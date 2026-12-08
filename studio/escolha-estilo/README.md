@@ -16,7 +16,7 @@ Mostra ao usuário os melhores estilos para o roteiro aprovado e as cenas reais 
    - Avalie o movimento **com o material que este vídeo tem**, não com o da demonstração: estilo que na demo se move por filme e aqui teria só foto parada vira "PowerPoint" e não serve (usuário, 2026-11-22, 2026-12-02).
    - **Custo não ordena** (usuário, 2026-12-02: «não deve tomar vieses… porque tá aprovado no canal»): "pronto" ou "novo" aparece só como informação.
    - Grave `<pasta-do-video>/estilo-avaliacao.md` com todos (hoje 110), justificando eliminações e ordenação (usuário, 2026-12-02).
-   - No ranking, campo opcional `nome` (português) para a página; o `cuidado` de quem põe foto real na cena avisa do risco de "PowerPoint" (usuário, 2026-11-22). Exemplo real: `videos/2026-12-02-brasil-berlim-1936/estilo-avaliacao.md`.
+   - No ranking, campo opcional `nome` (português) para a página; o `cuidado` de quem põe foto real na cena avisa do risco de "PowerPoint" (usuário, 2026-11-22). Exemplo real: `studio/escolha-estilo/exemplos/estilo-avaliacao.md`.
 4. Escreva `<pasta-do-video>/estilo-ranking.json` em ordem, do melhor para o pior:
    `{"video","tema","contexto","top":[{"id":"nosso:<id>"|"opuscar:<slug>","porque","cuidado"}]}`
    - `porque`: uma frase simples citando **como o estilo entrega a cena da thumb (1ª cena)** e mantém o protagonista e as cenas reais do roteiro em foco (ref: 5zu8s38ZwtQ 0:47; igk3kvNQRVQ 12:10; usuário, 2026-12-04).
@@ -33,4 +33,4 @@ Mostra ao usuário os melhores estilos para o roteiro aprovado e as cenas reais 
 ## Arquivos
 - `media/catalogo/opuscar/` guarda `catalog.json` e uma imagem 1280×720 por estilo, baixadas do repositório deles em 2026-11-25.
 - `media/catalogo/nossos/<id>.jpg` é um quadro tirado a 55% de cada 15 s aprovado.
-- Exemplo real: `videos/2026-11-24-gestapo/estilo-ranking.json`.
+- Exemplo real: `studio/escolha-estilo/exemplos/estilo-ranking.json`.

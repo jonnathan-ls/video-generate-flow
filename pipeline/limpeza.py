@@ -3,12 +3,12 @@
 
 Regra (2026-11-24): depois de agendado, o vídeo guarda só a ENTREGA (`final/`) e as FONTES pequenas
 (música licenciada, imagens-fonte). Cache de render, prévias, revisões e versões superadas saem.
-O código das cenas fica no git, então nada aqui é a única cópia de trabalho autoral.
+Desde 2026-12-07 a produção não vai para o git (só o kit): o filme concluído vai para `media/finais/`;
+o resto da pasta do vídeo, se o usuário quiser guardar, vai para `../ai-youtube-channel-arquivo/videos/`.
 
 Uso:
   limpeza.py video <media/canal/video>            lista o que sairia (não apaga)
   limpeza.py video <media/canal/video> --apagar   apaga (só depois do ok do usuário)
-  limpeza.py lab [--dias 7]                        lista testes do lab/ e media/lab parados há N dias
 
 Antes de `video`: mover para `final/` o filme, os Shorts, a legenda .srt, as thumbs e as capas.
 """
@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import shutil
 import sys
-import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -47,25 +46,8 @@ def video(pasta: Path, apagar: bool) -> None:
     print(f"{'liberado' if apagar else 'liberaria'}: {gb(total)}")
 
 
-def lab(dias: int) -> None:
-    agora = time.time()
-    for base in (REPO / "lab", REPO / "media/lab"):
-        if not base.is_dir():
-            continue
-        for p in sorted(base.iterdir()):
-            if not p.is_dir():
-                continue
-            ult = max([f.stat().st_mtime for f in p.rglob("*") if f.is_file()] or [p.stat().st_mtime])
-            idade = int((agora - ult) / 86400)
-            if idade >= dias:
-                print(f"parado {idade:3d} d  {gb(tam(p))}  {p.relative_to(REPO)}")
-
-
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("video", "lab"):
+    if not a or a[0] != "video":
         sys.exit(__doc__)
-    if a[0] == "video":
-        video((REPO / a[1]).resolve() if not Path(a[1]).is_absolute() else Path(a[1]), "--apagar" in a)
-    else:
-        lab(int(a[a.index("--dias") + 1]) if "--dias" in a else 7)
+    video((REPO / a[1]).resolve() if not Path(a[1]).is_absolute() else Path(a[1]), "--apagar" in a)

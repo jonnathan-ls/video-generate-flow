@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validação determinística da embalagem (_arquivo/protocols/packaging.md).
+"""Validação determinística da embalagem (../ai-youtube-channel-arquivo/repo-arquivo/protocols/packaging.md).
 
 Formato esperado em packaging.md:
   ## Títulos

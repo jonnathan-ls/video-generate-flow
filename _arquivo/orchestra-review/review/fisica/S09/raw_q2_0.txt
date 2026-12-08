@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_icc_trio","ok":true,"motivo":"O ator está apoiado diretamente no chão livre da estrada em todos os quadros, sem contato com tendas, telhados, casas ou outros objetos elevados."}

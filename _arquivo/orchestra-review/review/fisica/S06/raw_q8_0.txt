@@ -1,3 +1,0 @@
-```json
-{"ator":"jipe","ok":true,"motivo":"rodas apoiadas na pista e na estrada, sem sobreposições indevidas"}
-```

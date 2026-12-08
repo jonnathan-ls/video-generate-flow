@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_us_col63_pa","ok":true,"motivo":"Todos os quadros mostram o ator apoiado no chão livre da estrada, sem contato com tendas, telhados, caixotes ou casas."}

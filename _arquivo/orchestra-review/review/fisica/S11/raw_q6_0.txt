@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_monks","ok":true,"motivo":"Monks estão em contato com o chão da estrada em todos os quadros, sem estar sobre tendas, telhados, casas ou outros objetos."}

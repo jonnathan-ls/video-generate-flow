@@ -58,13 +58,13 @@ Flow 1 imagem (folha de marcha): 1 min 33 s, 2026-11-22
 | Quadro parado Low-Poly 1920×1080, 32 amostras (three.js, GPU) | ~2 s | 2026-11-25, cemitério quadro 1 |
 | Quadro parado Diorama 1920×1080, 26 amostras (three.js, GPU) | 2,8 s no total | 2026-11-25, cemitério quadro 1 |
 | Quadro parado Fotorreal (Blender Cycles OptiX) | teste 960×540 64 spp: ~6 s; final 1920×1080 128 spp: 11 s no total, com montagem da cena | 2026-11-25, cemitério quadro 1 |
-| Quadro parado Fotorreal 1920×1080 por amostras (Blender OptiX + denoiser, cena do cemitério, com carga ~4 s) | 8 spp 4,2 s · 16 spp 4,6 s · 32 spp 7,0 s · 48 spp 10,0 s · 128 spp 17,6 s · 16 spp em 960×540 1,9 s; 16 e 48 quase iguais parados; tremido em movimento não medido | 2026-11-25, lab/cemiterio-quadro1/fotorreal/spp |
+| Quadro parado Fotorreal 1920×1080 por amostras (Blender OptiX + denoiser, cena do cemitério, com carga ~4 s) | 8 spp 4,2 s · 16 spp 4,6 s · 32 spp 7,0 s · 48 spp 10,0 s · 128 spp 17,6 s · 16 spp em 960×540 1,9 s; 16 e 48 quase iguais parados; tremido em movimento não medido | 2026-11-25, ../ai-youtube-channel-arquivo/lab/cemiterio-quadro1/fotorreal/spp |
 | Low-Poly 15 s 1920×1080, 40 amostras (three.js, GPU), chuva + cidade + espelho d'água | render 2,6 min (2 renders: 160 s e 157 s); estimativa era chute de 5–15 min; mix com 2 gates ~20 s | 2026-11-25, cemitério 15 s |
 | Quadros parados Low-Poly 1920×1080, 32 amostras (three.js, GPU), 6 quadros para thumbs | 7 s no total (0,7–1,6 s/quadro); estimativa era ~1 min | 2026-11-25, thumbs do cemitério |
-| Earshot: instalação / gerar sons | instalação ~30 s; 19 sons 45,3 s · 12 sons 16,6 s · 2 sons 2,7 s | 2026-11-25, lab/earshot-teste |
+| Earshot: instalação / gerar sons | instalação ~30 s; 19 sons 45,3 s · 12 sons 16,6 s · 2 sons 2,7 s | 2026-11-25, ../ai-youtube-channel-arquivo/lab/earshot-teste |
 | Earshot no fluxo (troca de timbre do bloco) | 20 sons 43,2 s na 1ª vez · 0,1–0,3 s do cache | 2026-11-25, cemitério 15 s (cópia) |
-| Física Rapier: instalação / simulação do prédio (389 peças, 6,5 s, 240 passos/s) | instalação 2 s; simulação 1,3 s (CPU, só uma vez) | 2026-11-25, lab/predio-fisica |
-| Low-Poly 6 s 1920×1080, 40 amostras, 389 peças com física (three.js, GPU) | render 40 s; estimativa era 25 s (escala do 60 s medido); 6 quadros de teste 960×540 ~3 s | 2026-11-25, lab/predio-fisica |
+| Física Rapier: instalação / simulação do prédio (389 peças, 6,5 s, 240 passos/s) | instalação 2 s; simulação 1,3 s (CPU, só uma vez) | 2026-11-25, ../ai-youtube-channel-arquivo/lab/predio-fisica |
+| Low-Poly 6 s 1920×1080, 40 amostras, 389 peças com física (three.js, GPU) | render 40 s; estimativa era 25 s (escala do 60 s medido); 6 quadros de teste 960×540 ~3 s | 2026-11-25, ../ai-youtube-channel-arquivo/lab/predio-fisica |
 | Quadros-chave do mapa de cenas Low-Poly (8 stills 1920×1080, 56 amostras, three.js GPU) | render 1,0–1,6 s por quadro (testes 960×540 ~1 s); total com escrita das 8 cenas e 2 rodadas de correção 16,8 min | 2026-11-26, cemitério de Salvador (cenas 03, 10, 29, 37, 43, 50, 52, 56) |
 | Voz Kokoro pm_santa 0,88, vídeo longo (cemitério, 1569 palavras, 790 s de áudio) + tempo por palavra, GPU | 26 s voz + 49 s alinhamento | 2026-11-26 |
 | Voz Kokoro refeita (título de capítulo duplicado removido), 780,5 s + alinhamento, GPU | 71 s no total | 2026-11-26, cemitério |

@@ -1,1 +1,0 @@
-{"ator":"l2_us_truck","ok":true,"motivo":"o caminhao esta apoiado na estrada de forma correta e consistente nos tres quadros"}

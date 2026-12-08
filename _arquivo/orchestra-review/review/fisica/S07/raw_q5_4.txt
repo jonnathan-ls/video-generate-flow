@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_farmer_buffalo","ok":true,"motivo":"o camponês e o búfalo caminham de forma estável sobre os campos alagados de arroz, sem sobrepor casas ou telhados"}
-```

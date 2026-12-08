@@ -1,3 +1,0 @@
-```json
-{"ator":"coluna_fr46_a","ok":true,"motivo":"os soldados estao apoiados na ponte/estrada em todos os quadros sem flutuar"}
-```

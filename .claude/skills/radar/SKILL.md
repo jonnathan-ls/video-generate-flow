@@ -7,7 +7,7 @@ argument-hint: ""
 
 Leia antes `videos/_temas.md` (banco de temas e público; ref: iUNQyMGAx8s 11:57; SXN9SMLWLzw 51:53; 1S0mNJ9Mskc 1:08; 659t-D3e0Z0 3:09) e o último vídeo publicado/métricas (para a regra dos 80% e a escada amplo × nicho; ref: SXN9SMLWLzw 98:13).
 
-Ordem: **ondas** (`trend_radar.py`) → **narrativa já contada?** (`unicidade.py`, usuário 2026-12-02) → **procura** (`valida_tema.py`) → **oferta** (`supply.py`, NÍVEL DECISÃO) → página `pesquisa.html` → o usuário escolhe. Tema de backlog antigo não entra (`_arquivo/radar-2026-11-19/`, usuário 2026-11-24); a tabela do dia fica em `channels/<canal>/backlog.md`.
+Ordem: **ondas** (`trend_radar.py`) → **narrativa já contada?** (`unicidade.py`, usuário 2026-12-02) → **procura** (`valida_tema.py`) → **oferta** (`supply.py`, NÍVEL DECISÃO) → página `pesquisa.html` → o usuário escolhe. Tema de backlog antigo não entra (`../ai-youtube-channel-arquivo/repo-arquivo/radar-2026-11-19/`, usuário 2026-11-24); a tabela do dia fica em `channels/<canal>/backlog.md`.
 
 ## Narrativa própria antes de ranquear (usuário, 2026-12-02)
 O tema nasce da bolha: leia a bolha, o fio condutor e o banco em `videos/_temas.md`; tema fora da bolha não entra (ref: omTkOkjWYyQ 2:14; 659t-D3e0Z0 3:09; usuário, 2026-12-06). Nada de notícia (usuário, 2026-12-02). **Tema conhecido vale** (já contado em PT, ES ou EN); o que não pode é **copiar a narrativa** de um vídeo existente (usuário, 2026-12-02). Canal sem backlog próprio (ex.: `pt-br-historia`) segue a regra do próprio `brand.md`.

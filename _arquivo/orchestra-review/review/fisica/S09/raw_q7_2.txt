@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_fr_column54","ok":true,"motivo":"soldados caminhando firmemente na margem da estrada/rio, sem sobreposição em telhados ou flutuação"}
-```

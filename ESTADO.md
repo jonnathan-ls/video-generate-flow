@@ -15,7 +15,7 @@
 - **Trava de cenas** (`trava_cenas_check.py`): nenhuma cena travada ainda; o usuário aprova na mesa.
 - **Biblioteca fixa de sons:** `media/biblioteca-sons/nimel-hibrido/` com 52 sons dos blocos B01 e B02 (`biblioteca_sons.py`).
 - **Marcar no quadro (mesa):** circular/tocar um elemento → comentário preso a ele em `<bloco>/marcas.json`; aplicar só quando o usuário pedir.
-- **Análise do loop + proposta de páginas e limpeza:** `python3 pipeline/catalogo/link.py analise-loop.html` — páginas, versões e testes velhos arquivados (movidos, nada apagado) em `media/_arquivo/limpeza-2026-12-07/` e `_arquivo/limpeza-2026-12-07/` (2026-12-07).
+- **Análise do loop + proposta de páginas e limpeza:** `python3 pipeline/catalogo/link.py analise-loop.html` — páginas, versões e testes velhos arquivados (movidos, nada apagado) fora do projeto, em `../ai-youtube-channel-arquivo/` (2026-12-07; só o kit é versionado).
 - Decidido: sem FilmCraft (só abre MP4 pronto; nossas cenas são código e só a mesa mostra antes do render).
 
 ## Etapa atual — Aguardando validação do usuário na 1ª Parte (v8) e no Bloco 2 (Ponte + Cap. 1)

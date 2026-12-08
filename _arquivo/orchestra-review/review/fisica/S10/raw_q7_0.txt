@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_limo_61","ok":true,"motivo":"O ator (limusine) está em contato com a estrada (chão livre) em todos os quadros, sem estar sobre casas, tendas, telhados ou caixotes."}

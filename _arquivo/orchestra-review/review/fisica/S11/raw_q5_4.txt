@@ -1,3 +1,0 @@
-```json
-{"ator":"l2_monks","ok":true,"motivo":"monjes caminham corretamente sobre a rua, com os pés apoiados no asfalto e sem flutuar ou passar por cima de casas"}
-```

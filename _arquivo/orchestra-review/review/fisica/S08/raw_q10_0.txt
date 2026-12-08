@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_farmer_buffalo","ok":true,"motivo":"O ator está sempre em contato com o chão livre da estrada, sem estar sobre casas, barracas, tendas ou telhados em nenhum dos quadros."}

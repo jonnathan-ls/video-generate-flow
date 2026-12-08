@@ -1,2 +1,0 @@
-[local]
-{"ator":"l2_olive_column_pa","ok":true,"motivo":"curto"}

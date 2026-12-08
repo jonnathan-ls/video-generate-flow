@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate de movimento e passe do tédio por fluxo óptico (Farneback, 30 fps, largura 480 px).
 
-Fontes das réguas (medidas em videos/2026-12-04-cachorro-protecao/15s/auditoria-tecnicas.md §2.2):
+Fontes das réguas (medidas em knowledge/referencias/medicoes/auditoria-tecnicas-2026-12-04.md §2.2):
 - Régua do estilo fotorreal-codigo (media/catalogo/15s/fotorreal_codigo_cao.mp4; estilo/SKILL.md:29; usuário, 2026-11-22):
     fluxo total 3,10 %/s · câmera 2,76 %/s · próprio 3,56 %/s · pixels mov. próprio 33,8% · quase parados 8,2%
 - Referência de qualidade Ampulheta II Guerra (knowledge/referencias/externas/ampulheta-segunda-guerra.md:4,12,21):
