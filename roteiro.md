@@ -1,6 +1,7 @@
 # Roteiro
 
 > Texto recortado literalmente das fontes antigas (repositório e memória), sem reescrita. Cada bloco traz `origem:`. Só os caminhos de código foram trocados pelos novos (`pipeline/…` e `studio/…` → `tools/…`; tabela no `tools.md`). Montado em 2026-12-13.
+> Fonte e porquê das regras desta etapa: seção `## Roteiro` do `referencias.md` (ler só a sua, com `grep -n "^## "`).
 
 ## O que é / quando entra
 

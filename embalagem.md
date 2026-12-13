@@ -2,6 +2,7 @@
 
 > Etapa 2 de 6. A anterior é `ideia.md`; a próxima é `roteiro.md`.
 > Regras gerais (segurança, pasta de produção, quem faz o quê) estão no `AGENT.md`.
+> Fonte e porquê das regras desta etapa: seção `## Embalagem` do `referencias.md` (ler só a sua, com `grep -n "^## "`).
 
 ## Objetivo
 Entregar **1 título e 1 conceito de thumbnail escolhidos pelo usuário** antes do roteiro. Juntos, eles definem a promessa que o vídeo inteiro vai cumprir.

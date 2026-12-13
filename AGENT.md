@@ -1,8 +1,9 @@
 # AGENT — entrada do fluxo
 
 > Texto recortado literalmente das fontes antigas (repositório e memória), sem reescrita. Cada bloco traz `origem:`. Só os caminhos de código foram trocados pelos novos (`pipeline/…` e `studio/…` → `tools/…`; tabela no `tools.md`). Montado em 2026-12-13.
+> Fonte e porquê das regras desta etapa: seções `## Canal e métricas` e `## Monetização e políticas` do `referencias.md` (ler só essas, com `grep -n "^## "`).
 
-> Os 7 prompts de etapa: `AGENT.md` (este) · `ideia.md` · `embalagem.md` · `roteiro.md` · `audio.md` · `visual.md` · `tools.md`. Ler este e o arquivo da etapa em que o vídeo está.
+> Os 7 prompts de etapa: `AGENT.md` (este) · `ideia.md` · `embalagem.md` · `roteiro.md` · `audio.md` · `visual.md` · `tools.md`. Catálogo de técnicas e regras com a fonte de cada uma: `referencias.md` (ler só a seção da etapa). Ler este e o arquivo da etapa em que o vídeo está.
 
 ## O que é / quando entra
 

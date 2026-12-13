@@ -2,6 +2,7 @@
 
 > Etapa 1 de 6. A próxima é `embalagem.md`.
 > Regras gerais (segurança, pasta de produção, quem faz o quê) estão no `AGENT.md`.
+> Fonte e porquê das regras desta etapa: seção `## Ideia` do `referencias.md` (ler só a sua, com `grep -n "^## "`).
 
 ## Objetivo
 Entregar **1 ideia de vídeo escolhida pelo usuário**, com prova de que o tema funciona e com ângulo próprio, pronta para virar título e thumb na embalagem.
