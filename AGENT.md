@@ -10,7 +10,17 @@
 > origem: CLAUDE.md §CLAUDE.md · AGENTS.md §AGENTS.md
 
 Claude faz o canal inteiro: pesquisa, roteiro, vídeo, upload e análise. O usuário aprova, dá nota e decide. Português do Brasil.
-Arquivo morto (vídeos antigos, testes, protocolos velhos) fica FORA do projeto, em `../ai-youtube-channel-arquivo/`; não ler para produzir. Só o kit é versionado; produção de vídeo fica no disco, fora do git, e do vídeo concluído só o final vai para `media/finais/` (usuário, 2026-12-07).
+Arquivo morto (vídeos antigos, testes, protocolos velhos) fica FORA do projeto, em `../ai-youtube-channel-arquivo/`; não ler para produzir. Só o kit é versionado; produção de vídeo fica no disco, fora do git (usuário, 2026-12-07), na pasta de produção abaixo.
+
+**Quem faz o quê** (todas as etapas):
+- **A IA:** faz tudo (pesquisa, mede, escreve, produz, sobe privado, cria e organiza as pastas).
+- **O usuário:** valida, questiona, dá nota e decide no chat. Login, senha, 2FA, CAPTCHA e aceite de termos são dele.
+
+**Pasta de produção** (usuário, 2026-12-13): tudo que é de um vídeo fica na pasta irmã, fora do repositório, para não sujar o git.
+- Cada vídeo: `../ai-youtube-channel-producao/<AAAA-MM-DD-slug>/` (a etapa ideia cria a pasta e grava `ideia.md` nela).
+- Vídeo concluído: o filme final vai para `../ai-youtube-channel-producao/finais/`.
+- O repositório guarda só o kit (os 7 arquivos de etapa e `tools/`). O `.gitignore` barra `videos/` e `media/` se algum script recriar essas pastas na raiz.
+- Nos textos antigos abaixo, `videos/<pasta>/` quer dizer a pasta do vídeo na pasta de produção, e `media/finais/` quer dizer `../ai-youtube-channel-producao/finais/`. Os modelos antigos (`videos/_modelo/`, `videos/_temas.md`) estão no arquivo morto, em `../ai-youtube-channel-arquivo/reorganizacao-2026-12-13/producao/videos/`.
 
 > diferente em AGENTS.md §AGENTS.md:
 
@@ -42,7 +52,7 @@ Sistema para operar canais no YouTube com IA: estratégia, pesquisa, roteiro, pr
 > origem: ESTADO.md §Estado atual
 
 **Estilo do vídeo:** `desktop` (`tools/estilos/desktop/prompt.md` + base em `tools/estilos/desktop/base/`) — escolhido pelo usuário em 2026-12-08 com liberdade de direção de arte; o estilo `nimel-hibrido` abaixo fica como histórico.
-**Vídeo atual:** `videos/2026-12-06-o-olhar-deles/` — *"Seu Cachorro Mudou o Próprio Rosto Para Te Olhar"*.
+**Vídeo atual:** `../ai-youtube-channel-producao/2026-12-06-o-olhar-deles/` — *"Seu Cachorro Mudou o Próprio Rosto Para Te Olhar"*.
 **Central única do vídeo:** `tools/midia/catalogo/nimel-o-olhar-deles.html` (link via `python3 tools/app/link.py nimel-o-olhar-deles.html`).
 
 ### O que já está pronto e APROVADO (NÃO refazer)
@@ -66,7 +76,7 @@ Sistema para operar canais no YouTube com IA: estratégia, pesquisa, roteiro, pr
 ### Etapa atual (2026-12-09, 22:40) — Low-Poly rodada 9 em andamento (feedback do usuário: mais cortes sem repetir, motion graphics, abertura 0–7 s forte, música, vídeos reais mais longos e dentro da narração)
 > origem: ESTADO.md §Etapa atual (2026-12-09, 22:40) — Low-Poly rodada 9 em andamento (feedback do usuário: mais cortes sem repetir, motion graphics, abertura 0–7 s forte, música, vídeos reais mais longos e dentro da narração)
 
-- Ordens do diretor: `videos/2026-12-06-o-olhar-deles/lowpoly/ordens_r9.md` (por bloco, com tempos e recortes reais); auditoria e banco de recortes livres: `lowpoly/auditoria_r9.md`; créditos: `lowpoly/clipes_usados.md`. Brief dos produtores (Sonnet, 1 por grupo de blocos, só mexem no `style.js` do bloco): ordens + `flock <gpu.lock> bash _motor/bloco.sh LXX > logs/r9_bloco_LXX.log`.
+- Ordens do diretor: `../ai-youtube-channel-producao/2026-12-06-o-olhar-deles/lowpoly/ordens_r9.md` (por bloco, com tempos e recortes reais); auditoria e banco de recortes livres: `lowpoly/auditoria_r9.md`; créditos: `lowpoly/clipes_usados.md`. Brief dos produtores (Sonnet, 1 por grupo de blocos, só mexem no `style.js` do bloco): ordens + `flock <gpu.lock> bash _motor/bloco.sh LXX > logs/r9_bloco_LXX.log`.
 - **Prontos na r9 (GATE som 0 erro, render_check PASS):** L01 (169 s), L02 (324), L04 (543), L05 (228), L08 (526), L09 (171), L10 (406), L11 (298), L03 (138 + 99), L06 (360), L07 (116). **Os 11 blocos da r9 estão prontos** (nenhum montado ainda). `style.js` antigos em `lowpoly/logs/LXX.style.pre_r9`.
 - **Conferir:** no L11 conferir plaquinhas dos cortes 0,6–3 s, podem estar cortadas no topo). Conferir `logs/r9_bloco_LXX.log` termina com "pronto em" + "GATE som: 0 erro(s)"; se não, rodar o bloco de novo.
 - **Antes de publicar:** `parte1/clips/dog_5.mp4` (L02, 106,5–110,3 s) e `dog_6.mp4` (L05, corgi, Mixkit) sem origem/licença em `sources.md`: achar a fonte ou trocar o recorte.
@@ -78,7 +88,7 @@ Sistema para operar canais no YouTube com IA: estratégia, pesquisa, roteiro, pr
 ### Etapa anterior (2026-12-08) — Filme completo no estilo desktop (substituído pelo Low-Poly)
 > origem: ESTADO.md §Etapa anterior (2026-12-08) — Filme completo no estilo desktop (substituído pelo Low-Poly)
 
-- **Filme:** `videos/2026-12-06-o-olhar-deles/filme/desktop/out/final_desktop.mp4` (623,16 s, 1080p, som Earshot + música por capítulo). Código: `filme/desktop/{cenas.js,motor.js,render.mjs,som_desktop.py}`.
+- **Filme:** `../ai-youtube-channel-producao/2026-12-06-o-olhar-deles/filme/desktop/out/final_desktop.mp4` (623,16 s, 1080p, som Earshot + música por capítulo). Código: `filme/desktop/{cenas.js,motor.js,render.mjs,som_desktop.py}`.
 - Gate de som: F7 passa no mix bruto (23,8 dB); restam 6 F9 = pausas da narração aprovada (igual ao filme antigo).
 - Próximo: Portão B do revisor → nota do usuário → thumbs finais → upload privado (créditos Wikimedia `FAL-1.3`/`CC BY-SA` na descrição).
 
@@ -102,7 +112,7 @@ Esta skill só orienta. Cada etapa tem referências, lidas **na hora** da etapa 
 > origem: .claude/skills/video/SKILL.md §1. Onde estamos
 
 1. Leia `ESTADO.md` (vídeo ativo) e o `brief.md` do vídeo (`estilo:` e "Direção do vídeo": tom, duração, estrutura, Shorts sim/não).
-2. Na pasta do vídeo (`videos/<AAAA-MM-DD-slug>/`), a primeira etapa cujo **sinal de pronto** falta é a etapa atual. O campo `status:` do `brief.md` não serve de guia; só o `status_gate.py` o muda.
+2. Na pasta do vídeo (`../ai-youtube-channel-producao/<AAAA-MM-DD-slug>/`), a primeira etapa cujo **sinal de pronto** falta é a etapa atual. O campo `status:` do `brief.md` não serve de guia; só o `status_gate.py` o muda.
 3. Leia só as referências da etapa atual e trabalhe até o sinal de pronto. Depois atualize `ESTADO.md` numa linha.
 
 **Princípio entre etapas:** toda etapa lê e honra as decisões anteriores (título, thumb, ângulo, público, roteiro, estilo), garantindo coerência da promessa do clique até a entrega na tela (ref: 5zu8s38ZwtQ 0:47; eRWyf-oDdCI 3:50, 4:32; igk3kvNQRVQ 12:10; usuário, 2026-12-04).
@@ -112,7 +122,7 @@ Esta skill só orienta. Cada etapa tem referências, lidas **na hora** da etapa 
 
 | # | Etapa | Leia (só agora) | Pronto quando |
 |---|---|---|---|
-| 1 | **Tema + Embalagem** | `videos/_temas.md` e `videos/_modelo/brief.md`; skill `radar` (se o tema não vem do backlog) e skill `package` passos 1–6 | 1 tema dentro da bolha, título e conceito de thumb em texto fechados antes de pesquisar fundo; sem lacuna forte de título + thumb, o tema cai e volta ao backlog (ref: 5wvmDSMH9AM 3:12, 8:44; 0TolBiTrUg4 6:19; omTkOkjWYyQ 2:14); `packaging.md` com `ESCOLHA_USUARIO` (usuário, 2026-12-06) |
+| 1 | **Tema + Embalagem** | `ideia.md` e `embalagem.md` (o antigo `_temas.md` e `_modelo/brief.md` estão no arquivo morto); skill `radar` (se o tema não vem do backlog) e skill `package` passos 1–6 | 1 tema dentro da bolha, título e conceito de thumb em texto fechados antes de pesquisar fundo; sem lacuna forte de título + thumb, o tema cai e volta ao backlog (ref: 5wvmDSMH9AM 3:12, 8:44; 0TolBiTrUg4 6:19; omTkOkjWYyQ 2:14); `packaging.md` com `ESCOLHA_USUARIO` (usuário, 2026-12-06) |
 | 2 | **Pesquisa + Roteiro** | skill `video-research`, skill `roteiro` e `rubrics/roteiro.md` | `research.md` com `## Recorte já feito` (usuário, 2026-12-02), `sources.md`, `script.md` na duração e estrutura da "Direção do vídeo" do `brief.md` (usuário, 2026-12-06), **Portão A** aprovado e `approval.md` com `APROVADO_ROTEIRO: sim` e citação literal |
 | 3 | **1ª parte real (~60 s)** | skill `estilo` + `tools/estilos/<estilo>/prompt.md` **inteiro** + `etapas/mapa-de-cenas.md` + skill `audio` §Voz | mapa de cenas, materiais e voz da 1ª parte prontos, render na GPU com todas as técnicas, abrindo pela thumb; **Portão B** e nota do usuário (ref: 5zu8s38ZwtQ 0:47; igk3kvNQRVQ 12:10; usuário, 2026-12-05, 2026-12-06). Estilo escolhido por vídeo e gravado em `estilo:` no `brief.md`; vídeo sem estilo faz a escolha (`tools/escolha-estilo/README.md`) contra as cenas reais (usuário, 2026-12-04, 2026-12-06, 2026-12-07) |
 | 4 | **Resto do vídeo** | skill `estilo`, skill `audio` e skill `legenda` | demais blocos na GPU na régua da 1ª parte aprovada, som e `.srt` feitos, `render_check`, `fx_check` e `movimento_check` PASS no filme inteiro (ref: estilo/SKILL.md:29; usuário, 2026-12-05) |
@@ -380,7 +390,7 @@ O visual sai do **prompt inteiro do estilo** (`tools/estilos/<estilo>/prompt.md`
 ### Pastas
 > origem: CLAUDE.md §Pastas · AGENTS.md §Pastas
 
-`.claude/skills` (como fazer; `.agents/skills` aponta para elas) e `.claude/agents` (`producer`, `reviewer`) · `videos/<data-tema>/` (um vídeo por pasta, fora do git; só `_modelo/` e `_temas.md` = banco de temas são versionados) · `knowledge/regras.md` (caderno + regras do fluxo) · `knowledge/experimentos.md` · `knowledge/` (mercado, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo; `tools/visao/` = visão e áudio na GPU para foto e filme de arquivo: rosto/corpo, recorte, profundidade 2.5D, objeto, busca de som, separar voz, cortes, tempo por palavra; ambiente `tools/ambientes/ferramentas`, ver o README) · `tools/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `media/` (pesado, fora do git; `media/finais/` = vídeos concluídos) · `ESTADO.md` (onde paramos).
+`.claude/skills` (como fazer; `.agents/skills` aponta para elas) e `.claude/agents` (`producer`, `reviewer`) · `../ai-youtube-channel-producao/<data-tema>/` (um vídeo por pasta, fora do repositório) · `knowledge/regras.md` (caderno + regras do fluxo) · `knowledge/experimentos.md` · `knowledge/` (mercado, tempos, `referencias/`) · `pipeline/` (código: research, tts, captions, validate, catalogo; `tools/visao/` = visão e áudio na GPU para foto e filme de arquivo: rosto/corpo, recorte, profundidade 2.5D, objeto, busca de som, separar voz, cortes, tempo por palavra; ambiente `tools/ambientes/ferramentas`, ver o README) · `tools/estilos/<estilo>/` (prompt inteiro + código aprovado de cada estilo; toda produção parte daqui) · `../ai-youtube-channel-producao/finais/` (vídeos concluídos) · `ESTADO.md` (onde paramos).
 
 ### Como fazer um vídeo
 > origem: AGENTS.md §Como fazer um vídeo
@@ -561,7 +571,7 @@ Claude confere lendo o Studio (só leitura). Clique em Salvar e qualquer termo f
    - **7 d:** curva de retenção (`tools/tema/retencao_quedas.py <pasta> --salvar` aponta frase e bloco de cada queda), inscritos por 1.000 views → post-mortem v1.
    - **28 d:** post-mortem final → `knowledge/regras.md` (Caderno). Reavaliar a thumb (vencedora inicial entre fãs pode perder tração em público amplo — ref: oGjHGcmHin4 6:23). **Nunca apagar vídeo fraco:** em vídeos antigos parados, enviar tráfego via **telas finais de vídeos ativos** + 1 Short derivado com ele como vídeo relacionado (ref: SXN9SMLWLzw 119:42, 120:46, 120:53, 124:47).
    - **Reflexão de 48 h:** registrar `## Reflexão 48 h` no `postmortem.md` ("o que funcionou, o que eu faria com mais tempo e se a meta de melhoria da ficha foi cumprida"), usando a resposta para definir a meta de 1 melhoria do próximo vídeo (ref: n5upxXteYuY 14:03; oC240AOSSRI 10:23).
-5. Registrar em `videos/<id>/metrics.md`: valor, data e "fonte: Analytics API" ou "fonte: Studio (print)".
+5. Registrar em `../ai-youtube-channel-producao/<id>/metrics.md`: valor, data e "fonte: Analytics API" ou "fonte: Studio (print)".
 
 ### 3. Coleta de métricas
 > origem: .claude/skills/canal/SKILL.md §3. Coleta de métricas
@@ -575,7 +585,7 @@ python3 tools/tema/analytics.py mostra <ID>
 - Tabelas: `video` (id, título, data), `video_metric` (uma linha por métrica por coleta), `retencao` (curva por 1% do vídeo).
 - Impressões/CTR por API podem não vir para canal novo: nesse caso ler no Studio (Análises > Alcance) e anotar com print.
 
-### 4. Diagnóstico e post-mortem (`videos/<id>/postmortem.md`)
+### 4. Diagnóstico e post-mortem (`../ai-youtube-channel-producao/<id>/postmortem.md`)
 > origem: .claude/skills/canal/SKILL.md §4. Diagnóstico e post-mortem (`videos/<id>/postmortem.md`)
 
 Árvore fixa, nesta ordem; "baixo" = abaixo do típico do canal no Studio (guia completo e 4 relatórios do Modo Avançado: `knowledge/crescimento/analise-metricas.md` — ref: EBMhiweVN2E 32:19; SXN9SMLWLzw 88:10, 93:24; IHDJkJpYC90; 2g6hbhclpKo):

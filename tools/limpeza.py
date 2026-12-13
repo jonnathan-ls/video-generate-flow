@@ -3,7 +3,7 @@
 
 Regra (2026-11-24): depois de agendado, o vídeo guarda só a ENTREGA (`final/`) e as FONTES pequenas
 (música licenciada, imagens-fonte). Cache de render, prévias, revisões e versões superadas saem.
-Desde 2026-12-07 a produção não vai para o git (só o kit): o filme concluído vai para `media/finais/`;
+Desde 2026-12-07 a produção não vai para o git (só o kit): o filme concluído vai para `../ai-youtube-channel-producao/finais/` (2026-12-13);
 o resto da pasta do vídeo, se o usuário quiser guardar, vai para `../ai-youtube-channel-arquivo/videos/`.
 
 Uso:

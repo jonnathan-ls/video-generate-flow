@@ -181,10 +181,10 @@ Siga o padrão comum das referências do `research.md` (atos, duração por bloc
 ### Como fazer
 > origem: .claude/skills/video-research/SKILL.md §Como fazer
 
-1. Gate: `python3 tools/travas/status_gate.py videos/$ARGUMENTS --to researched --check-only`.
+1. Gate: `python3 tools/travas/status_gate.py ../ai-youtube-channel-producao/$ARGUMENTS --to researched --check-only`.
 2. Siga a referência abaixo por completo. A coleta pesada vai para subagentes/scripts e grava em `research/raw/` do vídeo; só o resumo volta ao contexto principal.
-3. Escreva `videos/$ARGUMENTS/research.md` com as 8 seções lidas pelo `status_gate`.
-4. `python3 tools/travas/status_gate.py videos/$ARGUMENTS --to researched`.
+3. Escreva `../ai-youtube-channel-producao/$ARGUMENTS/research.md` com as 8 seções lidas pelo `status_gate`.
+4. `python3 tools/travas/status_gate.py ../ai-youtube-channel-producao/$ARGUMENTS --to researched`.
 
 ### Referência: video-research
 > origem: .claude/skills/video-research/SKILL.md §Referência: video-research

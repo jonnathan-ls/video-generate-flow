@@ -50,7 +50,7 @@ Dados coletados via `yt-dlp` em `tools/midia/insumos/outliers-cemiterio/outliers
 ### Como fazer
 > origem: .claude/skills/package/SKILL.md §Como fazer
 
-Siga a referência abaixo para `videos/$ARGUMENTS/`. Gate: `python3 tools/travas/status_gate.py videos/$ARGUMENTS --to packaged` após registrar a escolha do usuário.
+Siga a referência abaixo para `../ai-youtube-channel-producao/$ARGUMENTS/`. Gate: `python3 tools/travas/status_gate.py ../ai-youtube-channel-producao/$ARGUMENTS --to packaged` após registrar a escolha do usuário.
 
 ### Referência: packaging
 > origem: .claude/skills/package/SKILL.md §Referência: packaging

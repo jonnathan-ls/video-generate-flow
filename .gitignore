@@ -1,0 +1,20 @@
+# Fora do git (2026-12-13).
+# Produção de vídeo (pastas dos vídeos e finais) fica na pasta irmã ../ai-youtube-channel-producao/ (ver AGENT.md).
+# Os pesados de tools/ (ambientes, modelos, mídia, dados) estão em tools/.gitignore.
+
+# Segredos e estado local
+.env
+/.claude/settings.local.json
+/.claude/state/
+/.claude/hooks/
+
+# Gerados
+__pycache__/
+*.pyc
+node_modules/
+*.mp4
+*.wav
+
+# Rede de segurança: se algum script recriar a produção na raiz, não entra no git
+/videos/
+/media/

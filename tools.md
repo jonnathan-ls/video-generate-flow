@@ -350,10 +350,10 @@ Gasto de tokens tem que ser contido de forma automática, não por aviso. Em 202
 | `.tools/kokoro/` | `tools/modelos/kokoro/` |
 | `media/` de recursos: `catalogo`, `biblioteca-sons`, `earshot`, `modelos`, `fontes`, `polyhaven`, `voz-usuario`, `referencias-ritmo`, `reference`, `insumos` | `tools/midia/<mesmo nome>/` |
 | Chrome do render (`studio/remotion/node_modules/.remotion/chrome-headless-shell`) | `tools/ambientes/chrome-headless-shell/` |
-| `videos/`, `media/finais/` (produção até 2026-12-13) | `../ai-youtube-channel-arquivo/reorganizacao-2026-12-13/producao/` |
+| `videos/`, `media/finais/` (produção até 2026-12-13) | vídeo em andamento e finais: `../ai-youtube-channel-producao/`; `_modelo/`, `_temas.md` e o resto: `../ai-youtube-channel-arquivo/reorganizacao-2026-12-13/producao/` |
 | `studio/remotion/`, `knowledge/referencias/`, skills, agents, hooks desligados, textos antigos | `../ai-youtube-channel-arquivo/reorganizacao-2026-12-13/` (mesma estrutura) |
 
-Pastas `videos/` e `media/` são recriadas na raiz pelos scripts quando um vídeo novo é produzido (ficam fora do git).
+A produção de vídeo fica na pasta irmã `../ai-youtube-channel-producao/<AAAA-MM-DD-slug>/` e os finais em `../ai-youtube-channel-producao/finais/` (ver `AGENT.md`). Se algum script recriar `videos/` ou `media/` na raiz, o `.gitignore` os mantém fora do git.
 
 ## Onde foi parar cada texto antigo
 
