@@ -258,19 +258,25 @@ def evaluate(meas: dict, regua: dict, intro_s: float, nivel: str, visual_events:
     # Passe do tédio: intro (0..intro_s) <= 2,0 s; corpo (> intro_s) <= 5,0 s
     tedio_intro = []
     tedio_corpo = []
+    # Plano que atravessa o fim da intro é medido em duas partes: o trecho até intro_s com o limite da
+    # intro e o resto com o do corpo (antes, um plano único de 0 s até o fim era julgado todo como intro).
     for p in planos:
-        in_intro = p["ini_s"] < intro_s
-        limit = TEDIO_INTRO_MAX_S if in_intro else TEDIO_CORPO_MAX_S
-        if p["dur_s"] > limit + 0.05:
-            # Se eventos visuais foram fornecidos, verifica maior lacuna dentro do plano
+        partes = [(p["ini_s"], min(p["fim_s"], intro_s), True), (max(p["ini_s"], intro_s), p["fim_s"], False)]
+        for ini, fim, in_intro in partes:
+            if fim - ini <= 0:
+                continue
+            limit = TEDIO_INTRO_MAX_S if in_intro else TEDIO_CORPO_MAX_S
+            if fim - ini <= limit + 0.05:
+                continue
             if visual_events is not None:
-                pts = [p["ini_s"]] + [t for t in visual_events if p["ini_s"] < t < p["fim_s"]] + [p["fim_s"]]
+                # Se eventos visuais foram fornecidos, verifica maior lacuna dentro do trecho
+                pts = [ini] + [t for t in visual_events if ini < t < fim] + [fim]
                 max_gap = max(b - a for a, b in zip(pts[:-1], pts[1:]))
                 if max_gap <= limit + 0.05:
                     continue
-                entry = f"{p['plano']} ({p['ini_s']:.2f}-{p['fim_s']:.2f}s, gap {max_gap:.2f}s > {limit:.1f}s)"
+                entry = f"{p['plano']} ({ini:.2f}-{fim:.2f}s, gap {max_gap:.2f}s > {limit:.1f}s)"
             else:
-                entry = f"{p['plano']} ({p['ini_s']:.2f}-{p['fim_s']:.2f}s, dur {p['dur_s']:.2f}s > {limit:.1f}s)"
+                entry = f"{p['plano']} ({ini:.2f}-{fim:.2f}s, dur {fim - ini:.2f}s > {limit:.1f}s)"
             (tedio_intro if in_intro else tedio_corpo).append(entry)
 
     checks = {

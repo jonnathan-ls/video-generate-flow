@@ -23,6 +23,7 @@ Os detalhes já escritos ficam nos arquivos de origem; aqui só o índice e o qu
 4. **Lacunas de conteúdo** (oficial). Busca do público sem bom resultado no YouTube = tema com demanda e pouca oferta ([answer/11962757](https://support.google.com/youtube/answer/11962757)). Uso: entra no radar com peso igual a um outlier.
 5. **Canal pequeno, dado instável** (oficial, Creator Insider 2021, [cobertura](https://www.tubefilter.com/2021/09/15/youtube-creator-insider-recommendation-algorithm-faqs/amp/)). Com pouco público o sistema sabe pouco do canal; um vídeo isolado não prova nada.
 6. **Público consistente** (oficial, via cobertura). Manter o canal falando com o mesmo público ajuda o sistema a achar quem assiste (ref: ZGN_bxJXnmM 5:45; EBMhiweVN2E 12:11).
+7. **Palavra importante no começo do título** (oficial). O espectador pode ver só parte do título; mantê-lo curto e pôr as palavras mais importantes perto do início; limite de 100 caracteres; título e thumb precisam representar o vídeo com fidelidade ([answer/12340300](https://support.google.com/youtube/answer/12340300)). Confirma `knowledge/packaging.md` (palavra-chave no início). O corte em "5 ou 6 palavras" de um post do Instagram (2026-12-08) não tem fonte: não vale como limite.
 
 ## Validar tema antes de produzir (dado próprio, 2026-11-24)
 Medido em 36 vídeos de 17 canais pequenos de história PT-BR (acerto = ≥3× a mediana do canal; fracasso = ≤0,5×). Temas escritos a partir do título de cada vídeo, sem olhar o resultado. Dados: `data/calibracao_tema_2026-11-24.json`.

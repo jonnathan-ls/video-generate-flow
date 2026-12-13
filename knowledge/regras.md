@@ -62,6 +62,9 @@ Método adaptado do fluxo de edição de Lucas Leite (github.com/LeiteZ/fluxo-de
 4. **Música por bloco/emoção:** seguir `.agents/skills/audio/SKILL.md` §Música e trocar de música/clima a cada bloco/virada narrativa, nunca 1 loop único contínuo (usuário, 2026-12-07; ref: PIjeg7mAF4g 19:07; iUNQyMGAx8s 0:42).
 5. **Conferência visual obrigatória de cada clipe:** todo clipe de vídeo precisa ser verificado visualmente contra a frase exata antes do render e entrar em moldura 16:9/4:3 sem zoom excessivo (usuário, 2026-12-07).
 
+- **Partícula em cena 3D por código:** só muito leve, fina e rara; partícula densa ou sempre em movimento é coisa de motion graphics puro e atrapalha a leitura da cena (usuário, 2026-12-10, nota do filme O olhar deles em Low-Poly: "nos primeiros minutos ficou as partículas muito grossas, toda hora movimentando").
+- **Enquadramento mostra a cena inteira:** cortes e aproximações dinâmicos sim, mas sem zoom forte que corta o quadro; título/placa nunca cortado na borda (usuário, 2026-12-10, mesma nota: "ficou cortando muito... títulos de motion ficaram cortados. Às vezes ficou com zoom muito forte").
+
 ## Regras do estilo `nimel-hibrido`
 Prompt inteiro em `studio/estilos/nimel-hibrido/prompt.md`.
 - **Desenho e escrita progressivos sem ícone de ferramenta:** traço e texto nascem ao vivo na tela com espessura firme, sem ícone de caneta ou pincel, acompanhados por som sutil da biblioteca de sons do estilo apenas nos destaques principais (usuário, 2026-12-07; ref: 81Wyc063P3w 12:28).

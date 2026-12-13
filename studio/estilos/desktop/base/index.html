@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(vendor/fraunces-700.ttf)}
+@font-face{font-family:Inter;src:url(vendor/Inter-ExtraBold.ttf)}
+@font-face{font-family:Caveat;src:url(vendor/caveat.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+await Promise.all(['700 40px Fraunces','800 40px Inter','40px Caveat'].map(f=>document.fonts.load(f)));
+try { const m = await import('./motor.js'); await m.start(); } catch (e) { window.__error = String(e && e.stack || e); console.error(window.__error); }
+</script></body></html>
