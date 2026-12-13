@@ -5,9 +5,9 @@
       "name": "catalogo",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "pipeline/catalogo/serve.py",
+        "tools/app/serve.py",
         "8780",
-        "media/catalogo"
+        "tools/midia/catalogo"
       ],
       "port": 8780
     }

@@ -1,0 +1,23 @@
+# Pesados e regeneráveis (vinham do .gitignore da raiz, 2026-12-13)
+/ambientes/
+/modelos/
+/midia/
+/dados/*
+!/dados/calib2/
+!/dados/calibracao_*.json
+node_modules/
+estilos/*/base/vendor/
+estilos/*/base/stills/
+__pycache__/
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.mov
+.tmp*/
+*.log
+*.err
+secrets/
+client_secret*.json
+token*.json
+.env
