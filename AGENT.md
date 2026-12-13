@@ -2,7 +2,7 @@
 
 > Texto recortado literalmente das fontes antigas (repositório e memória), sem reescrita. Cada bloco traz `origem:`. Só os caminhos de código foram trocados pelos novos (`pipeline/…` e `studio/…` → `tools/…`; tabela no `tools.md`). Montado em 2026-12-13.
 
-> Os 7 prompts de etapa: `AGENT.md` (este) · `tema.md` · `embalagem.md` · `roteiro.md` · `audio.md` · `visual.md` · `tools.md`. Ler este e o arquivo da etapa em que o vídeo está.
+> Os 7 prompts de etapa: `AGENT.md` (este) · `ideia.md` · `embalagem.md` · `roteiro.md` · `audio.md` · `visual.md` · `tools.md`. Ler este e o arquivo da etapa em que o vídeo está.
 
 ## O que é / quando entra
 
@@ -834,13 +834,14 @@ Fonte oficial: [Ajuda do YouTube, "Disclosing use of GenAI content"](https://sup
 
 1. **Fato tem fonte.** Toda afirmação de roteiro, descrição ou thumbnail tem URL, data e trecho em `sources.md`. Sem fonte: vira opinião ou sai. Nunca inventar número, data, citação ou métrica do canal (ref: SXN9SMLWLzw 49:32; -G34rwQFWcI 8:37; eRWyf-oDdCI 15:18; igk3kvNQRVQ 10:24).
 2. **Nada público sem o usuário.** Upload sempre **privado**. Visibilidade ou agendamento só com `approval.md` (`APROVADO_PUBLICACAO: sim` + citação literal do chat). O hook `tools/travas/guard.py` bloqueia o contrário (segurança).
-3. **Sem API paga.** Só ferramentas grátis ou do plano do usuário (usuário, 2026-11-20).
+3. **Sem API nem ferramenta paga.** Só ferramentas grátis ou do plano do usuário (usuário, 2026-11-20).
 4. **Render só na GPU:** three.js no Chrome com `--use-angle=vulkan` + `h264_nvenc`. Nunca SwiftShader nem libx264 (usuário, 2026-11-24).
 5. **`.env` bloqueado.** Login, senha, 2FA, CAPTCHA e aceite de termos ficam com o usuário (segurança).
 6. **Direção de arte com modelo bom (Opus).** Modelo menor ou local só faz trabalho mecânico com brief exato (usuário, 2026-11-20, 2026-12-03).
 7. **Opus não faz trabalho mecânico.** Ordem: script → Gemini leve (`tools/agy.sh leve`) → Sonnet (ajudante `operador`) → Gemini forte (`tools/agy.sh forte`) → Opus. Tabela na skill `video` §3. O Claude é o intermediário: conversa com o usuário, decide direção de arte e o que é do canal, e confere amostra. Ler, listar, extrair, rascunhar e classificar vão primeiro ao Gemini, que também decide o que não for arte nem escolha do canal (usuário, 2026-12-03).
 8. **Conteúdo realista de IA** (pessoa ou evento real alterado) → marcar *altered or synthetic content* no upload; aviso de IA só por essa marca, nunca em frase (usuário, 2026-11-19; segurança: política do YouTube).
 9. **Fonte das regras.** Regra, técnica e critério do fluxo vêm só das análises dos vídeos de referência do usuário e do que ele validou. Cada regra cita a fonte. Análise ou ideia do Claude/Gemini não vira regra nem proposta: se nenhuma referência cobre, avisar o usuário. A trava `tools/travas/regras_check.py` confere (usuário, 2026-12-04).
+10. **Canal 100% IA e anônimo.** Sem rosto, voz própria ao vivo ou filmagem própria do usuário.
 
 ### 5. Caderno de aprendizados
 > origem: .claude/skills/video/SKILL.md §5. Caderno de aprendizados

@@ -456,40 +456,40 @@ Pastas `videos/` e `media/` são recriadas na raiz pelos scripts quando um víde
 | knowledge/policies-ai.md §2. Divulgação de conteúdo alterado ou sintético (conferido em 2026-11-23) | `AGENT.md` › Especificações (como fazer) |
 | knowledge/policies-ai.md §4. Requisitos do YPP (verificar a página oficial para valores atuais) | `AGENT.md` › Especificações (como fazer) |
 | knowledge/experimentos.md §preâmbulo | `AGENT.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §preâmbulo | `tema.md` › O que é / quando entra |
-| .claude/skills/radar/SKILL.md §Narrativa própria antes de ranquear (usuário, 2026-12-02) | `tema.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §Radar de tendências por canal (2026-11-19) | `tema.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §Triagem x confirmação (usuário, 2026-11-19) | `tema.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §Relatório de decisão: página visual (usuário, 2026-11-24) | `tema.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §Tema e embalagem | `tema.md` › Especificações (como fazer) |
-| .claude/skills/radar/SKILL.md §Ficha de cada candidato (`knowledge/referencias/aprilynne/tecnicas-por-area.md` §1) | `tema.md` › Modelos e checklists |
-| .claude/skills/radar/SKILL.md §Depois da escolha | `tema.md` › Especificações (como fazer) |
-| rubrics/niche-scoring.md §preâmbulo | `tema.md` › Modelos e checklists |
-| rubrics/niche-scoring.md §Escolha de nicho | `tema.md` › Modelos e checklists |
-| rubrics/niche-scoring.md §Definição: breakout de canal pequeno | `tema.md` › Modelos e checklists |
-| rubrics/niche-scoring.md §Eliminatórios (qualquer um → fora) | `tema.md` › Modelos e checklists |
-| rubrics/idea-scoring.md §preâmbulo | `tema.md` › Modelos e checklists |
-| rubrics/idea-scoring.md §Verificações de ideia | `tema.md` › Modelos e checklists |
-| rubrics/idea-scoring.md §Recência (usuário, 2026-11-19) | `tema.md` › Modelos e checklists |
-| rubrics/idea-scoring.md §Gate de espaço (usuário, 2026-11-19) | `tema.md` › Modelos e checklists |
-| research/niche-pt-br-2026-11-19.md §preâmbulo | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §O que mudou da v1 para a v2 (correção de erro, regra R9) | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §Resumo | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §Ranking completo (v2) | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §1. História documental do Brasil: tragédias, fortunas e revoltas (RECOMENDADO) | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §2. Psicologia do cotidiano | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §3. IA e tecnologia por dentro | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §Fora do top 3, mas notáveis | `tema.md` › Especificações (como fazer) |
-| research/niche-pt-br-2026-11-19.md §Recomendação | `tema.md` › Especificações (como fazer) |
-| knowledge/criador/perfil-e-temas-2026-12-03.md §preâmbulo | `tema.md` › Especificações (como fazer) |
-| knowledge/criador/perfil-e-temas-2026-12-03.md §Perfil (resumo dele) | `tema.md` › Especificações (como fazer) |
-| knowledge/criador/perfil-e-temas-2026-12-03.md §Guarda-chuva | `tema.md` › Especificações (como fazer) |
-| knowledge/criador/perfil-e-temas-2026-12-03.md §7 pilares e 35 títulos | `tema.md` › Especificações (como fazer) |
-| knowledge/criador/perfil-e-temas-2026-12-03.md §O que ele pediu à outra LLM (contexto) | `tema.md` › Especificações (como fazer) |
-| videos/_temas.md §preâmbulo | `tema.md` › Especificações (como fazer) |
-| videos/_temas.md §Piloto | `tema.md` › Especificações (como fazer) |
-| videos/_temas.md §Banco inicial (ponte cães → mente e comportamento humano) | `tema.md` › Especificações (como fazer) |
-| videos/_temas.md §Temas de cachorro na lista do usuário | `tema.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §preâmbulo | `ideia.md` › O que é / quando entra |
+| .claude/skills/radar/SKILL.md §Narrativa própria antes de ranquear (usuário, 2026-12-02) | `ideia.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §Radar de tendências por canal (2026-11-19) | `ideia.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §Triagem x confirmação (usuário, 2026-11-19) | `ideia.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §Relatório de decisão: página visual (usuário, 2026-11-24) | `ideia.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §Tema e embalagem | `ideia.md` › Especificações (como fazer) |
+| .claude/skills/radar/SKILL.md §Ficha de cada candidato (`knowledge/referencias/aprilynne/tecnicas-por-area.md` §1) | `ideia.md` › Modelos e checklists |
+| .claude/skills/radar/SKILL.md §Depois da escolha | `ideia.md` › Especificações (como fazer) |
+| rubrics/niche-scoring.md §preâmbulo | `ideia.md` › Modelos e checklists |
+| rubrics/niche-scoring.md §Escolha de nicho | `ideia.md` › Modelos e checklists |
+| rubrics/niche-scoring.md §Definição: breakout de canal pequeno | `ideia.md` › Modelos e checklists |
+| rubrics/niche-scoring.md §Eliminatórios (qualquer um → fora) | `ideia.md` › Modelos e checklists |
+| rubrics/idea-scoring.md §preâmbulo | `ideia.md` › Modelos e checklists |
+| rubrics/idea-scoring.md §Verificações de ideia | `ideia.md` › Modelos e checklists |
+| rubrics/idea-scoring.md §Recência (usuário, 2026-11-19) | `ideia.md` › Modelos e checklists |
+| rubrics/idea-scoring.md §Gate de espaço (usuário, 2026-11-19) | `ideia.md` › Modelos e checklists |
+| research/niche-pt-br-2026-11-19.md §preâmbulo | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §O que mudou da v1 para a v2 (correção de erro, regra R9) | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §Resumo | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §Ranking completo (v2) | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §1. História documental do Brasil: tragédias, fortunas e revoltas (RECOMENDADO) | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §2. Psicologia do cotidiano | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §3. IA e tecnologia por dentro | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §Fora do top 3, mas notáveis | `ideia.md` › Especificações (como fazer) |
+| research/niche-pt-br-2026-11-19.md §Recomendação | `ideia.md` › Especificações (como fazer) |
+| knowledge/criador/perfil-e-temas-2026-12-03.md §preâmbulo | `ideia.md` › Especificações (como fazer) |
+| knowledge/criador/perfil-e-temas-2026-12-03.md §Perfil (resumo dele) | `ideia.md` › Especificações (como fazer) |
+| knowledge/criador/perfil-e-temas-2026-12-03.md §Guarda-chuva | `ideia.md` › Especificações (como fazer) |
+| knowledge/criador/perfil-e-temas-2026-12-03.md §7 pilares e 35 títulos | `ideia.md` › Especificações (como fazer) |
+| knowledge/criador/perfil-e-temas-2026-12-03.md §O que ele pediu à outra LLM (contexto) | `ideia.md` › Especificações (como fazer) |
+| videos/_temas.md §preâmbulo | `ideia.md` › Especificações (como fazer) |
+| videos/_temas.md §Piloto | `ideia.md` › Especificações (como fazer) |
+| videos/_temas.md §Banco inicial (ponte cães → mente e comportamento humano) | `ideia.md` › Especificações (como fazer) |
+| videos/_temas.md §Temas de cachorro na lista do usuário | `ideia.md` › Especificações (como fazer) |
 | .claude/skills/package/SKILL.md §preâmbulo | `embalagem.md` › O que é / quando entra |
 | .claude/skills/package/SKILL.md §Como fazer | `embalagem.md` › Especificações (como fazer) |
 | .claude/skills/package/SKILL.md §Referência: packaging | `embalagem.md` › Especificações (como fazer) |
@@ -688,13 +688,13 @@ Pastas `videos/` e `media/` são recriadas na raiz pelos scripts quando um víde
 | memória/feedback-rereview-after-change.md | `AGENT.md` › Regras |
 | memória/feedback-format-checklist-before-done.md | `AGENT.md` › Regras |
 | memória/feedback-opus-art-direction.md | `AGENT.md` › Regras |
-| memória/feedback-niche-priorities.md | `tema.md` › Regras |
-| memória/feedback-small-channel-breakout.md | `tema.md` › Regras |
-| memória/project-trend-radar-and-portfolio.md | `tema.md` › O que é / quando entra |
-| memória/project-niche-mente.md | `tema.md` › O que é / quando entra |
-| memória/feedback-taste-first-themes.md | `tema.md` › Regras |
-| memória/feedback-research-semaforo.md | `tema.md` › Regras |
-| memória/feedback-narrative-originality.md | `tema.md` › Regras |
+| memória/feedback-niche-priorities.md | `ideia.md` › Regras |
+| memória/feedback-small-channel-breakout.md | `ideia.md` › Regras |
+| memória/project-trend-radar-and-portfolio.md | `ideia.md` › O que é / quando entra |
+| memória/project-niche-mente.md | `ideia.md` › O que é / quando entra |
+| memória/feedback-taste-first-themes.md | `ideia.md` › Regras |
+| memória/feedback-research-semaforo.md | `ideia.md` › Regras |
+| memória/feedback-narrative-originality.md | `ideia.md` › Regras |
 | memória/feedback-documentary-not-news.md | `roteiro.md` › Regras |
 | memória/feedback-no-ai-slop-text.md | `roteiro.md` › Regras |
 | memória/feedback-15s-is-real-hook.md | `roteiro.md` › Regras |
@@ -724,7 +724,7 @@ Pastas `videos/` e `media/` são recriadas na raiz pelos scripts quando um víde
 ## Todos os scripts (cabeçalho literal de cada um)
 
 ### `tools/tema/analytics.py`
-> origem: `pipeline/research/analytics.py` · etapa: `tema.md`
+> origem: `pipeline/research/analytics.py` · etapa: `ideia.md`
 
 ```text
 Coleta as métricas do próprio canal (YouTube Analytics API v2, grátis) para data/metrics.sqlite.
@@ -740,7 +740,7 @@ Só stdlib: o login usa o fluxo de loopback (http://127.0.0.1:<porta>) do OAuth 
 ```
 
 ### `tools/tema/busca_br.py`
-> origem: `pipeline/research/busca_br.py` · etapa: `tema.md`
+> origem: `pipeline/research/busca_br.py` · etapa: `ideia.md`
 
 ```text
 BUSCA NO BRASIL dentro do YouTube (Google Trends, propriedade "YouTube", país BR, 12 meses). Grátis, sem chave.
@@ -755,7 +755,7 @@ Limite: frase longa e específica dá 0 (pouca busca exata); usar o termo centra
 ```
 
 ### `tools/tema/contact_sheet.py`
-> origem: `pipeline/research/contact_sheet.py` · etapa: `tema.md`
+> origem: `pipeline/research/contact_sheet.py` · etapa: `ideia.md`
 
 ```text
 Folha de contato de um vídeo de referência (quadros com tempo + mudança entre quadros).
@@ -777,7 +777,7 @@ Use o python3 do sistema (tem PIL).
 ```
 
 ### `tools/tema/decide.py`
-> origem: `pipeline/research/decide.py` · etapa: `tema.md`
+> origem: `pipeline/research/decide.py` · etapa: `ideia.md`
 
 ```text
 Tabela de decisão de tema: Demanda (onda recente no Brasil), Prova no mundo, Concorrência no Brasil e Chance.
@@ -801,7 +801,7 @@ Concorrência e prova no mundo aparecem como informação: não previram acerto.
 ```
 
 ### `tools/tema/demanda.py`
-> origem: `pipeline/research/demanda.py` · etapa: `tema.md`
+> origem: `pipeline/research/demanda.py` · etapa: `ideia.md`
 
 ```text
 DEMANDA de um tema medida por quem ASSISTIU (não por sugestão de busca).
@@ -823,7 +823,7 @@ Medidas:
 ```
 
 ### `tools/tema/estrutura.py`
-> origem: `pipeline/research/estrutura.py` · etapa: `tema.md`
+> origem: `pipeline/research/estrutura.py` · etapa: `ideia.md`
 
 ```text
 Mede COMO vídeos de referência prendem o público (forma, não conteúdo) — base do roteirista.
@@ -840,7 +840,7 @@ Por vídeo (yt-dlp: metadados + legenda automática em PT com tempo por palavra;
 ```
 
 ### `tools/tema/historias.py`
-> origem: `pipeline/research/historias.py` · etapa: `tema.md`
+> origem: `pipeline/research/historias.py` · etapa: `ideia.md`
 
 ```text
 Mede as perguntas objetivas de cada HISTÓRIA candidata (o julgamento da narrativa vem depois, lendo títulos e transcrições).
@@ -857,7 +857,7 @@ Busca: YouTube por relevância (yt-dlp, 40 por consulta, com cache) + dados ofic
 ```
 
 ### `tools/tema/insumo.py`
-> origem: `pipeline/research/insumo.py` · etapa: `tema.md`
+> origem: `pipeline/research/insumo.py` · etapa: `ideia.md`
 
 ```text
 Baixa só a fala (legenda do YouTube; sem ela, Whisper na GPU) de um vídeo público (dica de outro criador) para a caixa de insumos.
@@ -868,7 +868,7 @@ Nada de vídeo. Processo da caixa: knowledge/crescimento/insumos/README.md. O te
 ```
 
 ### `tools/tema/legenda_yt.py`
-> origem: `pipeline/research/legenda_yt.py` · etapa: `tema.md`
+> origem: `pipeline/research/legenda_yt.py` · etapa: `ideia.md`
 
 ```text
 Fala de um vídeo do YouTube, com tempo: um só lugar para isso no repositório (insumo.py e ref_analyze.py usam).
@@ -881,7 +881,7 @@ Uso direto: python3 pipeline/research/legenda_yt.py <url>   → imprime "[m:ss] 
 ```
 
 ### `tools/tema/policy_watch.py`
-> origem: `pipeline/research/policy_watch.py` · etapa: `tema.md`
+> origem: `pipeline/research/policy_watch.py` · etapa: `ideia.md`
 
 ```text
 Vigia das páginas oficiais de política do YouTube: avisa quando o texto mudou desde a última leitura.
@@ -896,7 +896,7 @@ Só stdlib.
 ```
 
 ### `tools/tema/ref_analyze.py`
-> origem: `pipeline/research/ref_analyze.py` · etapa: `tema.md`
+> origem: `pipeline/research/ref_analyze.py` · etapa: `ideia.md`
 
 ```text
 Análise de um vídeo de referência: o que ele faz na tela, medido, para virar ficha em knowledge/referencias/.
@@ -912,7 +912,7 @@ Uso: python3 pipeline/research/ref_analyze.py <url> <slug> [--dense 59-80] [--ma
 ```
 
 ### `tools/tema/retencao_quedas.py`
-> origem: `pipeline/research/retencao_quedas.py` · etapa: `tema.md`
+> origem: `pipeline/research/retencao_quedas.py` · etapa: `ideia.md`
 
 ```text
 Acha onde o vídeo perdeu público e diz o que estava passando: frase da legenda, bloco do filme e capítulo.
@@ -927,7 +927,7 @@ data/metrics.sqlite (gravada por analytics.py coleta). Sem dado de retenção, a
 ```
 
 ### `tools/tema/sinais.py`
-> origem: `pipeline/research/sinais.py` · etapa: `tema.md`
+> origem: `pipeline/research/sinais.py` · etapa: `ideia.md`
 
 ```text
 Sinais de um tema para decidir vídeo: demanda no Brasil, prova no mundo, concorrência no Brasil e engajamento.
@@ -952,7 +952,7 @@ Calibração 2 (data/calib2, 155 vídeos): nenhum destes sinais previu acerto (A
 ```
 
 ### `tools/tema/snapshot.py`
-> origem: `pipeline/research/snapshot.py` · etapa: `tema.md`
+> origem: `pipeline/research/snapshot.py` · etapa: `ideia.md`
 
 ```text
 Medidor de recência e crescimento de vídeos de referência (rubrics/idea-scoring.md, "Recência").
@@ -967,7 +967,7 @@ Classes de recência: JANELA (7–120 dias) · ESTENDIDA (121–365; só conta c
 ```
 
 ### `tools/tema/supply.py`
-> origem: `pipeline/research/supply.py` · etapa: `tema.md`
+> origem: `pipeline/research/supply.py` · etapa: `ideia.md`
 
 ```text
 Medição de OFERTA de um tema (gate de espaço, rubrics/idea-scoring.md). Um script, mesma conta para todo tema.
@@ -982,7 +982,7 @@ Rigor embutido (erro de 2026-11-19: triagem com 5 buscas deu mediana 47 mil; com
 ```
 
 ### `tools/tema/territorios.py`
-> origem: `pipeline/research/territorios.py` · etapa: `tema.md`
+> origem: `pipeline/research/territorios.py` · etapa: `ideia.md`
 
 ```text
 Territórios de história: onde o público brasileiro está assistindo AGORA (nível acima do tema).
@@ -1001,7 +1001,7 @@ não decide vídeo (a decisão continua nas 4 perguntas por história).
 ```
 
 ### `tools/tema/trend_radar.py`
-> origem: `pipeline/research/trend_radar.py` · etapa: `tema.md`
+> origem: `pipeline/research/trend_radar.py` · etapa: `ideia.md`
 
 ```text
 Radar de TENDÊNCIAS por canal (não por tema). Acha "ondas": canais com poucos vídeos longos e views altas em semanas.
@@ -1015,7 +1015,7 @@ agrupa por canal; mede o canal (inscritos, nº de vídeos longos) e a idade do v
 ```
 
 ### `tools/tema/unicidade.py`
-> origem: `pipeline/research/unicidade.py` · etapa: `tema.md`
+> origem: `pipeline/research/unicidade.py` · etapa: `ideia.md`
 
 ```text
 Unicidade do ângulo: alguém já contou isto no YouTube em PT, ES ou EN? Roda ANTES de ranquear.
@@ -1034,7 +1034,7 @@ O veredito é triagem pelo título; LIVRE ou SÓ PT exige ler a legenda dos 3 ma
 ```
 
 ### `tools/tema/valida_tema.py`
-> origem: `pipeline/research/valida_tema.py` · etapa: `tema.md`
+> origem: `pipeline/research/valida_tema.py` · etapa: `ideia.md`
 
 ```text
 Ficha rápida de um tema: tem gente procurando? quanto já existe? o que as pessoas querem saber sobre ele?
@@ -1054,7 +1054,7 @@ Autocompletar e busca não são APIs oficiais: podem mudar sem aviso. Para decid
 ```
 
 ### `tools/tema/ytapi.py`
-> origem: `pipeline/research/ytapi.py` · etapa: `tema.md`
+> origem: `pipeline/research/ytapi.py` · etapa: `ideia.md`
 
 ```text
 Cliente mínimo da YouTube Data API v3 (cota gratuita de 10.000 unidades/dia). Chave em .env (YOUTUBE_API_KEY), nunca no git.
